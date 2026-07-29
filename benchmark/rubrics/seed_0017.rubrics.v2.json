@@ -1,0 +1,2098 @@
+{
+  "seed_id": "seed_0017",
+  "rubric_version": "v2_item_aspect_effect",
+  "design_guideline": "docs/benchmark/rubric-design-guidelines.md",
+  "score_reporting": {
+    "executability_gate": "hard_gate",
+    "reported_scores": [
+      "data_score",
+      "static_score",
+      "interaction_score"
+    ],
+    "aggregation": "Report the three scored dimensions separately; do not force a final combined score."
+  },
+  "task_count": 5,
+  "tasks": {
+    "seed_0017_d01": {
+      "task_summary": {
+        "chart_form": "multi_panel_stacked_area",
+        "layout": "small_multiples",
+        "data_family": "time_series_composition",
+        "data_semantics": "216 rows using Entity, Year, Butcher and Griffiths, Gleditsch and Ward, Correlates of War",
+        "visual_intent": "multi panel stacked area chart for Learning activity mix over time, matching the current canonical default screenshot's layout, text hierarchy, and mark styling",
+        "interaction_intent": "1. tooltip: hover series_area_segment. Expected effect: Hovering over an area segment shows a shared tooltip containing values for all regions at that position. 2. highlight: hover legend_item. Expected effect: Hovering over a legend item highlights the corresponding region across all stacked-area panels while relatively dimming the others. 3. filter: click legend_item. Expected effect: Clicking a legend item toggles the corresponding stacked-area category on or off across every panel while preserving the panel layout, axes, and remaining area order."
+      },
+      "canonical_interaction_verification": {
+        "status": "verified",
+        "evidence_path": "benchmark/rubrics/_evidence/seed_0017/interaction_verification.json",
+        "verified_interactions": [
+          {
+            "trigger": "hover_or_highlight",
+            "target": "primary_mark",
+            "series_index": 0,
+            "data_index": 3,
+            "before_screenshot": "benchmark/rubrics/_evidence/seed_0017/seed_0017_d01_interaction_before.png",
+            "after_hover_screenshot": "benchmark/rubrics/_evidence/seed_0017/seed_0017_d01_interaction_after.png",
+            "observed_text": "Lab\n10.699\n---\nLab\n10.699\n---\nPractice\n12.295\n---\nPractice\n12.295\n---\nReview\n9.672\n---\nReview\n9.672\n---\nClinic\n10.003\n---\nClinic\n10.003",
+            "verified_effects": [
+              "show_tooltip_or_highlight",
+              "highlight_feedback"
+            ]
+          },
+          {
+            "trigger": "hover",
+            "target": "legend_item",
+            "before_screenshot": "benchmark/rubrics/_evidence/seed_0017/seed_0017_d01_legend_hover_before.png",
+            "after_hover_screenshot": "benchmark/rubrics/_evidence/seed_0017/seed_0017_d01_legend_hover_after.png",
+            "observed_state": {
+              "highlightedName": "Lecture",
+              "seriesNames": [
+                "Lecture",
+                "Workshop",
+                "Lab",
+                "Practice",
+                "Review",
+                "Clinic",
+                "Lecture",
+                "Workshop",
+                "Lab",
+                "Practice",
+                "Review",
+                "Clinic",
+                "Lecture",
+                "Workshop",
+                "Lab",
+                "Practice",
+                "Review",
+                "Clinic"
+              ]
+            },
+            "verified_effects": [
+              "legend_series_highlighted"
+            ]
+          },
+          {
+            "trigger": "click",
+            "target": "legend_item",
+            "observed_state": {
+              "firstName": "Lecture",
+              "before": {},
+              "after": {
+                "Lecture": false
+              }
+            },
+            "verified_effects": [
+              "legend_selection_changed"
+            ]
+          }
+        ],
+        "data_checks": {
+          "status": "passed",
+          "checks": [
+            {
+              "name": "panel_series_names_match_entities",
+              "passed": true,
+              "detail": "chart=['Clinic', 'Lab', 'Lecture', 'Practice', 'Review', 'Workshop'] file=['Clinic', 'Lab', 'Lecture', 'Practice', 'Review', 'Workshop']"
+            },
+            {
+              "name": "panel_series_count_matches_rendered_panels",
+              "passed": true,
+              "detail": "chart=18 entities=6 rendered_panels=3 source_measures=3"
+            },
+            {
+              "name": "panel_series_lengths_match_years_or_default_window",
+              "passed": true,
+              "detail": "series_lengths=[36, 36, 36, 36, 36, 36, 36, 36, 36, 36, 36, 36, 36, 36, 36, 36, 36, 36] years_per_entity=36"
+            }
+          ],
+          "warnings": []
+        },
+        "console_errors": []
+      },
+      "rubric_tree": {
+        "executability_gate": {
+          "description": "Whether the submitted HTML can be opened and rendered as an executable chart page.",
+          "children": [
+            {
+              "id": "exec_html_loads",
+              "item": "html_file",
+              "aspect": "loadability",
+              "expected": "The HTML file opens in a browser without fatal runtime errors.",
+              "children": null
+            },
+            {
+              "id": "exec_chart_renders",
+              "item": "chart",
+              "aspect": "rendering",
+              "expected": "The page renders a visible multi panel stacked area chart with the expected marks and text.",
+              "children": null
+            },
+            {
+              "id": "exec_offline_runtime",
+              "item": "runtime",
+              "aspect": "offline_execution",
+              "expected": "The chart renders without depending on unavailable remote resources.",
+              "children": null
+            },
+            {
+              "id": "exec_container_fit",
+              "item": "container",
+              "aspect": "viewport_fit",
+              "expected": "The chart fits within the specified viewport and chart container.",
+              "children": null
+            }
+          ]
+        },
+        "data_fidelity": {
+          "description": "Whether the rendered chart faithfully represents the provided data file.",
+          "children": [
+            {
+              "description": "Schema, records, and domain.",
+              "children": [
+                {
+                  "id": "data_schema_columns",
+                  "item": "data_file",
+                  "aspect": "exact_match",
+                  "expected": "The chart is based on the provided data file columns exactly: Entity, Year, Butcher and Griffiths, Gleditsch and Ward, Correlates of War.",
+                  "children": null
+                },
+                {
+                  "id": "data_record_count",
+                  "item": "data_file",
+                  "aspect": "record_count",
+                  "expected": "The visualization accounts for all 216 non-empty data rows rather than dropping or fabricating rows.",
+                  "children": null
+                },
+                {
+                  "id": "data_first_last_records",
+                  "item": "data_file",
+                  "aspect": "range_match",
+                  "expected": "The displayed data domain is consistent with the first record ['Lecture', '1990', '10.673', '11.313', '10.353'] and last record ['Clinic', '2025', '13.476', '14.284', '13.072'].",
+                  "children": null
+                },
+                {
+                  "id": "data_time_range",
+                  "item": "x_axis",
+                  "aspect": "time_range",
+                  "expected": "The x-axis uses the Year column as the temporal domain and preserves chronological ordering.",
+                  "children": null
+                },
+                {
+                  "id": "data_series_names",
+                  "item": "series",
+                  "aspect": "presence",
+                  "expected": "The stack series correspond to the data columns: Butcher and Griffiths, Gleditsch and Ward, Correlates of War.",
+                  "children": null
+                },
+                {
+                  "id": "data_no_fabrication",
+                  "item": "data_file",
+                  "aspect": "no_fabrication",
+                  "expected": "For this multi_panel_stacked_area (small_multiples) task based on 216 rows using Entity, Year, Butcher and Griffiths, Gleditsch and Ward, Correlates of War, the rendered chart should only present visible data records, categories/groups, series, regions, nodes, links, intervals, dates, and numeric values that come from the official data files or from derivations explicitly requested by the task. It must not add extra visible records, categories, series, regions, nodes, links, intervals, dates, or numeric values as if they were data. Axis ticks, gridline labels, rounded scale endpoints, continuous visual-map tick labels, legend labels, units, titles, subtitles, annotations, and control labels are acceptable presentation aids and should not be counted as fabricated data records unless they are presented as actual data marks or data labels.",
+                  "children": null
+                }
+              ]
+            },
+            {
+              "description": "Visual encodings.",
+              "children": [
+                {
+                  "id": "data_visual_mapping",
+                  "item": "mark",
+                  "aspect": "mapping_match",
+                  "expected": "For this multi_panel_stacked_area (small_multiples) task based on 216 rows using Entity, Year, Butcher and Griffiths, Gleditsch and Ward, Correlates of War, visible marks must encode the official data rather than arbitrary styling. Each panel and stacked layer must come from the official entity/series rows, with area thickness encoding the official values across the x-domain. Do not fail this item solely for static styling, label clipping, overlap, or layout issues unless those issues prevent verifying the required data marks or values.",
+                  "children": null
+                }
+              ]
+            }
+          ]
+        },
+        "static_visual_correctness": {
+          "description": "Whether the default visual state matches the intended chart design and reference visual characteristics.",
+          "children": [
+            {
+              "description": "Small-multiple stacked-area layout.",
+              "children": [
+                {
+                  "id": "static_multi_panel_area_layout",
+                  "item": "chart_panels",
+                  "aspect": "layout",
+                  "expected": "The default view contains 3 aligned stacked-area panels rather than a single combined area chart.",
+                  "children": null
+                },
+                {
+                  "id": "static_panel_arrangement",
+                  "item": "chart_panels",
+                  "aspect": "position",
+                  "expected": "The three-panel layout follows the canonical restored small-multiple arrangement, with two panels on the upper row and one panel below.",
+                  "children": null
+                },
+                {
+                  "id": "static_title_text",
+                  "item": "title",
+                  "aspect": "presence",
+                  "expected": "The title 'Learning activity mix over time' is visible above the small multiples.",
+                  "children": null
+                },
+                {
+                  "id": "static_theme_background",
+                  "item": "chart_background",
+                  "aspect": "color",
+                  "expected": "The chart uses the canonical dark navy card/background treatment with light title, panel-title, axis, and legend text.",
+                  "children": null
+                },
+                {
+                  "id": "static_panel_spacing",
+                  "item": "spacing",
+                  "aspect": "readability",
+                  "expected": "Panels are separated enough that panel titles, axes, and stacked areas do not severely overlap.",
+                  "children": null
+                }
+              ]
+            },
+            {
+              "description": "Panel titles, legend, and axes.",
+              "children": [
+                {
+                  "id": "static_panel_titles",
+                  "item": "panel_title",
+                  "aspect": "text_presence",
+                  "expected": "Each panel title is visible and uses the panel names: Butcher and Griffiths, Gleditsch and Ward, Correlates of War.",
+                  "children": null
+                },
+                {
+                  "id": "static_shared_legend_labels",
+                  "item": "legend",
+                  "aspect": "text_presence",
+                  "expected": "The shared legend lists the area categories: Lecture, Workshop, Lab, Practice, Review, Clinic.",
+                  "children": null
+                },
+                {
+                  "id": "static_legend_position_and_style",
+                  "item": "legend",
+                  "aspect": "position_and_style",
+                  "expected": "The shared legend is positioned at the canonical top location, uses roundRect legend icons, and appears without a separate bordered legend box.",
+                  "children": null
+                },
+                {
+                  "id": "static_panel_year_axis",
+                  "item": "axis_x",
+                  "aspect": "range_match",
+                  "expected": "Each panel uses the same year range from 1990 to 2025 so panels are comparable.",
+                  "children": null
+                }
+              ]
+            },
+            {
+              "description": "Area encoding and color mapping.",
+              "children": [
+                {
+                  "id": "static_panel_stacked_area_form",
+                  "item": "area_mark",
+                  "aspect": "form",
+                  "expected": "Every panel renders stacked filled areas using the same series order and color mapping.",
+                  "children": null
+                },
+                {
+                  "id": "static_area_line_shape",
+                  "item": "area_boundary_line",
+                  "aspect": "curve_style",
+                  "expected": "The stacked-area boundary lines use straight segmented upper boundaries rather than smoothed curves, matching the canonical smooth setting for this task.",
+                  "children": null
+                },
+                {
+                  "id": "static_area_opacity_and_line_width",
+                  "item": "area_mark",
+                  "aspect": "opacity_and_stroke",
+                  "expected": "Area fills use the canonical opacity of about 0.8, and boundary strokes use a line width of about 1.5px so stacked layers remain distinguishable.",
+                  "children": null
+                },
+                {
+                  "id": "static_panel_color_mapping",
+                  "item": "color_palette",
+                  "aspect": "mapping_consistency",
+                  "expected": "Area colors match the canonical shared legend mapping: Lecture=#38BDF8, Workshop=#F97316, Lab=#A78BFA, Practice=#FACC15, Review=#34D399, Clinic=#F472B6.",
+                  "children": null
+                },
+                {
+                  "id": "static_panel_axis_alignment",
+                  "item": "chart_panels",
+                  "aspect": "alignment",
+                  "expected": "Panels use aligned axes and comparable scales so the stacked-area shapes can be compared across panels.",
+                  "children": null
+                }
+              ]
+            }
+          ]
+        },
+        "interaction_correctness": {
+          "description": "Whether the task-specified interactions produce the required feedback.",
+          "children": [
+            {
+              "description": "Task interactions.",
+              "children": [
+                {
+                  "id": "interaction_01_tooltip_trigger",
+                  "trigger": "hover",
+                  "target": "series_area_segment",
+                  "effect": "event_response",
+                  "expected": "The chart responds when the evaluator performs hover on series_area_segment.",
+                  "children": null
+                },
+                {
+                  "id": "interaction_01_tooltip_expected_effect",
+                  "trigger": "hover",
+                  "target": "series_area_segment",
+                  "effect": "tooltip",
+                  "expected": "Hovering over an area segment shows a shared tooltip containing values for all regions at that position.",
+                  "children": null
+                },
+                {
+                  "id": "interaction_01_tooltip_tooltip_content",
+                  "trigger": "hover",
+                  "target": "series_area_segment",
+                  "effect": "show_tooltip_content",
+                  "expected": "The tooltip includes the relevant category/time/entity context and the corresponding numeric value from the data file.",
+                  "children": null
+                },
+                {
+                  "id": "interaction_02_highlight_trigger",
+                  "trigger": "hover",
+                  "target": "legend_item",
+                  "effect": "event_response",
+                  "expected": "The chart responds when the evaluator performs hover on legend_item.",
+                  "children": null
+                },
+                {
+                  "id": "interaction_02_highlight_expected_effect",
+                  "trigger": "hover",
+                  "target": "legend_item",
+                  "effect": "highlight",
+                  "expected": "Hovering over a legend item highlights the corresponding region across all stacked-area panels while relatively dimming the others.",
+                  "children": null
+                },
+                {
+                  "id": "interaction_02_highlight_highlight_feedback",
+                  "trigger": "hover",
+                  "target": "legend_item",
+                  "effect": "highlight",
+                  "expected": "The target mark receives visible emphasis while unrelated marks remain visually subordinate.",
+                  "children": null
+                },
+                {
+                  "id": "interaction_03_filter_trigger",
+                  "trigger": "click",
+                  "target": "legend_item",
+                  "effect": "event_response",
+                  "expected": "The chart responds when the evaluator performs click on legend_item.",
+                  "children": null
+                },
+                {
+                  "id": "interaction_03_filter_expected_effect",
+                  "trigger": "click",
+                  "target": "legend_item",
+                  "effect": "filter",
+                  "expected": "Clicking a legend item toggles the corresponding stacked-area category on or off across every panel while preserving the panel layout, axes, and remaining area order.",
+                  "children": null
+                },
+                {
+                  "id": "interaction_03_filter_toggle_visibility",
+                  "trigger": "click",
+                  "target": "legend_item",
+                  "effect": "toggle_visibility",
+                  "expected": "The interaction changes only the selected group or series visibility state rather than hiding unrelated groups by mistake.",
+                  "children": null
+                },
+                {
+                  "id": "interaction_no_layout_shift",
+                  "trigger": "interaction",
+                  "target": "multi_panel_stacked_area",
+                  "effect": "stability",
+                  "expected": "Interactions do not permanently shift the layout, corrupt labels, or leave unrelated marks in an incorrect state.",
+                  "children": null
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "benchmark_task_id": "iC2C-C017-T01",
+      "legacy_task_id": "seed_0017_d01",
+      "difficulty": {
+        "version": "intrinsic_v1",
+        "label": "medium",
+        "score": 64,
+        "interaction_specification": 25,
+        "target_grounding": 15,
+        "visual_specification": 20,
+        "data_transformation": 4,
+        "signals": {
+          "semantic_action_count": 3,
+          "distinct_effect_count": 6,
+          "distinct_target_count": 2,
+          "data_rubric_leaf_count": 7,
+          "static_rubric_leaf_count": 14,
+          "interaction_rubric_leaf_count": 10,
+          "transformation_aspect_count": 0,
+          "data_file_count": 1
+        }
+      }
+    },
+    "seed_0017_d02": {
+      "task_summary": {
+        "chart_form": "multi_panel_stacked_area",
+        "layout": "small_multiples",
+        "data_family": "time_series_composition",
+        "data_semantics": "144 rows using Entity, Year, Butcher and Griffiths, Gleditsch and Ward, Correlates of War",
+        "visual_intent": "multi panel stacked area chart for Inventory flow mix over time, matching the current canonical default screenshot's layout, text hierarchy, and mark styling",
+        "interaction_intent": "1. tooltip: hover series_area_segment. Expected effect: Hovering over an area segment shows a shared tooltip containing values for all income groups at that position. 2. highlight: hover legend_item. Expected effect: Hovering over an income-group legend item highlights the corresponding area across all panels while dimming others."
+      },
+      "canonical_interaction_verification": {
+        "status": "verified",
+        "evidence_path": "benchmark/rubrics/_evidence/seed_0017/interaction_verification.json",
+        "verified_interactions": [
+          {
+            "trigger": "hover_or_highlight",
+            "target": "primary_mark",
+            "series_index": 0,
+            "data_index": 3,
+            "before_screenshot": "benchmark/rubrics/_evidence/seed_0017/seed_0017_d02_interaction_before.png",
+            "after_hover_screenshot": "benchmark/rubrics/_evidence/seed_0017/seed_0017_d02_interaction_after.png",
+            "observed_text": "Inbound\n10.24\n---\nInbound\n10.24\n---\nPick\n20.065\n---\nPick\n20.065\n---\nPack\n14.003\n---\nPack\n14.003\n---\nDispatch\n17.962\n---\nDispatch\n17.962",
+            "verified_effects": [
+              "show_tooltip_or_highlight",
+              "highlight_feedback"
+            ]
+          },
+          {
+            "trigger": "hover",
+            "target": "legend_item",
+            "before_screenshot": "benchmark/rubrics/_evidence/seed_0017/seed_0017_d02_legend_hover_before.png",
+            "after_hover_screenshot": "benchmark/rubrics/_evidence/seed_0017/seed_0017_d02_legend_hover_after.png",
+            "observed_state": {
+              "highlightedName": "Inbound",
+              "seriesNames": [
+                "Inbound",
+                "Pick",
+                "Pack",
+                "Dispatch",
+                "Inbound",
+                "Pick",
+                "Pack",
+                "Dispatch"
+              ]
+            },
+            "verified_effects": [
+              "legend_series_highlighted"
+            ]
+          }
+        ],
+        "data_checks": {
+          "status": "passed",
+          "checks": [
+            {
+              "name": "panel_series_names_match_entities",
+              "passed": true,
+              "detail": "chart=['Dispatch', 'Inbound', 'Pack', 'Pick'] file=['Dispatch', 'Inbound', 'Pack', 'Pick']"
+            },
+            {
+              "name": "panel_series_count_matches_rendered_panels",
+              "passed": true,
+              "detail": "chart=8 entities=4 rendered_panels=2 source_measures=3"
+            },
+            {
+              "name": "panel_series_lengths_match_years_or_default_window",
+              "passed": true,
+              "detail": "series_lengths=[36, 36, 36, 36, 36, 36, 36, 36] years_per_entity=36"
+            }
+          ],
+          "warnings": [
+            {
+              "name": "rendered_panel_count_differs_from_source_measure_columns",
+              "detail": "rendered_panels=2 source_measures=3; canonical may select a subset or include a derived aggregate panel"
+            }
+          ]
+        },
+        "console_errors": []
+      },
+      "rubric_tree": {
+        "executability_gate": {
+          "description": "Whether the submitted HTML can be opened and rendered as an executable chart page.",
+          "children": [
+            {
+              "id": "exec_html_loads",
+              "item": "html_file",
+              "aspect": "loadability",
+              "expected": "The HTML file opens in a browser without fatal runtime errors.",
+              "children": null
+            },
+            {
+              "id": "exec_chart_renders",
+              "item": "chart",
+              "aspect": "rendering",
+              "expected": "The page renders a visible multi panel stacked area chart with the expected marks and text.",
+              "children": null
+            },
+            {
+              "id": "exec_offline_runtime",
+              "item": "runtime",
+              "aspect": "offline_execution",
+              "expected": "The chart renders without depending on unavailable remote resources.",
+              "children": null
+            },
+            {
+              "id": "exec_container_fit",
+              "item": "container",
+              "aspect": "viewport_fit",
+              "expected": "The chart fits within the specified viewport and chart container.",
+              "children": null
+            }
+          ]
+        },
+        "data_fidelity": {
+          "description": "Whether the rendered chart faithfully represents the provided data file.",
+          "children": [
+            {
+              "description": "Schema, records, and domain.",
+              "children": [
+                {
+                  "id": "data_schema_columns",
+                  "item": "data_file",
+                  "aspect": "exact_match",
+                  "expected": "The chart is based on the provided data file columns exactly: Entity, Year, Butcher and Griffiths, Gleditsch and Ward, Correlates of War.",
+                  "children": null
+                },
+                {
+                  "id": "data_record_count",
+                  "item": "data_file",
+                  "aspect": "record_count",
+                  "expected": "The visualization accounts for all 144 non-empty data rows rather than dropping or fabricating rows.",
+                  "children": null
+                },
+                {
+                  "id": "data_first_last_records",
+                  "item": "data_file",
+                  "aspect": "range_match",
+                  "expected": "The displayed data domain is consistent with the first record ['Inbound', '1990', '9.596', '10.172', '9.308'] and last record ['Dispatch', '2025', '21.848', '23.159', '21.193'].",
+                  "children": null
+                },
+                {
+                  "id": "data_time_range",
+                  "item": "x_axis",
+                  "aspect": "time_range",
+                  "expected": "The x-axis uses the Year column as the temporal domain and preserves chronological ordering.",
+                  "children": null
+                },
+                {
+                  "id": "data_series_names",
+                  "item": "series",
+                  "aspect": "presence",
+                  "expected": "The stack series correspond to the data columns: Butcher and Griffiths, Gleditsch and Ward, Correlates of War.",
+                  "children": null
+                },
+                {
+                  "id": "data_no_fabrication",
+                  "item": "data_file",
+                  "aspect": "no_fabrication",
+                  "expected": "For this multi_panel_stacked_area (small_multiples) task based on 144 rows using Entity, Year, Butcher and Griffiths, Gleditsch and Ward, Correlates of War, the rendered chart should only present visible data records, categories/groups, series, regions, nodes, links, intervals, dates, and numeric values that come from the official data files or from derivations explicitly requested by the task. It must not add extra visible records, categories, series, regions, nodes, links, intervals, dates, or numeric values as if they were data. Axis ticks, gridline labels, rounded scale endpoints, continuous visual-map tick labels, legend labels, units, titles, subtitles, annotations, and control labels are acceptable presentation aids and should not be counted as fabricated data records unless they are presented as actual data marks or data labels.",
+                  "children": null
+                }
+              ]
+            },
+            {
+              "description": "Visual encodings.",
+              "children": [
+                {
+                  "id": "data_visual_mapping",
+                  "item": "mark",
+                  "aspect": "mapping_match",
+                  "expected": "For this multi_panel_stacked_area (small_multiples) task based on 144 rows using Entity, Year, Butcher and Griffiths, Gleditsch and Ward, Correlates of War, visible marks must encode the official data rather than arbitrary styling. Each panel and stacked layer must come from the official entity/series rows, with area thickness encoding the official values across the x-domain. Do not fail this item solely for static styling, label clipping, overlap, or layout issues unless those issues prevent verifying the required data marks or values.",
+                  "children": null
+                }
+              ]
+            }
+          ]
+        },
+        "static_visual_correctness": {
+          "description": "Whether the default visual state matches the intended chart design and reference visual characteristics.",
+          "children": [
+            {
+              "description": "Small-multiple stacked-area layout.",
+              "children": [
+                {
+                  "id": "static_multi_panel_area_layout",
+                  "item": "chart_panels",
+                  "aspect": "layout",
+                  "expected": "The default view contains 2 aligned stacked-area panels rather than a single combined area chart.",
+                  "children": null
+                },
+                {
+                  "id": "static_panel_arrangement",
+                  "item": "chart_panels",
+                  "aspect": "position",
+                  "expected": "The two panels are arranged side by side in one row.",
+                  "children": null
+                },
+                {
+                  "id": "static_title_text",
+                  "item": "title",
+                  "aspect": "presence",
+                  "expected": "The title 'Inventory flow mix over time' is visible above the small multiples.",
+                  "children": null
+                },
+                {
+                  "id": "static_theme_background",
+                  "item": "chart_background",
+                  "aspect": "color",
+                  "expected": "The chart uses the canonical white card/background treatment with dark title, panel-title, axis, and legend text.",
+                  "children": null
+                },
+                {
+                  "id": "static_panel_spacing",
+                  "item": "spacing",
+                  "aspect": "readability",
+                  "expected": "Panels are separated enough that panel titles, axes, and stacked areas do not severely overlap.",
+                  "children": null
+                }
+              ]
+            },
+            {
+              "description": "Panel titles, legend, and axes.",
+              "children": [
+                {
+                  "id": "static_panel_titles",
+                  "item": "panel_title",
+                  "aspect": "text_presence",
+                  "expected": "Each panel title is visible and uses the panel names: Butcher and Griffiths, Correlates of War.",
+                  "children": null
+                },
+                {
+                  "id": "static_shared_legend_labels",
+                  "item": "legend",
+                  "aspect": "text_presence",
+                  "expected": "The shared legend lists the area categories: Inbound, Pick, Pack, Dispatch.",
+                  "children": null
+                },
+                {
+                  "id": "static_legend_position_and_style",
+                  "item": "legend",
+                  "aspect": "position_and_style",
+                  "expected": "The shared legend is positioned at the canonical top location, uses roundRect legend icons, and appears without a separate bordered legend box.",
+                  "children": null
+                },
+                {
+                  "id": "static_panel_year_axis",
+                  "item": "axis_x",
+                  "aspect": "range_match",
+                  "expected": "Each panel uses the same year range from 1990 to 2025 so panels are comparable.",
+                  "children": null
+                }
+              ]
+            },
+            {
+              "description": "Area encoding and color mapping.",
+              "children": [
+                {
+                  "id": "static_panel_stacked_area_form",
+                  "item": "area_mark",
+                  "aspect": "form",
+                  "expected": "Every panel renders stacked filled areas using the same series order and color mapping.",
+                  "children": null
+                },
+                {
+                  "id": "static_area_line_shape",
+                  "item": "area_boundary_line",
+                  "aspect": "curve_style",
+                  "expected": "The stacked-area boundary lines use straight segmented upper boundaries rather than smoothed curves, matching the canonical smooth setting for this task.",
+                  "children": null
+                },
+                {
+                  "id": "static_area_opacity_and_line_width",
+                  "item": "area_mark",
+                  "aspect": "opacity_and_stroke",
+                  "expected": "Area fills use the canonical opacity of about 0.76, and boundary strokes use a line width of about 1.5px so stacked layers remain distinguishable.",
+                  "children": null
+                },
+                {
+                  "id": "static_panel_color_mapping",
+                  "item": "color_palette",
+                  "aspect": "mapping_consistency",
+                  "expected": "Area colors match the canonical shared legend mapping: Inbound=#4E79A7, Pick=#F28E2B, Pack=#59A14F, Dispatch=#E15759.",
+                  "children": null
+                },
+                {
+                  "id": "static_panel_axis_alignment",
+                  "item": "chart_panels",
+                  "aspect": "alignment",
+                  "expected": "Panels use aligned axes and comparable scales so the stacked-area shapes can be compared across panels.",
+                  "children": null
+                }
+              ]
+            }
+          ]
+        },
+        "interaction_correctness": {
+          "description": "Whether the task-specified interactions produce the required feedback.",
+          "children": [
+            {
+              "description": "Task interactions.",
+              "children": [
+                {
+                  "id": "interaction_01_tooltip_trigger",
+                  "trigger": "hover",
+                  "target": "series_area_segment",
+                  "effect": "event_response",
+                  "expected": "The chart responds when the evaluator performs hover on series_area_segment.",
+                  "children": null
+                },
+                {
+                  "id": "interaction_01_tooltip_expected_effect",
+                  "trigger": "hover",
+                  "target": "series_area_segment",
+                  "effect": "tooltip",
+                  "expected": "Hovering over an area segment shows a shared tooltip containing values for all income groups at that position.",
+                  "children": null
+                },
+                {
+                  "id": "interaction_01_tooltip_tooltip_content",
+                  "trigger": "hover",
+                  "target": "series_area_segment",
+                  "effect": "show_tooltip_content",
+                  "expected": "The tooltip includes the relevant category/time/entity context and the corresponding numeric value from the data file.",
+                  "children": null
+                },
+                {
+                  "id": "interaction_02_highlight_trigger",
+                  "trigger": "hover",
+                  "target": "legend_item",
+                  "effect": "event_response",
+                  "expected": "The chart responds when the evaluator performs hover on legend_item.",
+                  "children": null
+                },
+                {
+                  "id": "interaction_02_highlight_expected_effect",
+                  "trigger": "hover",
+                  "target": "legend_item",
+                  "effect": "highlight",
+                  "expected": "Hovering over an income-group legend item highlights the corresponding area across all panels while dimming others.",
+                  "children": null
+                },
+                {
+                  "id": "interaction_02_highlight_highlight_feedback",
+                  "trigger": "hover",
+                  "target": "legend_item",
+                  "effect": "highlight",
+                  "expected": "The target mark receives visible emphasis while unrelated marks remain visually subordinate.",
+                  "children": null
+                },
+                {
+                  "id": "interaction_no_layout_shift",
+                  "trigger": "interaction",
+                  "target": "multi_panel_stacked_area",
+                  "effect": "stability",
+                  "expected": "Interactions do not permanently shift the layout, corrupt labels, or leave unrelated marks in an incorrect state.",
+                  "children": null
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "benchmark_task_id": "iC2C-C017-T02",
+      "legacy_task_id": "seed_0017_d02",
+      "difficulty": {
+        "version": "intrinsic_v1",
+        "label": "medium",
+        "score": 51,
+        "interaction_specification": 12,
+        "target_grounding": 15,
+        "visual_specification": 20,
+        "data_transformation": 4,
+        "signals": {
+          "semantic_action_count": 2,
+          "distinct_effect_count": 4,
+          "distinct_target_count": 2,
+          "data_rubric_leaf_count": 7,
+          "static_rubric_leaf_count": 14,
+          "interaction_rubric_leaf_count": 7,
+          "transformation_aspect_count": 0,
+          "data_file_count": 1
+        }
+      }
+    },
+    "seed_0017_d03": {
+      "task_summary": {
+        "chart_form": "multi_panel_stacked_area",
+        "layout": "small_multiples",
+        "data_family": "time_series_composition",
+        "data_semantics": "252 rows using Entity, Year, Butcher and Griffiths, Gleditsch and Ward, Correlates of War",
+        "visual_intent": "multi panel stacked area chart for Mobility mode mix over time, matching the current canonical default screenshot's layout, text hierarchy, and mark styling",
+        "interaction_intent": "1. tooltip: hover series_area_segment. Expected effect: Hovering over an area segment shows a shared tooltip containing values for all urbanization-stage categories at that position. 2. highlight: hover legend_item. Expected effect: Hovering over a legend item highlights the corresponding category across all stacked-area panels while dimming the others. 3. filter: click legend_item. Expected effect: Clicking a legend item toggles the corresponding stacked-area category on or off across every panel while preserving the panel layout, axes, and remaining area order."
+      },
+      "canonical_interaction_verification": {
+        "status": "verified",
+        "evidence_path": "benchmark/rubrics/_evidence/seed_0017/interaction_verification.json",
+        "verified_interactions": [
+          {
+            "trigger": "hover_or_highlight",
+            "target": "primary_mark",
+            "series_index": 0,
+            "data_index": 3,
+            "before_screenshot": "benchmark/rubrics/_evidence/seed_0017/seed_0017_d03_interaction_before.png",
+            "after_hover_screenshot": "benchmark/rubrics/_evidence/seed_0017/seed_0017_d03_interaction_after.png",
+            "observed_text": "Bike\n11.987\n---\nBike\n11.987\n---\nWalk\n9.727\n---\nWalk\n9.727\n---\nRide-hail\n10.898\n---\nRide-hail\n10.898\n---\nShuttle\n10.86\n---\nShuttle\n10.86",
+            "verified_effects": [
+              "show_tooltip_or_highlight",
+              "highlight_feedback"
+            ]
+          },
+          {
+            "trigger": "hover",
+            "target": "legend_item",
+            "before_screenshot": "benchmark/rubrics/_evidence/seed_0017/seed_0017_d03_legend_hover_before.png",
+            "after_hover_screenshot": "benchmark/rubrics/_evidence/seed_0017/seed_0017_d03_legend_hover_after.png",
+            "observed_state": {
+              "highlightedName": "Rail",
+              "seriesNames": [
+                "Rail",
+                "Metro",
+                "Bus",
+                "Bike",
+                "Walk",
+                "Ride-hail",
+                "Shuttle",
+                "Rail",
+                "Metro",
+                "Bus",
+                "Bike",
+                "Walk",
+                "Ride-hail",
+                "Shuttle",
+                "Rail",
+                "Metro",
+                "Bus",
+                "Bike",
+                "Walk",
+                "Ride-hail",
+                "Shuttle"
+              ]
+            },
+            "verified_effects": [
+              "legend_series_highlighted"
+            ]
+          },
+          {
+            "trigger": "click",
+            "target": "legend_item",
+            "observed_state": {
+              "firstName": "Rail",
+              "before": {},
+              "after": {
+                "Rail": false
+              }
+            },
+            "verified_effects": [
+              "legend_selection_changed"
+            ]
+          }
+        ],
+        "data_checks": {
+          "status": "passed",
+          "checks": [
+            {
+              "name": "panel_series_names_match_entities",
+              "passed": true,
+              "detail": "chart=['Bike', 'Bus', 'Metro', 'Rail', 'Ride-hail', 'Shuttle', 'Walk'] file=['Bike', 'Bus', 'Metro', 'Rail', 'Ride-hail', 'Shuttle', 'Walk']"
+            },
+            {
+              "name": "panel_series_count_matches_rendered_panels",
+              "passed": true,
+              "detail": "chart=21 entities=7 rendered_panels=3 source_measures=3"
+            },
+            {
+              "name": "panel_series_lengths_match_years_or_default_window",
+              "passed": true,
+              "detail": "series_lengths=[16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16] years_per_entity=36"
+            }
+          ],
+          "warnings": []
+        },
+        "console_errors": []
+      },
+      "rubric_tree": {
+        "executability_gate": {
+          "description": "Whether the submitted HTML can be opened and rendered as an executable chart page.",
+          "children": [
+            {
+              "id": "exec_html_loads",
+              "item": "html_file",
+              "aspect": "loadability",
+              "expected": "The HTML file opens in a browser without fatal runtime errors.",
+              "children": null
+            },
+            {
+              "id": "exec_chart_renders",
+              "item": "chart",
+              "aspect": "rendering",
+              "expected": "The page renders a visible multi panel stacked area chart with the expected marks and text.",
+              "children": null
+            },
+            {
+              "id": "exec_offline_runtime",
+              "item": "runtime",
+              "aspect": "offline_execution",
+              "expected": "The chart renders without depending on unavailable remote resources.",
+              "children": null
+            },
+            {
+              "id": "exec_container_fit",
+              "item": "container",
+              "aspect": "viewport_fit",
+              "expected": "The chart fits within the specified viewport and chart container.",
+              "children": null
+            }
+          ]
+        },
+        "data_fidelity": {
+          "description": "Whether the rendered chart faithfully represents the provided data file.",
+          "children": [
+            {
+              "description": "Schema, records, and domain.",
+              "children": [
+                {
+                  "id": "data_schema_columns",
+                  "item": "data_file",
+                  "aspect": "exact_match",
+                  "expected": "The chart is based on the provided data file columns exactly: Entity, Year, Butcher and Griffiths, Gleditsch and Ward, Correlates of War.",
+                  "children": null
+                },
+                {
+                  "id": "data_record_count",
+                  "item": "data_file",
+                  "aspect": "record_count",
+                  "expected": "The visualization accounts for all 252 non-empty data rows rather than dropping or fabricating rows.",
+                  "children": null
+                },
+                {
+                  "id": "data_first_last_records",
+                  "item": "data_file",
+                  "aspect": "range_match",
+                  "expected": "The displayed data domain is consistent with the first record ['Rail', '1990', '6.818', '7.228', '6.614'] and last record ['Shuttle', '2025', '11.881', '12.594', '11.525'].",
+                  "children": null
+                },
+                {
+                  "id": "data_time_range",
+                  "item": "x_axis",
+                  "aspect": "time_range",
+                  "expected": "The x-axis uses the Year column as the temporal domain and preserves chronological ordering.",
+                  "children": null
+                },
+                {
+                  "id": "data_series_names",
+                  "item": "series",
+                  "aspect": "presence",
+                  "expected": "The stack series correspond to the data columns: Butcher and Griffiths, Gleditsch and Ward, Correlates of War.",
+                  "children": null
+                },
+                {
+                  "id": "data_no_fabrication",
+                  "item": "data_file",
+                  "aspect": "no_fabrication",
+                  "expected": "For this multi_panel_stacked_area (small_multiples) task based on 252 rows using Entity, Year, Butcher and Griffiths, Gleditsch and Ward, Correlates of War, the rendered chart should only present visible data records, categories/groups, series, regions, nodes, links, intervals, dates, and numeric values that come from the official data files or from derivations explicitly requested by the task. It must not add extra visible records, categories, series, regions, nodes, links, intervals, dates, or numeric values as if they were data. Axis ticks, gridline labels, rounded scale endpoints, continuous visual-map tick labels, legend labels, units, titles, subtitles, annotations, and control labels are acceptable presentation aids and should not be counted as fabricated data records unless they are presented as actual data marks or data labels.",
+                  "children": null
+                }
+              ]
+            },
+            {
+              "description": "Visual encodings.",
+              "children": [
+                {
+                  "id": "data_visual_mapping",
+                  "item": "mark",
+                  "aspect": "mapping_match",
+                  "expected": "For this multi_panel_stacked_area (small_multiples) task based on 252 rows using Entity, Year, Butcher and Griffiths, Gleditsch and Ward, Correlates of War, visible marks must encode the official data rather than arbitrary styling. Each panel and stacked layer must come from the official entity/series rows, with area thickness encoding the official values across the x-domain. Do not fail this item solely for static styling, label clipping, overlap, or layout issues unless those issues prevent verifying the required data marks or values.",
+                  "children": null
+                }
+              ]
+            }
+          ]
+        },
+        "static_visual_correctness": {
+          "description": "Whether the default visual state matches the intended chart design and reference visual characteristics.",
+          "children": [
+            {
+              "description": "Small-multiple stacked-area layout.",
+              "children": [
+                {
+                  "id": "static_multi_panel_area_layout",
+                  "item": "chart_panels",
+                  "aspect": "layout",
+                  "expected": "The default view contains 3 aligned stacked-area panels rather than a single combined area chart.",
+                  "children": null
+                },
+                {
+                  "id": "static_panel_arrangement",
+                  "item": "chart_panels",
+                  "aspect": "position",
+                  "expected": "The three-panel layout follows the canonical restored small-multiple arrangement, with two panels on the upper row and one panel below.",
+                  "children": null
+                },
+                {
+                  "id": "static_title_text",
+                  "item": "title",
+                  "aspect": "presence",
+                  "expected": "The title 'Mobility mode mix over time' is visible above the small multiples.",
+                  "children": null
+                },
+                {
+                  "id": "static_theme_background",
+                  "item": "chart_background",
+                  "aspect": "color",
+                  "expected": "The chart uses the canonical white card/background treatment with dark title, panel-title, axis, and legend text.",
+                  "children": null
+                },
+                {
+                  "id": "static_panel_spacing",
+                  "item": "spacing",
+                  "aspect": "readability",
+                  "expected": "Panels are separated enough that panel titles, axes, and stacked areas do not severely overlap.",
+                  "children": null
+                }
+              ]
+            },
+            {
+              "description": "Panel titles, legend, and axes.",
+              "children": [
+                {
+                  "id": "static_panel_titles",
+                  "item": "panel_title",
+                  "aspect": "text_presence",
+                  "expected": "Each panel title is visible and uses the panel names: Butcher and Griffiths, Gleditsch and Ward, Correlates of War.",
+                  "children": null
+                },
+                {
+                  "id": "static_shared_legend_labels",
+                  "item": "legend",
+                  "aspect": "text_presence",
+                  "expected": "The shared legend lists the area categories: Rail, Metro, Bus, Bike, Walk, Ride-hail, Shuttle.",
+                  "children": null
+                },
+                {
+                  "id": "static_legend_position_and_style",
+                  "item": "legend",
+                  "aspect": "position_and_style",
+                  "expected": "The shared legend is positioned at the canonical right location, uses circle legend icons, and appears inside a bordered rounded legend box.",
+                  "children": null
+                },
+                {
+                  "id": "static_panel_year_axis",
+                  "item": "axis_x",
+                  "aspect": "range_match",
+                  "expected": "Each panel uses the same year range from 1990 to 2025 so panels are comparable.",
+                  "children": null
+                }
+              ]
+            },
+            {
+              "description": "Area encoding and color mapping.",
+              "children": [
+                {
+                  "id": "static_panel_stacked_area_form",
+                  "item": "area_mark",
+                  "aspect": "form",
+                  "expected": "Every panel renders stacked filled areas using the same series order and color mapping.",
+                  "children": null
+                },
+                {
+                  "id": "static_area_line_shape",
+                  "item": "area_boundary_line",
+                  "aspect": "curve_style",
+                  "expected": "The stacked-area boundary lines use smooth curved upper boundaries, matching the canonical smooth setting for this task.",
+                  "children": null
+                },
+                {
+                  "id": "static_area_opacity_and_line_width",
+                  "item": "area_mark",
+                  "aspect": "opacity_and_stroke",
+                  "expected": "Area fills use the canonical opacity of about 0.66, and boundary strokes use a line width of about 2.1px so stacked layers remain distinguishable.",
+                  "children": null
+                },
+                {
+                  "id": "static_panel_color_mapping",
+                  "item": "color_palette",
+                  "aspect": "mapping_consistency",
+                  "expected": "Area colors match the canonical shared legend mapping: Rail=#0F766E, Metro=#2563EB, Bus=#F97316, Bike=#7C3AED, Walk=#16A34A, Ride-hail=#DC2626, Shuttle=#64748B.",
+                  "children": null
+                },
+                {
+                  "id": "static_panel_axis_alignment",
+                  "item": "chart_panels",
+                  "aspect": "alignment",
+                  "expected": "Panels use aligned axes and comparable scales so the stacked-area shapes can be compared across panels.",
+                  "children": null
+                }
+              ]
+            }
+          ]
+        },
+        "interaction_correctness": {
+          "description": "Whether the task-specified interactions produce the required feedback.",
+          "children": [
+            {
+              "description": "Task interactions.",
+              "children": [
+                {
+                  "id": "interaction_01_tooltip_trigger",
+                  "trigger": "hover",
+                  "target": "series_area_segment",
+                  "effect": "event_response",
+                  "expected": "The chart responds when the evaluator performs hover on series_area_segment.",
+                  "children": null
+                },
+                {
+                  "id": "interaction_01_tooltip_expected_effect",
+                  "trigger": "hover",
+                  "target": "series_area_segment",
+                  "effect": "tooltip",
+                  "expected": "Hovering over an area segment shows a shared tooltip containing values for all urbanization-stage categories at that position.",
+                  "children": null
+                },
+                {
+                  "id": "interaction_01_tooltip_tooltip_content",
+                  "trigger": "hover",
+                  "target": "series_area_segment",
+                  "effect": "show_tooltip_content",
+                  "expected": "The tooltip includes the relevant category/time/entity context and the corresponding numeric value from the data file.",
+                  "children": null
+                },
+                {
+                  "id": "interaction_02_highlight_trigger",
+                  "trigger": "hover",
+                  "target": "legend_item",
+                  "effect": "event_response",
+                  "expected": "The chart responds when the evaluator performs hover on legend_item.",
+                  "children": null
+                },
+                {
+                  "id": "interaction_02_highlight_expected_effect",
+                  "trigger": "hover",
+                  "target": "legend_item",
+                  "effect": "highlight",
+                  "expected": "Hovering over a legend item highlights the corresponding category across all stacked-area panels while dimming the others.",
+                  "children": null
+                },
+                {
+                  "id": "interaction_02_highlight_highlight_feedback",
+                  "trigger": "hover",
+                  "target": "legend_item",
+                  "effect": "highlight",
+                  "expected": "The target mark receives visible emphasis while unrelated marks remain visually subordinate.",
+                  "children": null
+                },
+                {
+                  "id": "interaction_03_filter_trigger",
+                  "trigger": "click",
+                  "target": "legend_item",
+                  "effect": "event_response",
+                  "expected": "The chart responds when the evaluator performs click on legend_item.",
+                  "children": null
+                },
+                {
+                  "id": "interaction_03_filter_expected_effect",
+                  "trigger": "click",
+                  "target": "legend_item",
+                  "effect": "filter",
+                  "expected": "Clicking a legend item toggles the corresponding stacked-area category on or off across every panel while preserving the panel layout, axes, and remaining area order.",
+                  "children": null
+                },
+                {
+                  "id": "interaction_03_filter_toggle_visibility",
+                  "trigger": "click",
+                  "target": "legend_item",
+                  "effect": "toggle_visibility",
+                  "expected": "The interaction changes only the selected group or series visibility state rather than hiding unrelated groups by mistake.",
+                  "children": null
+                },
+                {
+                  "id": "interaction_no_layout_shift",
+                  "trigger": "interaction",
+                  "target": "multi_panel_stacked_area",
+                  "effect": "stability",
+                  "expected": "Interactions do not permanently shift the layout, corrupt labels, or leave unrelated marks in an incorrect state.",
+                  "children": null
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "benchmark_task_id": "iC2C-C017-T03",
+      "legacy_task_id": "seed_0017_d03",
+      "difficulty": {
+        "version": "intrinsic_v1",
+        "label": "medium",
+        "score": 64,
+        "interaction_specification": 25,
+        "target_grounding": 15,
+        "visual_specification": 20,
+        "data_transformation": 4,
+        "signals": {
+          "semantic_action_count": 3,
+          "distinct_effect_count": 6,
+          "distinct_target_count": 2,
+          "data_rubric_leaf_count": 7,
+          "static_rubric_leaf_count": 14,
+          "interaction_rubric_leaf_count": 10,
+          "transformation_aspect_count": 0,
+          "data_file_count": 1
+        }
+      }
+    },
+    "seed_0017_d05": {
+      "task_summary": {
+        "chart_form": "multi_panel_stacked_area",
+        "layout": "small_multiples",
+        "data_family": "time_series_composition",
+        "data_semantics": "108 rows using Entity, Year, Butcher and Griffiths, Gleditsch and Ward, Correlates of War",
+        "visual_intent": "multi panel stacked area chart for Audience acquisition mix over time, matching the current canonical default screenshot's layout, text hierarchy, and mark styling",
+        "interaction_intent": "1. tooltip: hover series_area_segment. Expected effect: Hovering over an area segment shows a shared tooltip containing values for all regions. 2. highlight: hover legend_item. Expected effect: Hovering over a legend item highlights the corresponding region across all panels while dimming others. 3. filter: click legend_item. Expected effect: Clicking a legend item toggles the corresponding stacked-area category on or off across every panel while preserving the panel layout, axes, and remaining area order."
+      },
+      "canonical_interaction_verification": {
+        "status": "verified",
+        "evidence_path": "benchmark/rubrics/_evidence/seed_0017/interaction_verification.json",
+        "verified_interactions": [
+          {
+            "trigger": "hover_or_highlight",
+            "target": "primary_mark",
+            "series_index": 0,
+            "data_index": 3,
+            "before_screenshot": "benchmark/rubrics/_evidence/seed_0017/seed_0017_d05_interaction_before.png",
+            "after_hover_screenshot": "benchmark/rubrics/_evidence/seed_0017/seed_0017_d05_interaction_after.png",
+            "observed_text": "2013\n---\nSearch\n22.214\nSocial\n24.276\nEmail\n32.981\n---\nSearch\n22.214\n---\nSearch\n22.214\n---\nSocial\n24.276\n---\nSocial\n24.276\n---\nEmail\n32.981\n---\nEmail\n32.981",
+            "verified_effects": [
+              "show_tooltip_or_highlight",
+              "highlight_feedback"
+            ]
+          },
+          {
+            "trigger": "hover",
+            "target": "legend_item",
+            "before_screenshot": "benchmark/rubrics/_evidence/seed_0017/seed_0017_d05_legend_hover_before.png",
+            "after_hover_screenshot": "benchmark/rubrics/_evidence/seed_0017/seed_0017_d05_legend_hover_after.png",
+            "observed_state": {
+              "highlightedName": "Search",
+              "seriesNames": [
+                "Search",
+                "Social",
+                "Email",
+                "Search",
+                "Social",
+                "Email",
+                "Search",
+                "Social",
+                "Email",
+                "Search",
+                "Social",
+                "Email"
+              ]
+            },
+            "verified_effects": [
+              "legend_series_highlighted"
+            ]
+          },
+          {
+            "trigger": "click",
+            "target": "legend_item",
+            "observed_state": {
+              "firstName": "Search",
+              "before": {},
+              "after": {
+                "Search": false
+              }
+            },
+            "verified_effects": [
+              "legend_selection_changed"
+            ]
+          }
+        ],
+        "data_checks": {
+          "status": "passed",
+          "checks": [
+            {
+              "name": "panel_series_names_match_entities",
+              "passed": true,
+              "detail": "chart=['Email', 'Search', 'Social'] file=['Email', 'Search', 'Social']"
+            },
+            {
+              "name": "panel_series_count_matches_rendered_panels",
+              "passed": true,
+              "detail": "chart=12 entities=3 rendered_panels=4 source_measures=3"
+            },
+            {
+              "name": "panel_series_lengths_match_years_or_default_window",
+              "passed": true,
+              "detail": "series_lengths=[16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16] years_per_entity=36"
+            }
+          ],
+          "warnings": [
+            {
+              "name": "rendered_panel_count_differs_from_source_measure_columns",
+              "detail": "rendered_panels=4 source_measures=3; canonical may select a subset or include a derived aggregate panel"
+            }
+          ]
+        },
+        "console_errors": []
+      },
+      "rubric_tree": {
+        "executability_gate": {
+          "description": "Whether the submitted HTML can be opened and rendered as an executable chart page.",
+          "children": [
+            {
+              "id": "exec_html_loads",
+              "item": "html_file",
+              "aspect": "loadability",
+              "expected": "The HTML file opens in a browser without fatal runtime errors.",
+              "children": null
+            },
+            {
+              "id": "exec_chart_renders",
+              "item": "chart",
+              "aspect": "rendering",
+              "expected": "The page renders a visible multi panel stacked area chart with the expected marks and text.",
+              "children": null
+            },
+            {
+              "id": "exec_offline_runtime",
+              "item": "runtime",
+              "aspect": "offline_execution",
+              "expected": "The chart renders without depending on unavailable remote resources.",
+              "children": null
+            },
+            {
+              "id": "exec_container_fit",
+              "item": "container",
+              "aspect": "viewport_fit",
+              "expected": "The chart fits within the specified viewport and chart container.",
+              "children": null
+            }
+          ]
+        },
+        "data_fidelity": {
+          "description": "Whether the rendered chart faithfully represents the provided data file.",
+          "children": [
+            {
+              "description": "Schema, records, and domain.",
+              "children": [
+                {
+                  "id": "data_schema_columns",
+                  "item": "data_file",
+                  "aspect": "exact_match",
+                  "expected": "The chart is based on the provided data file columns exactly: Entity, Year, Butcher and Griffiths, Gleditsch and Ward, Correlates of War.",
+                  "children": null
+                },
+                {
+                  "id": "data_record_count",
+                  "item": "data_file",
+                  "aspect": "record_count",
+                  "expected": "The visualization accounts for all 108 non-empty data rows rather than dropping or fabricating rows.",
+                  "children": null
+                },
+                {
+                  "id": "data_first_last_records",
+                  "item": "data_file",
+                  "aspect": "range_match",
+                  "expected": "The displayed data domain is consistent with the first record ['Search', '1990', '20.547', '21.779', '19.93'] and last record ['Email', '2025', '35.427', '37.553', '34.364'].",
+                  "children": null
+                },
+                {
+                  "id": "data_time_range",
+                  "item": "x_axis",
+                  "aspect": "time_range",
+                  "expected": "The x-axis uses the Year column as the temporal domain and preserves chronological ordering.",
+                  "children": null
+                },
+                {
+                  "id": "data_series_names",
+                  "item": "series",
+                  "aspect": "presence",
+                  "expected": "The stack series correspond to the data columns: Butcher and Griffiths, Gleditsch and Ward, Correlates of War.",
+                  "children": null
+                },
+                {
+                  "id": "data_no_fabrication",
+                  "item": "data_file",
+                  "aspect": "no_fabrication",
+                  "expected": "For this multi_panel_stacked_area (small_multiples) task based on 108 rows using Entity, Year, Butcher and Griffiths, Gleditsch and Ward, Correlates of War, the rendered chart should only present visible data records, categories/groups, series, regions, nodes, links, intervals, dates, and numeric values that come from the official data files or from derivations explicitly requested by the task. It must not add extra visible records, categories, series, regions, nodes, links, intervals, dates, or numeric values as if they were data. Axis ticks, gridline labels, rounded scale endpoints, continuous visual-map tick labels, legend labels, units, titles, subtitles, annotations, and control labels are acceptable presentation aids and should not be counted as fabricated data records unless they are presented as actual data marks or data labels.",
+                  "children": null
+                }
+              ]
+            },
+            {
+              "description": "Visual encodings.",
+              "children": [
+                {
+                  "id": "data_visual_mapping",
+                  "item": "mark",
+                  "aspect": "mapping_match",
+                  "expected": "For this multi_panel_stacked_area (small_multiples) task based on 108 rows using Entity, Year, Butcher and Griffiths, Gleditsch and Ward, Correlates of War, visible marks must encode the official data rather than arbitrary styling. Each panel and stacked layer must come from the official entity/series rows, with area thickness encoding the official values across the x-domain. Do not fail this item solely for static styling, label clipping, overlap, or layout issues unless those issues prevent verifying the required data marks or values.",
+                  "children": null
+                }
+              ]
+            }
+          ]
+        },
+        "static_visual_correctness": {
+          "description": "Whether the default visual state matches the intended chart design and reference visual characteristics.",
+          "children": [
+            {
+              "description": "Small-multiple stacked-area layout.",
+              "children": [
+                {
+                  "id": "static_multi_panel_area_layout",
+                  "item": "chart_panels",
+                  "aspect": "layout",
+                  "expected": "The default view contains 4 aligned stacked-area panels rather than a single combined area chart.",
+                  "children": null
+                },
+                {
+                  "id": "static_panel_arrangement",
+                  "item": "chart_panels",
+                  "aspect": "position",
+                  "expected": "The four panels are arranged as a balanced 2-by-2 small-multiple grid.",
+                  "children": null
+                },
+                {
+                  "id": "static_title_text",
+                  "item": "title",
+                  "aspect": "presence",
+                  "expected": "The title 'Audience acquisition mix over time' is visible above the small multiples.",
+                  "children": null
+                },
+                {
+                  "id": "static_theme_background",
+                  "item": "chart_background",
+                  "aspect": "color",
+                  "expected": "The chart uses the canonical white card/background treatment with dark title, panel-title, axis, and legend text.",
+                  "children": null
+                },
+                {
+                  "id": "static_panel_spacing",
+                  "item": "spacing",
+                  "aspect": "readability",
+                  "expected": "Panels are separated enough that panel titles, axes, and stacked areas do not severely overlap.",
+                  "children": null
+                }
+              ]
+            },
+            {
+              "description": "Panel titles, legend, and axes.",
+              "children": [
+                {
+                  "id": "static_panel_titles",
+                  "item": "panel_title",
+                  "aspect": "text_presence",
+                  "expected": "Each panel title is visible and uses the panel names: Butcher and Griffiths, Gleditsch and Ward, Correlates of War, Cross-source mean.",
+                  "children": null
+                },
+                {
+                  "id": "static_shared_legend_labels",
+                  "item": "legend",
+                  "aspect": "text_presence",
+                  "expected": "The shared legend lists the area categories: Search, Social, Email.",
+                  "children": null
+                },
+                {
+                  "id": "static_legend_position_and_style",
+                  "item": "legend",
+                  "aspect": "position_and_style",
+                  "expected": "The shared legend is positioned at the canonical bottom location, uses roundRect legend icons, and appears without a separate bordered legend box.",
+                  "children": null
+                },
+                {
+                  "id": "static_panel_year_axis",
+                  "item": "axis_x",
+                  "aspect": "range_match",
+                  "expected": "Each panel uses the same year range from 1990 to 2025 so panels are comparable.",
+                  "children": null
+                }
+              ]
+            },
+            {
+              "description": "Area encoding and color mapping.",
+              "children": [
+                {
+                  "id": "static_panel_stacked_area_form",
+                  "item": "area_mark",
+                  "aspect": "form",
+                  "expected": "Every panel renders stacked filled areas using the same series order and color mapping.",
+                  "children": null
+                },
+                {
+                  "id": "static_area_line_shape",
+                  "item": "area_boundary_line",
+                  "aspect": "curve_style",
+                  "expected": "The stacked-area boundary lines use straight segmented upper boundaries rather than smoothed curves, matching the canonical smooth setting for this task.",
+                  "children": null
+                },
+                {
+                  "id": "static_area_opacity_and_line_width",
+                  "item": "area_mark",
+                  "aspect": "opacity_and_stroke",
+                  "expected": "Area fills use the canonical opacity of about 0.7, and boundary strokes use a line width of about 1.8px so stacked layers remain distinguishable.",
+                  "children": null
+                },
+                {
+                  "id": "static_panel_color_mapping",
+                  "item": "color_palette",
+                  "aspect": "mapping_consistency",
+                  "expected": "Area colors match the canonical shared legend mapping: Search=#F97316, Social=#0EA5A4, Email=#6366F1.",
+                  "children": null
+                },
+                {
+                  "id": "static_panel_axis_alignment",
+                  "item": "chart_panels",
+                  "aspect": "alignment",
+                  "expected": "Panels use aligned axes and comparable scales so the stacked-area shapes can be compared across panels.",
+                  "children": null
+                }
+              ]
+            }
+          ]
+        },
+        "interaction_correctness": {
+          "description": "Whether the task-specified interactions produce the required feedback.",
+          "children": [
+            {
+              "description": "Task interactions.",
+              "children": [
+                {
+                  "id": "interaction_01_tooltip_trigger",
+                  "trigger": "hover",
+                  "target": "series_area_segment",
+                  "effect": "event_response",
+                  "expected": "The chart responds when the evaluator performs hover on series_area_segment.",
+                  "children": null
+                },
+                {
+                  "id": "interaction_01_tooltip_expected_effect",
+                  "trigger": "hover",
+                  "target": "series_area_segment",
+                  "effect": "tooltip",
+                  "expected": "Hovering over an area segment shows a shared tooltip containing values for all regions.",
+                  "children": null
+                },
+                {
+                  "id": "interaction_01_tooltip_tooltip_content",
+                  "trigger": "hover",
+                  "target": "series_area_segment",
+                  "effect": "show_tooltip_content",
+                  "expected": "The tooltip includes the relevant category/time/entity context and the corresponding numeric value from the data file.",
+                  "children": null
+                },
+                {
+                  "id": "interaction_02_highlight_trigger",
+                  "trigger": "hover",
+                  "target": "legend_item",
+                  "effect": "event_response",
+                  "expected": "The chart responds when the evaluator performs hover on legend_item.",
+                  "children": null
+                },
+                {
+                  "id": "interaction_02_highlight_expected_effect",
+                  "trigger": "hover",
+                  "target": "legend_item",
+                  "effect": "highlight",
+                  "expected": "Hovering over a legend item highlights the corresponding region across all panels while dimming others.",
+                  "children": null
+                },
+                {
+                  "id": "interaction_02_highlight_highlight_feedback",
+                  "trigger": "hover",
+                  "target": "legend_item",
+                  "effect": "highlight",
+                  "expected": "The target mark receives visible emphasis while unrelated marks remain visually subordinate.",
+                  "children": null
+                },
+                {
+                  "id": "interaction_03_filter_trigger",
+                  "trigger": "click",
+                  "target": "legend_item",
+                  "effect": "event_response",
+                  "expected": "The chart responds when the evaluator performs click on legend_item.",
+                  "children": null
+                },
+                {
+                  "id": "interaction_03_filter_expected_effect",
+                  "trigger": "click",
+                  "target": "legend_item",
+                  "effect": "filter",
+                  "expected": "Clicking a legend item toggles the corresponding stacked-area category on or off across every panel while preserving the panel layout, axes, and remaining area order.",
+                  "children": null
+                },
+                {
+                  "id": "interaction_03_filter_toggle_visibility",
+                  "trigger": "click",
+                  "target": "legend_item",
+                  "effect": "toggle_visibility",
+                  "expected": "The interaction changes only the selected group or series visibility state rather than hiding unrelated groups by mistake.",
+                  "children": null
+                },
+                {
+                  "id": "interaction_no_layout_shift",
+                  "trigger": "interaction",
+                  "target": "multi_panel_stacked_area",
+                  "effect": "stability",
+                  "expected": "Interactions do not permanently shift the layout, corrupt labels, or leave unrelated marks in an incorrect state.",
+                  "children": null
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "benchmark_task_id": "iC2C-C017-T05",
+      "legacy_task_id": "seed_0017_d05",
+      "difficulty": {
+        "version": "intrinsic_v1",
+        "label": "medium",
+        "score": 64,
+        "interaction_specification": 25,
+        "target_grounding": 15,
+        "visual_specification": 20,
+        "data_transformation": 4,
+        "signals": {
+          "semantic_action_count": 3,
+          "distinct_effect_count": 6,
+          "distinct_target_count": 2,
+          "data_rubric_leaf_count": 7,
+          "static_rubric_leaf_count": 14,
+          "interaction_rubric_leaf_count": 10,
+          "transformation_aspect_count": 0,
+          "data_file_count": 1
+        }
+      }
+    },
+    "seed_0017_d06": {
+      "task_summary": {
+        "chart_form": "multi_panel_stacked_area",
+        "layout": "small_multiples",
+        "data_family": "time_series_composition",
+        "data_semantics": "255 rows using Entity, Year, Butcher and Griffiths, Gleditsch and Ward, Correlates of War",
+        "visual_intent": "multi panel stacked area chart for Number of countries by region, matching the current canonical default screenshot's layout, text hierarchy, and mark styling",
+        "interaction_intent": "1. tooltip: hover series_area_segment. Expected effect: Hovering over an area segment shows a shared tooltip for all regions at that position. 2. highlight: hover legend_item. Expected effect: Hovering over a legend item highlights the corresponding region across all panels while dimming others. 3. filter: click legend_item. Expected effect: Clicking a legend item toggles the corresponding stacked-area category on or off across every panel while preserving the panel layout, axes, and remaining area order."
+      },
+      "canonical_interaction_verification": {
+        "status": "verified",
+        "evidence_path": "benchmark/rubrics/_evidence/seed_0017/interaction_verification.json",
+        "verified_interactions": [
+          {
+            "trigger": "hover_or_highlight",
+            "target": "primary_mark",
+            "series_index": 0,
+            "data_index": 3,
+            "before_screenshot": "benchmark/rubrics/_evidence/seed_0017/seed_0017_d06_interaction_before.png",
+            "after_hover_screenshot": "benchmark/rubrics/_evidence/seed_0017/seed_0017_d06_interaction_after.png",
+            "observed_text": "Americas\n29\n---\nAmericas\n29\n---\nEurope\n32\n---\nEurope\n32\n---\nMiddle East\n15\n---\nMiddle East\n15\n---\nAsia and Oceania\n24\n---\nAsia and Oceania\n24",
+            "verified_effects": [
+              "show_tooltip_or_highlight",
+              "highlight_feedback"
+            ]
+          },
+          {
+            "trigger": "hover",
+            "target": "legend_item",
+            "before_screenshot": "benchmark/rubrics/_evidence/seed_0017/seed_0017_d06_legend_hover_before.png",
+            "after_hover_screenshot": "benchmark/rubrics/_evidence/seed_0017/seed_0017_d06_legend_hover_after.png",
+            "observed_state": {
+              "highlightedName": "Africa",
+              "seriesNames": [
+                "Africa",
+                "Americas",
+                "Europe",
+                "Middle East",
+                "Asia and Oceania",
+                "Africa",
+                "Americas",
+                "Europe",
+                "Middle East",
+                "Asia and Oceania"
+              ]
+            },
+            "verified_effects": [
+              "legend_series_highlighted"
+            ]
+          },
+          {
+            "trigger": "click",
+            "target": "legend_item",
+            "observed_state": {
+              "firstName": "Africa",
+              "before": {},
+              "after": {
+                "Africa": false
+              }
+            },
+            "verified_effects": [
+              "legend_selection_changed"
+            ]
+          }
+        ],
+        "data_checks": {
+          "status": "passed",
+          "checks": [
+            {
+              "name": "panel_series_names_match_entities",
+              "passed": true,
+              "detail": "chart=['Africa', 'Americas', 'Asia and Oceania', 'Europe', 'Middle East'] file=['Africa', 'Americas', 'Asia and Oceania', 'Europe', 'Middle East']"
+            },
+            {
+              "name": "panel_series_count_matches_rendered_panels",
+              "passed": true,
+              "detail": "chart=10 entities=5 rendered_panels=2 source_measures=3"
+            },
+            {
+              "name": "panel_series_lengths_match_years_or_default_window",
+              "passed": true,
+              "detail": "series_lengths=[51, 51, 51, 51, 51, 51, 51, 51, 51, 51] years_per_entity=51"
+            }
+          ],
+          "warnings": [
+            {
+              "name": "rendered_panel_count_differs_from_source_measure_columns",
+              "detail": "rendered_panels=2 source_measures=3; canonical may select a subset or include a derived aggregate panel"
+            }
+          ]
+        },
+        "console_errors": []
+      },
+      "rubric_tree": {
+        "executability_gate": {
+          "description": "Whether the submitted HTML can be opened and rendered as an executable chart page.",
+          "children": [
+            {
+              "id": "exec_html_loads",
+              "item": "html_file",
+              "aspect": "loadability",
+              "expected": "The HTML file opens in a browser without fatal runtime errors.",
+              "children": null
+            },
+            {
+              "id": "exec_chart_renders",
+              "item": "chart",
+              "aspect": "rendering",
+              "expected": "The page renders a visible multi panel stacked area chart with the expected marks and text.",
+              "children": null
+            },
+            {
+              "id": "exec_offline_runtime",
+              "item": "runtime",
+              "aspect": "offline_execution",
+              "expected": "The chart renders without depending on unavailable remote resources.",
+              "children": null
+            },
+            {
+              "id": "exec_container_fit",
+              "item": "container",
+              "aspect": "viewport_fit",
+              "expected": "The chart fits within the specified viewport and chart container.",
+              "children": null
+            }
+          ]
+        },
+        "data_fidelity": {
+          "description": "Whether the rendered chart faithfully represents the provided data file.",
+          "children": [
+            {
+              "description": "Schema, records, and domain.",
+              "children": [
+                {
+                  "id": "data_schema_columns",
+                  "item": "data_file",
+                  "aspect": "exact_match",
+                  "expected": "The chart is based on the provided data file columns exactly: Entity, Year, Butcher and Griffiths, Gleditsch and Ward, Correlates of War.",
+                  "children": null
+                },
+                {
+                  "id": "data_record_count",
+                  "item": "data_file",
+                  "aspect": "record_count",
+                  "expected": "The visualization accounts for all 255 non-empty data rows rather than dropping or fabricating rows.",
+                  "children": null
+                },
+                {
+                  "id": "data_first_last_records",
+                  "item": "data_file",
+                  "aspect": "range_match",
+                  "expected": "The displayed data domain is consistent with the first record ['Africa', '1945', '18', '19', '18'] and last record ['Asia and Oceania', '1995', '8', '9', '7'].",
+                  "children": null
+                },
+                {
+                  "id": "data_time_range",
+                  "item": "x_axis",
+                  "aspect": "time_range",
+                  "expected": "The x-axis uses the Year column as the temporal domain and preserves chronological ordering.",
+                  "children": null
+                },
+                {
+                  "id": "data_series_names",
+                  "item": "series",
+                  "aspect": "presence",
+                  "expected": "The stack series correspond to the data columns: Butcher and Griffiths, Gleditsch and Ward, Correlates of War.",
+                  "children": null
+                },
+                {
+                  "id": "data_no_fabrication",
+                  "item": "data_file",
+                  "aspect": "no_fabrication",
+                  "expected": "For this multi_panel_stacked_area (small_multiples) task based on 255 rows using Entity, Year, Butcher and Griffiths, Gleditsch and Ward, Correlates of War, the rendered chart should only present visible data records, categories/groups, series, regions, nodes, links, intervals, dates, and numeric values that come from the official data files or from derivations explicitly requested by the task. It must not add extra visible records, categories, series, regions, nodes, links, intervals, dates, or numeric values as if they were data. Axis ticks, gridline labels, rounded scale endpoints, continuous visual-map tick labels, legend labels, units, titles, subtitles, annotations, and control labels are acceptable presentation aids and should not be counted as fabricated data records unless they are presented as actual data marks or data labels.",
+                  "children": null
+                }
+              ]
+            },
+            {
+              "description": "Visual encodings.",
+              "children": [
+                {
+                  "id": "data_visual_mapping",
+                  "item": "mark",
+                  "aspect": "mapping_match",
+                  "expected": "For this multi_panel_stacked_area (small_multiples) task based on 255 rows using Entity, Year, Butcher and Griffiths, Gleditsch and Ward, Correlates of War, visible marks must encode the official data rather than arbitrary styling. Each panel and stacked layer must come from the official entity/series rows, with area thickness encoding the official values across the x-domain. Do not fail this item solely for static styling, label clipping, overlap, or layout issues unless those issues prevent verifying the required data marks or values.",
+                  "children": null
+                }
+              ]
+            }
+          ]
+        },
+        "static_visual_correctness": {
+          "description": "Whether the default visual state matches the intended chart design and reference visual characteristics.",
+          "children": [
+            {
+              "description": "Small-multiple stacked-area layout.",
+              "children": [
+                {
+                  "id": "static_multi_panel_area_layout",
+                  "item": "chart_panels",
+                  "aspect": "layout",
+                  "expected": "The default view contains 2 aligned stacked-area panels rather than a single combined area chart.",
+                  "children": null
+                },
+                {
+                  "id": "static_panel_arrangement",
+                  "item": "chart_panels",
+                  "aspect": "position",
+                  "expected": "The two panels are stacked vertically in one column.",
+                  "children": null
+                },
+                {
+                  "id": "static_title_text",
+                  "item": "title",
+                  "aspect": "presence",
+                  "expected": "The title 'Number of countries by region' is visible above the small multiples.",
+                  "children": null
+                },
+                {
+                  "id": "static_theme_background",
+                  "item": "chart_background",
+                  "aspect": "color",
+                  "expected": "The chart uses the canonical white card/background treatment with dark title, panel-title, axis, and legend text.",
+                  "children": null
+                },
+                {
+                  "id": "static_panel_spacing",
+                  "item": "spacing",
+                  "aspect": "readability",
+                  "expected": "Panels are separated enough that panel titles, axes, and stacked areas do not severely overlap.",
+                  "children": null
+                }
+              ]
+            },
+            {
+              "description": "Panel titles, legend, and axes.",
+              "children": [
+                {
+                  "id": "static_panel_titles",
+                  "item": "panel_title",
+                  "aspect": "text_presence",
+                  "expected": "Each panel title is visible and uses the panel names: Gleditsch and Ward, Correlates of War.",
+                  "children": null
+                },
+                {
+                  "id": "static_shared_legend_labels",
+                  "item": "legend",
+                  "aspect": "text_presence",
+                  "expected": "The shared legend lists the area categories: Africa, Americas, Europe, Middle East, Asia and Oceania.",
+                  "children": null
+                },
+                {
+                  "id": "static_legend_position_and_style",
+                  "item": "legend",
+                  "aspect": "position_and_style",
+                  "expected": "The shared legend is positioned at the canonical right location, uses roundRect legend icons, and appears without a separate bordered legend box.",
+                  "children": null
+                },
+                {
+                  "id": "static_panel_year_axis",
+                  "item": "axis_x",
+                  "aspect": "range_match",
+                  "expected": "Each panel uses the same year range from 1945 to 1995 so panels are comparable.",
+                  "children": null
+                }
+              ]
+            },
+            {
+              "description": "Area encoding and color mapping.",
+              "children": [
+                {
+                  "id": "static_panel_stacked_area_form",
+                  "item": "area_mark",
+                  "aspect": "form",
+                  "expected": "Every panel renders stacked filled areas using the same series order and color mapping.",
+                  "children": null
+                },
+                {
+                  "id": "static_area_line_shape",
+                  "item": "area_boundary_line",
+                  "aspect": "curve_style",
+                  "expected": "The stacked-area boundary lines use straight segmented upper boundaries rather than smoothed curves, matching the canonical smooth setting for this task.",
+                  "children": null
+                },
+                {
+                  "id": "static_area_opacity_and_line_width",
+                  "item": "area_mark",
+                  "aspect": "opacity_and_stroke",
+                  "expected": "Area fills use the canonical opacity of about 0.56, and boundary strokes use a line width of about 1.4px so stacked layers remain distinguishable.",
+                  "children": null
+                },
+                {
+                  "id": "static_panel_color_mapping",
+                  "item": "color_palette",
+                  "aspect": "mapping_consistency",
+                  "expected": "Area colors match the canonical shared legend mapping: Africa=#7AA6C2, Americas=#D7A46B, Europe=#95B58A, Middle East=#C98A9A, Asia and Oceania=#9FC9C9.",
+                  "children": null
+                },
+                {
+                  "id": "static_panel_axis_alignment",
+                  "item": "chart_panels",
+                  "aspect": "alignment",
+                  "expected": "Panels use aligned axes and comparable scales so the stacked-area shapes can be compared across panels.",
+                  "children": null
+                }
+              ]
+            }
+          ]
+        },
+        "interaction_correctness": {
+          "description": "Whether the task-specified interactions produce the required feedback.",
+          "children": [
+            {
+              "description": "Task interactions.",
+              "children": [
+                {
+                  "id": "interaction_01_tooltip_trigger",
+                  "trigger": "hover",
+                  "target": "series_area_segment",
+                  "effect": "event_response",
+                  "expected": "The chart responds when the evaluator performs hover on series_area_segment.",
+                  "children": null
+                },
+                {
+                  "id": "interaction_01_tooltip_expected_effect",
+                  "trigger": "hover",
+                  "target": "series_area_segment",
+                  "effect": "tooltip",
+                  "expected": "Hovering over an area segment shows a shared tooltip for all regions at that position.",
+                  "children": null
+                },
+                {
+                  "id": "interaction_01_tooltip_tooltip_content",
+                  "trigger": "hover",
+                  "target": "series_area_segment",
+                  "effect": "show_tooltip_content",
+                  "expected": "The tooltip includes the relevant category/time/entity context and the corresponding numeric value from the data file.",
+                  "children": null
+                },
+                {
+                  "id": "interaction_02_highlight_trigger",
+                  "trigger": "hover",
+                  "target": "legend_item",
+                  "effect": "event_response",
+                  "expected": "The chart responds when the evaluator performs hover on legend_item.",
+                  "children": null
+                },
+                {
+                  "id": "interaction_02_highlight_expected_effect",
+                  "trigger": "hover",
+                  "target": "legend_item",
+                  "effect": "highlight",
+                  "expected": "Hovering over a legend item highlights the corresponding region across all panels while dimming others.",
+                  "children": null
+                },
+                {
+                  "id": "interaction_02_highlight_highlight_feedback",
+                  "trigger": "hover",
+                  "target": "legend_item",
+                  "effect": "highlight",
+                  "expected": "The target mark receives visible emphasis while unrelated marks remain visually subordinate.",
+                  "children": null
+                },
+                {
+                  "id": "interaction_03_filter_trigger",
+                  "trigger": "click",
+                  "target": "legend_item",
+                  "effect": "event_response",
+                  "expected": "The chart responds when the evaluator performs click on legend_item.",
+                  "children": null
+                },
+                {
+                  "id": "interaction_03_filter_expected_effect",
+                  "trigger": "click",
+                  "target": "legend_item",
+                  "effect": "filter",
+                  "expected": "Clicking a legend item toggles the corresponding stacked-area category on or off across every panel while preserving the panel layout, axes, and remaining area order.",
+                  "children": null
+                },
+                {
+                  "id": "interaction_03_filter_toggle_visibility",
+                  "trigger": "click",
+                  "target": "legend_item",
+                  "effect": "toggle_visibility",
+                  "expected": "The interaction changes only the selected group or series visibility state rather than hiding unrelated groups by mistake.",
+                  "children": null
+                },
+                {
+                  "id": "interaction_no_layout_shift",
+                  "trigger": "interaction",
+                  "target": "multi_panel_stacked_area",
+                  "effect": "stability",
+                  "expected": "Interactions do not permanently shift the layout, corrupt labels, or leave unrelated marks in an incorrect state.",
+                  "children": null
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "benchmark_task_id": "iC2C-C017-T06",
+      "legacy_task_id": "seed_0017_d06",
+      "difficulty": {
+        "version": "intrinsic_v1",
+        "label": "medium",
+        "score": 64,
+        "interaction_specification": 25,
+        "target_grounding": 15,
+        "visual_specification": 20,
+        "data_transformation": 4,
+        "signals": {
+          "semantic_action_count": 3,
+          "distinct_effect_count": 6,
+          "distinct_target_count": 2,
+          "data_rubric_leaf_count": 7,
+          "static_rubric_leaf_count": 14,
+          "interaction_rubric_leaf_count": 10,
+          "transformation_aspect_count": 0,
+          "data_file_count": 1
+        }
+      }
+    }
+  }
+}

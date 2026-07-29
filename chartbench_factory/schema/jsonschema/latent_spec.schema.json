@@ -1,0 +1,326 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://chartbench.local/schema/latent_spec.schema.json",
+  "title": "ChartBench Latent Spec",
+  "description": "Formal schema for the internal v1 latent seed specification.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "seed_id",
+    "source_type",
+    "source_ref",
+    "review_status",
+    "confidence",
+    "evidence_bundle",
+    "normalized_spec",
+    "task_derivation_spec"
+  ],
+  "properties": {
+    "seed_id": {
+      "type": "string",
+      "pattern": "^seed_[0-9]{4}$"
+    },
+    "source_type": {
+      "type": "string",
+      "enum": [
+        "native",
+        "recoverable",
+        "screenshot_only"
+      ]
+    },
+    "source_ref": {
+      "type": "string",
+      "minLength": 1
+    },
+    "review_status": {
+      "type": "string",
+      "enum": [
+        "draft",
+        "reconstructed",
+        "auto_verified",
+        "human_verified",
+        "approved"
+      ]
+    },
+    "confidence": {
+      "type": "string",
+      "enum": [
+        "high",
+        "medium",
+        "low"
+      ]
+    },
+    "evidence_bundle": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "observed_reference_image",
+        "data_files",
+        "interaction_observations"
+      ],
+      "properties": {
+        "observed_reference_image": {
+          "type": "string",
+          "minLength": 1
+        },
+        "data_files": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "visible_text": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "title": {
+              "type": "string"
+            },
+            "legend_labels": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          }
+        },
+        "interaction_observations": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        }
+      }
+    },
+    "normalized_spec": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "data_spec",
+        "visual_spec",
+        "interaction_spec",
+        "quality_spec"
+      ],
+      "properties": {
+        "data_spec": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "data_family",
+            "table_count",
+            "scale_tag"
+          ],
+          "properties": {
+            "data_family": {
+              "type": "string",
+              "enum": [
+                "categorical",
+                "time_series",
+                "multi_series",
+                "distribution",
+                "matrix",
+                "hierarchical",
+                "relational",
+                "multivariate",
+                "geospatial",
+                "composed"
+              ]
+            },
+            "table_count": {
+              "type": "integer",
+              "minimum": 1
+            },
+            "scale_tag": {
+              "type": "string",
+              "enum": [
+                "small",
+                "medium",
+                "large"
+              ]
+            }
+          }
+        },
+        "visual_spec": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "chart_form",
+            "layout"
+          ],
+          "properties": {
+            "chart_form": {
+              "type": "string",
+              "enum": [
+                "bar",
+                "stacked_bar",
+                "line",
+                "area",
+                "stacked_area",
+                "pie",
+                "dot",
+                "heatmap",
+                "radar",
+                "boxplot",
+                "sunburst",
+                "treemap",
+                "parallel",
+                "sankey",
+                "chord",
+                "graph",
+                "funnel",
+                "map",
+                "mixed"
+              ]
+            },
+            "layout": {
+              "type": "string",
+              "enum": [
+                "single_view",
+                "multi_view"
+              ]
+            }
+          }
+        },
+        "interaction_spec": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "interactions"
+          ],
+          "properties": {
+            "interactions": {
+              "type": "array",
+              "minItems": 1,
+              "items": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "interaction_id",
+                  "type",
+                  "trigger",
+                  "target",
+                  "expected_effect",
+                  "importance"
+                ],
+                "properties": {
+                  "interaction_id": {
+                    "type": "string",
+                    "pattern": "^int_[0-9]{2,}$"
+                  },
+                  "type": {
+                    "type": "string",
+                    "enum": [
+                      "tooltip",
+                      "legend_toggle",
+                      "zoom",
+                      "brush",
+                      "filter",
+                      "highlight",
+                      "drilldown",
+                      "select"
+                    ]
+                  },
+                  "trigger": {
+                    "type": "string",
+                    "enum": [
+                      "hover",
+                      "click",
+                      "drag",
+                      "wheel",
+                      "dblclick",
+                      "programmatic"
+                    ]
+                  },
+                  "target": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "expected_effect": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "importance": {
+                    "type": "string",
+                    "enum": [
+                      "required",
+                      "optional"
+                    ]
+                  }
+                }
+              }
+            }
+          }
+        },
+        "quality_spec": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "difficulty"
+          ],
+          "properties": {
+            "difficulty": {
+              "type": "string",
+              "enum": [
+                "easy",
+                "medium",
+                "hard"
+              ]
+            }
+          }
+        }
+      }
+    },
+    "task_derivation_spec": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "rebuild_template",
+        "edit_template"
+      ],
+      "properties": {
+        "rebuild_template": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "enabled"
+          ],
+          "properties": {
+            "enabled": {
+              "type": "boolean"
+            }
+          }
+        },
+        "edit_template": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "enabled"
+          ],
+          "properties": {
+            "enabled": {
+              "type": "boolean"
+            },
+            "allowed_edits": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "enum": [
+                  "data_replace",
+                  "style_change",
+                  "interaction_add",
+                  "interaction_remove",
+                  "chart_form_change"
+                ]
+              },
+              "uniqueItems": true
+            }
+          }
+        }
+      }
+    }
+  }
+}

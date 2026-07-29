@@ -1,0 +1,13 @@
+{
+  "api_key": "<YOUR_API_KEY>",
+  "base_url": "<OPENAI_COMPATIBLE_BASE_URL>",
+  "model": "qwen3-vl-plus",
+  "max_tokens": 8192,
+  "temperature": 0.2,
+  "top_p": 0.95,
+  "n": 1,
+  "stop": [],
+  "timeout_s": 180,
+  "request_path": "/chat/completions",
+  "system_prompt": "You generate complete offline HTML/JavaScript implementations for interactive chart tasks. Return exactly one complete HTML document in a single html code block with no extra explanation."
+}

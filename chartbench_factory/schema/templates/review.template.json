@@ -1,0 +1,21 @@
+{
+  "seed_id": "TODO",
+  "auto_review": {
+    "render_ok": false,
+    "data_files_ok": false,
+    "spec_fields_ok": false
+  },
+  "human_review": {
+    "reviewed": false,
+    "reviewer": "TODO",
+    "semantic_match": "borderline",
+    "interaction_match": "borderline",
+    "notes": "TODO: complete manual review after adding evidence and canonical artifacts."
+  },
+  "final_decision": {
+    "approved_for_benchmark": false,
+    "canonical_reference_image": "benchmark/canonical/seed_id/reference.png",
+    "canonical_reference_config": "benchmark/canonical/seed_id/reference_config.json",
+    "decision_note": "Pending review."
+  }
+}

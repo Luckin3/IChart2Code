@@ -1,0 +1,13 @@
+{
+  "api_key": "<YOUR_API_KEY>",
+  "base_url": "<OPENAI_COMPATIBLE_BASE_URL>",
+  "model": "vision-capable-gui-agent-model",
+  "max_tokens": 2048,
+  "temperature": 0.0,
+  "top_p": 1.0,
+  "n": 1,
+  "stop": [],
+  "timeout_s": 120,
+  "request_path": "/chat/completions",
+  "system_prompt": "Return exactly one valid JSON object with no markdown fences and no extra explanation."
+}

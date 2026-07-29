@@ -1,0 +1,721 @@
+{
+  "seed_id": "seed_0016",
+  "rubric_version": "v2_item_aspect_effect",
+  "design_guideline": "docs/benchmark/rubric-design-guidelines.md",
+  "score_reporting": {
+    "executability_gate": "hard_gate",
+    "reported_scores": [
+      "data_score",
+      "static_score",
+      "interaction_score"
+    ],
+    "aggregation": "Report the three scored dimensions separately; do not force a final combined score."
+  },
+  "task_count": 2,
+  "tasks": {
+    "seed_0016_d02": {
+      "task_summary": {
+        "chart_form": "stacked_bar",
+        "layout": "single_view_with_legend",
+        "data_family": "categorical_composition",
+        "data_semantics": "7 rows using Group, Search, Social, Email, Direct, Partner, and 1 more",
+        "visual_intent": "stacked bar chart for Audience acquisition mix by group, matching the current canonical default screenshot's layout, text hierarchy, and mark styling",
+        "interaction_intent": "1. tooltip: hover bar_item. Expected effect: Hovering a segment shows its replacement category value for that day. 2. legend_toggle: click legend_item. Expected effect: Legend clicks hide or show each replacement spending category."
+      },
+      "canonical_interaction_verification": {
+        "status": "verified",
+        "evidence_path": "benchmark/rubrics/_evidence/seed_0016/interaction_verification.json",
+        "verified_interactions": [
+          {
+            "trigger": "hover_or_highlight",
+            "target": "primary_mark",
+            "series_index": 0,
+            "data_index": 3,
+            "before_screenshot": "benchmark/rubrics/_evidence/seed_0016/seed_0016_d02_interaction_before.png",
+            "after_hover_screenshot": "benchmark/rubrics/_evidence/seed_0016/seed_0016_d02_interaction_after.png",
+            "observed_text": "Thursday\nPartner\n12.2\nSocial\n10.2\nSearch\n9.1\nDirect\n8\nEmail\n7.8\n---\nThursday\nPartner\n12.2\nSocial\n10.2\nSearch\n9.1\nDirect\n8\nEmail\n7.8\n---\nThursday\n---\nPartner\n12.2\n---\nSocial\n10.2\n---\nSearch\n9.1\n---\nDirect\n8\n---\nEmail\n7.8",
+            "verified_effects": [
+              "show_tooltip_or_highlight"
+            ]
+          },
+          {
+            "trigger": "click",
+            "target": "legend_item",
+            "observed_state": {
+              "firstName": "Search",
+              "before": {
+                "Search": true,
+                "Social": true,
+                "Email": true,
+                "Direct": true,
+                "Partner": true
+              },
+              "after": {
+                "Search": false,
+                "Social": true,
+                "Email": true,
+                "Direct": true,
+                "Partner": true
+              }
+            },
+            "verified_effects": [
+              "legend_selection_changed"
+            ]
+          }
+        ],
+        "data_checks": {
+          "status": "passed",
+          "checks": [
+            {
+              "name": "series_names_match_stack_columns",
+              "passed": true,
+              "detail": "chart=['Search', 'Social', 'Email', 'Direct', 'Partner', '__total__'] file=['Search', 'Social', 'Email', 'Direct', 'Partner'] extras=['__total__']"
+            },
+            {
+              "name": "each_bar_stack_has_one_value_per_entity",
+              "passed": true,
+              "detail": "series_lengths=[7, 7, 7, 7, 7, 7] rows=7"
+            }
+          ],
+          "warnings": []
+        },
+        "console_errors": []
+      },
+      "rubric_tree": {
+        "executability_gate": {
+          "description": "Whether the submitted HTML can be opened and rendered as an executable chart page.",
+          "children": [
+            {
+              "id": "exec_html_loads",
+              "item": "html_file",
+              "aspect": "loadability",
+              "expected": "The HTML file opens in a browser without fatal runtime errors.",
+              "children": null
+            },
+            {
+              "id": "exec_chart_renders",
+              "item": "chart",
+              "aspect": "rendering",
+              "expected": "The page renders a visible stacked bar chart with the expected marks and text.",
+              "children": null
+            },
+            {
+              "id": "exec_offline_runtime",
+              "item": "runtime",
+              "aspect": "offline_execution",
+              "expected": "The chart renders without depending on unavailable remote resources.",
+              "children": null
+            },
+            {
+              "id": "exec_container_fit",
+              "item": "container",
+              "aspect": "viewport_fit",
+              "expected": "The chart fits within the specified viewport and chart container.",
+              "children": null
+            }
+          ]
+        },
+        "data_fidelity": {
+          "description": "Whether the rendered chart faithfully represents the provided data file.",
+          "children": [
+            {
+              "description": "Schema, records, and domain.",
+              "children": [
+                {
+                  "id": "data_schema_columns",
+                  "item": "data_file",
+                  "aspect": "exact_match",
+                  "expected": "The chart is based on the provided data file columns exactly: Group, Search, Social, Email, Direct, Partner, Total.",
+                  "children": null
+                },
+                {
+                  "id": "data_record_count",
+                  "item": "data_file",
+                  "aspect": "record_count",
+                  "expected": "The visualization accounts for all 7 non-empty data rows rather than dropping or fabricating rows.",
+                  "children": null
+                },
+                {
+                  "id": "data_first_last_records",
+                  "item": "data_file",
+                  "aspect": "range_match",
+                  "expected": "The displayed data domain is consistent with the first record ['Monday', '5.6', '5.8', '9.9', '6.3', '6.9', '34.5'] and last record ['Sunday', '4.8', '7.6', '8.5', '3.8', '7.7', '32.4'].",
+                  "children": null
+                },
+                {
+                  "id": "data_series_names",
+                  "item": "series",
+                  "aspect": "presence",
+                  "expected": "The stack series correspond to the data columns: Search, Social, Email, Direct, Partner.",
+                  "children": null
+                },
+                {
+                  "id": "data_no_fabrication",
+                  "item": "data_file",
+                  "aspect": "no_fabrication",
+                  "expected": "For this stacked_bar (single_view_with_legend) task based on 7 rows using Group, Search, Social, Email, Direct, Partner, and 1 more, the rendered chart should only present visible data records, categories/groups, series, regions, nodes, links, intervals, dates, and numeric values that come from the official data files or from derivations explicitly requested by the task. It must not add extra visible records, categories, series, regions, nodes, links, intervals, dates, or numeric values as if they were data. Axis ticks, gridline labels, rounded scale endpoints, continuous visual-map tick labels, legend labels, units, titles, subtitles, annotations, and control labels are acceptable presentation aids and should not be counted as fabricated data records unless they are presented as actual data marks or data labels.",
+                  "children": null
+                }
+              ]
+            },
+            {
+              "description": "Visual encodings.",
+              "children": [
+                {
+                  "id": "data_visual_mapping",
+                  "item": "mark",
+                  "aspect": "mapping_match",
+                  "expected": "For this stacked_bar (single_view_with_legend) task based on 7 rows using Group, Search, Social, Email, Direct, Partner, and 1 more, visible marks must encode the official data rather than arbitrary styling. Stack groups and segment labels must come from the official category and series columns, and each segment length or height must correspond directionally to its official value. Do not fail this item solely for static styling, label clipping, overlap, or layout issues unless those issues prevent verifying the required data marks or values.",
+                  "children": null
+                }
+              ]
+            }
+          ]
+        },
+        "static_visual_correctness": {
+          "description": "Whether the default visual state matches the intended chart design and reference visual characteristics.",
+          "children": [
+            {
+              "description": "Overall stacked bar composition.",
+              "children": [
+                {
+                  "id": "static_single_stacked_bar_panel",
+                  "item": "chart_container",
+                  "aspect": "layout",
+                  "expected": "The default view contains one stacked bar chart with a legend and categorical axis.",
+                  "children": null
+                },
+                {
+                  "id": "static_title_text",
+                  "item": "title",
+                  "aspect": "presence",
+                  "expected": "The title 'Audience acquisition mix by group' is shown above the stacked bar chart.",
+                  "children": null
+                }
+              ]
+            },
+            {
+              "description": "Categories, legend, and axes.",
+              "children": [
+                {
+                  "id": "static_category_axis_labels",
+                  "item": "axis_x",
+                  "aspect": "text_presence",
+                  "expected": "The category axis lists the groups from the data: Monday, Tuesday, Wednesday, Thursday, Friday, Saturday, Sunday.",
+                  "children": null
+                },
+                {
+                  "id": "static_stack_legend_labels",
+                  "item": "legend",
+                  "aspect": "text_presence",
+                  "expected": "The legend contains all stack categories: Search, Social, Email, Direct, Partner.",
+                  "children": null
+                },
+                {
+                  "id": "static_value_axis",
+                  "item": "axis_y",
+                  "aspect": "scale_domain",
+                  "expected": "The numeric axis accommodates the stacked totals for every group without clipping the tallest bar.",
+                  "children": null
+                }
+              ]
+            },
+            {
+              "description": "Stack marks and colors.",
+              "children": [
+                {
+                  "id": "static_stacked_bar_form",
+                  "item": "bar_stack",
+                  "aspect": "form",
+                  "expected": "The chart renders 7 stacked bars, each divided into the series categories from the legend.",
+                  "children": null
+                },
+                {
+                  "id": "static_stack_color_mapping",
+                  "item": "color_palette",
+                  "aspect": "mapping_consistency",
+                  "expected": "Stack colors match the canonical legend-color mapping: Search=#5165D6, Social=#23A892, Email=#F28E2B, Direct=#E15759, Partner=#7A6FF0.",
+                  "children": null
+                },
+                {
+                  "id": "static_segment_boundaries",
+                  "item": "bar_segment",
+                  "aspect": "stroke",
+                  "expected": "Stack segments remain visually separable within each bar through color contrast or light segment boundaries.",
+                  "children": null
+                },
+                {
+                  "id": "static_total_value_labels",
+                  "item": "bar_value_label",
+                  "aspect": "text_presence",
+                  "expected": "Each stacked bar displays a readable total value label above the bar, with the label value matching the Total column for that day/group.",
+                  "children": null
+                }
+              ]
+            }
+          ]
+        },
+        "interaction_correctness": {
+          "description": "Whether the task-specified interactions produce the required feedback.",
+          "children": [
+            {
+              "description": "Task interactions.",
+              "children": [
+                {
+                  "id": "interaction_01_tooltip_trigger",
+                  "trigger": "hover",
+                  "target": "bar_item",
+                  "effect": "event_response",
+                  "expected": "The chart responds when the evaluator performs hover on bar_item.",
+                  "children": null
+                },
+                {
+                  "id": "interaction_01_tooltip_expected_effect",
+                  "trigger": "hover",
+                  "target": "bar_item",
+                  "effect": "tooltip",
+                  "expected": "Hovering a segment shows its replacement category value for that day.",
+                  "children": null
+                },
+                {
+                  "id": "interaction_01_tooltip_tooltip_content",
+                  "trigger": "hover",
+                  "target": "bar_item",
+                  "effect": "show_tooltip_content",
+                  "expected": "The tooltip includes the relevant category/time/entity context and the corresponding numeric value from the data file.",
+                  "children": null
+                },
+                {
+                  "id": "interaction_02_legend_toggle_trigger",
+                  "trigger": "click",
+                  "target": "legend_item",
+                  "effect": "event_response",
+                  "expected": "The chart responds when the evaluator performs click on legend_item.",
+                  "children": null
+                },
+                {
+                  "id": "interaction_02_legend_toggle_expected_effect",
+                  "trigger": "click",
+                  "target": "legend_item",
+                  "effect": "legend_toggle",
+                  "expected": "Legend clicks hide or show each replacement spending category.",
+                  "children": null
+                },
+                {
+                  "id": "interaction_no_layout_shift",
+                  "trigger": "interaction",
+                  "target": "stacked_bar",
+                  "effect": "stability",
+                  "expected": "Interactions do not permanently shift the layout, corrupt labels, or leave unrelated marks in an incorrect state.",
+                  "children": null
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "benchmark_task_id": "iC2C-C016-T02",
+      "legacy_task_id": "seed_0016_d02",
+      "difficulty": {
+        "version": "intrinsic_v1",
+        "label": "easy",
+        "score": 38,
+        "interaction_specification": 17,
+        "target_grounding": 11,
+        "visual_specification": 8,
+        "data_transformation": 2,
+        "signals": {
+          "semantic_action_count": 2,
+          "distinct_effect_count": 4,
+          "distinct_target_count": 2,
+          "data_rubric_leaf_count": 6,
+          "static_rubric_leaf_count": 9,
+          "interaction_rubric_leaf_count": 6,
+          "transformation_aspect_count": 0,
+          "data_file_count": 1
+        }
+      }
+    },
+    "seed_0016_d05": {
+      "task_summary": {
+        "chart_form": "stacked_bar",
+        "layout": "single_view_with_legend",
+        "data_family": "categorical_composition",
+        "data_semantics": "7 rows using Day of week, Coffee, Chocolate, Soda, Ice cream, Total",
+        "visual_intent": "stacked bar chart for How I spend money on little luxuries by day of week, matching the current canonical default screenshot's layout, text hierarchy, and mark styling",
+        "interaction_intent": "1. tooltip: hover bar_item. Expected effect: Hovering segments still shows day/category values. 2. legend_toggle: click legend_item. Expected effect: Legend clicks cycle the clicked stack category through three states: fully visible, muted/transparent, and hidden, before returning to fully visible."
+      },
+      "canonical_interaction_verification": {
+        "status": "verified",
+        "evidence_path": "benchmark/rubrics/_evidence/seed_0016/interaction_verification.json",
+        "verified_interactions": [
+          {
+            "trigger": "hover_or_highlight",
+            "target": "primary_mark",
+            "series_index": 0,
+            "data_index": 3,
+            "before_screenshot": "benchmark/rubrics/_evidence/seed_0016/seed_0016_d05_interaction_before.png",
+            "after_hover_screenshot": "benchmark/rubrics/_evidence/seed_0016/seed_0016_d05_interaction_after.png",
+            "observed_text": "Thursday\nCoffee\n7\nChocolate\n6\nSoda\n3\nIce cream\n0\n---\nThursday\nCoffee\n7\nChocolate\n6\nSoda\n3\nIce cream\n0\n---\nThursday\nCoffee\n7\nChocolate\n6\nSoda\n3\nIce cream\n0\n---\nThursday\n---\nCoffee\n7\n---\nChocolate\n6\n---\nSoda\n3\n---\nIce cream\n0",
+            "verified_effects": [
+              "show_tooltip_or_highlight"
+            ]
+          },
+          {
+            "trigger": "click",
+            "target": "legend_item",
+            "observed_state": {
+              "firstName": "Ice cream",
+              "before": {
+                "Ice cream": true,
+                "Soda": true,
+                "Chocolate": true,
+                "Coffee": true
+              },
+              "after": {
+                "Ice cream": true,
+                "Soda": true,
+                "Chocolate": true,
+                "Coffee": true
+              },
+              "legendStates": {
+                "before": {
+                  "Ice cream": "full",
+                  "Soda": "full",
+                  "Chocolate": "muted",
+                  "Coffee": "muted"
+                },
+                "afterFirstClick": {
+                  "Ice cream": "muted",
+                  "Soda": "full",
+                  "Chocolate": "muted",
+                  "Coffee": "muted"
+                },
+                "afterSecondClick": {
+                  "Ice cream": "hidden",
+                  "Soda": "full",
+                  "Chocolate": "muted",
+                  "Coffee": "muted"
+                },
+                "afterThirdClick": {
+                  "Ice cream": "full",
+                  "Soda": "full",
+                  "Chocolate": "muted",
+                  "Coffee": "muted"
+                }
+              },
+              "selectedStates": {
+                "before": {
+                  "Ice cream": true,
+                  "Soda": true,
+                  "Chocolate": true,
+                  "Coffee": true
+                },
+                "afterFirstClick": {
+                  "Ice cream": true,
+                  "Soda": true,
+                  "Chocolate": true,
+                  "Coffee": true
+                },
+                "afterSecondClick": {
+                  "Ice cream": false,
+                  "Soda": true,
+                  "Chocolate": true,
+                  "Coffee": true
+                },
+                "afterThirdClick": {
+                  "Ice cream": true,
+                  "Soda": true,
+                  "Chocolate": true,
+                  "Coffee": true
+                }
+              }
+            },
+            "verified_effects": [
+              "legend_tristate_cycle"
+            ]
+          }
+        ],
+        "data_checks": {
+          "status": "passed",
+          "checks": [
+            {
+              "name": "series_names_match_stack_columns",
+              "passed": true,
+              "detail": "chart=['Ice cream', 'Soda', 'Chocolate', 'Coffee'] file=['Coffee', 'Chocolate', 'Soda', 'Ice cream'] extras=['__total__']"
+            },
+            {
+              "name": "each_bar_stack_has_one_value_per_entity",
+              "passed": true,
+              "detail": "series_lengths=[7, 7, 7, 7] rows=7"
+            }
+          ],
+          "warnings": []
+        },
+        "console_errors": []
+      },
+      "rubric_tree": {
+        "executability_gate": {
+          "description": "Whether the submitted HTML can be opened and rendered as an executable chart page.",
+          "children": [
+            {
+              "id": "exec_html_loads",
+              "item": "html_file",
+              "aspect": "loadability",
+              "expected": "The HTML file opens in a browser without fatal runtime errors.",
+              "children": null
+            },
+            {
+              "id": "exec_chart_renders",
+              "item": "chart",
+              "aspect": "rendering",
+              "expected": "The page renders a visible stacked bar chart with the expected marks and text.",
+              "children": null
+            },
+            {
+              "id": "exec_offline_runtime",
+              "item": "runtime",
+              "aspect": "offline_execution",
+              "expected": "The chart renders without depending on unavailable remote resources.",
+              "children": null
+            },
+            {
+              "id": "exec_container_fit",
+              "item": "container",
+              "aspect": "viewport_fit",
+              "expected": "The chart fits within the specified viewport and chart container.",
+              "children": null
+            }
+          ]
+        },
+        "data_fidelity": {
+          "description": "Whether the rendered chart faithfully represents the provided data file.",
+          "children": [
+            {
+              "description": "Schema, records, and domain.",
+              "children": [
+                {
+                  "id": "data_schema_columns",
+                  "item": "data_file",
+                  "aspect": "exact_match",
+                  "expected": "The chart is based on the provided data file columns exactly: Day of week, Coffee, Chocolate, Soda, Ice cream, Total.",
+                  "children": null
+                },
+                {
+                  "id": "data_record_count",
+                  "item": "data_file",
+                  "aspect": "record_count",
+                  "expected": "The visualization accounts for all 7 non-empty data rows rather than dropping or fabricating rows.",
+                  "children": null
+                },
+                {
+                  "id": "data_first_last_records",
+                  "item": "data_file",
+                  "aspect": "range_match",
+                  "expected": "The displayed data domain is consistent with the first record ['Monday', '5', '8', '3', '3', '19'] and last record ['Sunday', '0', '10', '0', '12', '22'].",
+                  "children": null
+                },
+                {
+                  "id": "data_series_names",
+                  "item": "series",
+                  "aspect": "presence",
+                  "expected": "The stack series correspond to the data columns: Coffee, Chocolate, Soda, Ice cream.",
+                  "children": null
+                },
+                {
+                  "id": "data_no_fabrication",
+                  "item": "data_file",
+                  "aspect": "no_fabrication",
+                  "expected": "For this stacked_bar (single_view_with_legend) task based on 7 rows using Day of week, Coffee, Chocolate, Soda, Ice cream, Total, the rendered chart should only present visible data records, categories/groups, series, regions, nodes, links, intervals, dates, and numeric values that come from the official data files or from derivations explicitly requested by the task. It must not add extra visible records, categories, series, regions, nodes, links, intervals, dates, or numeric values as if they were data. Axis ticks, gridline labels, rounded scale endpoints, continuous visual-map tick labels, legend labels, units, titles, subtitles, annotations, and control labels are acceptable presentation aids and should not be counted as fabricated data records unless they are presented as actual data marks or data labels.",
+                  "children": null
+                }
+              ]
+            },
+            {
+              "description": "Visual encodings.",
+              "children": [
+                {
+                  "id": "data_visual_mapping",
+                  "item": "mark",
+                  "aspect": "mapping_match",
+                  "expected": "For this stacked_bar (single_view_with_legend) task based on 7 rows using Day of week, Coffee, Chocolate, Soda, Ice cream, Total, visible marks must encode the official data rather than arbitrary styling. Stack groups and segment labels must come from the official category and series columns, and each segment length or height must correspond directionally to its official value. Do not fail this item solely for static styling, label clipping, overlap, or layout issues unless those issues prevent verifying the required data marks or values.",
+                  "children": null
+                }
+              ]
+            }
+          ]
+        },
+        "static_visual_correctness": {
+          "description": "Whether the default visual state matches the intended chart design and reference visual characteristics.",
+          "children": [
+            {
+              "description": "Overall stacked bar composition.",
+              "children": [
+                {
+                  "id": "static_single_stacked_bar_panel",
+                  "item": "chart_container",
+                  "aspect": "layout",
+                  "expected": "The default view contains one stacked bar chart with a legend and categorical axis.",
+                  "children": null
+                },
+                {
+                  "id": "static_title_text",
+                  "item": "title",
+                  "aspect": "presence",
+                  "expected": "The title 'How I spend money on little luxuries by day of week' is shown above the stacked bar chart.",
+                  "children": null
+                }
+              ]
+            },
+            {
+              "description": "Categories, legend, and axes.",
+              "children": [
+                {
+                  "id": "static_category_axis_labels",
+                  "item": "axis_x",
+                  "aspect": "text_presence",
+                  "expected": "The category axis lists the groups from the data: Monday, Tuesday, Wednesday, Thursday, Friday, Saturday, Sunday.",
+                  "children": null
+                },
+                {
+                  "id": "static_stack_legend_labels",
+                  "item": "legend",
+                  "aspect": "text_presence",
+                  "expected": "The legend contains all stack categories: Ice cream, Soda, Chocolate, Coffee.",
+                  "children": null
+                },
+                {
+                  "id": "static_value_axis",
+                  "item": "axis_y",
+                  "aspect": "scale_domain",
+                  "expected": "The numeric axis accommodates the stacked totals for every group without clipping the tallest bar.",
+                  "children": null
+                }
+              ]
+            },
+            {
+              "description": "Stack marks and colors.",
+              "children": [
+                {
+                  "id": "static_stacked_bar_form",
+                  "item": "bar_stack",
+                  "aspect": "form",
+                  "expected": "The chart renders 7 stacked bars, each divided into the series categories from the legend.",
+                  "children": null
+                },
+                {
+                  "id": "static_stack_color_mapping",
+                  "item": "color_palette",
+                  "aspect": "mapping_consistency",
+                  "expected": "Stack colors match the canonical legend-color mapping: Ice cream=#34A853, Soda=#FBBC04, Chocolate=#EA4335, Coffee=#4285F4.",
+                  "children": null
+                },
+                {
+                  "id": "static_segment_boundaries",
+                  "item": "bar_segment",
+                  "aspect": "stroke",
+                  "expected": "Stack segments remain visually separable within each bar through color contrast or light segment boundaries.",
+                  "children": null
+                },
+                {
+                  "id": "static_default_selected_categories",
+                  "item": "legend_state",
+                  "aspect": "default_state",
+                  "expected": "The default view keeps Ice cream and Soda in the full-opacity selected state, while Chocolate and Coffee remain visible but muted/transparent rather than fully hidden; no category starts in the hidden state.",
+                  "children": null
+                }
+              ]
+            }
+          ]
+        },
+        "interaction_correctness": {
+          "description": "Whether the task-specified interactions produce the required feedback.",
+          "children": [
+            {
+              "description": "Task interactions.",
+              "children": [
+                {
+                  "id": "interaction_01_tooltip_trigger",
+                  "trigger": "hover",
+                  "target": "bar_item",
+                  "effect": "event_response",
+                  "expected": "The chart responds when the evaluator performs hover on bar_item.",
+                  "children": null
+                },
+                {
+                  "id": "interaction_01_tooltip_expected_effect",
+                  "trigger": "hover",
+                  "target": "bar_item",
+                  "effect": "tooltip",
+                  "expected": "Hovering segments still shows day/category values.",
+                  "children": null
+                },
+                {
+                  "id": "interaction_01_tooltip_tooltip_content",
+                  "trigger": "hover",
+                  "target": "bar_item",
+                  "effect": "show_tooltip_content",
+                  "expected": "The tooltip includes the relevant category/time/entity context and the corresponding numeric value from the data file.",
+                  "children": null
+                },
+                {
+                  "id": "interaction_02_legend_toggle_trigger",
+                  "trigger": "click",
+                  "target": "legend_item",
+                  "effect": "event_response",
+                  "expected": "The chart responds when the evaluator performs click on legend_item.",
+                  "children": null
+                },
+                {
+                  "id": "interaction_02_legend_toggle_expected_effect",
+                  "trigger": "click",
+                  "target": "legend_item",
+                  "effect": "legend_toggle",
+                  "expected": "Legend clicks cycle the clicked stack category through three states: fully visible, muted/transparent, and hidden, before returning to fully visible.",
+                  "children": null
+                },
+                {
+                  "id": "interaction_02_legend_toggle_legend_tristate_cycle",
+                  "trigger": "click",
+                  "target": "legend_item",
+                  "effect": "legend_tristate_cycle",
+                  "expected": "Repeated clicks on the same legend item cycle only that stack category through fully visible, muted/transparent, hidden, and back to fully visible; unrelated categories keep their current states.",
+                  "children": null
+                },
+                {
+                  "id": "interaction_no_layout_shift",
+                  "trigger": "interaction",
+                  "target": "stacked_bar",
+                  "effect": "stability",
+                  "expected": "Interactions do not permanently shift the layout, corrupt labels, or leave unrelated marks in an incorrect state.",
+                  "children": null
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "benchmark_task_id": "iC2C-C016-T05",
+      "legacy_task_id": "seed_0016_d05",
+      "difficulty": {
+        "version": "intrinsic_v1",
+        "label": "medium",
+        "score": 40,
+        "interaction_specification": 19,
+        "target_grounding": 11,
+        "visual_specification": 8,
+        "data_transformation": 2,
+        "signals": {
+          "semantic_action_count": 2,
+          "distinct_effect_count": 5,
+          "distinct_target_count": 2,
+          "data_rubric_leaf_count": 6,
+          "static_rubric_leaf_count": 9,
+          "interaction_rubric_leaf_count": 7,
+          "transformation_aspect_count": 0,
+          "data_file_count": 1
+        }
+      }
+    }
+  }
+}

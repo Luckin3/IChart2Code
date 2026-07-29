@@ -1,0 +1,1717 @@
+{
+  "seed_id": "seed_0012",
+  "rubric_version": "v2_item_aspect_effect",
+  "design_guideline": "docs/benchmark/rubric-design-guidelines.md",
+  "score_reporting": {
+    "executability_gate": "hard_gate",
+    "reported_scores": [
+      "data_score",
+      "static_score",
+      "interaction_score"
+    ],
+    "aggregation": "Report the three scored dimensions separately; do not force a final combined score."
+  },
+  "task_count": 5,
+  "tasks": {
+    "seed_0012_d01": {
+      "task_summary": {
+        "chart_form": "mixed_map_bar",
+        "layout": "linked_map_and_bar",
+        "data_family": "regional_comparison",
+        "data_semantics": "12 rows using Region, Output per hour relative to UK (percent)",
+        "visual_intent": "mixed map bar chart for Regional service balance versus national baseline, matching the reference screenshot's layout, text hierarchy, and mark styling",
+        "interaction_intent": "1. highlight: hover tile_region. Expected effect: Hovering a regional tile highlights that tile and outlines the corresponding bar in the bar view. 2. highlight: hover bar_item. Expected effect: Hovering a bar highlights that bar and highlights the corresponding regional tile."
+      },
+      "canonical_interaction_verification": {
+        "status": "verified",
+        "evidence_path": "benchmark/rubrics/_evidence/seed_0012/interaction_verification.json",
+        "verified_interactions": [
+          {
+            "trigger": "hover_or_highlight",
+            "target": "primary_mark",
+            "series_index": 0,
+            "data_index": 3,
+            "before_screenshot": "benchmark/rubrics/_evidence/seed_0012/seed_0012_d01_interaction_before.png",
+            "after_hover_screenshot": "benchmark/rubrics/_evidence/seed_0012/seed_0012_d01_interaction_after.png",
+            "observed_text": "Regional service balance versus national baseline\nAbove baseline\nBelow baseline\nHigh Moor\n3.7%\n---\nRegional service balance versus national baseline\nAbove baseline\nBelow baseline\nHigh Moor\n3.7%\n---\nAbove baseline\nBelow baseline\n---\nHigh Moor\n3.7%\n---\nHigh Moor\n3.7%\n---\nHigh Moor\n3.7%\n---\nHigh Moor\n---\n3.7%",
+            "verified_effects": [
+              "show_tooltip_or_highlight",
+              "highlight_feedback"
+            ]
+          }
+        ]
+      },
+      "rubric_tree": {
+        "executability_gate": {
+          "description": "Whether the submitted HTML can be opened and rendered as an executable chart page.",
+          "children": [
+            {
+              "id": "exec_html_loads",
+              "item": "html_file",
+              "aspect": "loadability",
+              "expected": "The HTML file opens in a browser without fatal runtime errors.",
+              "children": null
+            },
+            {
+              "id": "exec_chart_renders",
+              "item": "chart",
+              "aspect": "rendering",
+              "expected": "The page renders a visible mixed map bar chart with the expected marks and text.",
+              "children": null
+            },
+            {
+              "id": "exec_offline_runtime",
+              "item": "runtime",
+              "aspect": "offline_execution",
+              "expected": "The chart renders without depending on unavailable remote resources.",
+              "children": null
+            },
+            {
+              "id": "exec_container_fit",
+              "item": "container",
+              "aspect": "viewport_fit",
+              "expected": "The chart fits within the specified viewport and chart container.",
+              "children": null
+            }
+          ]
+        },
+        "data_fidelity": {
+          "description": "Whether the rendered chart faithfully represents the provided data file.",
+          "children": [
+            {
+              "description": "Schema, records, and domain.",
+              "children": [
+                {
+                  "id": "data_schema_columns",
+                  "item": "data_file",
+                  "aspect": "exact_match",
+                  "expected": "The chart is based on the provided data file columns exactly: Region, Output per hour relative to UK (percent).",
+                  "children": null
+                },
+                {
+                  "id": "data_record_count",
+                  "item": "data_file",
+                  "aspect": "record_count",
+                  "expected": "The visualization accounts for all 12 non-empty data rows rather than dropping or fabricating rows.",
+                  "children": null
+                },
+                {
+                  "id": "data_first_last_records",
+                  "item": "data_file",
+                  "aspect": "range_match",
+                  "expected": "The displayed data domain is consistent with the first record ['North Reach', '26.4'] and last record ['Harbor Field', '-20.6'].",
+                  "children": null
+                },
+                {
+                  "id": "data_linked_region_mapping",
+                  "item": "linked_region_and_bar",
+                  "aspect": "mapping_match",
+                  "expected": "Each region row is represented both in the regional view and in the linked bar view, using the numeric metric column for color or bar length.",
+                  "children": null
+                },
+                {
+                  "id": "data_no_fabrication",
+                  "item": "data_file",
+                  "aspect": "no_fabrication",
+                  "expected": "For this mixed_map_bar (linked_map_and_bar) task based on 12 rows using Region, Output per hour relative to UK (percent), the rendered chart should only present visible data records, categories/groups, series, regions, nodes, links, intervals, dates, and numeric values that come from the official data files or from derivations explicitly requested by the task. It must not add extra visible records, categories, series, regions, nodes, links, intervals, dates, or numeric values as if they were data. Axis ticks, gridline labels, rounded scale endpoints, continuous visual-map tick labels, legend labels, units, titles, subtitles, annotations, and control labels are acceptable presentation aids and should not be counted as fabricated data records unless they are presented as actual data marks or data labels.",
+                  "children": null
+                }
+              ]
+            },
+            {
+              "description": "Visual encodings.",
+              "children": [
+                {
+                  "id": "data_visual_mapping",
+                  "item": "mark",
+                  "aspect": "mapping_match",
+                  "expected": "For this mixed_map_bar (linked_map_and_bar) task based on 12 rows using Region, Output per hour relative to UK (percent), visible marks must encode the official data rather than arbitrary styling. Each map region and linked bar must come from the official region rows, with map color and bar length both encoding the official metric value. Do not fail this item solely for static styling, label clipping, overlap, or layout issues unless those issues prevent verifying the required data marks or values.",
+                  "children": null
+                }
+              ]
+            }
+          ]
+        },
+        "static_visual_correctness": {
+          "description": "Whether the default visual state matches the intended chart design and reference visual characteristics.",
+          "children": [
+            {
+              "description": "Page frame, title, legend, and linked two-view layout.",
+              "children": [
+                {
+                  "id": "static_page_background",
+                  "item": "page_background",
+                  "aspect": "color",
+                  "expected": "The page, frame, and chart background use the canonical light background; no dark dashboard card or unrelated background is introduced.",
+                  "children": null
+                },
+                {
+                  "id": "static_linked_two_view_layout",
+                  "item": "chart_container",
+                  "aspect": "layout",
+                  "expected": "The default view contains exactly two linked visual panels: a tile-style regional grid/heatmap on the left and a horizontal diverging bar chart on the right.",
+                  "children": null
+                },
+                {
+                  "id": "static_map_bar_split_ratio",
+                  "item": "chart_panels",
+                  "aspect": "position",
+                  "expected": "The canonical layout uses a compact two-grid composition: the left tile map sits under the legend and the right diverging bar chart starts to its right, both aligned along the same upper edge.",
+                  "children": null
+                },
+                {
+                  "id": "static_title_text_and_style",
+                  "item": "title",
+                  "aspect": "text_style",
+                  "expected": "The title 'Regional service balance versus national baseline' is rendered as the main heading using the canonical large style and leaving clear space before the legend and chart.",
+                  "children": null
+                },
+                {
+                  "id": "static_baseline_legend_chips",
+                  "item": "legend",
+                  "aspect": "text_presence",
+                  "expected": "The small DOM legend shows exactly the baseline sign encodings 'Above baseline' with the positive color, 'Below baseline' with the negative color; it remains outside the plotted marks.",
+                  "children": null
+                },
+                {
+                  "id": "static_view_spacing",
+                  "item": "spacing",
+                  "aspect": "readability",
+                  "expected": "The map, legend chips, bar axis labels, region names, and bar value labels have enough spacing that none of them collide with the title or plotted marks.",
+                  "children": null
+                }
+              ]
+            },
+            {
+              "description": "Regional map and labels.",
+              "children": [
+                {
+                  "id": "static_regional_view_regions",
+                  "item": "map_region",
+                  "aspect": "presence",
+                  "expected": "The tile map renders every region from the task data as a separate rectangular tile rather than a geographic polygon map.",
+                  "children": null
+                },
+                {
+                  "id": "static_regional_view_labels",
+                  "item": "map_label",
+                  "aspect": "text_presence",
+                  "expected": "Every visible tile carries a short white uppercase abbreviation centered inside the tile; abbreviations remain legible against the tile fill.",
+                  "children": null
+                },
+                {
+                  "id": "static_regional_view_borders",
+                  "item": "map_region",
+                  "aspect": "stroke",
+                  "expected": "Tiles use thin white internal borders to keep adjacent regions visually separated while preserving the block-map silhouette.",
+                  "children": null
+                },
+                {
+                  "id": "static_map_positive_negative_colors",
+                  "item": "map_region",
+                  "aspect": "color_mapping",
+                  "expected": "Regions above the baseline use the positive fill the positive color, regions below the baseline use the negative fill the negative color, and near-zero regions use the neutral fill the neutral color when present.",
+                  "children": null
+                },
+                {
+                  "id": "static_map_focus_outline_default",
+                  "item": "map_region",
+                  "aspect": "default_state",
+                  "expected": "In the default non-hover state, no region is preselected; the stronger focus outline color is reserved for hover/emphasis.",
+                  "children": null
+                }
+              ]
+            },
+            {
+              "description": "Diverging bar view.",
+              "children": [
+                {
+                  "id": "static_zero_baseline_and_signed_labels",
+                  "item": "axis_x",
+                  "aspect": "scale_domain",
+                  "expected": "The right panel uses a diverging percent scale centered on zero, with dashed vertical gridlines and signed percent tick labels so negative and positive bars extend in opposite directions.",
+                  "children": null
+                },
+                {
+                  "id": "static_bar_region_order",
+                  "item": "bar_item",
+                  "aspect": "text_presence",
+                  "expected": "The bar chart renders all 12 region rows with the full region names from the data, including North Reach and Harbor Field, without dropping or duplicating rows.",
+                  "children": null
+                },
+                {
+                  "id": "static_bar_value_labels",
+                  "item": "data_label",
+                  "aspect": "presence",
+                  "expected": "Each horizontal bar has a bold adjacent value label formatted to one decimal place with a percent symbol and the correct negative sign when applicable.",
+                  "children": null
+                },
+                {
+                  "id": "static_bar_height_and_spacing",
+                  "item": "bar_mark",
+                  "aspect": "spacing",
+                  "expected": "Bars use the canonical slim horizontal height and row spacing, keeping labels readable even when many regions are present.",
+                  "children": null
+                },
+                {
+                  "id": "static_map_bar_color_consistency",
+                  "item": "color_palette",
+                  "aspect": "mapping_consistency",
+                  "expected": "The left regional view and corresponding bar use the same sign-based encoding: the positive color for above-baseline values, the negative color for below-baseline values, and the neutral color for neutral values.",
+                  "children": null
+                }
+              ]
+            }
+          ]
+        },
+        "interaction_correctness": {
+          "description": "Whether the task-specified interactions produce the required feedback.",
+          "children": [
+            {
+              "description": "Task interactions.",
+              "children": [
+                {
+                  "id": "interaction_01_highlight_trigger",
+                  "trigger": "hover",
+                  "target": "tile_region",
+                  "effect": "event_response",
+                  "expected": "The chart responds when the evaluator performs hover on tile_region.",
+                  "children": null
+                },
+                {
+                  "id": "interaction_01_highlight_expected_effect",
+                  "trigger": "hover",
+                  "target": "tile_region",
+                  "effect": "highlight",
+                  "expected": "Hovering a regional tile highlights that tile and outlines the corresponding bar in the bar view.",
+                  "children": null
+                },
+                {
+                  "id": "interaction_01_highlight_hover_highlight_feedback",
+                  "trigger": "hover",
+                  "target": "tile_region",
+                  "effect": "highlight",
+                  "expected": "The target mark receives visible emphasis when the evaluator performs hover on tile_region, while unrelated marks remain visually subordinate.",
+                  "children": null
+                },
+                {
+                  "id": "interaction_02_highlight_trigger",
+                  "trigger": "hover",
+                  "target": "bar_item",
+                  "effect": "event_response",
+                  "expected": "The chart responds when the evaluator performs hover on bar_item.",
+                  "children": null
+                },
+                {
+                  "id": "interaction_02_highlight_expected_effect",
+                  "trigger": "hover",
+                  "target": "bar_item",
+                  "effect": "highlight",
+                  "expected": "Hovering a bar highlights that bar and highlights the corresponding regional tile.",
+                  "children": null
+                },
+                {
+                  "id": "interaction_02_highlight_hover_highlight_feedback",
+                  "trigger": "hover",
+                  "target": "bar_item",
+                  "effect": "highlight",
+                  "expected": "The target mark receives visible emphasis when the evaluator performs hover on bar_item, while unrelated marks remain visually subordinate.",
+                  "children": null
+                },
+                {
+                  "id": "interaction_no_layout_shift",
+                  "trigger": "interaction",
+                  "target": "mixed_map_bar",
+                  "effect": "stability",
+                  "expected": "Interactions do not permanently shift the layout, corrupt labels, or leave unrelated marks in an incorrect state.",
+                  "children": null
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "benchmark_task_id": "iC2C-C012-T01",
+      "legacy_task_id": "seed_0012_d01",
+      "difficulty": {
+        "version": "intrinsic_v1",
+        "label": "medium",
+        "score": 45,
+        "interaction_specification": 8,
+        "target_grounding": 15,
+        "visual_specification": 20,
+        "data_transformation": 2,
+        "signals": {
+          "semantic_action_count": 2,
+          "distinct_effect_count": 2,
+          "distinct_target_count": 2,
+          "data_rubric_leaf_count": 6,
+          "static_rubric_leaf_count": 16,
+          "interaction_rubric_leaf_count": 7,
+          "transformation_aspect_count": 0,
+          "data_file_count": 1
+        }
+      }
+    },
+    "seed_0012_d02": {
+      "task_summary": {
+        "chart_form": "mixed_map_bar",
+        "layout": "linked_map_and_bar",
+        "data_family": "regional_comparison",
+        "data_semantics": "12 rows using Region, Output per hour relative to UK (percent)",
+        "visual_intent": "mixed map bar chart for Regional fulfillment gap versus national baseline, matching the reference screenshot's layout, text hierarchy, and mark styling",
+        "interaction_intent": "1. highlight: hover map_region. Expected effect: Hovering a map region highlights that region and outlines the corresponding bar in the bar view. 2. highlight: hover bar_item. Expected effect: Hovering a bar highlights that bar and highlights the corresponding map region."
+      },
+      "canonical_interaction_verification": {
+        "status": "verified",
+        "evidence_path": "benchmark/rubrics/_evidence/seed_0012/interaction_verification.json",
+        "verified_interactions": [
+          {
+            "trigger": "hover_or_highlight",
+            "target": "primary_mark",
+            "series_index": 0,
+            "data_index": 3,
+            "before_screenshot": "benchmark/rubrics/_evidence/seed_0012/seed_0012_d02_interaction_before.png",
+            "after_hover_screenshot": "benchmark/rubrics/_evidence/seed_0012/seed_0012_d02_interaction_after.png",
+            "observed_text": "Regional fulfillment gap versus national baseline\nAbove baseline\nBelow baseline\nNear baseline\nEast Midlands\n-1.8%\n---\nRegional fulfillment gap versus national baseline\nAbove baseline\nBelow baseline\nNear baseline\nEast Midlands\n-1.8%\n---\nAbove baseline\nBelow baseline\nNear baseline\n---\nEast Midlands\n-1.8%\n---\nEast Midlands\n-1.8%\n---\nEast Midlands\n-1.8%\n---\nEast Midlands\n---\n-1.8%",
+            "verified_effects": [
+              "show_tooltip_or_highlight",
+              "highlight_feedback"
+            ]
+          }
+        ]
+      },
+      "rubric_tree": {
+        "executability_gate": {
+          "description": "Whether the submitted HTML can be opened and rendered as an executable chart page.",
+          "children": [
+            {
+              "id": "exec_html_loads",
+              "item": "html_file",
+              "aspect": "loadability",
+              "expected": "The HTML file opens in a browser without fatal runtime errors.",
+              "children": null
+            },
+            {
+              "id": "exec_chart_renders",
+              "item": "chart",
+              "aspect": "rendering",
+              "expected": "The page renders a visible mixed map bar chart with the expected marks and text.",
+              "children": null
+            },
+            {
+              "id": "exec_offline_runtime",
+              "item": "runtime",
+              "aspect": "offline_execution",
+              "expected": "The chart renders without depending on unavailable remote resources.",
+              "children": null
+            },
+            {
+              "id": "exec_container_fit",
+              "item": "container",
+              "aspect": "viewport_fit",
+              "expected": "The chart fits within the specified viewport and chart container.",
+              "children": null
+            }
+          ]
+        },
+        "data_fidelity": {
+          "description": "Whether the rendered chart faithfully represents the provided data file.",
+          "children": [
+            {
+              "description": "Schema, records, and domain.",
+              "children": [
+                {
+                  "id": "data_schema_columns",
+                  "item": "data_file",
+                  "aspect": "exact_match",
+                  "expected": "The chart is based on the provided data file columns exactly: Region, Output per hour relative to UK (percent).",
+                  "children": null
+                },
+                {
+                  "id": "data_record_count",
+                  "item": "data_file",
+                  "aspect": "record_count",
+                  "expected": "The visualization accounts for all 12 non-empty data rows rather than dropping or fabricating rows.",
+                  "children": null
+                },
+                {
+                  "id": "data_first_last_records",
+                  "item": "data_file",
+                  "aspect": "range_match",
+                  "expected": "The displayed data domain is consistent with the first record ['North East', '-18.9'] and last record ['Wales', '-4.7'].",
+                  "children": null
+                },
+                {
+                  "id": "data_linked_region_mapping",
+                  "item": "linked_region_and_bar",
+                  "aspect": "mapping_match",
+                  "expected": "Each region row is represented both in the regional view and in the linked bar view, using the numeric metric column for color or bar length.",
+                  "children": null
+                },
+                {
+                  "id": "data_no_fabrication",
+                  "item": "data_file",
+                  "aspect": "no_fabrication",
+                  "expected": "For this mixed_map_bar (linked_map_and_bar) task based on 12 rows using Region, Output per hour relative to UK (percent), the rendered chart should only present visible data records, categories/groups, series, regions, nodes, links, intervals, dates, and numeric values that come from the official data files or from derivations explicitly requested by the task. It must not add extra visible records, categories, series, regions, nodes, links, intervals, dates, or numeric values as if they were data. Axis ticks, gridline labels, rounded scale endpoints, continuous visual-map tick labels, legend labels, units, titles, subtitles, annotations, and control labels are acceptable presentation aids and should not be counted as fabricated data records unless they are presented as actual data marks or data labels.",
+                  "children": null
+                }
+              ]
+            },
+            {
+              "description": "Visual encodings.",
+              "children": [
+                {
+                  "id": "data_visual_mapping",
+                  "item": "mark",
+                  "aspect": "mapping_match",
+                  "expected": "For this mixed_map_bar (linked_map_and_bar) task based on 12 rows using Region, Output per hour relative to UK (percent), visible marks must encode the official data rather than arbitrary styling. Each map region and linked bar must come from the official region rows, with map color and bar length both encoding the official metric value. Do not fail this item solely for static styling, label clipping, overlap, or layout issues unless those issues prevent verifying the required data marks or values.",
+                  "children": null
+                }
+              ]
+            }
+          ]
+        },
+        "static_visual_correctness": {
+          "description": "Whether the default visual state matches the intended chart design and reference visual characteristics.",
+          "children": [
+            {
+              "description": "Page frame, title, legend, and linked two-view layout.",
+              "children": [
+                {
+                  "id": "static_page_background",
+                  "item": "page_background",
+                  "aspect": "color",
+                  "expected": "The page, frame, and chart background use the canonical light background; no dark dashboard card or unrelated background is introduced.",
+                  "children": null
+                },
+                {
+                  "id": "static_linked_two_view_layout",
+                  "item": "chart_container",
+                  "aspect": "layout",
+                  "expected": "The default view contains exactly two linked visual panels: a geographic UK regional map on the left and a horizontal diverging bar chart on the right.",
+                  "children": null
+                },
+                {
+                  "id": "static_map_bar_split_ratio",
+                  "item": "chart_panels",
+                  "aspect": "position",
+                  "expected": "The map panel occupies the left side with a clear UK regional geographic silhouette, and the diverging bar chart starts to its right on the same visual band.",
+                  "children": null
+                },
+                {
+                  "id": "static_title_text_and_style",
+                  "item": "title",
+                  "aspect": "text_style",
+                  "expected": "The title 'Regional fulfillment gap versus national baseline' is rendered as the main heading using the canonical large style and leaving clear space before the legend and chart.",
+                  "children": null
+                },
+                {
+                  "id": "static_baseline_legend_chips",
+                  "item": "legend",
+                  "aspect": "text_presence",
+                  "expected": "The small DOM legend shows exactly the baseline sign encodings 'Above baseline' with the positive color, 'Below baseline' with the negative color and 'Near baseline' with the neutral color; it remains outside the plotted marks.",
+                  "children": null
+                },
+                {
+                  "id": "static_view_spacing",
+                  "item": "spacing",
+                  "aspect": "readability",
+                  "expected": "The map, legend chips, bar axis labels, region names, and bar value labels have enough spacing that none of them collide with the title or plotted marks.",
+                  "children": null
+                }
+              ]
+            },
+            {
+              "description": "Regional map and labels.",
+              "children": [
+                {
+                  "id": "static_regional_view_regions",
+                  "item": "map_region",
+                  "aspect": "presence",
+                  "expected": "The geographic map renders the named UK regions from the data and GeoJSON as bounded geographic polygons rather than rectangular tiles.",
+                  "children": null
+                },
+                {
+                  "id": "static_regional_view_labels",
+                  "item": "map_label",
+                  "aspect": "text_presence",
+                  "expected": "The geographic map keeps region labels hidden or minimal in the default state so the UK boundary shapes remain readable; region names appear through the linked bar labels and tooltip.",
+                  "children": null
+                },
+                {
+                  "id": "static_regional_view_borders",
+                  "item": "map_region",
+                  "aspect": "stroke",
+                  "expected": "The geographic regions use visible UK boundary lines and thin white separators, so the region borders are clear without looking hand-drawn.",
+                  "children": null
+                },
+                {
+                  "id": "static_map_positive_negative_colors",
+                  "item": "map_region",
+                  "aspect": "color_mapping",
+                  "expected": "Regions above the baseline use the positive fill the positive color, regions below the baseline use the negative fill the negative color, and near-zero regions use the neutral fill the neutral color when present.",
+                  "children": null
+                },
+                {
+                  "id": "static_map_focus_outline_default",
+                  "item": "map_region",
+                  "aspect": "default_state",
+                  "expected": "In the default non-hover state, no region is preselected; the stronger focus outline color is reserved for hover/emphasis.",
+                  "children": null
+                }
+              ]
+            },
+            {
+              "description": "Diverging bar view.",
+              "children": [
+                {
+                  "id": "static_zero_baseline_and_signed_labels",
+                  "item": "axis_x",
+                  "aspect": "scale_domain",
+                  "expected": "The right panel uses a diverging percent scale centered on zero, with dashed vertical gridlines and signed percent tick labels so negative and positive bars extend in opposite directions.",
+                  "children": null
+                },
+                {
+                  "id": "static_bar_region_order",
+                  "item": "bar_item",
+                  "aspect": "text_presence",
+                  "expected": "The bar chart renders all 12 region rows with the full region names from the data, including North East and Wales, without dropping or duplicating rows.",
+                  "children": null
+                },
+                {
+                  "id": "static_bar_value_labels",
+                  "item": "data_label",
+                  "aspect": "presence",
+                  "expected": "Each horizontal bar has a bold adjacent value label formatted to one decimal place with a percent symbol and the correct negative sign when applicable.",
+                  "children": null
+                },
+                {
+                  "id": "static_bar_height_and_spacing",
+                  "item": "bar_mark",
+                  "aspect": "spacing",
+                  "expected": "Bars use the canonical slim horizontal height and row spacing, keeping labels readable even when many regions are present.",
+                  "children": null
+                },
+                {
+                  "id": "static_map_bar_color_consistency",
+                  "item": "color_palette",
+                  "aspect": "mapping_consistency",
+                  "expected": "The left regional view and corresponding bar use the same sign-based encoding: the positive color for above-baseline values, the negative color for below-baseline values, and the neutral color for neutral values.",
+                  "children": null
+                }
+              ]
+            }
+          ]
+        },
+        "interaction_correctness": {
+          "description": "Whether the task-specified interactions produce the required feedback.",
+          "children": [
+            {
+              "description": "Task interactions.",
+              "children": [
+                {
+                  "id": "interaction_01_highlight_trigger",
+                  "trigger": "hover",
+                  "target": "map_region",
+                  "effect": "event_response",
+                  "expected": "The chart responds when the evaluator performs hover on map_region.",
+                  "children": null
+                },
+                {
+                  "id": "interaction_01_highlight_expected_effect",
+                  "trigger": "hover",
+                  "target": "map_region",
+                  "effect": "highlight",
+                  "expected": "Hovering a map region highlights that region and outlines the corresponding bar in the bar view.",
+                  "children": null
+                },
+                {
+                  "id": "interaction_01_highlight_hover_highlight_feedback",
+                  "trigger": "hover",
+                  "target": "map_region",
+                  "effect": "highlight",
+                  "expected": "The target mark receives visible emphasis when the evaluator performs hover on map_region, while unrelated marks remain visually subordinate.",
+                  "children": null
+                },
+                {
+                  "id": "interaction_02_highlight_trigger",
+                  "trigger": "hover",
+                  "target": "bar_item",
+                  "effect": "event_response",
+                  "expected": "The chart responds when the evaluator performs hover on bar_item.",
+                  "children": null
+                },
+                {
+                  "id": "interaction_02_highlight_expected_effect",
+                  "trigger": "hover",
+                  "target": "bar_item",
+                  "effect": "highlight",
+                  "expected": "Hovering a bar highlights that bar and highlights the corresponding map region.",
+                  "children": null
+                },
+                {
+                  "id": "interaction_02_highlight_hover_highlight_feedback",
+                  "trigger": "hover",
+                  "target": "bar_item",
+                  "effect": "highlight",
+                  "expected": "The target mark receives visible emphasis when the evaluator performs hover on bar_item, while unrelated marks remain visually subordinate.",
+                  "children": null
+                },
+                {
+                  "id": "interaction_no_layout_shift",
+                  "trigger": "interaction",
+                  "target": "mixed_map_bar",
+                  "effect": "stability",
+                  "expected": "Interactions do not permanently shift the layout, corrupt labels, or leave unrelated marks in an incorrect state.",
+                  "children": null
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "benchmark_task_id": "iC2C-C012-T02",
+      "legacy_task_id": "seed_0012_d02",
+      "difficulty": {
+        "version": "intrinsic_v1",
+        "label": "medium",
+        "score": 48,
+        "interaction_specification": 8,
+        "target_grounding": 15,
+        "visual_specification": 20,
+        "data_transformation": 5,
+        "signals": {
+          "semantic_action_count": 2,
+          "distinct_effect_count": 2,
+          "distinct_target_count": 2,
+          "data_rubric_leaf_count": 6,
+          "static_rubric_leaf_count": 16,
+          "interaction_rubric_leaf_count": 7,
+          "transformation_aspect_count": 0,
+          "data_file_count": 2
+        }
+      }
+    },
+    "seed_0012_d03": {
+      "task_summary": {
+        "chart_form": "mixed_map_bar",
+        "layout": "linked_map_and_bar",
+        "data_family": "regional_comparison",
+        "data_semantics": "12 rows using Region, Output per hour relative to UK (percent)",
+        "visual_intent": "mixed map bar chart for Regional access score versus national baseline, matching the reference screenshot's layout, text hierarchy, and mark styling",
+        "interaction_intent": "1. highlight: hover map_region. Expected effect: Hovering a map region highlights that region and outlines the corresponding bar in the bar view. 2. highlight: hover bar_item. Expected effect: Hovering a bar highlights that bar and highlights the corresponding map region."
+      },
+      "canonical_interaction_verification": {
+        "status": "verified",
+        "evidence_path": "benchmark/rubrics/_evidence/seed_0012/interaction_verification.json",
+        "verified_interactions": [
+          {
+            "trigger": "hover_or_highlight",
+            "target": "primary_mark",
+            "series_index": 0,
+            "data_index": 3,
+            "before_screenshot": "benchmark/rubrics/_evidence/seed_0012/seed_0012_d03_interaction_before.png",
+            "after_hover_screenshot": "benchmark/rubrics/_evidence/seed_0012/seed_0012_d03_interaction_after.png",
+            "observed_text": "Regional access score versus national baseline\nAbove baseline\nBelow baseline\nNear baseline\nEast Midlands\n0.8%\n---\nRegional access score versus national baseline\nAbove baseline\nBelow baseline\nNear baseline\nEast Midlands\n0.8%\n---\nAbove baseline\nBelow baseline\nNear baseline\n---\nEast Midlands\n0.8%\n---\nEast Midlands\n0.8%\n---\nEast Midlands\n0.8%\n---\nEast Midlands\n---\n0.8%",
+            "verified_effects": [
+              "show_tooltip_or_highlight",
+              "highlight_feedback"
+            ]
+          }
+        ]
+      },
+      "rubric_tree": {
+        "executability_gate": {
+          "description": "Whether the submitted HTML can be opened and rendered as an executable chart page.",
+          "children": [
+            {
+              "id": "exec_html_loads",
+              "item": "html_file",
+              "aspect": "loadability",
+              "expected": "The HTML file opens in a browser without fatal runtime errors.",
+              "children": null
+            },
+            {
+              "id": "exec_chart_renders",
+              "item": "chart",
+              "aspect": "rendering",
+              "expected": "The page renders a visible mixed map bar chart with the expected marks and text.",
+              "children": null
+            },
+            {
+              "id": "exec_offline_runtime",
+              "item": "runtime",
+              "aspect": "offline_execution",
+              "expected": "The chart renders without depending on unavailable remote resources.",
+              "children": null
+            },
+            {
+              "id": "exec_container_fit",
+              "item": "container",
+              "aspect": "viewport_fit",
+              "expected": "The chart fits within the specified viewport and chart container.",
+              "children": null
+            }
+          ]
+        },
+        "data_fidelity": {
+          "description": "Whether the rendered chart faithfully represents the provided data file.",
+          "children": [
+            {
+              "description": "Schema, records, and domain.",
+              "children": [
+                {
+                  "id": "data_schema_columns",
+                  "item": "data_file",
+                  "aspect": "exact_match",
+                  "expected": "The chart is based on the provided data file columns exactly: Region, Output per hour relative to UK (percent).",
+                  "children": null
+                },
+                {
+                  "id": "data_record_count",
+                  "item": "data_file",
+                  "aspect": "record_count",
+                  "expected": "The visualization accounts for all 12 non-empty data rows rather than dropping or fabricating rows.",
+                  "children": null
+                },
+                {
+                  "id": "data_first_last_records",
+                  "item": "data_file",
+                  "aspect": "range_match",
+                  "expected": "The displayed data domain is consistent with the first record ['North East', '-11.7'] and last record ['Wales', '5.4'].",
+                  "children": null
+                },
+                {
+                  "id": "data_linked_region_mapping",
+                  "item": "linked_region_and_bar",
+                  "aspect": "mapping_match",
+                  "expected": "Each region row is represented both in the regional view and in the linked bar view, using the numeric metric column for color or bar length.",
+                  "children": null
+                },
+                {
+                  "id": "data_no_fabrication",
+                  "item": "data_file",
+                  "aspect": "no_fabrication",
+                  "expected": "For this mixed_map_bar (linked_map_and_bar) task based on 12 rows using Region, Output per hour relative to UK (percent), the rendered chart should only present visible data records, categories/groups, series, regions, nodes, links, intervals, dates, and numeric values that come from the official data files or from derivations explicitly requested by the task. It must not add extra visible records, categories, series, regions, nodes, links, intervals, dates, or numeric values as if they were data. Axis ticks, gridline labels, rounded scale endpoints, continuous visual-map tick labels, legend labels, units, titles, subtitles, annotations, and control labels are acceptable presentation aids and should not be counted as fabricated data records unless they are presented as actual data marks or data labels.",
+                  "children": null
+                }
+              ]
+            },
+            {
+              "description": "Visual encodings.",
+              "children": [
+                {
+                  "id": "data_visual_mapping",
+                  "item": "mark",
+                  "aspect": "mapping_match",
+                  "expected": "For this mixed_map_bar (linked_map_and_bar) task based on 12 rows using Region, Output per hour relative to UK (percent), visible marks must encode the official data rather than arbitrary styling. Each map region and linked bar must come from the official region rows, with map color and bar length both encoding the official metric value. Do not fail this item solely for static styling, label clipping, overlap, or layout issues unless those issues prevent verifying the required data marks or values.",
+                  "children": null
+                }
+              ]
+            }
+          ]
+        },
+        "static_visual_correctness": {
+          "description": "Whether the default visual state matches the intended chart design and reference visual characteristics.",
+          "children": [
+            {
+              "description": "Page frame, title, legend, and linked two-view layout.",
+              "children": [
+                {
+                  "id": "static_page_background",
+                  "item": "page_background",
+                  "aspect": "color",
+                  "expected": "The page, frame, and chart background use the canonical light background; no dark dashboard card or unrelated background is introduced.",
+                  "children": null
+                },
+                {
+                  "id": "static_linked_two_view_layout",
+                  "item": "chart_container",
+                  "aspect": "layout",
+                  "expected": "The default view contains exactly two linked visual panels: a geographic UK regional map on the left and a horizontal diverging bar chart on the right.",
+                  "children": null
+                },
+                {
+                  "id": "static_map_bar_split_ratio",
+                  "item": "chart_panels",
+                  "aspect": "position",
+                  "expected": "The map panel occupies the left side with a clear UK regional geographic silhouette, and the diverging bar chart starts to its right on the same visual band.",
+                  "children": null
+                },
+                {
+                  "id": "static_title_text_and_style",
+                  "item": "title",
+                  "aspect": "text_style",
+                  "expected": "The title 'Regional access score versus national baseline' is rendered as the main heading using the canonical large style and leaving clear space before the legend and chart.",
+                  "children": null
+                },
+                {
+                  "id": "static_baseline_legend_chips",
+                  "item": "legend",
+                  "aspect": "text_presence",
+                  "expected": "The small DOM legend shows exactly the baseline sign encodings 'Above baseline' with the positive color, 'Below baseline' with the negative color and 'Near baseline' with the neutral color; it remains outside the plotted marks.",
+                  "children": null
+                },
+                {
+                  "id": "static_view_spacing",
+                  "item": "spacing",
+                  "aspect": "readability",
+                  "expected": "The map, legend chips, bar axis labels, region names, and bar value labels have enough spacing that none of them collide with the title or plotted marks.",
+                  "children": null
+                }
+              ]
+            },
+            {
+              "description": "Regional map and labels.",
+              "children": [
+                {
+                  "id": "static_regional_view_regions",
+                  "item": "map_region",
+                  "aspect": "presence",
+                  "expected": "The geographic map renders the named UK regions from the data and GeoJSON as bounded geographic polygons rather than rectangular tiles.",
+                  "children": null
+                },
+                {
+                  "id": "static_regional_view_labels",
+                  "item": "map_label",
+                  "aspect": "text_presence",
+                  "expected": "The geographic map keeps region labels hidden or minimal in the default state so the UK boundary shapes remain readable; region names appear through the linked bar labels and tooltip.",
+                  "children": null
+                },
+                {
+                  "id": "static_regional_view_borders",
+                  "item": "map_region",
+                  "aspect": "stroke",
+                  "expected": "The geographic regions use visible UK boundary lines and thin white separators, so the region borders are clear without looking hand-drawn.",
+                  "children": null
+                },
+                {
+                  "id": "static_map_positive_negative_colors",
+                  "item": "map_region",
+                  "aspect": "color_mapping",
+                  "expected": "Regions above the baseline use the positive fill the positive color, regions below the baseline use the negative fill the negative color, and near-zero regions use the neutral fill the neutral color when present.",
+                  "children": null
+                },
+                {
+                  "id": "static_map_focus_outline_default",
+                  "item": "map_region",
+                  "aspect": "default_state",
+                  "expected": "The default state visibly emphasizes the three leader regions with stronger dark outlines and matching bar markers, while non-focus regions remain visible for comparison.",
+                  "children": null
+                }
+              ]
+            },
+            {
+              "description": "Diverging bar view.",
+              "children": [
+                {
+                  "id": "static_zero_baseline_and_signed_labels",
+                  "item": "axis_x",
+                  "aspect": "scale_domain",
+                  "expected": "The right panel uses a diverging percent scale centered on zero, with dashed vertical gridlines and signed percent tick labels so negative and positive bars extend in opposite directions.",
+                  "children": null
+                },
+                {
+                  "id": "static_bar_region_order",
+                  "item": "bar_item",
+                  "aspect": "text_presence",
+                  "expected": "The bar chart renders all 12 region rows with the full region names from the data, including North East and Wales, without dropping or duplicating rows.",
+                  "children": null
+                },
+                {
+                  "id": "static_bar_value_labels",
+                  "item": "data_label",
+                  "aspect": "presence",
+                  "expected": "Each horizontal bar has a bold adjacent value label formatted to one decimal place with a percent symbol and the correct negative sign when applicable.",
+                  "children": null
+                },
+                {
+                  "id": "static_bar_height_and_spacing",
+                  "item": "bar_mark",
+                  "aspect": "spacing",
+                  "expected": "Bars use the canonical slim horizontal height and row spacing, keeping labels readable even when many regions are present.",
+                  "children": null
+                },
+                {
+                  "id": "static_map_bar_color_consistency",
+                  "item": "color_palette",
+                  "aspect": "mapping_consistency",
+                  "expected": "The left regional view and corresponding bar use the same sign-based encoding: the positive color for above-baseline values, the negative color for below-baseline values, and the neutral color for neutral values.",
+                  "children": null
+                }
+              ]
+            }
+          ]
+        },
+        "interaction_correctness": {
+          "description": "Whether the task-specified interactions produce the required feedback.",
+          "children": [
+            {
+              "description": "Task interactions.",
+              "children": [
+                {
+                  "id": "interaction_01_highlight_trigger",
+                  "trigger": "hover",
+                  "target": "map_region",
+                  "effect": "event_response",
+                  "expected": "The chart responds when the evaluator performs hover on map_region.",
+                  "children": null
+                },
+                {
+                  "id": "interaction_01_highlight_expected_effect",
+                  "trigger": "hover",
+                  "target": "map_region",
+                  "effect": "highlight",
+                  "expected": "Hovering a map region highlights that region and outlines the corresponding bar in the bar view.",
+                  "children": null
+                },
+                {
+                  "id": "interaction_01_highlight_hover_highlight_feedback",
+                  "trigger": "hover",
+                  "target": "map_region",
+                  "effect": "highlight",
+                  "expected": "The target mark receives visible emphasis when the evaluator performs hover on map_region, while unrelated marks remain visually subordinate.",
+                  "children": null
+                },
+                {
+                  "id": "interaction_02_highlight_trigger",
+                  "trigger": "hover",
+                  "target": "bar_item",
+                  "effect": "event_response",
+                  "expected": "The chart responds when the evaluator performs hover on bar_item.",
+                  "children": null
+                },
+                {
+                  "id": "interaction_02_highlight_expected_effect",
+                  "trigger": "hover",
+                  "target": "bar_item",
+                  "effect": "highlight",
+                  "expected": "Hovering a bar highlights that bar and highlights the corresponding map region.",
+                  "children": null
+                },
+                {
+                  "id": "interaction_02_highlight_hover_highlight_feedback",
+                  "trigger": "hover",
+                  "target": "bar_item",
+                  "effect": "highlight",
+                  "expected": "The target mark receives visible emphasis when the evaluator performs hover on bar_item, while unrelated marks remain visually subordinate.",
+                  "children": null
+                },
+                {
+                  "id": "interaction_no_layout_shift",
+                  "trigger": "interaction",
+                  "target": "mixed_map_bar",
+                  "effect": "stability",
+                  "expected": "Interactions do not permanently shift the layout, corrupt labels, or leave unrelated marks in an incorrect state.",
+                  "children": null
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "benchmark_task_id": "iC2C-C012-T03",
+      "legacy_task_id": "seed_0012_d03",
+      "difficulty": {
+        "version": "intrinsic_v1",
+        "label": "medium",
+        "score": 48,
+        "interaction_specification": 8,
+        "target_grounding": 15,
+        "visual_specification": 20,
+        "data_transformation": 5,
+        "signals": {
+          "semantic_action_count": 2,
+          "distinct_effect_count": 2,
+          "distinct_target_count": 2,
+          "data_rubric_leaf_count": 6,
+          "static_rubric_leaf_count": 16,
+          "interaction_rubric_leaf_count": 7,
+          "transformation_aspect_count": 0,
+          "data_file_count": 2
+        }
+      }
+    },
+    "seed_0012_d05": {
+      "task_summary": {
+        "chart_form": "mixed_map_bar",
+        "layout": "linked_map_and_bar",
+        "data_family": "regional_comparison",
+        "data_semantics": "11 rows using Region, Output per hour relative to UK (percent)",
+        "visual_intent": "mixed map bar chart for Regional readiness score versus national baseline, matching the reference screenshot's layout, text hierarchy, and mark styling",
+        "interaction_intent": "1. highlight: hover tile_region. Expected effect: Hovering a regional tile highlights that tile and outlines the corresponding bar in the bar view. 2. highlight: hover bar_item. Expected effect: Hovering a bar highlights that bar and highlights the corresponding regional tile."
+      },
+      "canonical_interaction_verification": {
+        "status": "verified",
+        "evidence_path": "benchmark/rubrics/_evidence/seed_0012/interaction_verification.json",
+        "verified_interactions": [
+          {
+            "trigger": "hover_or_highlight",
+            "target": "primary_mark",
+            "series_index": 0,
+            "data_index": 3,
+            "before_screenshot": "benchmark/rubrics/_evidence/seed_0012/seed_0012_d05_interaction_before.png",
+            "after_hover_screenshot": "benchmark/rubrics/_evidence/seed_0012/seed_0012_d05_interaction_after.png",
+            "observed_text": "Regional readiness score versus national baseline\nAbove baseline\nBelow baseline\nNear baseline\nBeacon Stack\n12.2%\n---\nRegional readiness score versus national baseline\nAbove baseline\nBelow baseline\nNear baseline\nBeacon Stack\n12.2%\n---\nAbove baseline\nBelow baseline\nNear baseline\n---\nBeacon Stack\n12.2%\n---\nBeacon Stack\n12.2%\n---\nBeacon Stack\n12.2%\n---\nBeacon Stack\n---\n12.2%",
+            "verified_effects": [
+              "show_tooltip_or_highlight",
+              "highlight_feedback"
+            ]
+          }
+        ]
+      },
+      "rubric_tree": {
+        "executability_gate": {
+          "description": "Whether the submitted HTML can be opened and rendered as an executable chart page.",
+          "children": [
+            {
+              "id": "exec_html_loads",
+              "item": "html_file",
+              "aspect": "loadability",
+              "expected": "The HTML file opens in a browser without fatal runtime errors.",
+              "children": null
+            },
+            {
+              "id": "exec_chart_renders",
+              "item": "chart",
+              "aspect": "rendering",
+              "expected": "The page renders a visible mixed map bar chart with the expected marks and text.",
+              "children": null
+            },
+            {
+              "id": "exec_offline_runtime",
+              "item": "runtime",
+              "aspect": "offline_execution",
+              "expected": "The chart renders without depending on unavailable remote resources.",
+              "children": null
+            },
+            {
+              "id": "exec_container_fit",
+              "item": "container",
+              "aspect": "viewport_fit",
+              "expected": "The chart fits within the specified viewport and chart container.",
+              "children": null
+            }
+          ]
+        },
+        "data_fidelity": {
+          "description": "Whether the rendered chart faithfully represents the provided data file.",
+          "children": [
+            {
+              "description": "Schema, records, and domain.",
+              "children": [
+                {
+                  "id": "data_schema_columns",
+                  "item": "data_file",
+                  "aspect": "exact_match",
+                  "expected": "The chart is based on the provided data file columns exactly: Region, Output per hour relative to UK (percent).",
+                  "children": null
+                },
+                {
+                  "id": "data_record_count",
+                  "item": "data_file",
+                  "aspect": "record_count",
+                  "expected": "The visualization accounts for all 11 non-empty data rows rather than dropping or fabricating rows.",
+                  "children": null
+                },
+                {
+                  "id": "data_first_last_records",
+                  "item": "data_file",
+                  "aspect": "range_match",
+                  "expected": "The displayed data domain is consistent with the first record ['Orbit Works', '32.6'] and last record ['Breaker Point', '-22.1'].",
+                  "children": null
+                },
+                {
+                  "id": "data_linked_region_mapping",
+                  "item": "linked_region_and_bar",
+                  "aspect": "mapping_match",
+                  "expected": "Each region row is represented both in the regional view and in the linked bar view, using the numeric metric column for color or bar length.",
+                  "children": null
+                },
+                {
+                  "id": "data_no_fabrication",
+                  "item": "data_file",
+                  "aspect": "no_fabrication",
+                  "expected": "For this mixed_map_bar (linked_map_and_bar) task based on 11 rows using Region, Output per hour relative to UK (percent), the rendered chart should only present visible data records, categories/groups, series, regions, nodes, links, intervals, dates, and numeric values that come from the official data files or from derivations explicitly requested by the task. It must not add extra visible records, categories, series, regions, nodes, links, intervals, dates, or numeric values as if they were data. Axis ticks, gridline labels, rounded scale endpoints, continuous visual-map tick labels, legend labels, units, titles, subtitles, annotations, and control labels are acceptable presentation aids and should not be counted as fabricated data records unless they are presented as actual data marks or data labels.",
+                  "children": null
+                }
+              ]
+            },
+            {
+              "description": "Visual encodings.",
+              "children": [
+                {
+                  "id": "data_visual_mapping",
+                  "item": "mark",
+                  "aspect": "mapping_match",
+                  "expected": "For this mixed_map_bar (linked_map_and_bar) task based on 11 rows using Region, Output per hour relative to UK (percent), visible marks must encode the official data rather than arbitrary styling. Each map region and linked bar must come from the official region rows, with map color and bar length both encoding the official metric value. Do not fail this item solely for static styling, label clipping, overlap, or layout issues unless those issues prevent verifying the required data marks or values.",
+                  "children": null
+                }
+              ]
+            }
+          ]
+        },
+        "static_visual_correctness": {
+          "description": "Whether the default visual state matches the intended chart design and reference visual characteristics.",
+          "children": [
+            {
+              "description": "Page frame, title, legend, and linked two-view layout.",
+              "children": [
+                {
+                  "id": "static_page_background",
+                  "item": "page_background",
+                  "aspect": "color",
+                  "expected": "The page, frame, and chart background use the canonical light background; no dark dashboard card or unrelated background is introduced.",
+                  "children": null
+                },
+                {
+                  "id": "static_linked_two_view_layout",
+                  "item": "chart_container",
+                  "aspect": "layout",
+                  "expected": "The default view contains exactly two linked visual panels: a tile-style regional grid/heatmap on the left and a horizontal diverging bar chart on the right.",
+                  "children": null
+                },
+                {
+                  "id": "static_map_bar_split_ratio",
+                  "item": "chart_panels",
+                  "aspect": "position",
+                  "expected": "The canonical layout uses a compact two-grid composition: the left tile map sits under the legend and the right diverging bar chart starts to its right, both aligned along the same upper edge.",
+                  "children": null
+                },
+                {
+                  "id": "static_title_text_and_style",
+                  "item": "title",
+                  "aspect": "text_style",
+                  "expected": "The title 'Regional readiness score versus national baseline' is rendered as the main heading using the canonical large style and leaving clear space before the legend and chart.",
+                  "children": null
+                },
+                {
+                  "id": "static_baseline_legend_chips",
+                  "item": "legend",
+                  "aspect": "text_presence",
+                  "expected": "The small DOM legend shows exactly the baseline sign encodings 'Above baseline' with the positive color, 'Below baseline' with the negative color and 'Near baseline' with the neutral color; it remains outside the plotted marks.",
+                  "children": null
+                },
+                {
+                  "id": "static_view_spacing",
+                  "item": "spacing",
+                  "aspect": "readability",
+                  "expected": "The map, legend chips, bar axis labels, region names, and bar value labels have enough spacing that none of them collide with the title or plotted marks.",
+                  "children": null
+                }
+              ]
+            },
+            {
+              "description": "Regional map and labels.",
+              "children": [
+                {
+                  "id": "static_regional_view_regions",
+                  "item": "map_region",
+                  "aspect": "presence",
+                  "expected": "The tile map renders every region from the task data as a separate rectangular tile rather than a geographic polygon map.",
+                  "children": null
+                },
+                {
+                  "id": "static_regional_view_labels",
+                  "item": "map_label",
+                  "aspect": "text_presence",
+                  "expected": "Every visible tile carries a short white uppercase abbreviation centered inside the tile; abbreviations remain legible against the tile fill.",
+                  "children": null
+                },
+                {
+                  "id": "static_regional_view_borders",
+                  "item": "map_region",
+                  "aspect": "stroke",
+                  "expected": "Tiles use thin white internal borders to keep adjacent regions visually separated while preserving the block-map silhouette.",
+                  "children": null
+                },
+                {
+                  "id": "static_map_positive_negative_colors",
+                  "item": "map_region",
+                  "aspect": "color_mapping",
+                  "expected": "Regions above the baseline use the positive fill the positive color, regions below the baseline use the negative fill the negative color, and near-zero regions use the neutral fill the neutral color when present.",
+                  "children": null
+                },
+                {
+                  "id": "static_map_focus_outline_default",
+                  "item": "map_region",
+                  "aspect": "default_state",
+                  "expected": "The default state visibly emphasizes the three laggard regions with stronger dark tile outlines and matching diamond bar markers, while non-focus regions remain visible for comparison.",
+                  "children": null
+                }
+              ]
+            },
+            {
+              "description": "Diverging bar view.",
+              "children": [
+                {
+                  "id": "static_zero_baseline_and_signed_labels",
+                  "item": "axis_x",
+                  "aspect": "scale_domain",
+                  "expected": "The right panel uses a diverging percent scale centered on zero, with dashed vertical gridlines and signed percent tick labels so negative and positive bars extend in opposite directions.",
+                  "children": null
+                },
+                {
+                  "id": "static_bar_region_order",
+                  "item": "bar_item",
+                  "aspect": "text_presence",
+                  "expected": "The bar chart renders all 11 region rows with the full region names from the data, including Orbit Works and Breaker Point, without dropping or duplicating rows.",
+                  "children": null
+                },
+                {
+                  "id": "static_bar_value_labels",
+                  "item": "data_label",
+                  "aspect": "presence",
+                  "expected": "Each horizontal bar has a bold adjacent value label formatted to one decimal place with a percent symbol and the correct negative sign when applicable.",
+                  "children": null
+                },
+                {
+                  "id": "static_bar_height_and_spacing",
+                  "item": "bar_mark",
+                  "aspect": "spacing",
+                  "expected": "Bars use the canonical slim horizontal height and row spacing, keeping labels readable even when many regions are present.",
+                  "children": null
+                },
+                {
+                  "id": "static_map_bar_color_consistency",
+                  "item": "color_palette",
+                  "aspect": "mapping_consistency",
+                  "expected": "The left regional view and corresponding bar use the same sign-based encoding: the positive color for above-baseline values, the negative color for below-baseline values, and the neutral color for neutral values.",
+                  "children": null
+                }
+              ]
+            }
+          ]
+        },
+        "interaction_correctness": {
+          "description": "Whether the task-specified interactions produce the required feedback.",
+          "children": [
+            {
+              "description": "Task interactions.",
+              "children": [
+                {
+                  "id": "interaction_01_highlight_trigger",
+                  "trigger": "hover",
+                  "target": "tile_region",
+                  "effect": "event_response",
+                  "expected": "The chart responds when the evaluator performs hover on tile_region.",
+                  "children": null
+                },
+                {
+                  "id": "interaction_01_highlight_expected_effect",
+                  "trigger": "hover",
+                  "target": "tile_region",
+                  "effect": "highlight",
+                  "expected": "Hovering a regional tile highlights that tile and outlines the corresponding bar in the bar view.",
+                  "children": null
+                },
+                {
+                  "id": "interaction_01_highlight_hover_highlight_feedback",
+                  "trigger": "hover",
+                  "target": "tile_region",
+                  "effect": "highlight",
+                  "expected": "The target mark receives visible emphasis when the evaluator performs hover on tile_region, while unrelated marks remain visually subordinate.",
+                  "children": null
+                },
+                {
+                  "id": "interaction_02_highlight_trigger",
+                  "trigger": "hover",
+                  "target": "bar_item",
+                  "effect": "event_response",
+                  "expected": "The chart responds when the evaluator performs hover on bar_item.",
+                  "children": null
+                },
+                {
+                  "id": "interaction_02_highlight_expected_effect",
+                  "trigger": "hover",
+                  "target": "bar_item",
+                  "effect": "highlight",
+                  "expected": "Hovering a bar highlights that bar and highlights the corresponding regional tile.",
+                  "children": null
+                },
+                {
+                  "id": "interaction_02_highlight_hover_highlight_feedback",
+                  "trigger": "hover",
+                  "target": "bar_item",
+                  "effect": "highlight",
+                  "expected": "The target mark receives visible emphasis when the evaluator performs hover on bar_item, while unrelated marks remain visually subordinate.",
+                  "children": null
+                },
+                {
+                  "id": "interaction_no_layout_shift",
+                  "trigger": "interaction",
+                  "target": "mixed_map_bar",
+                  "effect": "stability",
+                  "expected": "Interactions do not permanently shift the layout, corrupt labels, or leave unrelated marks in an incorrect state.",
+                  "children": null
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "benchmark_task_id": "iC2C-C012-T05",
+      "legacy_task_id": "seed_0012_d05",
+      "difficulty": {
+        "version": "intrinsic_v1",
+        "label": "medium",
+        "score": 45,
+        "interaction_specification": 8,
+        "target_grounding": 15,
+        "visual_specification": 20,
+        "data_transformation": 2,
+        "signals": {
+          "semantic_action_count": 2,
+          "distinct_effect_count": 2,
+          "distinct_target_count": 2,
+          "data_rubric_leaf_count": 6,
+          "static_rubric_leaf_count": 16,
+          "interaction_rubric_leaf_count": 7,
+          "transformation_aspect_count": 0,
+          "data_file_count": 1
+        }
+      }
+    },
+    "seed_0012_d06": {
+      "task_summary": {
+        "chart_form": "mixed_map_bar",
+        "layout": "linked_map_and_bar",
+        "data_family": "regional_comparison",
+        "data_semantics": "12 rows using Region, Output per hour relative to UK (percent)",
+        "visual_intent": "mixed map bar chart for Regional output per hour relative to UK baseline, matching the current canonical default screenshot's layout, text hierarchy, and mark styling",
+        "interaction_intent": "1. highlight: hover tile_region. Expected effect: Hovering a regional tile highlights that tile and outlines the corresponding bar in the bar view. 2. highlight: hover bar_item. Expected effect: Hovering a bar highlights that bar and highlights the corresponding regional tile."
+      },
+      "canonical_interaction_verification": {
+        "status": "verified",
+        "evidence_path": "benchmark/rubrics/_evidence/seed_0012/interaction_verification.json",
+        "verified_interactions": [
+          {
+            "trigger": "hover_or_highlight",
+            "target": "primary_mark",
+            "series_index": 0,
+            "data_index": 3,
+            "before_screenshot": "benchmark/rubrics/_evidence/seed_0012/seed_0012_d06_interaction_before.png",
+            "after_hover_screenshot": "benchmark/rubrics/_evidence/seed_0012/seed_0012_d06_interaction_after.png",
+            "observed_text": "Regional output per hour relative to UK baseline\nAbove baseline\nBelow baseline\nEast Midlands\n-13.5%\n---\nRegional output per hour relative to UK baseline\nAbove baseline\nBelow baseline\nEast Midlands\n-13.5%\n---\nAbove baseline\nBelow baseline\n---\nEast Midlands\n-13.5%\n---\nEast Midlands\n-13.5%\n---\nEast Midlands\n-13.5%\n---\nEast Midlands\n---\n-13.5%",
+            "verified_effects": [
+              "show_tooltip_or_highlight",
+              "highlight_feedback"
+            ]
+          }
+        ]
+      },
+      "rubric_tree": {
+        "executability_gate": {
+          "description": "Whether the submitted HTML can be opened and rendered as an executable chart page.",
+          "children": [
+            {
+              "id": "exec_html_loads",
+              "item": "html_file",
+              "aspect": "loadability",
+              "expected": "The HTML file opens in a browser without fatal runtime errors.",
+              "children": null
+            },
+            {
+              "id": "exec_chart_renders",
+              "item": "chart",
+              "aspect": "rendering",
+              "expected": "The page renders a visible mixed map bar chart with the expected marks and text.",
+              "children": null
+            },
+            {
+              "id": "exec_offline_runtime",
+              "item": "runtime",
+              "aspect": "offline_execution",
+              "expected": "The chart renders without depending on unavailable remote resources.",
+              "children": null
+            },
+            {
+              "id": "exec_container_fit",
+              "item": "container",
+              "aspect": "viewport_fit",
+              "expected": "The chart fits within the specified viewport and chart container.",
+              "children": null
+            }
+          ]
+        },
+        "data_fidelity": {
+          "description": "Whether the rendered chart faithfully represents the provided data file.",
+          "children": [
+            {
+              "description": "Schema, records, and domain.",
+              "children": [
+                {
+                  "id": "data_schema_columns",
+                  "item": "data_file",
+                  "aspect": "exact_match",
+                  "expected": "The chart is based on the provided data file columns exactly: Region, Output per hour relative to UK (percent).",
+                  "children": null
+                },
+                {
+                  "id": "data_record_count",
+                  "item": "data_file",
+                  "aspect": "record_count",
+                  "expected": "The visualization accounts for all 12 non-empty data rows rather than dropping or fabricating rows.",
+                  "children": null
+                },
+                {
+                  "id": "data_first_last_records",
+                  "item": "data_file",
+                  "aspect": "range_match",
+                  "expected": "The displayed data domain is consistent with the first record ['North East', '-13.5'] and last record ['Northern Ireland', '-15.6'].",
+                  "children": null
+                },
+                {
+                  "id": "data_linked_region_mapping",
+                  "item": "linked_region_and_bar",
+                  "aspect": "mapping_match",
+                  "expected": "Each region row is represented both in the regional view and in the linked bar view, using the numeric metric column for color or bar length.",
+                  "children": null
+                },
+                {
+                  "id": "data_no_fabrication",
+                  "item": "data_file",
+                  "aspect": "no_fabrication",
+                  "expected": "For this mixed_map_bar (linked_map_and_bar) task based on 12 rows using Region, Output per hour relative to UK (percent), the rendered chart should only present visible data records, categories/groups, series, regions, nodes, links, intervals, dates, and numeric values that come from the official data files or from derivations explicitly requested by the task. It must not add extra visible records, categories, series, regions, nodes, links, intervals, dates, or numeric values as if they were data. Axis ticks, gridline labels, rounded scale endpoints, continuous visual-map tick labels, legend labels, units, titles, subtitles, annotations, and control labels are acceptable presentation aids and should not be counted as fabricated data records unless they are presented as actual data marks or data labels.",
+                  "children": null
+                }
+              ]
+            },
+            {
+              "description": "Visual encodings.",
+              "children": [
+                {
+                  "id": "data_visual_mapping",
+                  "item": "mark",
+                  "aspect": "mapping_match",
+                  "expected": "For this mixed_map_bar (linked_map_and_bar) task based on 12 rows using Region, Output per hour relative to UK (percent), visible marks must encode the official data rather than arbitrary styling. Each map region and linked bar must come from the official region rows, with map color and bar length both encoding the official metric value. Do not fail this item solely for static styling, label clipping, overlap, or layout issues unless those issues prevent verifying the required data marks or values.",
+                  "children": null
+                }
+              ]
+            }
+          ]
+        },
+        "static_visual_correctness": {
+          "description": "Whether the default visual state matches the intended chart design and reference visual characteristics.",
+          "children": [
+            {
+              "description": "Page frame, title, legend, and linked two-view layout.",
+              "children": [
+                {
+                  "id": "static_page_background",
+                  "item": "page_background",
+                  "aspect": "color",
+                  "expected": "The page, frame, and chart background use the canonical light background; no dark dashboard card or unrelated background is introduced.",
+                  "children": null
+                },
+                {
+                  "id": "static_linked_two_view_layout",
+                  "item": "chart_container",
+                  "aspect": "layout",
+                  "expected": "The default view contains a left-side title block, a central horizontal diverging bar chart, and a tile-style regional grid/heatmap on the right.",
+                  "children": null
+                },
+                {
+                  "id": "static_map_bar_split_ratio",
+                  "item": "chart_panels",
+                  "aspect": "position",
+                  "expected": "The canonical layout uses a three-zone composition: title text on the left, the diverging bar view in the middle, the tile map on the upper right, and the legend centered below.",
+                  "children": null
+                },
+                {
+                  "id": "static_title_text_and_style",
+                  "item": "title",
+                  "aspect": "text_style",
+                  "expected": "The title 'Regional output per hour relative to UK baseline' is rendered as the main heading using the canonical large style and leaving clear space before the legend and chart.",
+                  "children": null
+                },
+                {
+                  "id": "static_baseline_legend_chips",
+                  "item": "legend",
+                  "aspect": "text_presence",
+                  "expected": "The small DOM legend shows exactly the baseline sign encodings 'Above baseline' with the positive color, 'Below baseline' with the negative color; it remains outside the plotted marks.",
+                  "children": null
+                },
+                {
+                  "id": "static_view_spacing",
+                  "item": "spacing",
+                  "aspect": "readability",
+                  "expected": "The map, legend chips, bar axis labels, region names, and bar value labels have enough spacing that none of them collide with the title or plotted marks.",
+                  "children": null
+                }
+              ]
+            },
+            {
+              "description": "Regional map and labels.",
+              "children": [
+                {
+                  "id": "static_regional_view_regions",
+                  "item": "map_region",
+                  "aspect": "presence",
+                  "expected": "The tile map renders every region from the task data as a separate rectangular tile rather than a geographic polygon map.",
+                  "children": null
+                },
+                {
+                  "id": "static_regional_view_labels",
+                  "item": "map_label",
+                  "aspect": "text_presence",
+                  "expected": "Every visible tile carries a short white uppercase abbreviation centered inside the tile; abbreviations remain legible against the tile fill.",
+                  "children": null
+                },
+                {
+                  "id": "static_regional_view_borders",
+                  "item": "map_region",
+                  "aspect": "stroke",
+                  "expected": "Tiles use thin white internal borders to keep adjacent regions visually separated while preserving the block-map silhouette.",
+                  "children": null
+                },
+                {
+                  "id": "static_map_positive_negative_colors",
+                  "item": "map_region",
+                  "aspect": "color_mapping",
+                  "expected": "Regions above the baseline use the positive fill the positive color, regions below the baseline use the negative fill the negative color, and near-zero regions use the neutral fill the neutral color when present.",
+                  "children": null
+                },
+                {
+                  "id": "static_map_focus_outline_default",
+                  "item": "map_region",
+                  "aspect": "default_state",
+                  "expected": "In the default non-hover state, no region is preselected; the stronger focus outline color is reserved for hover/emphasis.",
+                  "children": null
+                }
+              ]
+            },
+            {
+              "description": "Diverging bar view.",
+              "children": [
+                {
+                  "id": "static_zero_baseline_and_signed_labels",
+                  "item": "axis_x",
+                  "aspect": "scale_domain",
+                  "expected": "The central bar panel uses a diverging percent scale centered on zero, with dashed vertical gridlines and signed percent tick labels so negative and positive bars extend in opposite directions.",
+                  "children": null
+                },
+                {
+                  "id": "static_bar_region_order",
+                  "item": "bar_item",
+                  "aspect": "text_presence",
+                  "expected": "The bar chart renders all 12 region rows with the full region names from the data, including North East and Northern Ireland, without dropping or duplicating rows.",
+                  "children": null
+                },
+                {
+                  "id": "static_bar_value_labels",
+                  "item": "data_label",
+                  "aspect": "presence",
+                  "expected": "Each horizontal bar has a bold adjacent value label formatted to one decimal place with a percent symbol and the correct negative sign when applicable.",
+                  "children": null
+                },
+                {
+                  "id": "static_bar_height_and_spacing",
+                  "item": "bar_mark",
+                  "aspect": "spacing",
+                  "expected": "Bars use the canonical slim horizontal height and row spacing, keeping labels readable even when many regions are present.",
+                  "children": null
+                },
+                {
+                  "id": "static_map_bar_color_consistency",
+                  "item": "color_palette",
+                  "aspect": "mapping_consistency",
+                  "expected": "The regional tile view and corresponding bar use the same sign-based encoding: the positive color for above-baseline values and the negative color for below-baseline values.",
+                  "children": null
+                }
+              ]
+            }
+          ]
+        },
+        "interaction_correctness": {
+          "description": "Whether the task-specified interactions produce the required feedback.",
+          "children": [
+            {
+              "description": "Task interactions.",
+              "children": [
+                {
+                  "id": "interaction_01_highlight_trigger",
+                  "trigger": "hover",
+                  "target": "tile_region",
+                  "effect": "event_response",
+                  "expected": "The chart responds when the evaluator performs hover on tile_region.",
+                  "children": null
+                },
+                {
+                  "id": "interaction_01_highlight_expected_effect",
+                  "trigger": "hover",
+                  "target": "tile_region",
+                  "effect": "highlight",
+                  "expected": "Hovering a regional tile highlights that tile and outlines the corresponding bar in the bar view.",
+                  "children": null
+                },
+                {
+                  "id": "interaction_01_highlight_hover_highlight_feedback",
+                  "trigger": "hover",
+                  "target": "tile_region",
+                  "effect": "highlight",
+                  "expected": "The target mark receives visible emphasis when the evaluator performs hover on tile_region, while unrelated marks remain visually subordinate.",
+                  "children": null
+                },
+                {
+                  "id": "interaction_02_highlight_trigger",
+                  "trigger": "hover",
+                  "target": "bar_item",
+                  "effect": "event_response",
+                  "expected": "The chart responds when the evaluator performs hover on bar_item.",
+                  "children": null
+                },
+                {
+                  "id": "interaction_02_highlight_expected_effect",
+                  "trigger": "hover",
+                  "target": "bar_item",
+                  "effect": "highlight",
+                  "expected": "Hovering a bar highlights that bar and highlights the corresponding regional tile.",
+                  "children": null
+                },
+                {
+                  "id": "interaction_02_highlight_hover_highlight_feedback",
+                  "trigger": "hover",
+                  "target": "bar_item",
+                  "effect": "highlight",
+                  "expected": "The target mark receives visible emphasis when the evaluator performs hover on bar_item, while unrelated marks remain visually subordinate.",
+                  "children": null
+                },
+                {
+                  "id": "interaction_no_layout_shift",
+                  "trigger": "interaction",
+                  "target": "mixed_map_bar",
+                  "effect": "stability",
+                  "expected": "Interactions do not permanently shift the layout, corrupt labels, or leave unrelated marks in an incorrect state.",
+                  "children": null
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "benchmark_task_id": "iC2C-C012-T06",
+      "legacy_task_id": "seed_0012_d06",
+      "difficulty": {
+        "version": "intrinsic_v1",
+        "label": "medium",
+        "score": 45,
+        "interaction_specification": 8,
+        "target_grounding": 15,
+        "visual_specification": 20,
+        "data_transformation": 2,
+        "signals": {
+          "semantic_action_count": 2,
+          "distinct_effect_count": 2,
+          "distinct_target_count": 2,
+          "data_rubric_leaf_count": 6,
+          "static_rubric_leaf_count": 16,
+          "interaction_rubric_leaf_count": 7,
+          "transformation_aspect_count": 0,
+          "data_file_count": 1
+        }
+      }
+    }
+  }
+}

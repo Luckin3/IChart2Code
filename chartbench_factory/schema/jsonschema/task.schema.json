@@ -1,0 +1,158 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://chartbench.local/schema/task.schema.json",
+  "title": "ChartBench Public Task",
+  "description": "Formal schema for the public v1 benchmark task package.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "task_id",
+    "task_type",
+    "difficulty",
+    "input",
+    "output_spec",
+    "meta"
+  ],
+  "properties": {
+    "task_id": {
+      "type": "string",
+      "pattern": "^chart_[0-9]{4}$"
+    },
+    "task_type": {
+      "type": "string",
+      "enum": [
+        "rebuild",
+        "edit"
+      ]
+    },
+    "difficulty": {
+      "type": "string",
+      "enum": [
+        "easy",
+        "medium",
+        "hard"
+      ]
+    },
+    "input": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "reference_image",
+        "data_files",
+        "instruction"
+      ],
+      "properties": {
+        "reference_image": {
+          "type": "string",
+          "minLength": 1
+        },
+        "data_files": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "file_path",
+              "file_type"
+            ],
+            "properties": {
+              "file_path": {
+                "type": "string",
+                "minLength": 1
+              },
+              "file_type": {
+                "type": "string",
+                "enum": [
+                  "csv",
+                  "xlsx",
+                  "json"
+                ]
+              },
+              "sheet_names": {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "minLength": 1
+                }
+              }
+            }
+          }
+        },
+        "instruction": {
+          "type": "string",
+          "minLength": 1
+        }
+      }
+    },
+    "output_spec": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "target_library",
+        "expected_artifact"
+      ],
+      "properties": {
+        "target_library": {
+          "const": "echarts"
+        },
+        "expected_artifact": {
+          "const": "html"
+        }
+      }
+    },
+    "meta": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "data_family",
+        "chart_form"
+      ],
+      "properties": {
+        "data_family": {
+          "type": "string",
+          "enum": [
+            "categorical",
+            "time_series",
+            "multi_series",
+            "distribution",
+            "matrix",
+            "hierarchical",
+            "relational",
+            "multivariate",
+            "geospatial",
+            "composed"
+          ]
+        },
+        "chart_form": {
+          "type": "string",
+          "enum": [
+            "bar",
+            "stacked_bar",
+            "line",
+            "area",
+            "stacked_area",
+            "pie",
+            "dot",
+            "heatmap",
+            "radar",
+            "boxplot",
+            "sunburst",
+            "treemap",
+            "parallel",
+            "sankey",
+            "chord",
+            "graph",
+            "funnel",
+            "map",
+            "mixed"
+          ]
+        },
+        "language": {
+          "type": "string",
+          "minLength": 1
+        }
+      }
+    }
+  }
+}

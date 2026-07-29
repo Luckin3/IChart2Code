@@ -1,0 +1,1582 @@
+{
+  "seed_id": "seed_0004",
+  "rubric_version": "v2_item_aspect_effect",
+  "design_guideline": "docs/benchmark/rubric-design-guidelines.md",
+  "score_reporting": {
+    "executability_gate": "hard_gate",
+    "reported_scores": [
+      "data_score",
+      "static_score",
+      "interaction_score"
+    ],
+    "aggregation": "Report the three scored dimensions separately; do not force a final combined score."
+  },
+  "task_count": 5,
+  "tasks": {
+    "seed_0004_d01": {
+      "task_summary": {
+        "chart_form": "line",
+        "layout": "single_view",
+        "data_family": "time_series_multi_entity",
+        "data_semantics": "164 rows using Entity, Code, Year, Carbon dioxide emissions per capita",
+        "visual_intent": "line chart for Centered Carbon dioxide emissions per capita, matching the reference screenshot's layout, text hierarchy, and mark styling",
+        "interaction_intent": "1. tooltip: hover line_point. Expected effect: Hovering near a point shows a tooltip and a vertical dashed guide line for the hovered year."
+      },
+      "canonical_interaction_verification": {
+        "status": "verified",
+        "evidence_path": "benchmark/rubrics/_evidence/seed_0004/interaction_verification.json",
+        "verified_interactions": [
+          {
+            "trigger": "hover_or_highlight",
+            "target": "primary_mark",
+            "series_index": 0,
+            "data_index": 3,
+            "before_screenshot": "benchmark/rubrics/_evidence/seed_0004/seed_0004_d01_interaction_before.png",
+            "after_hover_screenshot": "benchmark/rubrics/_evidence/seed_0004/seed_0004_d01_interaction_after.png",
+            "observed_text": "1963\nUnited Kingdom\n0.658\nWorld\n-0.897\nEuropean Union (27)\n-1.970\nUnited States\n-3.478\n---\n1963\nUnited Kingdom\n0.658\nWorld\n-0.897\nEuropean Union (27)\n-1.970\nUnited States\n-3.478\n---\n1963\nUnited Kingdom\n0.658\nWorld\n-0.897\nEuropean Union (27)\n-1.970\nUnited States\n-3.478\n---\n1963\n---\nUnited Kingdom\n0.658\n---\nWorld\n-0.897\n---\nEuropean Union (27)\n-1.970\n---\nUnited States\n-3.478",
+            "verified_effects": [
+              "show_tooltip_or_highlight",
+              "vertical_guide_line"
+            ]
+          }
+        ],
+        "data_checks": {
+          "status": "passed",
+          "checks": [
+            {
+              "name": "series_point_count_matches_rows_or_default_window",
+              "passed": true,
+              "detail": "chart=164 rows=164 series_lengths=[41, 41, 41, 41] max_per_entity=41"
+            },
+            {
+              "name": "series_names_match_entities",
+              "passed": true,
+              "detail": "chart=['European Union (27)', 'United Kingdom', 'United States', 'World'] file=['European Union (27)', 'United Kingdom', 'United States', 'World']"
+            }
+          ],
+          "warnings": []
+        },
+        "console_errors": []
+      },
+      "rubric_tree": {
+        "executability_gate": {
+          "description": "Whether the submitted HTML can be opened and rendered as an executable chart page.",
+          "children": [
+            {
+              "id": "exec_html_loads",
+              "item": "html_file",
+              "aspect": "loadability",
+              "expected": "The HTML file opens in a browser without fatal runtime errors.",
+              "children": null
+            },
+            {
+              "id": "exec_chart_renders",
+              "item": "chart",
+              "aspect": "rendering",
+              "expected": "The page renders a visible line chart with the expected marks and text.",
+              "children": null
+            },
+            {
+              "id": "exec_offline_runtime",
+              "item": "runtime",
+              "aspect": "offline_execution",
+              "expected": "The chart renders without depending on unavailable remote resources.",
+              "children": null
+            },
+            {
+              "id": "exec_container_fit",
+              "item": "container",
+              "aspect": "viewport_fit",
+              "expected": "The chart fits within the specified viewport and chart container.",
+              "children": null
+            }
+          ]
+        },
+        "data_fidelity": {
+          "description": "Whether the rendered chart faithfully represents the provided data file.",
+          "children": [
+            {
+              "description": "Schema, records, and domain.",
+              "children": [
+                {
+                  "id": "data_schema_columns",
+                  "item": "data_file",
+                  "aspect": "exact_match",
+                  "expected": "The chart is based on the provided data file columns exactly: Entity, Code, Year, Carbon dioxide emissions per capita.",
+                  "children": null
+                },
+                {
+                  "id": "data_record_count",
+                  "item": "data_file",
+                  "aspect": "record_count",
+                  "expected": "The visualization accounts for all 164 non-empty data rows rather than dropping or fabricating rows.",
+                  "children": null
+                },
+                {
+                  "id": "data_first_last_records",
+                  "item": "data_file",
+                  "aspect": "range_match",
+                  "expected": "The displayed data domain is consistent with the first record ['European Union (27)', '', '1960', '-2.958608'] and last record ['World', 'OWID_WRL', '2000', '0.021024'].",
+                  "children": null
+                },
+                {
+                  "id": "data_time_range",
+                  "item": "x_axis",
+                  "aspect": "time_range",
+                  "expected": "The x-axis uses the Year column as the temporal domain and preserves chronological ordering.",
+                  "children": null
+                },
+                {
+                  "id": "data_no_fabrication",
+                  "item": "data_file",
+                  "aspect": "no_fabrication",
+                  "expected": "For this line (single_view) task based on 164 rows using Entity, Code, Year, Carbon dioxide emissions per capita, the rendered chart should only present visible data records, categories/groups, series, regions, nodes, links, intervals, dates, and numeric values that come from the official data files or from derivations explicitly requested by the task. It must not add extra visible records, categories, series, regions, nodes, links, intervals, dates, or numeric values as if they were data. Axis ticks, gridline labels, rounded scale endpoints, continuous visual-map tick labels, legend labels, units, titles, subtitles, annotations, and control labels are acceptable presentation aids and should not be counted as fabricated data records unless they are presented as actual data marks or data labels.",
+                  "children": null
+                }
+              ]
+            },
+            {
+              "description": "Visual encodings.",
+              "children": [
+                {
+                  "id": "data_visual_mapping",
+                  "item": "mark",
+                  "aspect": "mapping_match",
+                  "expected": "For this line (single_view) task based on 164 rows using Entity, Code, Year, Carbon dioxide emissions per capita, visible marks must encode the official data rather than arbitrary styling. The x-domain must follow the official date/year/order column, y-positions must encode the corresponding official numeric values, and each line or point must remain tied to its correct series/entity. Do not fail this item solely for static styling, label clipping, overlap, or layout issues unless those issues prevent verifying the required data marks or values.",
+                  "children": null
+                }
+              ]
+            }
+          ]
+        },
+        "static_visual_correctness": {
+          "description": "Whether the default visual state matches the intended chart design and reference visual characteristics.",
+          "children": [
+            {
+              "description": "Overall composition.",
+              "children": [
+                {
+                  "id": "static_single_panel_layout",
+                  "item": "chart_container",
+                  "aspect": "layout",
+                  "expected": "The default view is a single multi-series line-chart panel with one shared plot area and no extra dashboard cards, maps, or unrelated subplots.",
+                  "children": null
+                },
+                {
+                  "id": "static_plot_area_spacing",
+                  "item": "plot_area",
+                  "aspect": "position",
+                  "expected": "The plot area leaves enough top space for the title and series labels and enough bottom/side space for year ticks and endpoint labels.",
+                  "children": null
+                }
+              ]
+            },
+            {
+              "description": "Text, axes, and controls.",
+              "children": [
+                {
+                  "id": "static_title_text",
+                  "item": "title",
+                  "aspect": "presence",
+                  "expected": "The default view shows the exact chart title 'Centered Carbon dioxide emissions per capita' near the top of the chart.",
+                  "children": null
+                },
+                {
+                  "id": "static_series_labels",
+                  "item": "legend_or_direct_label",
+                  "aspect": "text_presence",
+                  "expected": "The series are identifiable through a top legend row, and the labels include exactly: United States, United Kingdom, European Union (27), World.",
+                  "children": null
+                },
+                {
+                  "id": "static_axis_domain_and_metric",
+                  "item": "axis_label",
+                  "aspect": "domain_and_metric",
+                  "expected": "The x-axis shows the year range 1960-2000, and the y-axis represents Carbon dioxide emissions per capita values from the data file.",
+                  "children": null
+                },
+                {
+                  "id": "static_no_range_controls",
+                  "item": "date_range_control",
+                  "aspect": "absence",
+                  "expected": "The default chart does not add date-range chip controls, sliders, or extra filter buttons because this seed uses direct hover over a fixed visible year window.",
+                  "children": null
+                },
+                {
+                  "id": "static_badge_text",
+                  "item": "badge",
+                  "aspect": "presence",
+                  "expected": "The default view includes the visible badge text 'Centered profile' without colliding with the plot or legend.",
+                  "children": null
+                }
+              ]
+            },
+            {
+              "description": "Color, line, and marker styling.",
+              "children": [
+                {
+                  "id": "static_multi_series_line_form",
+                  "item": "line_mark",
+                  "aspect": "form",
+                  "expected": "The chart renders multiple temporal line series in one shared coordinate system, not stacked areas, bars, or isolated scatter points.",
+                  "children": null
+                },
+                {
+                  "id": "static_line_color_mapping",
+                  "item": "line_mark",
+                  "aspect": "color_mapping",
+                  "expected": "Line and legend colors follow this mapping: United States=#314C73, United Kingdom=#90A2B4, European Union (27)=#B9C4CE, World=#C06C50.",
+                  "children": null
+                },
+                {
+                  "id": "static_line_stroke_width",
+                  "item": "line_mark",
+                  "aspect": "stroke",
+                  "expected": "Each line uses a readable stroke around 2.8px, with hover emphasis preserving the same series-color mapping.",
+                  "children": null
+                },
+                {
+                  "id": "static_axis_grid_and_hover_guide_style",
+                  "item": "axis_and_guide",
+                  "aspect": "color_and_stroke",
+                  "expected": "Axis/grid styling uses muted support colors axis=#948574, grid=#DED4C8, and the hover guide uses #6B625A rather than a heavy black guide.",
+                  "children": null
+                }
+              ]
+            }
+          ]
+        },
+        "interaction_correctness": {
+          "description": "Whether the task-specified interactions produce the required feedback.",
+          "children": [
+            {
+              "description": "Task interactions.",
+              "children": [
+                {
+                  "id": "interaction_01_tooltip_trigger",
+                  "trigger": "hover",
+                  "target": "line_point",
+                  "effect": "event_response",
+                  "expected": "The chart responds when the evaluator performs hover on line_point.",
+                  "children": null
+                },
+                {
+                  "id": "interaction_01_tooltip_expected_effect",
+                  "trigger": "hover",
+                  "target": "line_point",
+                  "effect": "tooltip",
+                  "expected": "Hovering near a point shows a tooltip and a vertical dashed guide line for the hovered year.",
+                  "children": null
+                },
+                {
+                  "id": "interaction_01_tooltip_tooltip_content",
+                  "trigger": "hover",
+                  "target": "line_point",
+                  "effect": "show_tooltip_content",
+                  "expected": "The tooltip includes the relevant category/time/entity context and the corresponding numeric value from the data file.",
+                  "children": null
+                },
+                {
+                  "id": "interaction_01_tooltip_vertical_guide_line",
+                  "trigger": "hover",
+                  "target": "line_point",
+                  "effect": "vertical_guide_line",
+                  "expected": "The hover state shows a vertical dashed guide line aligned to the hovered year or x-axis position.",
+                  "children": null
+                },
+                {
+                  "id": "interaction_no_layout_shift",
+                  "trigger": "interaction",
+                  "target": "line",
+                  "effect": "stability",
+                  "expected": "Interactions do not permanently shift the layout, corrupt labels, or leave unrelated marks in an incorrect state.",
+                  "children": null
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "benchmark_task_id": "iC2C-C004-T01",
+      "legacy_task_id": "seed_0004_d01",
+      "difficulty": {
+        "version": "intrinsic_v1",
+        "label": "easy",
+        "score": 30,
+        "interaction_specification": 8,
+        "target_grounding": 12,
+        "visual_specification": 8,
+        "data_transformation": 2,
+        "signals": {
+          "semantic_action_count": 1,
+          "distinct_effect_count": 4,
+          "distinct_target_count": 1,
+          "data_rubric_leaf_count": 6,
+          "static_rubric_leaf_count": 11,
+          "interaction_rubric_leaf_count": 5,
+          "transformation_aspect_count": 0,
+          "data_file_count": 1
+        }
+      }
+    },
+    "seed_0004_d02": {
+      "task_summary": {
+        "chart_form": "line",
+        "layout": "single_view",
+        "data_family": "time_series_multi_entity",
+        "data_semantics": "164 rows using Entity, Code, Year, Resolution days",
+        "visual_intent": "line chart for Average resolution days by service lane, matching the reference screenshot's layout, text hierarchy, and mark styling",
+        "interaction_intent": "1. tooltip: hover line_point. Expected effect: Hovering near a point shows a tooltip and a vertical dashed guide line for the hovered year."
+      },
+      "canonical_interaction_verification": {
+        "status": "verified",
+        "evidence_path": "benchmark/rubrics/_evidence/seed_0004/interaction_verification.json",
+        "verified_interactions": [
+          {
+            "trigger": "hover_or_highlight",
+            "target": "primary_mark",
+            "series_index": 0,
+            "data_index": 3,
+            "before_screenshot": "benchmark/rubrics/_evidence/seed_0004/seed_0004_d02_interaction_before.png",
+            "after_hover_screenshot": "benchmark/rubrics/_evidence/seed_0004/seed_0004_d02_interaction_after.png",
+            "observed_text": "1963\nLegacy queue\n4.70 days\nChat lane\n1.61 days\nPhone lane\n1.53 days\nAuto triage\n0.37 days\n---\n1963\nLegacy queue\n4.70 days\nChat lane\n1.61 days\nPhone lane\n1.53 days\nAuto triage\n0.37 days\n---\n1963\nLegacy queue\n4.70 days\nChat lane\n1.61 days\nPhone lane\n1.53 days\nAuto triage\n0.37 days\n---\n1963\n---\nLegacy queue\n4.70 days\n---\nChat lane\n1.61 days\n---\nPhone lane\n1.53 days\n---\nAuto triage\n0.37 days",
+            "verified_effects": [
+              "show_tooltip_or_highlight",
+              "vertical_guide_line"
+            ]
+          }
+        ],
+        "data_checks": {
+          "status": "passed",
+          "checks": [
+            {
+              "name": "series_point_count_matches_rows_or_default_window",
+              "passed": true,
+              "detail": "chart=164 rows=164 series_lengths=[41, 41, 41, 41] max_per_entity=41"
+            },
+            {
+              "name": "series_names_match_entities",
+              "passed": true,
+              "detail": "chart=['Auto triage', 'Chat lane', 'Legacy queue', 'Phone lane'] file=['Auto triage', 'Chat lane', 'Legacy queue', 'Phone lane']"
+            }
+          ],
+          "warnings": []
+        },
+        "console_errors": []
+      },
+      "rubric_tree": {
+        "executability_gate": {
+          "description": "Whether the submitted HTML can be opened and rendered as an executable chart page.",
+          "children": [
+            {
+              "id": "exec_html_loads",
+              "item": "html_file",
+              "aspect": "loadability",
+              "expected": "The HTML file opens in a browser without fatal runtime errors.",
+              "children": null
+            },
+            {
+              "id": "exec_chart_renders",
+              "item": "chart",
+              "aspect": "rendering",
+              "expected": "The page renders a visible line chart with the expected marks and text.",
+              "children": null
+            },
+            {
+              "id": "exec_offline_runtime",
+              "item": "runtime",
+              "aspect": "offline_execution",
+              "expected": "The chart renders without depending on unavailable remote resources.",
+              "children": null
+            },
+            {
+              "id": "exec_container_fit",
+              "item": "container",
+              "aspect": "viewport_fit",
+              "expected": "The chart fits within the specified viewport and chart container.",
+              "children": null
+            }
+          ]
+        },
+        "data_fidelity": {
+          "description": "Whether the rendered chart faithfully represents the provided data file.",
+          "children": [
+            {
+              "description": "Schema, records, and domain.",
+              "children": [
+                {
+                  "id": "data_schema_columns",
+                  "item": "data_file",
+                  "aspect": "exact_match",
+                  "expected": "The chart is based on the provided data file columns exactly: Entity, Code, Year, Resolution days.",
+                  "children": null
+                },
+                {
+                  "id": "data_record_count",
+                  "item": "data_file",
+                  "aspect": "record_count",
+                  "expected": "The visualization accounts for all 164 non-empty data rows rather than dropping or fabricating rows.",
+                  "children": null
+                },
+                {
+                  "id": "data_first_last_records",
+                  "item": "data_file",
+                  "aspect": "range_match",
+                  "expected": "The displayed data domain is consistent with the first record ['Legacy queue', 'LEG_Q', '1960', '4.28'] and last record ['Auto triage', 'AUTO', '2000', '0.489'].",
+                  "children": null
+                },
+                {
+                  "id": "data_time_range",
+                  "item": "x_axis",
+                  "aspect": "time_range",
+                  "expected": "The x-axis uses the Year column as the temporal domain and preserves chronological ordering.",
+                  "children": null
+                },
+                {
+                  "id": "data_no_fabrication",
+                  "item": "data_file",
+                  "aspect": "no_fabrication",
+                  "expected": "For this line (single_view) task based on 164 rows using Entity, Code, Year, Resolution days, the rendered chart should only present visible data records, categories/groups, series, regions, nodes, links, intervals, dates, and numeric values that come from the official data files or from derivations explicitly requested by the task. It must not add extra visible records, categories, series, regions, nodes, links, intervals, dates, or numeric values as if they were data. Axis ticks, gridline labels, rounded scale endpoints, continuous visual-map tick labels, legend labels, units, titles, subtitles, annotations, and control labels are acceptable presentation aids and should not be counted as fabricated data records unless they are presented as actual data marks or data labels.",
+                  "children": null
+                }
+              ]
+            },
+            {
+              "description": "Visual encodings.",
+              "children": [
+                {
+                  "id": "data_visual_mapping",
+                  "item": "mark",
+                  "aspect": "mapping_match",
+                  "expected": "For this line (single_view) task based on 164 rows using Entity, Code, Year, Resolution days, visible marks must encode the official data rather than arbitrary styling. The x-domain must follow the official date/year/order column, y-positions must encode the corresponding official numeric values, and each line or point must remain tied to its correct series/entity. Do not fail this item solely for static styling, label clipping, overlap, or layout issues unless those issues prevent verifying the required data marks or values.",
+                  "children": null
+                }
+              ]
+            }
+          ]
+        },
+        "static_visual_correctness": {
+          "description": "Whether the default visual state matches the intended chart design and reference visual characteristics.",
+          "children": [
+            {
+              "description": "Overall composition.",
+              "children": [
+                {
+                  "id": "static_single_panel_layout",
+                  "item": "chart_container",
+                  "aspect": "layout",
+                  "expected": "The default view is a single multi-series line-chart panel with one shared plot area and no extra dashboard cards, maps, or unrelated subplots.",
+                  "children": null
+                },
+                {
+                  "id": "static_plot_area_spacing",
+                  "item": "plot_area",
+                  "aspect": "position",
+                  "expected": "The plot area leaves enough top space for the title and series labels and enough bottom/side space for year ticks and endpoint labels.",
+                  "children": null
+                }
+              ]
+            },
+            {
+              "description": "Text, axes, and controls.",
+              "children": [
+                {
+                  "id": "static_title_text",
+                  "item": "title",
+                  "aspect": "presence",
+                  "expected": "The default view shows the exact chart title 'Average resolution days by service lane' near the top of the chart.",
+                  "children": null
+                },
+                {
+                  "id": "static_series_labels",
+                  "item": "legend_or_direct_label",
+                  "aspect": "text_presence",
+                  "expected": "The series are identifiable through a top legend row, and the labels include exactly: Legacy queue, Chat lane, Phone lane, Auto triage.",
+                  "children": null
+                },
+                {
+                  "id": "static_axis_domain_and_metric",
+                  "item": "axis_label",
+                  "aspect": "domain_and_metric",
+                  "expected": "The x-axis shows the year range 1960-2000, and the y-axis represents Resolution days values from the data file.",
+                  "children": null
+                },
+                {
+                  "id": "static_no_range_controls",
+                  "item": "date_range_control",
+                  "aspect": "absence",
+                  "expected": "The default chart does not add date-range chip controls, sliders, or extra filter buttons because this seed uses direct hover over a fixed visible year window.",
+                  "children": null
+                }
+              ]
+            },
+            {
+              "description": "Color, line, and marker styling.",
+              "children": [
+                {
+                  "id": "static_multi_series_line_form",
+                  "item": "line_mark",
+                  "aspect": "form",
+                  "expected": "The chart renders multiple temporal line series in one shared coordinate system, not stacked areas, bars, or isolated scatter points.",
+                  "children": null
+                },
+                {
+                  "id": "static_line_color_mapping",
+                  "item": "line_mark",
+                  "aspect": "color_mapping",
+                  "expected": "Line and legend colors follow this mapping: Legacy queue=#214E8A, Chat lane=#1E8F87, Phone lane=#D4634A, Auto triage=#8B95A4.",
+                  "children": null
+                },
+                {
+                  "id": "static_line_stroke_width",
+                  "item": "line_mark",
+                  "aspect": "stroke",
+                  "expected": "Each line uses a readable stroke around 2.8px, with hover emphasis preserving the same series-color mapping.",
+                  "children": null
+                },
+                {
+                  "id": "static_axis_grid_and_hover_guide_style",
+                  "item": "axis_and_guide",
+                  "aspect": "color_and_stroke",
+                  "expected": "Axis/grid styling uses muted support colors axis=#94A3B8, grid=#E2E8F0, and the hover guide uses #475569 rather than a heavy black guide.",
+                  "children": null
+                },
+                {
+                  "id": "static_marker_shape_mapping",
+                  "item": "point_marker",
+                  "aspect": "shape_mapping",
+                  "expected": "Visible point markers or legend icons use the configured shapes: Legacy queue=diamond, Chat lane=square, Phone lane=circle, Auto triage=triangle.",
+                  "children": null
+                }
+              ]
+            }
+          ]
+        },
+        "interaction_correctness": {
+          "description": "Whether the task-specified interactions produce the required feedback.",
+          "children": [
+            {
+              "description": "Task interactions.",
+              "children": [
+                {
+                  "id": "interaction_01_tooltip_trigger",
+                  "trigger": "hover",
+                  "target": "line_point",
+                  "effect": "event_response",
+                  "expected": "The chart responds when the evaluator performs hover on line_point.",
+                  "children": null
+                },
+                {
+                  "id": "interaction_01_tooltip_expected_effect",
+                  "trigger": "hover",
+                  "target": "line_point",
+                  "effect": "tooltip",
+                  "expected": "Hovering near a point shows a tooltip and a vertical dashed guide line for the hovered year.",
+                  "children": null
+                },
+                {
+                  "id": "interaction_01_tooltip_tooltip_content",
+                  "trigger": "hover",
+                  "target": "line_point",
+                  "effect": "show_tooltip_content",
+                  "expected": "The tooltip includes the relevant category/time/entity context and the corresponding numeric value from the data file.",
+                  "children": null
+                },
+                {
+                  "id": "interaction_01_tooltip_vertical_guide_line",
+                  "trigger": "hover",
+                  "target": "line_point",
+                  "effect": "vertical_guide_line",
+                  "expected": "The hover state shows a vertical dashed guide line aligned to the hovered year or x-axis position.",
+                  "children": null
+                },
+                {
+                  "id": "interaction_no_layout_shift",
+                  "trigger": "interaction",
+                  "target": "line",
+                  "effect": "stability",
+                  "expected": "Interactions do not permanently shift the layout, corrupt labels, or leave unrelated marks in an incorrect state.",
+                  "children": null
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "benchmark_task_id": "iC2C-C004-T02",
+      "legacy_task_id": "seed_0004_d02",
+      "difficulty": {
+        "version": "intrinsic_v1",
+        "label": "easy",
+        "score": 30,
+        "interaction_specification": 8,
+        "target_grounding": 12,
+        "visual_specification": 8,
+        "data_transformation": 2,
+        "signals": {
+          "semantic_action_count": 1,
+          "distinct_effect_count": 4,
+          "distinct_target_count": 1,
+          "data_rubric_leaf_count": 6,
+          "static_rubric_leaf_count": 11,
+          "interaction_rubric_leaf_count": 5,
+          "transformation_aspect_count": 0,
+          "data_file_count": 1
+        }
+      }
+    },
+    "seed_0004_d03": {
+      "task_summary": {
+        "chart_form": "line",
+        "layout": "single_view",
+        "data_family": "time_series_multi_entity",
+        "data_semantics": "164 rows using Entity, Code, Year, Leakage rate",
+        "visual_intent": "line chart for Defect leakage rate by release track, matching the reference screenshot's layout, text hierarchy, and mark styling",
+        "interaction_intent": "1. tooltip: hover line_point. Expected effect: Hovering near a point shows a tooltip and a vertical dashed guide line for the hovered year."
+      },
+      "canonical_interaction_verification": {
+        "status": "verified",
+        "evidence_path": "benchmark/rubrics/_evidence/seed_0004/interaction_verification.json",
+        "verified_interactions": [
+          {
+            "trigger": "hover_or_highlight",
+            "target": "primary_mark",
+            "series_index": 0,
+            "data_index": 3,
+            "before_screenshot": "benchmark/rubrics/_evidence/seed_0004/seed_0004_d03_interaction_before.png",
+            "after_hover_screenshot": "benchmark/rubrics/_evidence/seed_0004/seed_0004_d03_interaction_after.png",
+            "observed_text": "1983\nLegacy Track\n1.222 rate\nStable Track\n0.399 rate\nFast Track\n0.351 rate\nControl\n0.144 rate\n---\n1983\nLegacy Track\n1.222 rate\nStable Track\n0.399 rate\nFast Track\n0.351 rate\nControl\n0.144 rate\n---\n1983\nLegacy Track\n1.222 rate\nStable Track\n0.399 rate\nFast Track\n0.351 rate\nControl\n0.144 rate\n---\n1983\n---\nLegacy Track\n1.222 rate\n---\nStable Track\n0.399 rate\n---\nFast Track\n0.351 rate\n---\nControl\n0.144 rate",
+            "verified_effects": [
+              "show_tooltip_or_highlight",
+              "vertical_guide_line"
+            ]
+          }
+        ],
+        "data_checks": {
+          "status": "passed",
+          "checks": [
+            {
+              "name": "series_point_count_matches_rows_or_default_window",
+              "passed": true,
+              "detail": "chart=84 rows=164 series_lengths=[21, 21, 21, 21] max_per_entity=41"
+            },
+            {
+              "name": "series_names_match_entities",
+              "passed": true,
+              "detail": "chart=['Control', 'Fast Track', 'Legacy Track', 'Stable Track'] file=['Control', 'Fast Track', 'Legacy Track', 'Stable Track']"
+            }
+          ],
+          "warnings": []
+        },
+        "console_errors": []
+      },
+      "rubric_tree": {
+        "executability_gate": {
+          "description": "Whether the submitted HTML can be opened and rendered as an executable chart page.",
+          "children": [
+            {
+              "id": "exec_html_loads",
+              "item": "html_file",
+              "aspect": "loadability",
+              "expected": "The HTML file opens in a browser without fatal runtime errors.",
+              "children": null
+            },
+            {
+              "id": "exec_chart_renders",
+              "item": "chart",
+              "aspect": "rendering",
+              "expected": "The page renders a visible line chart with the expected marks and text.",
+              "children": null
+            },
+            {
+              "id": "exec_offline_runtime",
+              "item": "runtime",
+              "aspect": "offline_execution",
+              "expected": "The chart renders without depending on unavailable remote resources.",
+              "children": null
+            },
+            {
+              "id": "exec_container_fit",
+              "item": "container",
+              "aspect": "viewport_fit",
+              "expected": "The chart fits within the specified viewport and chart container.",
+              "children": null
+            }
+          ]
+        },
+        "data_fidelity": {
+          "description": "Whether the rendered chart faithfully represents the provided data file.",
+          "children": [
+            {
+              "description": "Schema, records, and domain.",
+              "children": [
+                {
+                  "id": "data_schema_columns",
+                  "item": "data_file",
+                  "aspect": "exact_match",
+                  "expected": "The chart is based on the provided data file columns exactly: Entity, Code, Year, Leakage rate.",
+                  "children": null
+                },
+                {
+                  "id": "data_record_count",
+                  "item": "data_file",
+                  "aspect": "record_count",
+                  "expected": "The visualization accounts for all 164 non-empty data rows rather than dropping or fabricating rows.",
+                  "children": null
+                },
+                {
+                  "id": "data_first_last_records",
+                  "item": "data_file",
+                  "aspect": "range_match",
+                  "expected": "The displayed data domain is consistent with the first record ['Legacy Track', 'LEG_T', '1960', '0.97'] and last record ['Control', 'CTRL', '2000', '0.154'].",
+                  "children": null
+                },
+                {
+                  "id": "data_time_range",
+                  "item": "x_axis",
+                  "aspect": "time_range",
+                  "expected": "The x-axis uses the Year column as the temporal domain and preserves chronological ordering.",
+                  "children": null
+                },
+                {
+                  "id": "data_no_fabrication",
+                  "item": "data_file",
+                  "aspect": "no_fabrication",
+                  "expected": "For this line (single_view) task based on 164 rows using Entity, Code, Year, Leakage rate, the rendered chart should only present visible data records, categories/groups, series, regions, nodes, links, intervals, dates, and numeric values that come from the official data files or from derivations explicitly requested by the task. It must not add extra visible records, categories, series, regions, nodes, links, intervals, dates, or numeric values as if they were data. Axis ticks, gridline labels, rounded scale endpoints, continuous visual-map tick labels, legend labels, units, titles, subtitles, annotations, and control labels are acceptable presentation aids and should not be counted as fabricated data records unless they are presented as actual data marks or data labels.",
+                  "children": null
+                }
+              ]
+            },
+            {
+              "description": "Visual encodings.",
+              "children": [
+                {
+                  "id": "data_visual_mapping",
+                  "item": "mark",
+                  "aspect": "mapping_match",
+                  "expected": "For this line (single_view) task based on 164 rows using Entity, Code, Year, Leakage rate, visible marks must encode the official data rather than arbitrary styling. The x-domain must follow the official date/year/order column, y-positions must encode the corresponding official numeric values, and each line or point must remain tied to its correct series/entity. Do not fail this item solely for static styling, label clipping, overlap, or layout issues unless those issues prevent verifying the required data marks or values.",
+                  "children": null
+                }
+              ]
+            }
+          ]
+        },
+        "static_visual_correctness": {
+          "description": "Whether the default visual state matches the intended chart design and reference visual characteristics.",
+          "children": [
+            {
+              "description": "Overall composition.",
+              "children": [
+                {
+                  "id": "static_single_panel_layout",
+                  "item": "chart_container",
+                  "aspect": "layout",
+                  "expected": "The default view is a single multi-series line-chart panel with one shared plot area and no extra dashboard cards, maps, or unrelated subplots.",
+                  "children": null
+                },
+                {
+                  "id": "static_plot_area_spacing",
+                  "item": "plot_area",
+                  "aspect": "position",
+                  "expected": "The plot area leaves enough top space for the title and series labels and enough bottom/side space for year ticks and endpoint labels.",
+                  "children": null
+                }
+              ]
+            },
+            {
+              "description": "Text, axes, and controls.",
+              "children": [
+                {
+                  "id": "static_title_text",
+                  "item": "title",
+                  "aspect": "presence",
+                  "expected": "The default view shows the exact chart title 'Defect leakage rate by release track' near the top of the chart.",
+                  "children": null
+                },
+                {
+                  "id": "static_series_labels",
+                  "item": "legend_or_direct_label",
+                  "aspect": "text_presence",
+                  "expected": "The series are identifiable through inline end labels at the right side of the line endpoints, and the labels include exactly: Legacy Track, Stable Track, Fast Track, Control.",
+                  "children": null
+                },
+                {
+                  "id": "static_axis_domain_and_metric",
+                  "item": "axis_label",
+                  "aspect": "domain_and_metric",
+                  "expected": "The x-axis shows the year range 1980-2000, and the y-axis represents Leakage rate values from the data file.",
+                  "children": null
+                },
+                {
+                  "id": "static_no_range_controls",
+                  "item": "date_range_control",
+                  "aspect": "absence",
+                  "expected": "The default chart does not add date-range chip controls, sliders, or extra filter buttons because this seed uses direct hover over a fixed visible year window.",
+                  "children": null
+                },
+                {
+                  "id": "static_badge_text",
+                  "item": "badge",
+                  "aspect": "presence",
+                  "expected": "The default view includes the visible badge text '1980-2000 view' without colliding with the plot or legend.",
+                  "children": null
+                }
+              ]
+            },
+            {
+              "description": "Color, line, and marker styling.",
+              "children": [
+                {
+                  "id": "static_multi_series_line_form",
+                  "item": "line_mark",
+                  "aspect": "form",
+                  "expected": "The chart renders multiple temporal line series in one shared coordinate system, not stacked areas, bars, or isolated scatter points.",
+                  "children": null
+                },
+                {
+                  "id": "static_line_color_mapping",
+                  "item": "line_mark",
+                  "aspect": "color_mapping",
+                  "expected": "Line and legend colors follow this mapping: Legacy Track=#6E4C73, Stable Track=#6D948A, Fast Track=#C27A88, Control=#9AA3B0.",
+                  "children": null
+                },
+                {
+                  "id": "static_line_stroke_width",
+                  "item": "line_mark",
+                  "aspect": "stroke",
+                  "expected": "Each line uses a readable stroke around 2.7px, with hover emphasis preserving the same series-color mapping.",
+                  "children": null
+                },
+                {
+                  "id": "static_axis_grid_and_hover_guide_style",
+                  "item": "axis_and_guide",
+                  "aspect": "color_and_stroke",
+                  "expected": "Axis/grid styling uses muted support colors axis=#9187A9, grid=#E9E5F0, and the hover guide uses #334155 rather than a heavy black guide.",
+                  "children": null
+                },
+                {
+                  "id": "static_marker_shape_mapping",
+                  "item": "point_marker",
+                  "aspect": "shape_mapping",
+                  "expected": "Visible point markers or legend icons use the configured shapes: Legacy Track=diamond, Stable Track=square, Fast Track=circle, Control=triangle.",
+                  "children": null
+                },
+                {
+                  "id": "static_line_dash_mapping",
+                  "item": "line_mark",
+                  "aspect": "dash_mapping",
+                  "expected": "Dashed line styles are preserved for the configured series: Stable Track=4 5, Fast Track=8 5, Control=2 5.",
+                  "children": null
+                }
+              ]
+            }
+          ]
+        },
+        "interaction_correctness": {
+          "description": "Whether the task-specified interactions produce the required feedback.",
+          "children": [
+            {
+              "description": "Task interactions.",
+              "children": [
+                {
+                  "id": "interaction_01_tooltip_trigger",
+                  "trigger": "hover",
+                  "target": "line_point",
+                  "effect": "event_response",
+                  "expected": "The chart responds when the evaluator performs hover on line_point.",
+                  "children": null
+                },
+                {
+                  "id": "interaction_01_tooltip_expected_effect",
+                  "trigger": "hover",
+                  "target": "line_point",
+                  "effect": "tooltip",
+                  "expected": "Hovering near a point shows a tooltip and a vertical dashed guide line for the hovered year.",
+                  "children": null
+                },
+                {
+                  "id": "interaction_01_tooltip_tooltip_content",
+                  "trigger": "hover",
+                  "target": "line_point",
+                  "effect": "show_tooltip_content",
+                  "expected": "The tooltip includes the relevant category/time/entity context and the corresponding numeric value from the data file.",
+                  "children": null
+                },
+                {
+                  "id": "interaction_01_tooltip_vertical_guide_line",
+                  "trigger": "hover",
+                  "target": "line_point",
+                  "effect": "vertical_guide_line",
+                  "expected": "The hover state shows a vertical dashed guide line aligned to the hovered year or x-axis position.",
+                  "children": null
+                },
+                {
+                  "id": "interaction_no_layout_shift",
+                  "trigger": "interaction",
+                  "target": "line",
+                  "effect": "stability",
+                  "expected": "Interactions do not permanently shift the layout, corrupt labels, or leave unrelated marks in an incorrect state.",
+                  "children": null
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "benchmark_task_id": "iC2C-C004-T03",
+      "legacy_task_id": "seed_0004_d03",
+      "difficulty": {
+        "version": "intrinsic_v1",
+        "label": "easy",
+        "score": 32,
+        "interaction_specification": 8,
+        "target_grounding": 12,
+        "visual_specification": 10,
+        "data_transformation": 2,
+        "signals": {
+          "semantic_action_count": 1,
+          "distinct_effect_count": 4,
+          "distinct_target_count": 1,
+          "data_rubric_leaf_count": 6,
+          "static_rubric_leaf_count": 13,
+          "interaction_rubric_leaf_count": 5,
+          "transformation_aspect_count": 0,
+          "data_file_count": 1
+        }
+      }
+    },
+    "seed_0004_d05": {
+      "task_summary": {
+        "chart_form": "line",
+        "layout": "single_view",
+        "data_family": "time_series_multi_entity",
+        "data_semantics": "164 rows using Entity, Code, Year, Workload share",
+        "visual_intent": "line chart for Workload share by customer cohort (Share View), matching the reference screenshot's layout, text hierarchy, and mark styling",
+        "interaction_intent": "1. tooltip: hover line_point. Expected effect: Hovering near a point shows a tooltip and a vertical dashed guide line for the hovered year."
+      },
+      "canonical_interaction_verification": {
+        "status": "verified",
+        "evidence_path": "benchmark/rubrics/_evidence/seed_0004/interaction_verification.json",
+        "verified_interactions": [
+          {
+            "trigger": "hover_or_highlight",
+            "target": "primary_mark",
+            "series_index": 0,
+            "data_index": 3,
+            "before_screenshot": "benchmark/rubrics/_evidence/seed_0004/seed_0004_d05_interaction_before.png",
+            "after_hover_screenshot": "benchmark/rubrics/_evidence/seed_0004/seed_0004_d05_interaction_after.png",
+            "observed_text": "1983\nManaged accounts\n45.9%\nSelf-serve\n21.4%\nPartner-led\n20.4%\nDormant base\n12.4%\n---\n1983\nManaged accounts\n45.9%\nSelf-serve\n21.4%\nPartner-led\n20.4%\nDormant base\n12.4%\n---\n1983\nManaged accounts\n45.9%\nSelf-serve\n21.4%\nPartner-led\n20.4%\nDormant base\n12.4%\n---\n1983\n---\nManaged accounts\n45.9%\n---\nSelf-serve\n21.4%\n---\nPartner-led\n20.4%\n---\nDormant base\n12.4%",
+            "verified_effects": [
+              "show_tooltip_or_highlight",
+              "vertical_guide_line"
+            ]
+          }
+        ],
+        "data_checks": {
+          "status": "passed",
+          "checks": [
+            {
+              "name": "series_point_count_matches_rows_or_default_window",
+              "passed": true,
+              "detail": "chart=84 rows=164 series_lengths=[21, 21, 21, 21] max_per_entity=41"
+            },
+            {
+              "name": "series_names_match_entities",
+              "passed": true,
+              "detail": "chart=['Dormant base', 'Managed accounts', 'Partner-led', 'Self-serve'] file=['Dormant base', 'Managed accounts', 'Partner-led', 'Self-serve']"
+            }
+          ],
+          "warnings": []
+        },
+        "console_errors": []
+      },
+      "rubric_tree": {
+        "executability_gate": {
+          "description": "Whether the submitted HTML can be opened and rendered as an executable chart page.",
+          "children": [
+            {
+              "id": "exec_html_loads",
+              "item": "html_file",
+              "aspect": "loadability",
+              "expected": "The HTML file opens in a browser without fatal runtime errors.",
+              "children": null
+            },
+            {
+              "id": "exec_chart_renders",
+              "item": "chart",
+              "aspect": "rendering",
+              "expected": "The page renders a visible line chart with the expected marks and text.",
+              "children": null
+            },
+            {
+              "id": "exec_offline_runtime",
+              "item": "runtime",
+              "aspect": "offline_execution",
+              "expected": "The chart renders without depending on unavailable remote resources.",
+              "children": null
+            },
+            {
+              "id": "exec_container_fit",
+              "item": "container",
+              "aspect": "viewport_fit",
+              "expected": "The chart fits within the specified viewport and chart container.",
+              "children": null
+            }
+          ]
+        },
+        "data_fidelity": {
+          "description": "Whether the rendered chart faithfully represents the provided data file.",
+          "children": [
+            {
+              "description": "Schema, records, and domain.",
+              "children": [
+                {
+                  "id": "data_schema_columns",
+                  "item": "data_file",
+                  "aspect": "exact_match",
+                  "expected": "The chart is based on the provided data file columns exactly: Entity, Code, Year, Workload share.",
+                  "children": null
+                },
+                {
+                  "id": "data_record_count",
+                  "item": "data_file",
+                  "aspect": "record_count",
+                  "expected": "The visualization accounts for all 164 non-empty data rows rather than dropping or fabricating rows.",
+                  "children": null
+                },
+                {
+                  "id": "data_first_last_records",
+                  "item": "data_file",
+                  "aspect": "range_match",
+                  "expected": "The displayed data domain is consistent with the first record ['Managed accounts', 'MNGD', '1960', '42.411'] and last record ['Dormant base', 'DORM', '2000', '7.29'].",
+                  "children": null
+                },
+                {
+                  "id": "data_time_range",
+                  "item": "x_axis",
+                  "aspect": "time_range",
+                  "expected": "The x-axis uses the Year column as the temporal domain and preserves chronological ordering.",
+                  "children": null
+                },
+                {
+                  "id": "data_no_fabrication",
+                  "item": "data_file",
+                  "aspect": "no_fabrication",
+                  "expected": "For this line (single_view) task based on 164 rows using Entity, Code, Year, Workload share, the rendered chart should only present visible data records, categories/groups, series, regions, nodes, links, intervals, dates, and numeric values that come from the official data files or from derivations explicitly requested by the task. It must not add extra visible records, categories, series, regions, nodes, links, intervals, dates, or numeric values as if they were data. Axis ticks, gridline labels, rounded scale endpoints, continuous visual-map tick labels, legend labels, units, titles, subtitles, annotations, and control labels are acceptable presentation aids and should not be counted as fabricated data records unless they are presented as actual data marks or data labels.",
+                  "children": null
+                }
+              ]
+            },
+            {
+              "description": "Visual encodings.",
+              "children": [
+                {
+                  "id": "data_visual_mapping",
+                  "item": "mark",
+                  "aspect": "mapping_match",
+                  "expected": "For this line (single_view) task based on 164 rows using Entity, Code, Year, Workload share, visible marks must encode the official data rather than arbitrary styling. The x-domain must follow the official date/year/order column, y-positions must encode the corresponding official numeric values, and each line or point must remain tied to its correct series/entity. Do not fail this item solely for static styling, label clipping, overlap, or layout issues unless those issues prevent verifying the required data marks or values.",
+                  "children": null
+                }
+              ]
+            }
+          ]
+        },
+        "static_visual_correctness": {
+          "description": "Whether the default visual state matches the intended chart design and reference visual characteristics.",
+          "children": [
+            {
+              "description": "Overall composition.",
+              "children": [
+                {
+                  "id": "static_single_panel_layout",
+                  "item": "chart_container",
+                  "aspect": "layout",
+                  "expected": "The default view is a single multi-series line-chart panel with one shared plot area and no extra dashboard cards, maps, or unrelated subplots.",
+                  "children": null
+                },
+                {
+                  "id": "static_plot_area_spacing",
+                  "item": "plot_area",
+                  "aspect": "position",
+                  "expected": "The plot area leaves enough top space for the title and series labels and enough bottom/side space for year ticks and endpoint labels.",
+                  "children": null
+                }
+              ]
+            },
+            {
+              "description": "Text, axes, and controls.",
+              "children": [
+                {
+                  "id": "static_title_text",
+                  "item": "title",
+                  "aspect": "presence",
+                  "expected": "The default view shows the exact chart title 'Workload share by customer cohort (Share View)' near the top of the chart.",
+                  "children": null
+                },
+                {
+                  "id": "static_series_labels",
+                  "item": "legend_or_direct_label",
+                  "aspect": "text_presence",
+                  "expected": "The series are identifiable through a ribbon-style legend strip, and the labels include exactly: Managed accounts, Self-serve, Partner-led, Dormant base.",
+                  "children": null
+                },
+                {
+                  "id": "static_axis_domain_and_metric",
+                  "item": "axis_label",
+                  "aspect": "domain_and_metric",
+                  "expected": "The x-axis shows the year range 1980-2000, and the y-axis represents Workload share values from the data file.",
+                  "children": null
+                },
+                {
+                  "id": "static_no_range_controls",
+                  "item": "date_range_control",
+                  "aspect": "absence",
+                  "expected": "The default chart does not add date-range chip controls, sliders, or extra filter buttons because this seed uses direct hover over a fixed visible year window.",
+                  "children": null
+                },
+                {
+                  "id": "static_badge_text",
+                  "item": "badge",
+                  "aspect": "presence",
+                  "expected": "The default view includes the visible badge text 'Recent window' without colliding with the plot or legend.",
+                  "children": null
+                }
+              ]
+            },
+            {
+              "description": "Color, line, and marker styling.",
+              "children": [
+                {
+                  "id": "static_multi_series_line_form",
+                  "item": "line_mark",
+                  "aspect": "form",
+                  "expected": "The chart renders multiple temporal line series in one shared coordinate system, not stacked areas, bars, or isolated scatter points.",
+                  "children": null
+                },
+                {
+                  "id": "static_line_color_mapping",
+                  "item": "line_mark",
+                  "aspect": "color_mapping",
+                  "expected": "Line and legend colors follow this mapping: Managed accounts=#0F766E, Self-serve=#2563EB, Partner-led=#C7832F, Dormant base=#7C7C7C.",
+                  "children": null
+                },
+                {
+                  "id": "static_line_stroke_width",
+                  "item": "line_mark",
+                  "aspect": "stroke",
+                  "expected": "Each line uses a readable stroke around 2.7px, with hover emphasis preserving the same series-color mapping.",
+                  "children": null
+                },
+                {
+                  "id": "static_axis_grid_and_hover_guide_style",
+                  "item": "axis_and_guide",
+                  "aspect": "color_and_stroke",
+                  "expected": "Axis/grid styling uses muted support colors axis=#8B97A6, grid=#E7DFD1, and the hover guide uses #55606D rather than a heavy black guide.",
+                  "children": null
+                },
+                {
+                  "id": "static_marker_shape_mapping",
+                  "item": "point_marker",
+                  "aspect": "shape_mapping",
+                  "expected": "Visible point markers or legend icons use the configured shapes: Managed accounts=circle, Self-serve=square, Partner-led=diamond, Dormant base=triangle.",
+                  "children": null
+                },
+                {
+                  "id": "static_background_bands",
+                  "item": "plot_background_band",
+                  "aspect": "presence",
+                  "expected": "The plot includes the configured subtle background bands behind the lines, and the bands remain visually subordinate to the line series.",
+                  "children": null
+                }
+              ]
+            }
+          ]
+        },
+        "interaction_correctness": {
+          "description": "Whether the task-specified interactions produce the required feedback.",
+          "children": [
+            {
+              "description": "Task interactions.",
+              "children": [
+                {
+                  "id": "interaction_01_tooltip_trigger",
+                  "trigger": "hover",
+                  "target": "line_point",
+                  "effect": "event_response",
+                  "expected": "The chart responds when the evaluator performs hover on line_point.",
+                  "children": null
+                },
+                {
+                  "id": "interaction_01_tooltip_expected_effect",
+                  "trigger": "hover",
+                  "target": "line_point",
+                  "effect": "tooltip",
+                  "expected": "Hovering near a point shows a tooltip and a vertical dashed guide line for the hovered year.",
+                  "children": null
+                },
+                {
+                  "id": "interaction_01_tooltip_tooltip_content",
+                  "trigger": "hover",
+                  "target": "line_point",
+                  "effect": "show_tooltip_content",
+                  "expected": "The tooltip includes the relevant category/time/entity context and the corresponding numeric value from the data file.",
+                  "children": null
+                },
+                {
+                  "id": "interaction_01_tooltip_vertical_guide_line",
+                  "trigger": "hover",
+                  "target": "line_point",
+                  "effect": "vertical_guide_line",
+                  "expected": "The hover state shows a vertical dashed guide line aligned to the hovered year or x-axis position.",
+                  "children": null
+                },
+                {
+                  "id": "interaction_no_layout_shift",
+                  "trigger": "interaction",
+                  "target": "line",
+                  "effect": "stability",
+                  "expected": "Interactions do not permanently shift the layout, corrupt labels, or leave unrelated marks in an incorrect state.",
+                  "children": null
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "benchmark_task_id": "iC2C-C004-T05",
+      "legacy_task_id": "seed_0004_d05",
+      "difficulty": {
+        "version": "intrinsic_v1",
+        "label": "easy",
+        "score": 32,
+        "interaction_specification": 8,
+        "target_grounding": 12,
+        "visual_specification": 10,
+        "data_transformation": 2,
+        "signals": {
+          "semantic_action_count": 1,
+          "distinct_effect_count": 4,
+          "distinct_target_count": 1,
+          "data_rubric_leaf_count": 6,
+          "static_rubric_leaf_count": 13,
+          "interaction_rubric_leaf_count": 5,
+          "transformation_aspect_count": 0,
+          "data_file_count": 1
+        }
+      }
+    },
+    "seed_0004_d06": {
+      "task_summary": {
+        "chart_form": "line",
+        "layout": "single_view",
+        "data_family": "time_series_multi_entity",
+        "data_semantics": "164 rows using Entity, Code, Year, Carbon dioxide emissions per capita",
+        "visual_intent": "line chart for Carbon dioxide emissions per capita, matching the reference screenshot's layout, text hierarchy, and mark styling",
+        "interaction_intent": "1. tooltip: hover line_point. Expected effect: Hovering near a point shows a tooltip and a vertical dashed guide line for the hovered year."
+      },
+      "canonical_interaction_verification": {
+        "status": "verified",
+        "evidence_path": "benchmark/rubrics/_evidence/seed_0004/interaction_verification.json",
+        "verified_interactions": [
+          {
+            "trigger": "hover_or_highlight",
+            "target": "primary_mark",
+            "series_index": 0,
+            "data_index": 3,
+            "before_screenshot": "benchmark/rubrics/_evidence/seed_0004/seed_0004_d06_interaction_before.png",
+            "after_hover_screenshot": "benchmark/rubrics/_evidence/seed_0004/seed_0004_d06_interaction_after.png",
+            "observed_text": "1963\nUnited States\n16.470\nUnited Kingdom\n11.246\nEuropean Union (27)\n6.893\nWorld\n3.216\n---\n1963\nUnited States\n16.470\nUnited Kingdom\n11.246\nEuropean Union (27)\n6.893\nWorld\n3.216\n---\n1963\nUnited States\n16.470\nUnited Kingdom\n11.246\nEuropean Union (27)\n6.893\nWorld\n3.216\n---\n1963\n---\nUnited States\n16.470\n---\nUnited Kingdom\n11.246\n---\nEuropean Union (27)\n6.893\n---\nWorld\n3.216",
+            "verified_effects": [
+              "show_tooltip_or_highlight",
+              "vertical_guide_line"
+            ]
+          }
+        ],
+        "data_checks": {
+          "status": "passed",
+          "checks": [
+            {
+              "name": "series_point_count_matches_rows_or_default_window",
+              "passed": true,
+              "detail": "chart=164 rows=164 series_lengths=[41, 41, 41, 41] max_per_entity=41"
+            },
+            {
+              "name": "series_names_match_entities",
+              "passed": true,
+              "detail": "chart=['European Union (27)', 'United Kingdom', 'United States', 'World'] file=['European Union (27)', 'United Kingdom', 'United States', 'World']"
+            }
+          ],
+          "warnings": []
+        },
+        "console_errors": []
+      },
+      "rubric_tree": {
+        "executability_gate": {
+          "description": "Whether the submitted HTML can be opened and rendered as an executable chart page.",
+          "children": [
+            {
+              "id": "exec_html_loads",
+              "item": "html_file",
+              "aspect": "loadability",
+              "expected": "The HTML file opens in a browser without fatal runtime errors.",
+              "children": null
+            },
+            {
+              "id": "exec_chart_renders",
+              "item": "chart",
+              "aspect": "rendering",
+              "expected": "The page renders a visible line chart with the expected marks and text.",
+              "children": null
+            },
+            {
+              "id": "exec_offline_runtime",
+              "item": "runtime",
+              "aspect": "offline_execution",
+              "expected": "The chart renders without depending on unavailable remote resources.",
+              "children": null
+            },
+            {
+              "id": "exec_container_fit",
+              "item": "container",
+              "aspect": "viewport_fit",
+              "expected": "The chart fits within the specified viewport and chart container.",
+              "children": null
+            }
+          ]
+        },
+        "data_fidelity": {
+          "description": "Whether the rendered chart faithfully represents the provided data file.",
+          "children": [
+            {
+              "description": "Schema, records, and domain.",
+              "children": [
+                {
+                  "id": "data_schema_columns",
+                  "item": "data_file",
+                  "aspect": "exact_match",
+                  "expected": "The chart is based on the provided data file columns exactly: Entity, Code, Year, Carbon dioxide emissions per capita.",
+                  "children": null
+                },
+                {
+                  "id": "data_record_count",
+                  "item": "data_file",
+                  "aspect": "record_count",
+                  "expected": "The visualization accounts for all 164 non-empty data rows rather than dropping or fabricating rows.",
+                  "children": null
+                },
+                {
+                  "id": "data_first_last_records",
+                  "item": "data_file",
+                  "aspect": "range_match",
+                  "expected": "The displayed data domain is consistent with the first record ['European Union (27)', '', '1960', '5.9044213'] and last record ['World', 'OWID_WRL', '2000', '4.133621'].",
+                  "children": null
+                },
+                {
+                  "id": "data_time_range",
+                  "item": "x_axis",
+                  "aspect": "time_range",
+                  "expected": "The x-axis uses the Year column as the temporal domain and preserves chronological ordering.",
+                  "children": null
+                },
+                {
+                  "id": "data_no_fabrication",
+                  "item": "data_file",
+                  "aspect": "no_fabrication",
+                  "expected": "For this line (single_view) task based on 164 rows using Entity, Code, Year, Carbon dioxide emissions per capita, the rendered chart should only present visible data records, categories/groups, series, regions, nodes, links, intervals, dates, and numeric values that come from the official data files or from derivations explicitly requested by the task. It must not add extra visible records, categories, series, regions, nodes, links, intervals, dates, or numeric values as if they were data. Axis ticks, gridline labels, rounded scale endpoints, continuous visual-map tick labels, legend labels, units, titles, subtitles, annotations, and control labels are acceptable presentation aids and should not be counted as fabricated data records unless they are presented as actual data marks or data labels.",
+                  "children": null
+                }
+              ]
+            },
+            {
+              "description": "Visual encodings.",
+              "children": [
+                {
+                  "id": "data_visual_mapping",
+                  "item": "mark",
+                  "aspect": "mapping_match",
+                  "expected": "For this line (single_view) task based on 164 rows using Entity, Code, Year, Carbon dioxide emissions per capita, visible marks must encode the official data rather than arbitrary styling. The x-domain must follow the official date/year/order column, y-positions must encode the corresponding official numeric values, and each line or point must remain tied to its correct series/entity. Do not fail this item solely for static styling, label clipping, overlap, or layout issues unless those issues prevent verifying the required data marks or values.",
+                  "children": null
+                }
+              ]
+            }
+          ]
+        },
+        "static_visual_correctness": {
+          "description": "Whether the default visual state matches the intended chart design and reference visual characteristics.",
+          "children": [
+            {
+              "description": "Overall composition.",
+              "children": [
+                {
+                  "id": "static_single_panel_layout",
+                  "item": "chart_container",
+                  "aspect": "layout",
+                  "expected": "The default view is a single multi-series line-chart panel with one shared plot area and no extra dashboard cards, maps, or unrelated subplots.",
+                  "children": null
+                },
+                {
+                  "id": "static_plot_area_spacing",
+                  "item": "plot_area",
+                  "aspect": "position",
+                  "expected": "The plot area leaves enough top space for the title and series labels and enough bottom/side space for year ticks and endpoint labels.",
+                  "children": null
+                }
+              ]
+            },
+            {
+              "description": "Text, axes, and controls.",
+              "children": [
+                {
+                  "id": "static_title_text",
+                  "item": "title",
+                  "aspect": "presence",
+                  "expected": "The default view shows the exact chart title 'Carbon dioxide emissions per capita' near the top of the chart.",
+                  "children": null
+                },
+                {
+                  "id": "static_series_labels",
+                  "item": "legend_or_direct_label",
+                  "aspect": "text_presence",
+                  "expected": "The series are identifiable through inline end labels at the right side of the line endpoints, and the labels include exactly: United States, United Kingdom, European Union (27), World.",
+                  "children": null
+                },
+                {
+                  "id": "static_axis_domain_and_metric",
+                  "item": "axis_label",
+                  "aspect": "domain_and_metric",
+                  "expected": "The x-axis shows the year range 1960-2000, and the y-axis represents Carbon dioxide emissions per capita values from the data file.",
+                  "children": null
+                },
+                {
+                  "id": "static_no_range_controls",
+                  "item": "date_range_control",
+                  "aspect": "absence",
+                  "expected": "The default chart does not add date-range chip controls, sliders, or extra filter buttons because this seed uses direct hover over a fixed visible year window.",
+                  "children": null
+                },
+                {
+                  "id": "static_kicker_text",
+                  "item": "kicker",
+                  "aspect": "presence",
+                  "expected": "The default view includes the visible kicker text 'EMISSIONS STORY' without colliding with the plot or legend.",
+                  "children": null
+                },
+                {
+                  "id": "static_deck_text",
+                  "item": "subtitle",
+                  "aspect": "presence",
+                  "expected": "The default view includes the visible subtitle text 'Long-run divergence remains visible across the United States, Europe, the United Kingdom, and the world total.' without colliding with the plot or legend.",
+                  "children": null
+                }
+              ]
+            },
+            {
+              "description": "Color, line, and marker styling.",
+              "children": [
+                {
+                  "id": "static_multi_series_line_form",
+                  "item": "line_mark",
+                  "aspect": "form",
+                  "expected": "The chart renders multiple temporal line series in one shared coordinate system, not stacked areas, bars, or isolated scatter points.",
+                  "children": null
+                },
+                {
+                  "id": "static_line_color_mapping",
+                  "item": "line_mark",
+                  "aspect": "color_mapping",
+                  "expected": "Line and legend colors follow this mapping: United States=#2F9A72, United Kingdom=#5A7CB2, European Union (27)=#A77743, World=#D3540E.",
+                  "children": null
+                },
+                {
+                  "id": "static_line_stroke_width",
+                  "item": "line_mark",
+                  "aspect": "stroke",
+                  "expected": "Each line uses a readable stroke around 2.8px, with hover emphasis preserving the same series-color mapping.",
+                  "children": null
+                },
+                {
+                  "id": "static_axis_grid_and_hover_guide_style",
+                  "item": "axis_and_guide",
+                  "aspect": "color_and_stroke",
+                  "expected": "Axis/grid styling uses muted support colors axis=#9A9286, grid=#E7E2DA, and the hover guide uses #57524B rather than a heavy black guide.",
+                  "children": null
+                }
+              ]
+            }
+          ]
+        },
+        "interaction_correctness": {
+          "description": "Whether the task-specified interactions produce the required feedback.",
+          "children": [
+            {
+              "description": "Task interactions.",
+              "children": [
+                {
+                  "id": "interaction_01_tooltip_trigger",
+                  "trigger": "hover",
+                  "target": "line_point",
+                  "effect": "event_response",
+                  "expected": "The chart responds when the evaluator performs hover on line_point.",
+                  "children": null
+                },
+                {
+                  "id": "interaction_01_tooltip_expected_effect",
+                  "trigger": "hover",
+                  "target": "line_point",
+                  "effect": "tooltip",
+                  "expected": "Hovering near a point shows a tooltip and a vertical dashed guide line for the hovered year.",
+                  "children": null
+                },
+                {
+                  "id": "interaction_01_tooltip_tooltip_content",
+                  "trigger": "hover",
+                  "target": "line_point",
+                  "effect": "show_tooltip_content",
+                  "expected": "The tooltip includes the relevant category/time/entity context and the corresponding numeric value from the data file.",
+                  "children": null
+                },
+                {
+                  "id": "interaction_01_tooltip_vertical_guide_line",
+                  "trigger": "hover",
+                  "target": "line_point",
+                  "effect": "vertical_guide_line",
+                  "expected": "The hover state shows a vertical dashed guide line aligned to the hovered year or x-axis position.",
+                  "children": null
+                },
+                {
+                  "id": "interaction_no_layout_shift",
+                  "trigger": "interaction",
+                  "target": "line",
+                  "effect": "stability",
+                  "expected": "Interactions do not permanently shift the layout, corrupt labels, or leave unrelated marks in an incorrect state.",
+                  "children": null
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "benchmark_task_id": "iC2C-C004-T06",
+      "legacy_task_id": "seed_0004_d06",
+      "difficulty": {
+        "version": "intrinsic_v1",
+        "label": "easy",
+        "score": 31,
+        "interaction_specification": 8,
+        "target_grounding": 12,
+        "visual_specification": 9,
+        "data_transformation": 2,
+        "signals": {
+          "semantic_action_count": 1,
+          "distinct_effect_count": 4,
+          "distinct_target_count": 1,
+          "data_rubric_leaf_count": 6,
+          "static_rubric_leaf_count": 12,
+          "interaction_rubric_leaf_count": 5,
+          "transformation_aspect_count": 0,
+          "data_file_count": 1
+        }
+      }
+    }
+  }
+}

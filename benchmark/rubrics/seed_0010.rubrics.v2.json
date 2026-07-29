@@ -1,0 +1,796 @@
+{
+  "seed_id": "seed_0010",
+  "rubric_version": "v2_item_aspect_effect",
+  "design_guideline": "docs/benchmark/rubric-design-guidelines.md",
+  "score_reporting": {
+    "executability_gate": "hard_gate",
+    "reported_scores": [
+      "data_score",
+      "static_score",
+      "interaction_score"
+    ],
+    "aggregation": "Report the three scored dimensions separately; do not force a final combined score."
+  },
+  "task_count": 2,
+  "tasks": {
+    "seed_0010_d02": {
+      "task_summary": {
+        "chart_form": "stacked_bar",
+        "layout": "single_view_with_legend",
+        "data_family": "categorical_composition",
+        "data_semantics": "6 rows using Entity, Code, Year, Payroll, Software, Facilities, and 1 more",
+        "visual_intent": "stacked bar chart for Department operating cost mix across payroll, software, facilities and vendors, Q4 2024, matching the reference screenshot's layout, text hierarchy, and mark styling",
+        "interaction_intent": "1. tooltip: hover bar_item. Expected effect: Hovering over a bar shows a tooltip containing the detailed values for Payroll, Software, Facilities, Vendors. 2. highlight: hover legend_item. Expected effect: Hovering over a legend item highlights the corresponding stack category across all bars. 3. filter: click legend_item. Expected effect: Clicking a legend item toggles the corresponding stack category on or off while preserving the stacked bar axes, bar order, and chart layout."
+      },
+      "canonical_interaction_verification": {
+        "status": "verified",
+        "evidence_path": "benchmark/rubrics/_evidence/seed_0010/interaction_verification.json",
+        "verified_interactions": [
+          {
+            "trigger": "hover_or_highlight",
+            "target": "primary_mark",
+            "series_index": 0,
+            "data_index": 3,
+            "before_screenshot": "benchmark/rubrics/_evidence/seed_0010/seed_0010_d02_interaction_before.png",
+            "after_hover_screenshot": "benchmark/rubrics/_evidence/seed_0010/seed_0010_d02_interaction_after.png",
+            "observed_text": "Compliance\nPayroll\n36.0%\nFacilities\n23.0%\nVendors\n23.0%\nSoftware\n18.0%\nTotal 100.0%\n---\nCompliance\nPayroll\n36.0%\nFacilities\n23.0%\nVendors\n23.0%\nSoftware\n18.0%\nTotal 100.0%\n---\nCompliance\n---\nPayroll\n36.0%\n---\nFacilities\n23.0%\n---\nVendors\n23.0%\n---\nSoftware\n18.0%\n---\nTotal 100.0%",
+            "verified_effects": [
+              "show_tooltip_or_highlight",
+              "highlight_feedback"
+            ]
+          },
+          {
+            "trigger": "hover",
+            "target": "legend_item",
+            "before_screenshot": "benchmark/rubrics/_evidence/seed_0010/seed_0010_d02_legend_hover_before.png",
+            "after_hover_screenshot": "benchmark/rubrics/_evidence/seed_0010/seed_0010_d02_legend_hover_after.png",
+            "observed_state": {
+              "highlightedName": "Payroll",
+              "seriesNames": [
+                "Payroll",
+                "Software",
+                "Facilities",
+                "Vendors"
+              ]
+            },
+            "verified_effects": [
+              "legend_series_highlighted"
+            ]
+          },
+          {
+            "trigger": "click",
+            "target": "legend_item",
+            "observed_state": {
+              "firstName": "Payroll",
+              "before": {},
+              "after": {
+                "Payroll": false
+              }
+            },
+            "verified_effects": [
+              "legend_selection_changed"
+            ]
+          }
+        ],
+        "data_checks": {
+          "status": "passed",
+          "checks": [
+            {
+              "name": "series_names_match_stack_columns",
+              "passed": true,
+              "detail": "chart=['Payroll', 'Software', 'Facilities', 'Vendors'] file=['Payroll', 'Software', 'Facilities', 'Vendors'] extras=[]"
+            },
+            {
+              "name": "each_bar_stack_has_one_value_per_entity",
+              "passed": true,
+              "detail": "series_lengths=[6, 6, 6, 6] rows=6"
+            }
+          ],
+          "warnings": []
+        },
+        "console_errors": []
+      },
+      "rubric_tree": {
+        "executability_gate": {
+          "description": "Whether the submitted HTML can be opened and rendered as an executable chart page.",
+          "children": [
+            {
+              "id": "exec_html_loads",
+              "item": "html_file",
+              "aspect": "loadability",
+              "expected": "The HTML file opens in a browser without fatal runtime errors.",
+              "children": null
+            },
+            {
+              "id": "exec_chart_renders",
+              "item": "chart",
+              "aspect": "rendering",
+              "expected": "The page renders a visible stacked bar chart with the expected marks and text.",
+              "children": null
+            },
+            {
+              "id": "exec_offline_runtime",
+              "item": "runtime",
+              "aspect": "offline_execution",
+              "expected": "The chart renders without depending on unavailable remote resources.",
+              "children": null
+            },
+            {
+              "id": "exec_container_fit",
+              "item": "container",
+              "aspect": "viewport_fit",
+              "expected": "The chart fits within the specified viewport and chart container.",
+              "children": null
+            }
+          ]
+        },
+        "data_fidelity": {
+          "description": "Whether the rendered chart faithfully represents the provided data file.",
+          "children": [
+            {
+              "description": "Schema, records, and domain.",
+              "children": [
+                {
+                  "id": "data_schema_columns",
+                  "item": "data_file",
+                  "aspect": "exact_match",
+                  "expected": "The chart is based on the provided data file columns exactly: Entity, Code, Year, Payroll, Software, Facilities, Vendors.",
+                  "children": null
+                },
+                {
+                  "id": "data_record_count",
+                  "item": "data_file",
+                  "aspect": "record_count",
+                  "expected": "The visualization accounts for all 6 non-empty data rows rather than dropping or fabricating rows.",
+                  "children": null
+                },
+                {
+                  "id": "data_first_last_records",
+                  "item": "data_file",
+                  "aspect": "range_match",
+                  "expected": "The displayed data domain is consistent with the first record ['Revenue Ops', 'REV', '2015', '44', '21', '18', '17'] and last record ['Partnerships', 'PAR', '2015', '29', '31', '12', '28'].",
+                  "children": null
+                },
+                {
+                  "id": "data_series_names",
+                  "item": "series",
+                  "aspect": "presence",
+                  "expected": "The stack series correspond to the data columns: Payroll, Software, Facilities, Vendors.",
+                  "children": null
+                },
+                {
+                  "id": "data_no_fabrication",
+                  "item": "data_file",
+                  "aspect": "no_fabrication",
+                  "expected": "For this stacked_bar (single_view_with_legend) task based on 6 rows using Entity, Code, Year, Payroll, Software, Facilities, and 1 more, the rendered chart should only present visible data records, categories/groups, series, regions, nodes, links, intervals, dates, and numeric values that come from the official data files or from derivations explicitly requested by the task. It must not add extra visible records, categories, series, regions, nodes, links, intervals, dates, or numeric values as if they were data. Axis ticks, gridline labels, rounded scale endpoints, continuous visual-map tick labels, legend labels, units, titles, subtitles, annotations, and control labels are acceptable presentation aids and should not be counted as fabricated data records unless they are presented as actual data marks or data labels.",
+                  "children": null
+                }
+              ]
+            },
+            {
+              "description": "Visual encodings.",
+              "children": [
+                {
+                  "id": "data_visual_mapping",
+                  "item": "mark",
+                  "aspect": "mapping_match",
+                  "expected": "For this stacked_bar (single_view_with_legend) task based on 6 rows using Entity, Code, Year, Payroll, Software, Facilities, and 1 more, visible marks must encode the official data rather than arbitrary styling. Stack groups and segment labels must come from the official category and series columns, and each segment length or height must correspond directionally to its official value. Do not fail this item solely for static styling, label clipping, overlap, or layout issues unless those issues prevent verifying the required data marks or values.",
+                  "children": null
+                }
+              ]
+            }
+          ]
+        },
+        "static_visual_correctness": {
+          "description": "Whether the default visual state matches the intended chart design and reference visual characteristics.",
+          "children": [
+            {
+              "description": "Overall composition.",
+              "children": [
+                {
+                  "id": "static_single_stacked_bar_panel",
+                  "item": "chart_container",
+                  "aspect": "layout",
+                  "expected": "The default view contains one horizontal stacked bar chart with title, legend, axes, and bars aligned in the same card.",
+                  "children": null
+                },
+                {
+                  "id": "static_bar_spacing",
+                  "item": "plot_area",
+                  "aspect": "spacing",
+                  "expected": "The title, legend, y-axis labels, and bar rows are separated enough that no label or legend item overlaps the plotted bars.",
+                  "children": null
+                }
+              ]
+            },
+            {
+              "description": "Title, legend, axes, and labels.",
+              "children": [
+                {
+                  "id": "static_title_text",
+                  "item": "title",
+                  "aspect": "presence",
+                  "expected": "The default view shows the exact chart title 'Department operating cost mix across payroll, software, facilities and vendors, Q4 2024' above the stacked bars.",
+                  "children": null
+                },
+                {
+                  "id": "static_y_axis_entity_labels",
+                  "item": "axis_y",
+                  "aspect": "text_presence",
+                  "expected": "The y-axis lists the entities exactly as: Revenue Ops, Customer Success, Platform, Compliance, Field Service, Partnerships.",
+                  "children": null
+                },
+                {
+                  "id": "static_legend_labels",
+                  "item": "legend",
+                  "aspect": "text_presence",
+                  "expected": "The legend contains exactly the stack categories Payroll, Software, Facilities, Vendors and is positioned above the bars near the upper-left of the card.",
+                  "children": null
+                },
+                {
+                  "id": "static_x_axis_percent_labels",
+                  "item": "axis_x",
+                  "aspect": "scale_domain",
+                  "expected": "The x-axis is a 0%-100% percentage scale with visible percent tick labels and dashed vertical gridlines.",
+                  "children": null
+                },
+                {
+                  "id": "static_segment_value_labels",
+                  "item": "data_label",
+                  "aspect": "presence",
+                  "expected": "The bar segments do not show internal percentage labels; percentages are read from the x-axis and tooltip.",
+                  "children": null
+                }
+              ]
+            },
+            {
+              "description": "Stacked bar marks, colors, and separators.",
+              "children": [
+                {
+                  "id": "static_horizontal_stacked_bar_form",
+                  "item": "bar_stack",
+                  "aspect": "form",
+                  "expected": "The primary view is 6 horizontal 100% stacked bars, one bar per y-axis entity.",
+                  "children": null
+                },
+                {
+                  "id": "static_each_bar_totals_100_percent",
+                  "item": "bar_stack",
+                  "aspect": "scale_domain",
+                  "expected": "Every stacked bar spans the same 0%-100% width so category shares are comparable across entities.",
+                  "children": null
+                },
+                {
+                  "id": "static_series_color_mapping",
+                  "item": "color_palette",
+                  "aspect": "mapping_consistency",
+                  "expected": "Stack colors match the canonical series-color mapping: Payroll=#DD7F33, Software=#8B88B8, Facilities=#4AAD92, Vendors=#3D7DA6.",
+                  "children": null
+                },
+                {
+                  "id": "static_segment_separators",
+                  "item": "bar_segment",
+                  "aspect": "stroke",
+                  "expected": "Adjacent stack segments are separated by thin light borders so the category boundaries remain visible.",
+                  "children": null
+                }
+              ]
+            }
+          ]
+        },
+        "interaction_correctness": {
+          "description": "Whether the task-specified interactions produce the required feedback.",
+          "children": [
+            {
+              "description": "Task interactions.",
+              "children": [
+                {
+                  "id": "interaction_01_tooltip_trigger",
+                  "trigger": "hover",
+                  "target": "bar_item",
+                  "effect": "event_response",
+                  "expected": "The chart responds when the evaluator performs hover on bar_item.",
+                  "children": null
+                },
+                {
+                  "id": "interaction_01_tooltip_expected_effect",
+                  "trigger": "hover",
+                  "target": "bar_item",
+                  "effect": "tooltip",
+                  "expected": "Hovering over a bar shows a tooltip containing the detailed values for Payroll, Software, Facilities, Vendors.",
+                  "children": null
+                },
+                {
+                  "id": "interaction_01_tooltip_tooltip_content",
+                  "trigger": "hover",
+                  "target": "bar_item",
+                  "effect": "show_tooltip_content",
+                  "expected": "The tooltip includes the relevant category/time/entity context and the corresponding numeric value from the data file.",
+                  "children": null
+                },
+                {
+                  "id": "interaction_02_highlight_trigger",
+                  "trigger": "hover",
+                  "target": "legend_item",
+                  "effect": "event_response",
+                  "expected": "The chart responds when the evaluator performs hover on legend_item.",
+                  "children": null
+                },
+                {
+                  "id": "interaction_02_highlight_expected_effect",
+                  "trigger": "hover",
+                  "target": "legend_item",
+                  "effect": "highlight",
+                  "expected": "Hovering over a legend item highlights the corresponding stack category across all bars.",
+                  "children": null
+                },
+                {
+                  "id": "interaction_02_highlight_highlight_feedback",
+                  "trigger": "hover",
+                  "target": "legend_item",
+                  "effect": "highlight",
+                  "expected": "The target mark receives visible emphasis while unrelated marks remain visually subordinate.",
+                  "children": null
+                },
+                {
+                  "id": "interaction_03_filter_trigger",
+                  "trigger": "click",
+                  "target": "legend_item",
+                  "effect": "event_response",
+                  "expected": "The chart responds when the evaluator performs click on legend_item.",
+                  "children": null
+                },
+                {
+                  "id": "interaction_03_filter_expected_effect",
+                  "trigger": "click",
+                  "target": "legend_item",
+                  "effect": "filter",
+                  "expected": "Clicking a legend item toggles the corresponding stack category on or off while preserving the stacked bar axes, bar order, and chart layout.",
+                  "children": null
+                },
+                {
+                  "id": "interaction_03_filter_toggle_visibility",
+                  "trigger": "click",
+                  "target": "legend_item",
+                  "effect": "toggle_visibility",
+                  "expected": "The interaction changes only the selected group or series visibility state rather than hiding unrelated groups by mistake.",
+                  "children": null
+                },
+                {
+                  "id": "interaction_03_filter_preserve_axes_or_layout",
+                  "trigger": "click",
+                  "target": "legend_item",
+                  "effect": "preserve_layout",
+                  "expected": "The interaction preserves the chart's axis/grid layout and does not rescale or shift the main plotting region unexpectedly.",
+                  "children": null
+                },
+                {
+                  "id": "interaction_no_layout_shift",
+                  "trigger": "interaction",
+                  "target": "stacked_bar",
+                  "effect": "stability",
+                  "expected": "Interactions do not permanently shift the layout, corrupt labels, or leave unrelated marks in an incorrect state.",
+                  "children": null
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "benchmark_task_id": "iC2C-C010-T02",
+      "legacy_task_id": "seed_0010_d02",
+      "difficulty": {
+        "version": "intrinsic_v1",
+        "label": "medium",
+        "score": 50,
+        "interaction_specification": 25,
+        "target_grounding": 11,
+        "visual_specification": 12,
+        "data_transformation": 2,
+        "signals": {
+          "semantic_action_count": 3,
+          "distinct_effect_count": 7,
+          "distinct_target_count": 2,
+          "data_rubric_leaf_count": 6,
+          "static_rubric_leaf_count": 11,
+          "interaction_rubric_leaf_count": 11,
+          "transformation_aspect_count": 0,
+          "data_file_count": 1
+        }
+      }
+    },
+    "seed_0010_d05": {
+      "task_summary": {
+        "chart_form": "stacked_bar",
+        "layout": "single_view_with_legend",
+        "data_family": "categorical_composition",
+        "data_semantics": "6 rows using Entity, Code, Year, Phone, Chat, Email, and 1 more",
+        "visual_intent": "stacked bar chart for Customer contact mix across phone, chat, email and automation, 2024, matching the reference screenshot's layout, text hierarchy, and mark styling",
+        "interaction_intent": "1. tooltip: hover bar_item. Expected effect: Hovering over a bar shows a tooltip containing the detailed values for Phone, Chat, Email, Automation. 2. highlight: hover legend_item. Expected effect: Hovering over a legend item highlights the corresponding stack category across all bars. 3. filter: click legend_item. Expected effect: Clicking a legend item toggles the corresponding stack category on or off while preserving the stacked bar axes, bar order, and chart layout."
+      },
+      "canonical_interaction_verification": {
+        "status": "verified",
+        "evidence_path": "benchmark/rubrics/_evidence/seed_0010/interaction_verification.json",
+        "verified_interactions": [
+          {
+            "trigger": "hover_or_highlight",
+            "target": "primary_mark",
+            "series_index": 0,
+            "data_index": 3,
+            "before_screenshot": "benchmark/rubrics/_evidence/seed_0010/seed_0010_d05_interaction_before.png",
+            "after_hover_screenshot": "benchmark/rubrics/_evidence/seed_0010/seed_0010_d05_interaction_after.png",
+            "observed_text": "SMB Desk\nEmail\n30.0%\nPhone\n24.0%\nAutomation\n24.0%\nChat\n22.0%\nTotal 100.0%\n---\nSMB Desk\nEmail\n30.0%\nPhone\n24.0%\nAutomation\n24.0%\nChat\n22.0%\nTotal 100.0%\n---\nSMB Desk\n---\nEmail\n30.0%\n---\nPhone\n24.0%\n---\nAutomation\n24.0%\n---\nChat\n22.0%\n---\nTotal 100.0%",
+            "verified_effects": [
+              "show_tooltip_or_highlight",
+              "highlight_feedback"
+            ]
+          },
+          {
+            "trigger": "hover",
+            "target": "legend_item",
+            "before_screenshot": "benchmark/rubrics/_evidence/seed_0010/seed_0010_d05_legend_hover_before.png",
+            "after_hover_screenshot": "benchmark/rubrics/_evidence/seed_0010/seed_0010_d05_legend_hover_after.png",
+            "observed_state": {
+              "highlightedName": "Phone",
+              "seriesNames": [
+                "Phone",
+                "Chat",
+                "Email",
+                "Automation"
+              ]
+            },
+            "verified_effects": [
+              "legend_series_highlighted"
+            ]
+          },
+          {
+            "trigger": "click",
+            "target": "legend_item",
+            "observed_state": {
+              "firstName": "Phone",
+              "before": {},
+              "after": {
+                "Phone": false
+              }
+            },
+            "verified_effects": [
+              "legend_selection_changed"
+            ]
+          }
+        ],
+        "data_checks": {
+          "status": "passed",
+          "checks": [
+            {
+              "name": "series_names_match_stack_columns",
+              "passed": true,
+              "detail": "chart=['Phone', 'Chat', 'Email', 'Automation'] file=['Phone', 'Chat', 'Email', 'Automation'] extras=[]"
+            },
+            {
+              "name": "each_bar_stack_has_one_value_per_entity",
+              "passed": true,
+              "detail": "series_lengths=[6, 6, 6, 6] rows=6"
+            }
+          ],
+          "warnings": []
+        },
+        "console_errors": []
+      },
+      "rubric_tree": {
+        "executability_gate": {
+          "description": "Whether the submitted HTML can be opened and rendered as an executable chart page.",
+          "children": [
+            {
+              "id": "exec_html_loads",
+              "item": "html_file",
+              "aspect": "loadability",
+              "expected": "The HTML file opens in a browser without fatal runtime errors.",
+              "children": null
+            },
+            {
+              "id": "exec_chart_renders",
+              "item": "chart",
+              "aspect": "rendering",
+              "expected": "The page renders a visible stacked bar chart with the expected marks and text.",
+              "children": null
+            },
+            {
+              "id": "exec_offline_runtime",
+              "item": "runtime",
+              "aspect": "offline_execution",
+              "expected": "The chart renders without depending on unavailable remote resources.",
+              "children": null
+            },
+            {
+              "id": "exec_container_fit",
+              "item": "container",
+              "aspect": "viewport_fit",
+              "expected": "The chart fits within the specified viewport and chart container.",
+              "children": null
+            }
+          ]
+        },
+        "data_fidelity": {
+          "description": "Whether the rendered chart faithfully represents the provided data file.",
+          "children": [
+            {
+              "description": "Schema, records, and domain.",
+              "children": [
+                {
+                  "id": "data_schema_columns",
+                  "item": "data_file",
+                  "aspect": "exact_match",
+                  "expected": "The chart is based on the provided data file columns exactly: Entity, Code, Year, Phone, Chat, Email, Automation.",
+                  "children": null
+                },
+                {
+                  "id": "data_record_count",
+                  "item": "data_file",
+                  "aspect": "record_count",
+                  "expected": "The visualization accounts for all 6 non-empty data rows rather than dropping or fabricating rows.",
+                  "children": null
+                },
+                {
+                  "id": "data_first_last_records",
+                  "item": "data_file",
+                  "aspect": "range_match",
+                  "expected": "The displayed data domain is consistent with the first record ['North Hub', 'NOR', '2015', '28', '34', '22', '16'] and last record ['Night Queue', 'NIG', '2015', '18', '17', '23', '42'].",
+                  "children": null
+                },
+                {
+                  "id": "data_series_names",
+                  "item": "series",
+                  "aspect": "presence",
+                  "expected": "The stack series correspond to the data columns: Phone, Chat, Email, Automation.",
+                  "children": null
+                },
+                {
+                  "id": "data_no_fabrication",
+                  "item": "data_file",
+                  "aspect": "no_fabrication",
+                  "expected": "For this stacked_bar (single_view_with_legend) task based on 6 rows using Entity, Code, Year, Phone, Chat, Email, and 1 more, the rendered chart should only present visible data records, categories/groups, series, regions, nodes, links, intervals, dates, and numeric values that come from the official data files or from derivations explicitly requested by the task. It must not add extra visible records, categories, series, regions, nodes, links, intervals, dates, or numeric values as if they were data. Axis ticks, gridline labels, rounded scale endpoints, continuous visual-map tick labels, legend labels, units, titles, subtitles, annotations, and control labels are acceptable presentation aids and should not be counted as fabricated data records unless they are presented as actual data marks or data labels.",
+                  "children": null
+                }
+              ]
+            },
+            {
+              "description": "Visual encodings.",
+              "children": [
+                {
+                  "id": "data_visual_mapping",
+                  "item": "mark",
+                  "aspect": "mapping_match",
+                  "expected": "For this stacked_bar (single_view_with_legend) task based on 6 rows using Entity, Code, Year, Phone, Chat, Email, and 1 more, visible marks must encode the official data rather than arbitrary styling. Stack groups and segment labels must come from the official category and series columns, and each segment length or height must correspond directionally to its official value. Do not fail this item solely for static styling, label clipping, overlap, or layout issues unless those issues prevent verifying the required data marks or values.",
+                  "children": null
+                }
+              ]
+            }
+          ]
+        },
+        "static_visual_correctness": {
+          "description": "Whether the default visual state matches the intended chart design and reference visual characteristics.",
+          "children": [
+            {
+              "description": "Overall composition.",
+              "children": [
+                {
+                  "id": "static_single_stacked_bar_panel",
+                  "item": "chart_container",
+                  "aspect": "layout",
+                  "expected": "The default view contains one horizontal stacked bar chart with title, legend, axes, and bars aligned in the same card.",
+                  "children": null
+                },
+                {
+                  "id": "static_bar_spacing",
+                  "item": "plot_area",
+                  "aspect": "spacing",
+                  "expected": "The title, legend, y-axis labels, and bar rows are separated enough that no label or legend item overlaps the plotted bars.",
+                  "children": null
+                }
+              ]
+            },
+            {
+              "description": "Title, legend, axes, and labels.",
+              "children": [
+                {
+                  "id": "static_title_text",
+                  "item": "title",
+                  "aspect": "presence",
+                  "expected": "The default view shows the exact chart title 'Customer contact mix across phone, chat, email and automation, 2024' above the stacked bars.",
+                  "children": null
+                },
+                {
+                  "id": "static_y_axis_entity_labels",
+                  "item": "axis_y",
+                  "aspect": "text_presence",
+                  "expected": "The y-axis lists the entities exactly as: Night Queue, Partner Lane, Enterprise Desk, SMB Desk, Metro Desk, North Hub.",
+                  "children": null
+                },
+                {
+                  "id": "static_legend_labels",
+                  "item": "legend",
+                  "aspect": "text_presence",
+                  "expected": "The legend contains exactly the stack categories Phone, Chat, Email, Automation and is positioned below the bars near the lower-left of the card.",
+                  "children": null
+                },
+                {
+                  "id": "static_x_axis_percent_labels",
+                  "item": "axis_x",
+                  "aspect": "scale_domain",
+                  "expected": "The x-axis is a 0%-100% percentage scale with visible percent tick labels and dashed vertical gridlines.",
+                  "children": null
+                },
+                {
+                  "id": "static_segment_value_labels",
+                  "item": "data_label",
+                  "aspect": "presence",
+                  "expected": "Each visible stack segment shows an internal bold percentage label such as 18%, 29%, or 42% where there is enough room.",
+                  "children": null
+                }
+              ]
+            },
+            {
+              "description": "Stacked bar marks, colors, and separators.",
+              "children": [
+                {
+                  "id": "static_horizontal_stacked_bar_form",
+                  "item": "bar_stack",
+                  "aspect": "form",
+                  "expected": "The primary view is 6 horizontal 100% stacked bars, one bar per y-axis entity.",
+                  "children": null
+                },
+                {
+                  "id": "static_each_bar_totals_100_percent",
+                  "item": "bar_stack",
+                  "aspect": "scale_domain",
+                  "expected": "Every stacked bar spans the same 0%-100% width so category shares are comparable across entities.",
+                  "children": null
+                },
+                {
+                  "id": "static_series_color_mapping",
+                  "item": "color_palette",
+                  "aspect": "mapping_consistency",
+                  "expected": "Stack colors match the canonical series-color mapping: Phone=#1d5168, Chat=#d86e53, Email=#cab165, Automation=#67a58f.",
+                  "children": null
+                },
+                {
+                  "id": "static_segment_separators",
+                  "item": "bar_segment",
+                  "aspect": "stroke",
+                  "expected": "Adjacent stack segments are separated by thin light borders so the category boundaries remain visible.",
+                  "children": null
+                },
+                {
+                  "id": "static_rounded_bar_ends",
+                  "item": "bar_stack",
+                  "aspect": "shape",
+                  "expected": "The first and last stack segments use rounded outer corners, producing pill-like horizontal bars.",
+                  "children": null
+                }
+              ]
+            }
+          ]
+        },
+        "interaction_correctness": {
+          "description": "Whether the task-specified interactions produce the required feedback.",
+          "children": [
+            {
+              "description": "Task interactions.",
+              "children": [
+                {
+                  "id": "interaction_01_tooltip_trigger",
+                  "trigger": "hover",
+                  "target": "bar_item",
+                  "effect": "event_response",
+                  "expected": "The chart responds when the evaluator performs hover on bar_item.",
+                  "children": null
+                },
+                {
+                  "id": "interaction_01_tooltip_expected_effect",
+                  "trigger": "hover",
+                  "target": "bar_item",
+                  "effect": "tooltip",
+                  "expected": "Hovering over a bar shows a tooltip containing the detailed values for Phone, Chat, Email, Automation.",
+                  "children": null
+                },
+                {
+                  "id": "interaction_01_tooltip_tooltip_content",
+                  "trigger": "hover",
+                  "target": "bar_item",
+                  "effect": "show_tooltip_content",
+                  "expected": "The tooltip includes the relevant category/time/entity context and the corresponding numeric value from the data file.",
+                  "children": null
+                },
+                {
+                  "id": "interaction_02_highlight_trigger",
+                  "trigger": "hover",
+                  "target": "legend_item",
+                  "effect": "event_response",
+                  "expected": "The chart responds when the evaluator performs hover on legend_item.",
+                  "children": null
+                },
+                {
+                  "id": "interaction_02_highlight_expected_effect",
+                  "trigger": "hover",
+                  "target": "legend_item",
+                  "effect": "highlight",
+                  "expected": "Hovering over a legend item highlights the corresponding stack category across all bars.",
+                  "children": null
+                },
+                {
+                  "id": "interaction_02_highlight_highlight_feedback",
+                  "trigger": "hover",
+                  "target": "legend_item",
+                  "effect": "highlight",
+                  "expected": "The target mark receives visible emphasis while unrelated marks remain visually subordinate.",
+                  "children": null
+                },
+                {
+                  "id": "interaction_03_filter_trigger",
+                  "trigger": "click",
+                  "target": "legend_item",
+                  "effect": "event_response",
+                  "expected": "The chart responds when the evaluator performs click on legend_item.",
+                  "children": null
+                },
+                {
+                  "id": "interaction_03_filter_expected_effect",
+                  "trigger": "click",
+                  "target": "legend_item",
+                  "effect": "filter",
+                  "expected": "Clicking a legend item toggles the corresponding stack category on or off while preserving the stacked bar axes, bar order, and chart layout.",
+                  "children": null
+                },
+                {
+                  "id": "interaction_03_filter_toggle_visibility",
+                  "trigger": "click",
+                  "target": "legend_item",
+                  "effect": "toggle_visibility",
+                  "expected": "The interaction changes only the selected group or series visibility state rather than hiding unrelated groups by mistake.",
+                  "children": null
+                },
+                {
+                  "id": "interaction_03_filter_preserve_axes_or_layout",
+                  "trigger": "click",
+                  "target": "legend_item",
+                  "effect": "preserve_layout",
+                  "expected": "The interaction preserves the chart's axis/grid layout and does not rescale or shift the main plotting region unexpectedly.",
+                  "children": null
+                },
+                {
+                  "id": "interaction_no_layout_shift",
+                  "trigger": "interaction",
+                  "target": "stacked_bar",
+                  "effect": "stability",
+                  "expected": "Interactions do not permanently shift the layout, corrupt labels, or leave unrelated marks in an incorrect state.",
+                  "children": null
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "benchmark_task_id": "iC2C-C010-T05",
+      "legacy_task_id": "seed_0010_d05",
+      "difficulty": {
+        "version": "intrinsic_v1",
+        "label": "medium",
+        "score": 51,
+        "interaction_specification": 25,
+        "target_grounding": 11,
+        "visual_specification": 13,
+        "data_transformation": 2,
+        "signals": {
+          "semantic_action_count": 3,
+          "distinct_effect_count": 7,
+          "distinct_target_count": 2,
+          "data_rubric_leaf_count": 6,
+          "static_rubric_leaf_count": 12,
+          "interaction_rubric_leaf_count": 11,
+          "transformation_aspect_count": 0,
+          "data_file_count": 1
+        }
+      }
+    }
+  }
+}

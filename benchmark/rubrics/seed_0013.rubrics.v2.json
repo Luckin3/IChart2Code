@@ -1,0 +1,807 @@
+{
+  "seed_id": "seed_0013",
+  "rubric_version": "v2_item_aspect_effect",
+  "design_guideline": "docs/benchmark/rubric-design-guidelines.md",
+  "score_reporting": {
+    "executability_gate": "hard_gate",
+    "reported_scores": [
+      "data_score",
+      "static_score",
+      "interaction_score"
+    ],
+    "aggregation": "Report the three scored dimensions separately; do not force a final combined score."
+  },
+  "task_count": 2,
+  "tasks": {
+    "seed_0013_d02": {
+      "task_summary": {
+        "chart_form": "mixed_bar_line",
+        "layout": "dual_encoding_single_view",
+        "data_family": "monthly_series_composition",
+        "data_semantics": "26 rows using date, Total resolved, Enterprise, Team, Self-serve",
+        "visual_intent": "mixed bar line chart for Monthly claim-resolution composition, matching the reference screenshot's layout, text hierarchy, and mark styling",
+        "interaction_intent": "1. tooltip: hover bar_items_and_line. Expected effect: Hovering any bar or line point shows a tooltip with corresponding values. 2. legend_toggle: click legend_labels. Expected effect: Clicking legend entries toggles visibility of corresponding bar or line series. 3. highlight: hover legend_item. Expected effect: Hovering over a legend item highlights the corresponding bar or line series while keeping other series visually subordinate."
+      },
+      "canonical_interaction_verification": {
+        "status": "verified",
+        "evidence_path": "benchmark/rubrics/_evidence/seed_0013/interaction_verification.json",
+        "verified_interactions": [
+          {
+            "trigger": "hover_or_highlight",
+            "target": "primary_mark",
+            "series_index": 0,
+            "data_index": 3,
+            "before_screenshot": "benchmark/rubrics/_evidence/seed_0013/seed_0013_d02_interaction_before.png",
+            "after_hover_screenshot": "benchmark/rubrics/_evidence/seed_0013/seed_0013_d02_interaction_after.png",
+            "observed_text": "19-04\nSelf-serve\n4.3\nTeam\n1.0\nEnterprise\n0.5\nTotal resolved\n5.8\n---\n19-04\nSelf-serve\n4.3\nTeam\n1.0\nEnterprise\n0.5\nTotal resolved\n5.8\n---\n19-04\nSelf-serve\n4.3\nTeam\n1.0\nEnterprise\n0.5\nTotal resolved\n5.8\n---\n19-04\n---\nSelf-serve\n4.3\n---\nTeam\n1.0\n---\nEnterprise\n0.5\n---\nTotal resolved\n5.8",
+            "verified_effects": [
+              "show_tooltip_or_highlight",
+              "highlight_feedback"
+            ]
+          },
+          {
+            "trigger": "hover",
+            "target": "legend_item",
+            "before_screenshot": "benchmark/rubrics/_evidence/seed_0013/seed_0013_d02_legend_hover_before.png",
+            "after_hover_screenshot": "benchmark/rubrics/_evidence/seed_0013/seed_0013_d02_legend_hover_after.png",
+            "observed_state": {
+              "highlightedName": "Self-serve",
+              "seriesNames": [
+                "Self-serve",
+                "Team",
+                "Enterprise",
+                "Total resolved"
+              ]
+            },
+            "verified_effects": [
+              "legend_series_highlighted"
+            ]
+          },
+          {
+            "trigger": "click",
+            "target": "legend_item",
+            "observed_state": {
+              "firstName": "Self-serve",
+              "before": {},
+              "after": {
+                "Self-serve": false
+              }
+            },
+            "verified_effects": [
+              "legend_selection_changed"
+            ]
+          }
+        ],
+        "data_checks": {
+          "status": "passed",
+          "checks": [
+            {
+              "name": "bar_line_series_match_columns",
+              "passed": true,
+              "detail": "chart=['Self-serve', 'Team', 'Enterprise', 'Total resolved'] file=['Total resolved', 'Enterprise', 'Team', 'Self-serve']"
+            },
+            {
+              "name": "each_bar_line_series_matches_rows",
+              "passed": true,
+              "detail": "series_lengths=[26, 26, 26, 26] rows=26"
+            }
+          ],
+          "warnings": []
+        },
+        "console_errors": []
+      },
+      "rubric_tree": {
+        "executability_gate": {
+          "description": "Whether the submitted HTML can be opened and rendered as an executable chart page.",
+          "children": [
+            {
+              "id": "exec_html_loads",
+              "item": "html_file",
+              "aspect": "loadability",
+              "expected": "The HTML file opens in a browser without fatal runtime errors.",
+              "children": null
+            },
+            {
+              "id": "exec_chart_renders",
+              "item": "chart",
+              "aspect": "rendering",
+              "expected": "The page renders a visible mixed bar line chart with the expected marks and text.",
+              "children": null
+            },
+            {
+              "id": "exec_offline_runtime",
+              "item": "runtime",
+              "aspect": "offline_execution",
+              "expected": "The chart renders without depending on unavailable remote resources.",
+              "children": null
+            },
+            {
+              "id": "exec_container_fit",
+              "item": "container",
+              "aspect": "viewport_fit",
+              "expected": "The chart fits within the specified viewport and chart container.",
+              "children": null
+            }
+          ]
+        },
+        "data_fidelity": {
+          "description": "Whether the rendered chart faithfully represents the provided data file.",
+          "children": [
+            {
+              "description": "Schema, records, and domain.",
+              "children": [
+                {
+                  "id": "data_schema_columns",
+                  "item": "data_file",
+                  "aspect": "exact_match",
+                  "expected": "The chart is based on the provided data file columns exactly: date, Total resolved, Enterprise, Team, Self-serve.",
+                  "children": null
+                },
+                {
+                  "id": "data_record_count",
+                  "item": "data_file",
+                  "aspect": "record_count",
+                  "expected": "The visualization accounts for all 26 non-empty data rows rather than dropping or fabricating rows.",
+                  "children": null
+                },
+                {
+                  "id": "data_first_last_records",
+                  "item": "data_file",
+                  "aspect": "range_match",
+                  "expected": "The displayed data domain is consistent with the first record ['19-01', '6.4', '0.5', '1.1', '4.8'] and last record ['21-02', '11.7', '1.0', '2.4', '8.3'].",
+                  "children": null
+                },
+                {
+                  "id": "data_bar_line_series_mapping",
+                  "item": "bar_line_series",
+                  "aspect": "series_mapping",
+                  "expected": "The bar and line series correspond to the monthly data columns: Total resolved, Enterprise, Team, Self-serve.",
+                  "children": null
+                },
+                {
+                  "id": "data_no_fabrication",
+                  "item": "data_file",
+                  "aspect": "no_fabrication",
+                  "expected": "For this mixed_bar_line (dual_encoding_single_view) task based on 26 rows using date, Total resolved, Enterprise, Team, Self-serve, the rendered chart should only present visible data records, categories/groups, series, regions, nodes, links, intervals, dates, and numeric values that come from the official data files or from derivations explicitly requested by the task. It must not add extra visible records, categories, series, regions, nodes, links, intervals, dates, or numeric values as if they were data. Axis ticks, gridline labels, rounded scale endpoints, continuous visual-map tick labels, legend labels, units, titles, subtitles, annotations, and control labels are acceptable presentation aids and should not be counted as fabricated data records unless they are presented as actual data marks or data labels.",
+                  "children": null
+                }
+              ]
+            },
+            {
+              "description": "Visual encodings.",
+              "children": [
+                {
+                  "id": "data_visual_mapping",
+                  "item": "mark",
+                  "aspect": "mapping_match",
+                  "expected": "For this mixed_bar_line (dual_encoding_single_view) task based on 26 rows using date, Total resolved, Enterprise, Team, Self-serve, visible marks must encode the official data rather than arbitrary styling. For this mixed_bar_line (dual_encoding_single_view) task based on 26 rows using date, Total resolved, Enterprise, Team, Self-serve, visible marks must encode the official data rather than arbitrary styling: categories/groups/series should follow the relevant data columns, and position, length, height, area, angle, color intensity, radius, link thickness, or point coordinates should correspond directionally to the associated numeric values. Do not fail this item solely for static styling or label readability issues unless those issues prevent verifying the required data marks or values. Do not fail this item solely for static styling, label clipping, overlap, or layout issues unless those issues prevent verifying the required data marks or values.",
+                  "children": null
+                }
+              ]
+            }
+          ]
+        },
+        "static_visual_correctness": {
+          "description": "Whether the default visual state matches the intended chart design and reference visual characteristics.",
+          "children": [
+            {
+              "description": "Overall composition.",
+              "children": [
+                {
+                  "id": "static_page_background",
+                  "item": "page_background",
+                  "aspect": "color",
+                  "expected": "The page and chart frame use the canonical background #ffffff, keeping the mixed chart clean and light.",
+                  "children": null
+                },
+                {
+                  "id": "static_single_mixed_bar_line_panel",
+                  "item": "chart_container",
+                  "aspect": "layout",
+                  "expected": "The default view contains one integrated mixed chart: stacked vertical bars and one overlaid line share the same monthly x-axis in a single plot area.",
+                  "children": null
+                },
+                {
+                  "id": "static_title_text_and_style",
+                  "item": "title",
+                  "aspect": "text_style",
+                  "expected": "The title 'Monthly claim-resolution composition' is centered above the chart in the canonical large, semi-bold style with no subtitle or extra narrative block.",
+                  "children": null
+                },
+                {
+                  "id": "static_plot_margins",
+                  "item": "plot_area",
+                  "aspect": "spacing",
+                  "expected": "The plot starts below the title and legend, with enough left/right margin for both y-axes and enough bottom margin for month labels.",
+                  "children": null
+                }
+              ]
+            },
+            {
+              "description": "Axes and legend.",
+              "children": [
+                {
+                  "id": "static_x_axis_month_labels",
+                  "item": "axis_x",
+                  "aspect": "range_match",
+                  "expected": "The x-axis uses the complete monthly domain from 19-01 to 21-02; labels are thinned when necessary but preserve chronological order.",
+                  "children": null
+                },
+                {
+                  "id": "static_legend_bar_and_line_labels",
+                  "item": "legend",
+                  "aspect": "text_presence",
+                  "expected": "The legend identifies every bar series and the line series exactly once: Self-serve, Team, Enterprise, Total resolved.",
+                  "children": null
+                },
+                {
+                  "id": "static_legend_position",
+                  "item": "legend",
+                  "aspect": "position",
+                  "expected": "The legend is rendered as a horizontal legend below the title and above the plotting grid; it does not cover bars, line markers, or y-axis labels.",
+                  "children": null
+                },
+                {
+                  "id": "static_dual_y_axes",
+                  "item": "axis_y",
+                  "aspect": "scale_domain",
+                  "expected": "Two value axes are visible: the left axis supports the stacked bar totals and dashed horizontal gridlines, while the right axis supports the overlaid total line without adding duplicate gridlines.",
+                  "children": null
+                },
+                {
+                  "id": "static_axis_style",
+                  "item": "axis_and_grid",
+                  "aspect": "styling",
+                  "expected": "Axis labels use muted gray text, x-axis ticks are suppressed, and dashed gridlines remain subordinate to the colored bars and line.",
+                  "children": null
+                }
+              ]
+            },
+            {
+              "description": "Bar and line encodings.",
+              "children": [
+                {
+                  "id": "static_bar_stack_mode",
+                  "item": "bar_mark",
+                  "aspect": "form",
+                  "expected": "The bar component renders 3 categories (Self-serve, Team, Enterprise) as stacked vertical segments for each month, not as separate unstacked bar panels.",
+                  "children": null
+                },
+                {
+                  "id": "static_line_series_form",
+                  "item": "line_mark",
+                  "aspect": "form",
+                  "expected": "The line component renders 'Total resolved' as one smooth curved line over the same monthly positions as the bars.",
+                  "children": null
+                },
+                {
+                  "id": "static_line_symbols",
+                  "item": "point_symbol",
+                  "aspect": "presence",
+                  "expected": "The line shows small hollow circular point symbols using the canonical ECharts line-marker style at each monthly value, with symbolSize around 6px and markers visible in the default state.",
+                  "children": null
+                },
+                {
+                  "id": "static_mixed_series_colors",
+                  "item": "color_palette",
+                  "aspect": "mapping_consistency",
+                  "expected": "Colors match the canonical encoding: bars use Self-serve=#8C2F39, Team=#E07A5F, Enterprise=#F2CC8F, while the overlaid line uses Total resolved=#2F4858.",
+                  "children": null
+                },
+                {
+                  "id": "static_no_internal_bar_labels",
+                  "item": "data_label",
+                  "aspect": "absence",
+                  "expected": "The default view does not place dense numeric labels inside every bar segment; values are left for the axis tooltip interaction.",
+                  "children": null
+                }
+              ]
+            }
+          ]
+        },
+        "interaction_correctness": {
+          "description": "Whether the task-specified interactions produce the required feedback.",
+          "children": [
+            {
+              "description": "Task interactions.",
+              "children": [
+                {
+                  "id": "interaction_01_tooltip_trigger",
+                  "trigger": "hover",
+                  "target": "bar_items_and_line",
+                  "effect": "event_response",
+                  "expected": "The chart responds when the evaluator performs hover on bar_items_and_line.",
+                  "children": null
+                },
+                {
+                  "id": "interaction_01_tooltip_expected_effect",
+                  "trigger": "hover",
+                  "target": "bar_items_and_line",
+                  "effect": "tooltip",
+                  "expected": "Hovering any bar or line point shows a tooltip with corresponding values.",
+                  "children": null
+                },
+                {
+                  "id": "interaction_01_tooltip_tooltip_content",
+                  "trigger": "hover",
+                  "target": "bar_items_and_line",
+                  "effect": "show_tooltip_content",
+                  "expected": "The tooltip includes the relevant category/time/entity context and the corresponding numeric value from the data file.",
+                  "children": null
+                },
+                {
+                  "id": "interaction_02_legend_toggle_trigger",
+                  "trigger": "click",
+                  "target": "legend_labels",
+                  "effect": "event_response",
+                  "expected": "The chart responds when the evaluator performs click on legend_labels.",
+                  "children": null
+                },
+                {
+                  "id": "interaction_02_legend_toggle_expected_effect",
+                  "trigger": "click",
+                  "target": "legend_labels",
+                  "effect": "legend_toggle",
+                  "expected": "Clicking legend entries toggles visibility of corresponding bar or line series.",
+                  "children": null
+                },
+                {
+                  "id": "interaction_02_legend_toggle_toggle_visibility",
+                  "trigger": "click",
+                  "target": "legend_labels",
+                  "effect": "toggle_visibility",
+                  "expected": "The interaction changes only the selected group or series visibility state rather than hiding unrelated groups by mistake.",
+                  "children": null
+                },
+                {
+                  "id": "interaction_03_highlight_trigger",
+                  "trigger": "hover",
+                  "target": "legend_item",
+                  "effect": "event_response",
+                  "expected": "The chart responds when the evaluator performs hover on legend_item.",
+                  "children": null
+                },
+                {
+                  "id": "interaction_03_highlight_expected_effect",
+                  "trigger": "hover",
+                  "target": "legend_item",
+                  "effect": "highlight",
+                  "expected": "Hovering over a legend item highlights the corresponding bar or line series while keeping other series visually subordinate.",
+                  "children": null
+                },
+                {
+                  "id": "interaction_03_highlight_highlight_feedback",
+                  "trigger": "hover",
+                  "target": "legend_item",
+                  "effect": "highlight",
+                  "expected": "The target mark receives visible emphasis while unrelated marks remain visually subordinate.",
+                  "children": null
+                },
+                {
+                  "id": "interaction_no_layout_shift",
+                  "trigger": "interaction",
+                  "target": "mixed_bar_line",
+                  "effect": "stability",
+                  "expected": "Interactions do not permanently shift the layout, corrupt labels, or leave unrelated marks in an incorrect state.",
+                  "children": null
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "benchmark_task_id": "iC2C-C013-T02",
+      "legacy_task_id": "seed_0013_d02",
+      "difficulty": {
+        "version": "intrinsic_v1",
+        "label": "medium",
+        "score": 60,
+        "interaction_specification": 25,
+        "target_grounding": 14,
+        "visual_specification": 16,
+        "data_transformation": 5,
+        "signals": {
+          "semantic_action_count": 3,
+          "distinct_effect_count": 6,
+          "distinct_target_count": 3,
+          "data_rubric_leaf_count": 6,
+          "static_rubric_leaf_count": 14,
+          "interaction_rubric_leaf_count": 10,
+          "transformation_aspect_count": 1,
+          "data_file_count": 1
+        }
+      }
+    },
+    "seed_0013_d05": {
+      "task_summary": {
+        "chart_form": "mixed_bar_line",
+        "layout": "dual_encoding_single_view",
+        "data_family": "monthly_series_composition",
+        "data_semantics": "26 rows using date, Total zero returns, Large businesses, Medium businesses, Small businesses",
+        "visual_intent": "mixed bar line chart for Composition of zero return by size-band, January 2019 to February 2021, matching the reference screenshot's layout, text hierarchy, and mark styling",
+        "interaction_intent": "1. tooltip: hover bar_items_and_line. Expected effect: Hovering a bar or line point shows a tooltip with the corresponding monthly values. 2. legend_toggle: click legend_labels. Expected effect: Clicking a legend label hides or shows the corresponding bar or line series. 3. highlight: hover legend_item. Expected effect: Hovering over a legend item highlights the corresponding bar or line series while keeping other series visually subordinate."
+      },
+      "canonical_interaction_verification": {
+        "status": "verified",
+        "evidence_path": "benchmark/rubrics/_evidence/seed_0013/interaction_verification.json",
+        "verified_interactions": [
+          {
+            "trigger": "hover_or_highlight",
+            "target": "primary_mark",
+            "series_index": 0,
+            "data_index": 3,
+            "before_screenshot": "benchmark/rubrics/_evidence/seed_0013/seed_0013_d05_interaction_before.png",
+            "after_hover_screenshot": "benchmark/rubrics/_evidence/seed_0013/seed_0013_d05_interaction_after.png",
+            "observed_text": "19-Apr\nLarge businesses\n0.3\nMedium businesses\n1.0\nSmall businesses\n5.9\nTotal zero returns\n7.1\n---\n19-Apr\nLarge businesses\n0.3\nMedium businesses\n1.0\nSmall businesses\n5.9\nTotal zero returns\n7.1\n---\n19-Apr\nLarge businesses\n0.3\nMedium businesses\n1.0\nSmall businesses\n5.9\nTotal zero returns\n7.1\n---\n19-Apr\n---\nLarge businesses\n0.3\n---\nMedium businesses\n1.0\n---\nSmall businesses\n5.9\n---\nTotal zero returns\n7.1",
+            "verified_effects": [
+              "show_tooltip_or_highlight",
+              "highlight_feedback"
+            ]
+          },
+          {
+            "trigger": "hover",
+            "target": "legend_item",
+            "before_screenshot": "benchmark/rubrics/_evidence/seed_0013/seed_0013_d05_legend_hover_before.png",
+            "after_hover_screenshot": "benchmark/rubrics/_evidence/seed_0013/seed_0013_d05_legend_hover_after.png",
+            "observed_state": {
+              "highlightedName": "Large businesses",
+              "seriesNames": [
+                "Large businesses",
+                "Medium businesses",
+                "Small businesses",
+                "Total zero returns"
+              ]
+            },
+            "verified_effects": [
+              "legend_series_highlighted"
+            ]
+          },
+          {
+            "trigger": "click",
+            "target": "legend_item",
+            "observed_state": {
+              "firstName": "Large businesses",
+              "before": {},
+              "after": {
+                "Large businesses": false
+              }
+            },
+            "verified_effects": [
+              "legend_selection_changed"
+            ]
+          }
+        ],
+        "data_checks": {
+          "status": "passed",
+          "checks": [
+            {
+              "name": "bar_line_series_match_columns",
+              "passed": true,
+              "detail": "chart=['Large businesses', 'Medium businesses', 'Small businesses', 'Total zero returns'] file=['Total zero returns', 'Large businesses', 'Medium businesses', 'Small businesses']"
+            },
+            {
+              "name": "each_bar_line_series_matches_rows",
+              "passed": true,
+              "detail": "series_lengths=[26, 26, 26, 26] rows=26"
+            }
+          ],
+          "warnings": []
+        },
+        "console_errors": []
+      },
+      "rubric_tree": {
+        "executability_gate": {
+          "description": "Whether the submitted HTML can be opened and rendered as an executable chart page.",
+          "children": [
+            {
+              "id": "exec_html_loads",
+              "item": "html_file",
+              "aspect": "loadability",
+              "expected": "The HTML file opens in a browser without fatal runtime errors.",
+              "children": null
+            },
+            {
+              "id": "exec_chart_renders",
+              "item": "chart",
+              "aspect": "rendering",
+              "expected": "The page renders a visible mixed bar line chart with the expected marks and text.",
+              "children": null
+            },
+            {
+              "id": "exec_offline_runtime",
+              "item": "runtime",
+              "aspect": "offline_execution",
+              "expected": "The chart renders without depending on unavailable remote resources.",
+              "children": null
+            },
+            {
+              "id": "exec_container_fit",
+              "item": "container",
+              "aspect": "viewport_fit",
+              "expected": "The chart fits within the specified viewport and chart container.",
+              "children": null
+            }
+          ]
+        },
+        "data_fidelity": {
+          "description": "Whether the rendered chart faithfully represents the provided data file.",
+          "children": [
+            {
+              "description": "Schema, records, and domain.",
+              "children": [
+                {
+                  "id": "data_schema_columns",
+                  "item": "data_file",
+                  "aspect": "exact_match",
+                  "expected": "The chart is based on the provided data file columns exactly: date, Total zero returns, Large businesses, Medium businesses, Small businesses.",
+                  "children": null
+                },
+                {
+                  "id": "data_record_count",
+                  "item": "data_file",
+                  "aspect": "record_count",
+                  "expected": "The visualization accounts for all 26 non-empty data rows rather than dropping or fabricating rows.",
+                  "children": null
+                },
+                {
+                  "id": "data_first_last_records",
+                  "item": "data_file",
+                  "aspect": "range_match",
+                  "expected": "The displayed data domain is consistent with the first record ['19-Jan', '7.5', '0.4', '0.7', '6.4'] and last record ['21-Feb', '13.7', '0.3', '1.8', '11.5'].",
+                  "children": null
+                },
+                {
+                  "id": "data_bar_line_series_mapping",
+                  "item": "bar_line_series",
+                  "aspect": "series_mapping",
+                  "expected": "The bar and line series correspond to the monthly data columns: Total zero returns, Large businesses, Medium businesses, Small businesses.",
+                  "children": null
+                },
+                {
+                  "id": "data_no_fabrication",
+                  "item": "data_file",
+                  "aspect": "no_fabrication",
+                  "expected": "For this mixed_bar_line (dual_encoding_single_view) task based on 26 rows using date, Total zero returns, Large businesses, Medium businesses, Small businesses, the rendered chart should only present visible data records, categories/groups, series, regions, nodes, links, intervals, dates, and numeric values that come from the official data files or from derivations explicitly requested by the task. It must not add extra visible records, categories, series, regions, nodes, links, intervals, dates, or numeric values as if they were data. Axis ticks, gridline labels, rounded scale endpoints, continuous visual-map tick labels, legend labels, units, titles, subtitles, annotations, and control labels are acceptable presentation aids and should not be counted as fabricated data records unless they are presented as actual data marks or data labels.",
+                  "children": null
+                }
+              ]
+            },
+            {
+              "description": "Visual encodings.",
+              "children": [
+                {
+                  "id": "data_visual_mapping",
+                  "item": "mark",
+                  "aspect": "mapping_match",
+                  "expected": "For this mixed_bar_line (dual_encoding_single_view) task based on 26 rows using date, Total zero returns, Large businesses, Medium businesses, Small businesses, visible marks must encode the official data rather than arbitrary styling. For this mixed_bar_line (dual_encoding_single_view) task based on 26 rows using date, Total zero returns, Large businesses, Medium businesses, Small businesses, visible marks must encode the official data rather than arbitrary styling: categories/groups/series should follow the relevant data columns, and position, length, height, area, angle, color intensity, radius, link thickness, or point coordinates should correspond directionally to the associated numeric values. Do not fail this item solely for static styling or label readability issues unless those issues prevent verifying the required data marks or values. Do not fail this item solely for static styling, label clipping, overlap, or layout issues unless those issues prevent verifying the required data marks or values.",
+                  "children": null
+                }
+              ]
+            }
+          ]
+        },
+        "static_visual_correctness": {
+          "description": "Whether the default visual state matches the intended chart design and reference visual characteristics.",
+          "children": [
+            {
+              "description": "Overall composition.",
+              "children": [
+                {
+                  "id": "static_page_background",
+                  "item": "page_background",
+                  "aspect": "color",
+                  "expected": "The page and chart frame use the canonical background #ffffff, keeping the mixed chart clean and light.",
+                  "children": null
+                },
+                {
+                  "id": "static_single_mixed_bar_line_panel",
+                  "item": "chart_container",
+                  "aspect": "layout",
+                  "expected": "The default view contains one integrated mixed chart: stacked vertical bars and one overlaid line share the same monthly x-axis in a single plot area.",
+                  "children": null
+                },
+                {
+                  "id": "static_title_text_and_style",
+                  "item": "title",
+                  "aspect": "text_style",
+                  "expected": "The title 'Composition of zero return by size-band, January 2019 to February 2021' is centered above the chart in the canonical large, semi-bold style with no subtitle or extra narrative block.",
+                  "children": null
+                },
+                {
+                  "id": "static_plot_margins",
+                  "item": "plot_area",
+                  "aspect": "spacing",
+                  "expected": "The plot starts below the title and legend, with enough left/right margin for both y-axes and enough bottom margin for month labels.",
+                  "children": null
+                }
+              ]
+            },
+            {
+              "description": "Axes and legend.",
+              "children": [
+                {
+                  "id": "static_x_axis_month_labels",
+                  "item": "axis_x",
+                  "aspect": "range_match",
+                  "expected": "The x-axis uses the complete monthly domain from 19-Jan to 21-Feb; labels are thinned when necessary but preserve chronological order.",
+                  "children": null
+                },
+                {
+                  "id": "static_legend_bar_and_line_labels",
+                  "item": "legend",
+                  "aspect": "text_presence",
+                  "expected": "The legend identifies every bar series and the line series exactly once: Large businesses, Medium businesses, Small businesses, Total zero returns.",
+                  "children": null
+                },
+                {
+                  "id": "static_legend_position",
+                  "item": "legend",
+                  "aspect": "position",
+                  "expected": "The legend is rendered as a vertical legend in the reserved right gutter; it does not cover bars, line markers, or y-axis labels.",
+                  "children": null
+                },
+                {
+                  "id": "static_dual_y_axes",
+                  "item": "axis_y",
+                  "aspect": "scale_domain",
+                  "expected": "Two value axes are visible: the left axis supports the stacked bar totals and dashed horizontal gridlines, while the right axis supports the overlaid total line without adding duplicate gridlines.",
+                  "children": null
+                },
+                {
+                  "id": "static_axis_style",
+                  "item": "axis_and_grid",
+                  "aspect": "styling",
+                  "expected": "Axis labels use muted gray text, x-axis ticks are suppressed, and dashed gridlines remain subordinate to the colored bars and line.",
+                  "children": null
+                }
+              ]
+            },
+            {
+              "description": "Bar and line encodings.",
+              "children": [
+                {
+                  "id": "static_bar_stack_mode",
+                  "item": "bar_mark",
+                  "aspect": "form",
+                  "expected": "The bar component renders 3 categories (Large businesses, Medium businesses, Small businesses) as stacked vertical segments for each month, not as separate unstacked bar panels.",
+                  "children": null
+                },
+                {
+                  "id": "static_line_series_form",
+                  "item": "line_mark",
+                  "aspect": "form",
+                  "expected": "The line component renders 'Total zero returns' as a straight, non-smoothed polyline over the same monthly positions as the bars.",
+                  "children": null
+                },
+                {
+                  "id": "static_line_symbols",
+                  "item": "point_symbol",
+                  "aspect": "presence",
+                  "expected": "The line shows small hollow circular point symbols using the canonical ECharts line-marker style at each monthly value, with symbolSize around 6px and markers visible in the default state.",
+                  "children": null
+                },
+                {
+                  "id": "static_mixed_series_colors",
+                  "item": "color_palette",
+                  "aspect": "mapping_consistency",
+                  "expected": "Colors match the canonical encoding: bars use Large businesses=#4FA3D9, Medium businesses=#1D6F8C, Small businesses=#2A9D8F, while the overlaid line uses Total zero returns=#1F4E79.",
+                  "children": null
+                },
+                {
+                  "id": "static_no_internal_bar_labels",
+                  "item": "data_label",
+                  "aspect": "absence",
+                  "expected": "The default view does not place dense numeric labels inside every bar segment; values are left for the axis tooltip interaction.",
+                  "children": null
+                }
+              ]
+            }
+          ]
+        },
+        "interaction_correctness": {
+          "description": "Whether the task-specified interactions produce the required feedback.",
+          "children": [
+            {
+              "description": "Task interactions.",
+              "children": [
+                {
+                  "id": "interaction_01_tooltip_trigger",
+                  "trigger": "hover",
+                  "target": "bar_items_and_line",
+                  "effect": "event_response",
+                  "expected": "The chart responds when the evaluator performs hover on bar_items_and_line.",
+                  "children": null
+                },
+                {
+                  "id": "interaction_01_tooltip_expected_effect",
+                  "trigger": "hover",
+                  "target": "bar_items_and_line",
+                  "effect": "tooltip",
+                  "expected": "Hovering a bar or line point shows a tooltip with the corresponding monthly values.",
+                  "children": null
+                },
+                {
+                  "id": "interaction_01_tooltip_tooltip_content",
+                  "trigger": "hover",
+                  "target": "bar_items_and_line",
+                  "effect": "show_tooltip_content",
+                  "expected": "The tooltip includes the relevant category/time/entity context and the corresponding numeric value from the data file.",
+                  "children": null
+                },
+                {
+                  "id": "interaction_02_legend_toggle_trigger",
+                  "trigger": "click",
+                  "target": "legend_labels",
+                  "effect": "event_response",
+                  "expected": "The chart responds when the evaluator performs click on legend_labels.",
+                  "children": null
+                },
+                {
+                  "id": "interaction_02_legend_toggle_expected_effect",
+                  "trigger": "click",
+                  "target": "legend_labels",
+                  "effect": "legend_toggle",
+                  "expected": "Clicking a legend label hides or shows the corresponding bar or line series.",
+                  "children": null
+                },
+                {
+                  "id": "interaction_03_highlight_trigger",
+                  "trigger": "hover",
+                  "target": "legend_item",
+                  "effect": "event_response",
+                  "expected": "The chart responds when the evaluator performs hover on legend_item.",
+                  "children": null
+                },
+                {
+                  "id": "interaction_03_highlight_expected_effect",
+                  "trigger": "hover",
+                  "target": "legend_item",
+                  "effect": "highlight",
+                  "expected": "Hovering over a legend item highlights the corresponding bar or line series while keeping other series visually subordinate.",
+                  "children": null
+                },
+                {
+                  "id": "interaction_03_highlight_highlight_feedback",
+                  "trigger": "hover",
+                  "target": "legend_item",
+                  "effect": "highlight",
+                  "expected": "The target mark receives visible emphasis while unrelated marks remain visually subordinate.",
+                  "children": null
+                },
+                {
+                  "id": "interaction_no_layout_shift",
+                  "trigger": "interaction",
+                  "target": "mixed_bar_line",
+                  "effect": "stability",
+                  "expected": "Interactions do not permanently shift the layout, corrupt labels, or leave unrelated marks in an incorrect state.",
+                  "children": null
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "benchmark_task_id": "iC2C-C013-T05",
+      "legacy_task_id": "seed_0013_d05",
+      "difficulty": {
+        "version": "intrinsic_v1",
+        "label": "medium",
+        "score": 58,
+        "interaction_specification": 23,
+        "target_grounding": 14,
+        "visual_specification": 16,
+        "data_transformation": 5,
+        "signals": {
+          "semantic_action_count": 3,
+          "distinct_effect_count": 5,
+          "distinct_target_count": 3,
+          "data_rubric_leaf_count": 6,
+          "static_rubric_leaf_count": 14,
+          "interaction_rubric_leaf_count": 9,
+          "transformation_aspect_count": 1,
+          "data_file_count": 1
+        }
+      }
+    }
+  }
+}

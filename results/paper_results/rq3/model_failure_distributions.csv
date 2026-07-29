@@ -1,0 +1,80 @@
+﻿model,domain,subcategory,applicable_tasks,failed_units,failure_contribution,absolute_contribution_percent,distribution_percent,aggregation_unit
+Gemini 3.1 Flash,static,Text and annotations,362,587,0.13329627527710075,13.329627527710075,16.518125038609643,mean within-task share of failed rubric leaves
+Gemini 3.1 Flash,data,Missing or extraneous records,362,246,0.11935017100762957,11.935017100762957,14.789918502862673,mean within-task share of failed rubric leaves
+Gemini 3.1 Flash,interaction,Incorrect content or feedback,362,310,0.08053356952179712,8.053356952179712,9.979750509916432,mean within-task share of failed rubric leaves
+Gemini 3.1 Flash,static,Color and styling,362,338,0.07504786248489531,7.504786248489531,9.299959611240874,mean within-task share of failed rubric leaves
+Gemini 3.1 Flash,data,Incorrect data-to-visual mapping,362,129,0.058984477769008156,5.898447776900816,7.309378878743109,mean within-task share of failed rubric leaves
+Gemini 3.1 Flash,interaction,Missing or non-responsive interaction,362,216,0.055521894460518036,5.552189446051804,6.880294240576418,mean within-task share of failed rubric leaves
+Gemini 3.1 Flash,static,Legend,362,241,0.05424779581628785,5.424779581628785,6.722407452868609,mean within-task share of failed rubric leaves
+Gemini 3.1 Flash,static,"Axes, scales, and grid",362,185,0.04124128701436144,4.124128701436144,5.110635944179605,mean within-task share of failed rubric leaves
+Gemini 3.1 Flash,static,Marks and geometry,362,172,0.04069694230768329,4.069694230768329,5.043180541466191,mean within-task share of failed rubric leaves
+Gemini 3.1 Flash,interaction,Incorrect state transition,362,172,0.037836555177865064,3.7836555177865066,4.688720282385838,mean within-task share of failed rubric leaves
+Gemini 3.1 Flash,execution,Runtime or load error,377,12,0.03183023872679045,3.183023872679045,3.9444152674552924,mutually exclusive primary candidate cause
+Gemini 3.1 Flash,static,Layout and composition,362,121,0.028231694550349084,2.8231694550349085,3.498482306914192,mean within-task share of failed rubric leaves
+Gemini 3.1 Flash,data,Fabricated or extraneous data,362,35,0.016732438831886347,1.6732438831886347,2.0734901725604895,mean within-task share of failed rubric leaves
+Gemini 3.1 Flash,static,Other visual mismatch,362,38,0.00844848941005912,0.844848941005912,1.0469400151851063,mean within-task share of failed rubric leaves
+Gemini 3.1 Flash,interaction,State persistence or recovery failure,362,28,0.007017676396492913,0.7017676396492912,0.8696331233321672,mean within-task share of failed rubric leaves
+Gemini 3.1 Flash,execution,Offline dependency failure,377,2,0.005305039787798408,0.5305039787798408,0.657402544575882,mutually exclusive primary candidate cause
+Gemini 3.1 Flash,data,Schema or ordering mismatch,362,8,0.0036174690870823464,0.36174690870823467,0.4482781426526215,mean within-task share of failed rubric leaves
+Gemini 3.1 Flash,data,Incorrect aggregation or derivation,362,8,0.0035516969218626674,0.35516969218626676,0.44012763096802837,mean within-task share of failed rubric leaves
+Gemini 3.1 Flash,interaction,Cross-view inconsistency,362,11,0.002825673405783903,0.2825673405783903,0.35015852121886587,mean within-task share of failed rubric leaves
+Gemini 3.1 Flash,execution,Blank or incomplete rendering,377,1,0.002652519893899204,0.2652519893899204,0.328701272287941,mutually exclusive primary candidate cause
+GPT-5.4-mini,execution,Runtime or load error,377,58,0.15384615384615385,15.384615384615385,16.587190436541775,mutually exclusive primary candidate cause
+GPT-5.4-mini,data,Missing or extraneous records,319,208,0.1148529631288252,11.48529631288252,12.383071815523072,mean within-task share of failed rubric leaves
+GPT-5.4-mini,static,Text and annotations,319,420,0.10780405745830787,10.780405745830787,11.623081800803487,mean within-task share of failed rubric leaves
+GPT-5.4-mini,interaction,Incorrect content or feedback,319,335,0.09623372322050952,9.623372322050953,10.375606107594283,mean within-task share of failed rubric leaves
+GPT-5.4-mini,interaction,Missing or non-responsive interaction,319,313,0.08958147246662537,8.958147246662538,9.658382132033301,mean within-task share of failed rubric leaves
+GPT-5.4-mini,data,Incorrect data-to-visual mapping,319,125,0.06533811016569636,6.533811016569636,7.044541894533985,mean within-task share of failed rubric leaves
+GPT-5.4-mini,interaction,Incorrect state transition,319,244,0.06124379642375605,6.1243796423756045,6.603106343194644,mean within-task share of failed rubric leaves
+GPT-5.4-mini,static,Color and styling,319,227,0.05778206595789115,5.778206595789115,6.229873857092327,mean within-task share of failed rubric leaves
+GPT-5.4-mini,static,Legend,319,188,0.04809895935195585,4.809895935195585,5.1858728907074285,mean within-task share of failed rubric leaves
+GPT-5.4-mini,static,Marks and geometry,319,131,0.03465909743339211,3.4659097433392105,3.736830821661152,mean within-task share of failed rubric leaves
+GPT-5.4-mini,static,"Axes, scales, and grid",319,127,0.03190666132073102,3.190666132073102,3.4400721388878446,mean within-task share of failed rubric leaves
+GPT-5.4-mini,static,Layout and composition,319,98,0.025626338543543042,2.562633854354304,2.762948224484753,mean within-task share of failed rubric leaves
+GPT-5.4-mini,data,Fabricated or extraneous data,319,35,0.019510374682788476,1.9510374682788476,2.1035449522860223,mean within-task share of failed rubric leaves
+GPT-5.4-mini,static,Other visual mismatch,319,31,0.007709624466954358,0.7709624466954358,0.8312265599793597,mean within-task share of failed rubric leaves
+GPT-5.4-mini,interaction,State persistence or recovery failure,319,20,0.0055267989944368335,0.5526798994436833,0.5958814382638736,mean within-task share of failed rubric leaves
+GPT-5.4-mini,data,Schema or ordering mismatch,319,6,0.002985520226899537,0.29855202268995373,0.3218890516122452,mean within-task share of failed rubric leaves
+GPT-5.4-mini,data,Incorrect aggregation or derivation,319,5,0.002612330198537095,0.2612330198537095,0.2816529201607145,mean within-task share of failed rubric leaves
+GPT-5.4-mini,interaction,Cross-view inconsistency,319,7,0.0017338982856224235,0.17338982856224236,0.18694325689788086,mean within-task share of failed rubric leaves
+GPT-5.4-mini,data,Incorrect or missing values,319,1,0.0004478280340349306,0.044782803403493054,0.04828335774183677,mean within-task share of failed rubric leaves
+Qwen3-VL-Plus,data,Missing or extraneous records,319,254,0.13824451410658306,13.824451410658305,12.000282806922346,mean within-task share of failed rubric leaves
+Qwen3-VL-Plus,static,Text and annotations,319,512,0.13287854450956055,13.287854450956054,11.53449106745432,mean within-task share of failed rubric leaves
+Qwen3-VL-Plus,execution,Runtime or load error,377,42,0.11140583554376658,11.140583554376658,9.670557573344016,mutually exclusive primary candidate cause
+Qwen3-VL-Plus,interaction,Incorrect content or feedback,319,342,0.1035324993252728,10.35324993252728,8.987114459043896,mean within-task share of failed rubric leaves
+Qwen3-VL-Plus,data,Incorrect data-to-visual mapping,319,189,0.10085087326466637,10.085087326466637,8.75433653423684,mean within-task share of failed rubric leaves
+Qwen3-VL-Plus,interaction,Missing or non-responsive interaction,319,327,0.09538625433486017,9.538625433486017,8.279981562442606,mean within-task share of failed rubric leaves
+Qwen3-VL-Plus,static,Color and styling,319,373,0.09266767024235216,9.266767024235216,8.043995504295342,mean within-task share of failed rubric leaves
+Qwen3-VL-Plus,interaction,Incorrect state transition,319,269,0.06943478779190708,6.943478779190708,6.027270561341185,mean within-task share of failed rubric leaves
+Qwen3-VL-Plus,static,Legend,319,270,0.06920292735109257,6.920292735109257,6.007143969848616,mean within-task share of failed rubric leaves
+Qwen3-VL-Plus,static,Marks and geometry,319,202,0.05235713561133071,5.235713561133071,4.544848946497434,mean within-task share of failed rubric leaves
+Qwen3-VL-Plus,static,"Axes, scales, and grid",319,190,0.047814840874494204,4.78148408744942,4.150556111178066,mean within-task share of failed rubric leaves
+Qwen3-VL-Plus,execution,Blank or incomplete rendering,377,16,0.042440318302387266,4.244031830238726,3.684021932702482,mutually exclusive primary candidate cause
+Qwen3-VL-Plus,static,Layout and composition,319,130,0.03337746319490741,3.337746319490741,2.897322908652457,mean within-task share of failed rubric leaves
+Qwen3-VL-Plus,data,Fabricated or extraneous data,319,58,0.031721152410807585,3.1721152410807587,2.753547237308065,mean within-task share of failed rubric leaves
+Qwen3-VL-Plus,interaction,State persistence or recovery failure,319,33,0.01011909981345718,1.011909981345718,0.8783860994248223,mean within-task share of failed rubric leaves
+Qwen3-VL-Plus,static,Other visual mismatch,319,35,0.008752168652131772,0.8752168652131772,0.7597299587489402,mean within-task share of failed rubric leaves
+Qwen3-VL-Plus,data,Incorrect aggregation or derivation,319,10,0.0049261083743842365,0.49261083743842365,0.4276096886172524,mean within-task share of failed rubric leaves
+Qwen3-VL-Plus,data,Schema or ordering mismatch,319,10,0.004776832363039259,0.4776832363039259,0.4146518192652144,mean within-task share of failed rubric leaves
+Qwen3-VL-Plus,interaction,Cross-view inconsistency,319,7,0.0016736137425792598,0.167361374257926,0.14527765061996398,mean within-task share of failed rubric leaves
+Qwen3-VL-Plus,data,Incorrect or missing values,319,1,0.0004478280340349306,0.044782803403493054,0.038873608056113854,mean within-task share of failed rubric leaves
+Qwen3-VL-8B-Instruct,execution,Blank or incomplete rendering,377,106,0.28116710875331563,28.116710875331563,15.200620467600205,mutually exclusive primary candidate cause
+Qwen3-VL-8B-Instruct,interaction,Incorrect content or feedback,220,396,0.18417312151603596,18.417312151603596,9.956874873848353,mean within-task share of failed rubric leaves
+Qwen3-VL-8B-Instruct,static,Text and annotations,220,483,0.1817687403950773,18.17687403950773,9.826887817249846,mean within-task share of failed rubric leaves
+Qwen3-VL-8B-Instruct,interaction,Missing or non-responsive interaction,220,379,0.18029141981013638,18.029141981013638,9.747020048860328,mean within-task share of failed rubric leaves
+Qwen3-VL-8B-Instruct,data,Missing or extraneous records,220,212,0.1672943722943723,16.72943722943723,9.044366074281,mean within-task share of failed rubric leaves
+Qwen3-VL-8B-Instruct,data,Incorrect data-to-visual mapping,220,215,0.16497835497835497,16.497835497835496,8.919156193319933,mean within-task share of failed rubric leaves
+Qwen3-VL-8B-Instruct,execution,Runtime or load error,377,51,0.13527851458885942,13.527851458885943,7.313506074034062,mutually exclusive primary candidate cause
+Qwen3-VL-8B-Instruct,static,Color and styling,220,330,0.12100714199644681,12.100714199644681,6.541958792807422,mean within-task share of failed rubric leaves
+Qwen3-VL-8B-Instruct,static,Legend,220,237,0.08873955478567778,8.873955478567778,4.797489645008119,mean within-task share of failed rubric leaves
+Qwen3-VL-8B-Instruct,interaction,Incorrect state transition,220,198,0.07780159346001592,7.780159346001591,4.206155190783075,mean within-task share of failed rubric leaves
+Qwen3-VL-8B-Instruct,static,Marks and geometry,220,189,0.07167700466497258,7.167700466497258,3.8750440938757538,mean within-task share of failed rubric leaves
+Qwen3-VL-8B-Instruct,static,"Axes, scales, and grid",220,148,0.05410055519346963,5.4100555193469635,2.9248158158637803,mean within-task share of failed rubric leaves
+Qwen3-VL-8B-Instruct,static,Layout and composition,220,137,0.051698920880070616,5.169892088007062,2.794977258780017,mean within-task share of failed rubric leaves
+Qwen3-VL-8B-Instruct,data,Fabricated or extraneous data,220,54,0.04199134199134199,4.199134199134199,2.2701604585464015,mean within-task share of failed rubric leaves
+Qwen3-VL-8B-Instruct,interaction,State persistence or recovery failure,220,45,0.019663152504061594,1.9663152504061594,1.063040836234577,mean within-task share of failed rubric leaves
+Qwen3-VL-8B-Instruct,data,Schema or ordering mismatch,220,14,0.010173160173160173,1.0173160173160172,0.5499873275859838,mean within-task share of failed rubric leaves
+Qwen3-VL-8B-Instruct,data,Incorrect aggregation or derivation,220,11,0.007683982683982684,0.7683982683982684,0.41541596019792404,mean within-task share of failed rubric leaves
+Qwen3-VL-8B-Instruct,static,Other visual mismatch,220,22,0.00765179895861714,0.765179895861714,0.4136760248381863,mean within-task share of failed rubric leaves
+Qwen3-VL-8B-Instruct,interaction,Cross-view inconsistency,220,4,0.0018106893106893105,0.18106893106893104,0.09789054316689974,mean within-task share of failed rubric leaves
+Qwen3-VL-8B-Instruct,data,Incorrect or missing values,220,1,0.0007575757575757576,0.07575757575757576,0.040956503118105184,mean within-task share of failed rubric leaves

@@ -1,0 +1,97 @@
+{
+  "derived_task_id": "seed_0001_d01",
+  "parent_seed_id": "seed_0001",
+  "derivation_status": "draft",
+  "selected_operators": [
+    "style_change"
+  ],
+  "operator_parameters": {},
+  "source_snapshot": {
+    "latent_spec_path": "artifacts/seeds/seed_0001/latent_spec.json",
+    "evidence_root": "artifacts/evidence/seed_0001",
+    "canonical_root": "benchmark/canonical/seed_0001"
+  },
+  "derived_assets": {
+    "data_files": [
+      "benchmark/canonical/seed_0001_d01/data/table_01.xlsx"
+    ],
+    "reference_candidate_html": "benchmark/canonical/seed_0001_d01/reference_candidate.html",
+    "reference_candidate_image": "benchmark/canonical/seed_0001_d01/reference_candidate.png",
+    "verified_reference_html": "benchmark/canonical/seed_0001_d01/reference.html",
+    "verified_reference_image": "benchmark/canonical/seed_0001_d01/reference.png"
+  },
+  "derived_spec": {
+    "data_spec": {
+      "data_family": "categorical",
+      "table_count": 1,
+      "scale_tag": "small"
+    },
+    "visual_spec": {
+      "chart_form": "bar",
+      "layout": "single_view",
+      "visible_text": {
+        "title": "",
+        "legend_labels": []
+      },
+      "style_constraints": [
+        "Use the specified derived palette and background treatment.",
+        "Keep the chart as a single-view vertical bar chart."
+      ],
+      "layout_constraints": [
+        "Do not introduce additional panels or controls."
+      ]
+    },
+    "interaction_spec": {
+      "default_state": "Render the chart with no interaction applied.",
+      "interactions": [
+        {
+          "interaction_id": "int_01",
+          "type": "tooltip",
+          "trigger": "hover",
+          "target": "bar_item",
+          "expected_effect": "Hovering over a bar shows an axis-triggered tooltip and a shadow highlight for the active category.",
+          "importance": "required"
+        }
+      ]
+    },
+    "quality_spec": {
+      "difficulty": "easy"
+    }
+  },
+  "instruction_summary": "Rebuild the derived chart as a self-contained HTML artifact using the provided reference image, data tables, and interaction specification.",
+  "reference_generation": {
+    "target_library": "echarts",
+    "expected_artifact": "html",
+    "viewport": {
+      "width": 1200,
+      "height": 900
+    },
+    "container": {
+      "width": 900,
+      "height": 600,
+      "background_color": "#ffffff"
+    },
+    "size_constraints": {
+      "require_integer_dimensions": true,
+      "viewport_multiple_of": 100,
+      "container_multiple_of": 100
+    },
+    "generation_notes": [
+      "Use integer dimensions that are multiples of 100 for both viewport and chart container sizes.",
+      "Keep the rendered chart centered and screenshot-friendly."
+    ],
+    "status": "pending"
+  },
+  "verification": {
+    "human_verified": false,
+    "reviewer": "TODO",
+    "notes": "TODO",
+    "status": "pending"
+  },
+  "export": {
+    "public_task_id": "",
+    "public_task_path": "",
+    "private_eval_bundle_path": "",
+    "export_status": "pending"
+  }
+}

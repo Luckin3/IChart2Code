@@ -1,0 +1,256 @@
+Entity,Year,Butcher and Griffiths,Gleditsch and Ward,Correlates of War
+Africa,1945,18,19,18
+Africa,1946,18,19,18
+Africa,1947,18,19,18
+Africa,1948,18,19,18
+Africa,1949,18,19,17
+Africa,1950,18,19,17
+Africa,1951,18,18,17
+Africa,1952,17,18,16
+Africa,1953,17,18,16
+Africa,1954,16,17,16
+Africa,1955,16,17,15
+Africa,1956,16,17,15
+Africa,1957,15,16,14
+Africa,1958,16,17,15
+Africa,1959,16,17,15
+Africa,1960,16,17,15
+Africa,1961,17,18,16
+Africa,1962,16,17,15
+Africa,1963,16,17,15
+Africa,1964,16,17,15
+Africa,1965,16,17,15
+Africa,1966,16,17,15
+Africa,1967,15,16,15
+Africa,1968,16,16,15
+Africa,1969,15,16,14
+Africa,1970,15,16,14
+Africa,1971,15,15,14
+Africa,1972,15,15,14
+Africa,1973,15,16,14
+Africa,1974,15,16,14
+Africa,1975,14,15,13
+Africa,1976,13,14,12
+Africa,1977,12,13,11
+Africa,1978,11,12,10
+Africa,1979,9,10,8
+Africa,1980,9,10,8
+Africa,1981,9,10,8
+Africa,1982,8,9,7
+Africa,1983,8,8,7
+Africa,1984,8,9,7
+Africa,1985,7,8,6
+Africa,1986,6,7,6
+Africa,1987,6,7,6
+Africa,1988,6,7,5
+Africa,1989,6,7,5
+Africa,1990,6,7,5
+Africa,1991,5,6,5
+Africa,1992,6,7,5
+Africa,1993,6,7,5
+Africa,1994,6,6,5
+Africa,1995,5,6,4
+Americas,1945,29,30,28
+Americas,1946,29,30,28
+Americas,1947,28,30,28
+Americas,1948,28,29,27
+Americas,1949,28,29,27
+Americas,1950,27,29,27
+Americas,1951,27,28,26
+Americas,1952,27,28,26
+Americas,1953,26,27,25
+Americas,1954,26,27,25
+Americas,1955,26,27,25
+Americas,1956,26,27,25
+Americas,1957,25,26,24
+Americas,1958,26,27,25
+Americas,1959,26,27,25
+Americas,1960,26,27,25
+Americas,1961,27,28,26
+Americas,1962,26,27,25
+Americas,1963,26,27,25
+Americas,1964,26,27,25
+Americas,1965,25,27,25
+Americas,1966,25,26,24
+Americas,1967,25,26,24
+Americas,1968,25,26,24
+Americas,1969,24,26,24
+Americas,1970,24,26,24
+Americas,1971,24,26,24
+Americas,1972,24,26,24
+Americas,1973,25,26,24
+Americas,1974,25,26,24
+Americas,1975,23,25,22
+Americas,1976,22,23,21
+Americas,1977,20,22,20
+Americas,1978,19,20,18
+Americas,1979,17,18,16
+Americas,1980,16,18,16
+Americas,1981,16,17,15
+Americas,1982,15,16,14
+Americas,1983,15,16,14
+Americas,1984,15,16,14
+Americas,1985,14,15,13
+Americas,1986,13,15,13
+Americas,1987,13,14,12
+Americas,1988,13,14,12
+Americas,1989,13,14,12
+Americas,1990,12,14,12
+Americas,1991,11,13,11
+Americas,1992,12,13,11
+Americas,1993,11,12,10
+Americas,1994,11,12,10
+Americas,1995,10,11,9
+Europe,1945,32,33,31
+Europe,1946,31,33,31
+Europe,1947,31,32,30
+Europe,1948,31,32,30
+Europe,1949,30,32,29
+Europe,1950,30,31,29
+Europe,1951,30,31,29
+Europe,1952,29,31,29
+Europe,1953,29,30,28
+Europe,1954,29,30,28
+Europe,1955,29,31,29
+Europe,1956,29,31,29
+Europe,1957,29,30,28
+Europe,1958,30,31,29
+Europe,1959,30,31,29
+Europe,1960,30,31,29
+Europe,1961,30,31,29
+Europe,1962,29,30,28
+Europe,1963,29,30,28
+Europe,1964,29,30,28
+Europe,1965,28,30,28
+Europe,1966,28,29,27
+Europe,1967,28,29,27
+Europe,1968,29,30,28
+Europe,1969,28,29,27
+Europe,1970,28,29,27
+Europe,1971,28,29,27
+Europe,1972,28,30,27
+Europe,1973,28,30,27
+Europe,1974,28,29,27
+Europe,1975,27,28,26
+Europe,1976,25,26,24
+Europe,1977,23,24,22
+Europe,1978,21,23,21
+Europe,1979,19,20,18
+Europe,1980,19,20,18
+Europe,1981,18,19,17
+Europe,1982,18,19,17
+Europe,1983,17,19,16
+Europe,1984,17,19,17
+Europe,1985,17,18,16
+Europe,1986,16,18,16
+Europe,1987,16,17,15
+Europe,1988,16,17,15
+Europe,1989,15,17,15
+Europe,1990,15,16,14
+Europe,1991,14,15,13
+Europe,1992,14,15,13
+Europe,1993,13,14,12
+Europe,1994,12,14,12
+Europe,1995,12,13,11
+Middle East,1945,15,16,14
+Middle East,1946,15,16,14
+Middle East,1947,15,16,14
+Middle East,1948,14,15,13
+Middle East,1949,14,15,13
+Middle East,1950,14,15,13
+Middle East,1951,14,15,13
+Middle East,1952,14,15,13
+Middle East,1953,14,15,13
+Middle East,1954,14,15,13
+Middle East,1955,14,15,13
+Middle East,1956,14,15,13
+Middle East,1957,14,15,13
+Middle East,1958,14,15,13
+Middle East,1959,14,15,13
+Middle East,1960,14,15,13
+Middle East,1961,14,15,13
+Middle East,1962,14,14,13
+Middle East,1963,13,14,12
+Middle East,1964,13,14,12
+Middle East,1965,13,14,12
+Middle East,1966,13,14,12
+Middle East,1967,13,14,12
+Middle East,1968,14,15,13
+Middle East,1969,13,14,12
+Middle East,1970,13,14,12
+Middle East,1971,13,14,12
+Middle East,1972,13,14,12
+Middle East,1973,13,14,12
+Middle East,1974,13,14,12
+Middle East,1975,12,13,11
+Middle East,1976,11,12,10
+Middle East,1977,10,11,9
+Middle East,1978,9,10,8
+Middle East,1979,8,8,7
+Middle East,1980,8,9,7
+Middle East,1981,8,9,7
+Middle East,1982,8,9,7
+Middle East,1983,8,9,7
+Middle East,1984,8,9,7
+Middle East,1985,8,9,7
+Middle East,1986,8,9,7
+Middle East,1987,8,9,7
+Middle East,1988,8,9,7
+Middle East,1989,8,8,7
+Middle East,1990,7,8,6
+Middle East,1991,6,7,5
+Middle East,1992,7,7,5
+Middle East,1993,6,7,5
+Middle East,1994,6,7,5
+Middle East,1995,6,7,5
+Asia and Oceania,1945,24,25,23
+Asia and Oceania,1946,23,24,23
+Asia and Oceania,1947,23,24,22
+Asia and Oceania,1948,23,24,22
+Asia and Oceania,1949,23,24,22
+Asia and Oceania,1950,23,23,22
+Asia and Oceania,1951,23,23,22
+Asia and Oceania,1952,23,24,22
+Asia and Oceania,1953,23,24,22
+Asia and Oceania,1954,23,24,22
+Asia and Oceania,1955,23,24,22
+Asia and Oceania,1956,23,24,22
+Asia and Oceania,1957,22,23,21
+Asia and Oceania,1958,23,24,22
+Asia and Oceania,1959,22,23,22
+Asia and Oceania,1960,22,23,21
+Asia and Oceania,1961,22,23,22
+Asia and Oceania,1962,21,22,21
+Asia and Oceania,1963,21,22,20
+Asia and Oceania,1964,21,22,20
+Asia and Oceania,1965,21,22,20
+Asia and Oceania,1966,21,22,20
+Asia and Oceania,1967,21,22,20
+Asia and Oceania,1968,22,23,21
+Asia and Oceania,1969,21,22,20
+Asia and Oceania,1970,21,22,20
+Asia and Oceania,1971,21,22,20
+Asia and Oceania,1972,21,22,20
+Asia and Oceania,1973,20,21,20
+Asia and Oceania,1974,20,21,19
+Asia and Oceania,1975,19,19,18
+Asia and Oceania,1976,17,18,16
+Asia and Oceania,1977,16,17,15
+Asia and Oceania,1978,14,15,14
+Asia and Oceania,1979,12,13,12
+Asia and Oceania,1980,13,14,12
+Asia and Oceania,1981,13,14,12
+Asia and Oceania,1982,13,14,12
+Asia and Oceania,1983,13,13,12
+Asia and Oceania,1984,13,14,12
+Asia and Oceania,1985,12,13,11
+Asia and Oceania,1986,12,13,11
+Asia and Oceania,1987,12,12,11
+Asia and Oceania,1988,11,12,10
+Asia and Oceania,1989,11,11,10
+Asia and Oceania,1990,10,11,9
+Asia and Oceania,1991,9,10,8
+Asia and Oceania,1992,9,10,8
+Asia and Oceania,1993,8,9,8
+Asia and Oceania,1994,8,9,7
+Asia and Oceania,1995,8,9,7

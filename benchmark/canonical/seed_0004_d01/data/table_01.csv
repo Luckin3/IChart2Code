@@ -1,0 +1,165 @@
+Entity,Code,Year,Carbon dioxide emissions per capita
+European Union (27),,1960,-2.958608
+European Union (27),,1961,-2.728084
+European Union (27),,1962,-2.349436
+European Union (27),,1963,-1.969824
+European Union (27),,1964,-1.669944
+European Union (27),,1965,-1.64024
+European Union (27),,1966,-1.478326
+European Union (27),,1967,-1.367198
+European Union (27),,1968,-0.962483
+European Union (27),,1969,-0.50009
+European Union (27),,1970,-0.188346
+European Union (27),,1971,0.0
+European Union (27),,1972,0.268624
+European Union (27),,1973,0.647801
+European Union (27),,1974,0.54022
+European Union (27),,1975,0.308516
+European Union (27),,1976,0.956917
+European Union (27),,1977,0.813009
+European Union (27),,1978,1.090969
+European Union (27),,1979,1.314559
+European Union (27),,1980,1.172492
+European Union (27),,1981,0.600957
+European Union (27),,1982,0.343034
+European Union (27),,1983,0.212281
+European Union (27),,1984,0.274522
+European Union (27),,1985,0.389204
+European Union (27),,1986,0.323566
+European Union (27),,1987,0.378286
+European Union (27),,1988,0.246761
+European Union (27),,1989,0.303862
+European Union (27),,1990,0.351913
+European Union (27),,1991,0.164871
+European Union (27),,1992,-0.165814
+European Union (27),,1993,-0.355334
+European Union (27),,1994,-0.42101
+European Union (27),,1995,-0.325055
+European Union (27),,1996,-0.132699
+European Union (27),,1997,-0.29761
+European Union (27),,1998,-0.320659
+European Union (27),,1999,-0.454166
+European Union (27),,2000,-0.443512
+United Kingdom,GBR,1960,0.52548
+United Kingdom,GBR,1961,0.54109
+United Kingdom,GBR,1962,0.541567
+United Kingdom,GBR,1963,0.657702
+United Kingdom,GBR,1964,0.666557
+United Kingdom,GBR,1965,0.856246
+United Kingdom,GBR,1966,0.715993
+United Kingdom,GBR,1967,0.181646
+United Kingdom,GBR,1968,0.390837
+United Kingdom,GBR,1969,0.742965
+United Kingdom,GBR,1970,1.135365
+United Kingdom,GBR,1971,1.227592
+United Kingdom,GBR,1972,0.96736
+United Kingdom,GBR,1973,1.150402
+United Kingdom,GBR,1974,0.388867
+United Kingdom,GBR,1975,0.141902
+United Kingdom,GBR,1976,0.061525
+United Kingdom,GBR,1977,0.170207
+United Kingdom,GBR,1978,0.176652
+United Kingdom,GBR,1979,0.875992
+United Kingdom,GBR,1980,-0.300161
+United Kingdom,GBR,1981,-0.632696
+United Kingdom,GBR,1982,-0.849421
+United Kingdom,GBR,1983,-0.905126
+United Kingdom,GBR,1984,-1.215688
+United Kingdom,GBR,1985,-0.701901
+United Kingdom,GBR,1986,-0.569826
+United Kingdom,GBR,1987,-0.539288
+United Kingdom,GBR,1988,-0.588078
+United Kingdom,GBR,1989,-0.417982
+United Kingdom,GBR,1990,-0.095595
+United Kingdom,GBR,1991,0.0
+United Kingdom,GBR,1992,-0.299796
+United Kingdom,GBR,1993,-0.570996
+United Kingdom,GBR,1994,-0.69202
+United Kingdom,GBR,1995,-0.852912
+United Kingdom,GBR,1996,-0.523563
+United Kingdom,GBR,1997,-0.960667
+United Kingdom,GBR,1998,-0.890645
+United Kingdom,GBR,1999,-1.042729
+United Kingdom,GBR,2000,-0.953042
+United States,USA,1960,-3.876932
+United States,USA,1961,-4.215454
+United States,USA,1962,-3.914778
+United States,USA,1963,-3.478242
+United States,USA,1964,-3.01923
+United States,USA,1965,-2.573292
+United States,USA,1966,-1.935255
+United States,USA,1967,-1.485878
+United States,USA,1968,-1.028795
+United States,USA,1969,-0.29365
+United States,USA,1970,0.935841
+United States,USA,1971,0.797318
+United States,USA,1972,1.536949
+United States,USA,1973,2.272728
+United States,USA,1974,1.281099
+United States,USA,1975,0.196863
+United States,USA,1976,0.947413
+United States,USA,1977,1.32489
+United States,USA,1978,1.779129
+United States,USA,1979,1.621304
+United States,USA,1980,0.630242
+United States,USA,1981,-0.380951
+United States,USA,1982,-1.567377
+United States,USA,1983,-1.608356
+United States,USA,1984,-1.234115
+United States,USA,1985,-1.348835
+United States,USA,1986,-1.510099
+United States,USA,1987,-0.888182
+United States,USA,1988,-0.230739
+United States,USA,1989,-0.161052
+United States,USA,1990,0.305176
+United States,USA,1991,-0.155285
+United States,USA,1992,0.0
+United States,USA,1993,0.153683
+United States,USA,1994,0.248686
+United States,USA,1995,0.281555
+United States,USA,1996,0.730301
+United States,USA,1997,0.79661
+United States,USA,1998,0.826359
+United States,USA,1999,0.856962
+United States,USA,2000,1.449288
+World,OWID_WRL,1960,-0.999666
+World,OWID_WRL,1961,-1.040691
+World,OWID_WRL,1962,-0.991856
+World,OWID_WRL,1963,-0.897001
+World,OWID_WRL,1964,-0.796771
+World,OWID_WRL,1965,-0.720637
+World,OWID_WRL,1966,-0.627731
+World,OWID_WRL,1967,-0.589442
+World,OWID_WRL,1968,-0.472373
+World,OWID_WRL,1969,-0.310461
+World,OWID_WRL,1970,-0.080008
+World,OWID_WRL,1971,0.0
+World,OWID_WRL,1972,0.10715
+World,OWID_WRL,1973,0.242959
+World,OWID_WRL,1974,0.140692
+World,OWID_WRL,1975,0.060722
+World,OWID_WRL,1976,0.197594
+World,OWID_WRL,1977,0.239853
+World,OWID_WRL,1978,0.319908
+World,OWID_WRL,1979,0.353104
+World,OWID_WRL,1980,0.251502
+World,OWID_WRL,1981,0.056245
+World,OWID_WRL,1982,-0.052101
+World,OWID_WRL,1983,-0.088654
+World,OWID_WRL,1984,-0.043895
+World,OWID_WRL,1985,0.024823
+World,OWID_WRL,1986,0.009578
+World,OWID_WRL,1987,0.067057
+World,OWID_WRL,1988,0.1501
+World,OWID_WRL,1989,0.128592
+World,OWID_WRL,1990,0.154104
+World,OWID_WRL,1991,0.169876
+World,OWID_WRL,1992,-0.022429
+World,OWID_WRL,1993,-0.043977
+World,OWID_WRL,1994,-0.064603
+World,OWID_WRL,1995,-0.029052
+World,OWID_WRL,1996,0.035511
+World,OWID_WRL,1997,0.002373
+World,OWID_WRL,1998,-0.068075
+World,OWID_WRL,1999,-0.033479
+World,OWID_WRL,2000,0.021024

@@ -1,0 +1,1783 @@
+{
+  "seed_id": "seed_0003",
+  "rubric_version": "v2_item_aspect_effect",
+  "design_guideline": "docs/benchmark/rubric-design-guidelines.md",
+  "score_reporting": {
+    "executability_gate": "hard_gate",
+    "reported_scores": [
+      "data_score",
+      "static_score",
+      "interaction_score"
+    ],
+    "aggregation": "Report the three scored dimensions separately; do not force a final combined score."
+  },
+  "task_count": 5,
+  "tasks": {
+    "seed_0003_d01": {
+      "task_summary": {
+        "chart_form": "line",
+        "layout": "single_view",
+        "data_family": "time_series",
+        "data_semantics": "938 rows using date, value",
+        "visual_intent": "line chart for Unemployment Rate (Indexed), matching the reference screenshot's layout, text hierarchy, and mark styling",
+        "interaction_intent": "1. tooltip: hover line_point. Expected effect: Hovering near a point shows the observation date together with the unemployment-rate value. 2. zoom: click date_range_control. Expected effect: Using preset buttons or custom date inputs changes the visible time range of the chart."
+      },
+      "canonical_interaction_verification": {
+        "status": "verified",
+        "evidence_path": "benchmark/rubrics/_evidence/seed_0003/interaction_verification.json",
+        "verified_interactions": [
+          {
+            "trigger": "hover_or_highlight",
+            "target": "primary_mark",
+            "series_index": 0,
+            "data_index": 3,
+            "before_screenshot": "benchmark/rubrics/_evidence/seed_0003/seed_0003_d01_interaction_before.png",
+            "after_hover_screenshot": "benchmark/rubrics/_evidence/seed_0003/seed_0003_d01_interaction_after.png",
+            "observed_text": "Unemployment Rate (Indexed)\n---\nUNEMPLOYMENT RATE (INDEXED)\nApr 1, 1948\n114.7\n---\nUNEMPLOYMENT RATE (INDEXED)\nApr 1, 1948\n114.7\n---\nUNEMPLOYMENT RATE (INDEXED)\nApr 1, 1948\n114.7\n---\nUNEMPLOYMENT RATE (INDEXED)\nApr 1, 1948\n114.7\n---\nUNEMPLOYMENT RATE (INDEXED)\n---\nApr 1, 1948\n---\n114.7",
+            "verified_effects": [
+              "show_tooltip_or_highlight"
+            ]
+          },
+          {
+            "trigger": "click",
+            "target": "date_range_control",
+            "before_state": {
+              "min": null,
+              "max": null,
+              "active": "Max"
+            },
+            "after_state": {
+              "min": null,
+              "max": null,
+              "active": "1Y"
+            },
+            "verified_effects": [
+              "range_state_changed"
+            ]
+          }
+        ],
+        "data_checks": {
+          "status": "passed",
+          "checks": [
+            {
+              "name": "series_length_matches_rows",
+              "passed": true,
+              "detail": "chart=938 rows=938"
+            },
+            {
+              "name": "first_value_matches_data",
+              "passed": true,
+              "detail": "chart=100 file=100"
+            },
+            {
+              "name": "last_value_matches_data",
+              "passed": true,
+              "detail": "chart=129.411765 file=129.411765"
+            }
+          ],
+          "warnings": []
+        },
+        "console_errors": []
+      },
+      "rubric_tree": {
+        "executability_gate": {
+          "description": "Whether the submitted HTML can be opened and rendered as an executable chart page.",
+          "children": [
+            {
+              "id": "exec_html_loads",
+              "item": "html_file",
+              "aspect": "loadability",
+              "expected": "The HTML file opens in a browser without fatal runtime errors.",
+              "children": null
+            },
+            {
+              "id": "exec_chart_renders",
+              "item": "chart",
+              "aspect": "rendering",
+              "expected": "The page renders a visible line chart with the expected marks and text.",
+              "children": null
+            },
+            {
+              "id": "exec_offline_runtime",
+              "item": "runtime",
+              "aspect": "offline_execution",
+              "expected": "The chart renders without depending on unavailable remote resources.",
+              "children": null
+            },
+            {
+              "id": "exec_container_fit",
+              "item": "container",
+              "aspect": "viewport_fit",
+              "expected": "The chart fits within the specified viewport and chart container.",
+              "children": null
+            }
+          ]
+        },
+        "data_fidelity": {
+          "description": "Whether the rendered chart faithfully represents the provided data file.",
+          "children": [
+            {
+              "description": "Schema, records, and domain.",
+              "children": [
+                {
+                  "id": "data_schema_columns",
+                  "item": "data_file",
+                  "aspect": "exact_match",
+                  "expected": "The chart is based on the provided data file columns exactly: date, value.",
+                  "children": null
+                },
+                {
+                  "id": "data_record_count",
+                  "item": "data_file",
+                  "aspect": "record_count",
+                  "expected": "The visualization accounts for all 938 non-empty data rows rather than dropping or fabricating rows.",
+                  "children": null
+                },
+                {
+                  "id": "data_first_last_records",
+                  "item": "data_file",
+                  "aspect": "range_match",
+                  "expected": "The displayed data domain is consistent with the first record ['1948-01-01', 100] and last record ['2026-02-01', 129.411765].",
+                  "children": null
+                },
+                {
+                  "id": "data_time_range",
+                  "item": "x_axis",
+                  "aspect": "time_range",
+                  "expected": "The x-axis uses the date column as the temporal domain and preserves chronological ordering.",
+                  "children": null
+                },
+                {
+                  "id": "data_no_fabrication",
+                  "item": "data_file",
+                  "aspect": "no_fabrication",
+                  "expected": "For this line (single_view) task based on 938 rows using date, value, the rendered chart should only present visible data records, categories/groups, series, regions, nodes, links, intervals, dates, and numeric values that come from the official data files or from derivations explicitly requested by the task. It must not add extra visible records, categories, series, regions, nodes, links, intervals, dates, or numeric values as if they were data. Axis ticks, gridline labels, rounded scale endpoints, continuous visual-map tick labels, legend labels, units, titles, subtitles, annotations, and control labels are acceptable presentation aids and should not be counted as fabricated data records unless they are presented as actual data marks or data labels.",
+                  "children": null
+                }
+              ]
+            },
+            {
+              "description": "Visual encodings.",
+              "children": [
+                {
+                  "id": "data_visual_mapping",
+                  "item": "mark",
+                  "aspect": "mapping_match",
+                  "expected": "For this line (single_view) task based on 938 rows using date, value, visible marks must encode the official data rather than arbitrary styling. The x-domain must follow the official date/year/order column, y-positions must encode the corresponding official numeric values, and each line or point must remain tied to its correct series/entity. Do not fail this item solely for static styling, label clipping, overlap, or layout issues unless those issues prevent verifying the required data marks or values.",
+                  "children": null
+                }
+              ]
+            }
+          ]
+        },
+        "static_visual_correctness": {
+          "description": "Whether the default visual state matches the intended chart design and reference visual characteristics.",
+          "children": [
+            {
+              "description": "Overall composition.",
+              "children": [
+                {
+                  "id": "static_single_line_chart_layout",
+                  "item": "chart_container",
+                  "aspect": "layout",
+                  "expected": "The default view contains one main time-series line chart panel without extra subplots, sidebars, map panels, dashboard cards, or narrative paragraphs.",
+                  "children": null
+                },
+                {
+                  "id": "static_plot_area_position",
+                  "item": "plot_area",
+                  "aspect": "position",
+                  "expected": "The plot area occupies the central portion of the container, leaving enough top space for the compact heading/source area and enough bottom space for the range chips.",
+                  "children": null
+                },
+                {
+                  "id": "static_time_series_line_form",
+                  "item": "line_mark",
+                  "aspect": "form",
+                  "expected": "The primary mark is a single continuous time-series line with small circular point markers, not bars, areas, scatter-only points, or multiple unrelated series.",
+                  "children": null
+                }
+              ]
+            },
+            {
+              "description": "Text, axes, and controls.",
+              "children": [
+                {
+                  "id": "static_title_text",
+                  "item": "title",
+                  "aspect": "presence",
+                  "expected": "The visible heading or series label identifies the metric as 'Unemployment Rate (Indexed)' rather than a generic or unrelated title.",
+                  "children": null
+                },
+                {
+                  "id": "static_axis_label_readability",
+                  "item": "axis_label",
+                  "aspect": "readability",
+                  "expected": "Date labels on the x-axis and numeric labels on the y-axis are readable, remain inside the chart container, and do not severely overlap the line or range controls.",
+                  "children": null
+                },
+                {
+                  "id": "static_range_chip_presence",
+                  "item": "date_range_control",
+                  "aspect": "presence",
+                  "expected": "The default view shows the range controls as compact chip-style buttons: 1Y, 5Y, 10Y, and Max range chips, with Max active in the default state.",
+                  "children": null
+                },
+                {
+                  "id": "static_no_extra_legend",
+                  "item": "legend",
+                  "aspect": "presence",
+                  "expected": "No separate multi-series legend is added because the chart contains a single primary line series.",
+                  "children": null
+                }
+              ]
+            },
+            {
+              "description": "Color and mark styling.",
+              "children": [
+                {
+                  "id": "static_background_color",
+                  "item": "background",
+                  "aspect": "color",
+                  "expected": "The page uses a warm paper beige background consistent with the canonical visual style, not a plain unstyled white page or a dark theme.",
+                  "children": null
+                },
+                {
+                  "id": "static_line_color",
+                  "item": "line_mark",
+                  "aspect": "color",
+                  "expected": "The primary time-series mark uses a deep navy line (#1d3557) with sufficient contrast against the background.",
+                  "children": null
+                },
+                {
+                  "id": "static_line_stroke_and_markers",
+                  "item": "line_mark",
+                  "aspect": "stroke",
+                  "expected": "The line stroke is about 3px and uses small circular markers of about 6px so individual observations are visible without cluttering the chart.",
+                  "children": null
+                },
+                {
+                  "id": "static_axis_color",
+                  "item": "axis_x",
+                  "aspect": "color",
+                  "expected": "The x-axis uses a muted blue-gray x-axis line (#55667a) rather than a heavy black axis line.",
+                  "children": null
+                },
+                {
+                  "id": "static_gridline_color",
+                  "item": "gridline",
+                  "aspect": "color",
+                  "expected": "The y-axis guide lines appear as light beige dashed horizontal gridlines (#d9cdb8) and stay visually lighter than the primary line.",
+                  "children": null
+                },
+                {
+                  "id": "static_range_chip_style",
+                  "item": "date_range_control",
+                  "aspect": "color",
+                  "expected": "Inactive range chips use a subdued outline/fill treatment, while the active Max chip is visually distinct without overpowering the line chart.",
+                  "children": null
+                }
+              ]
+            }
+          ]
+        },
+        "interaction_correctness": {
+          "description": "Whether the task-specified interactions produce the required feedback.",
+          "children": [
+            {
+              "description": "Task interactions.",
+              "children": [
+                {
+                  "id": "interaction_01_tooltip_trigger",
+                  "trigger": "hover",
+                  "target": "line_point",
+                  "effect": "event_response",
+                  "expected": "The chart responds when the evaluator performs hover on line_point.",
+                  "children": null
+                },
+                {
+                  "id": "interaction_01_tooltip_expected_effect",
+                  "trigger": "hover",
+                  "target": "line_point",
+                  "effect": "tooltip",
+                  "expected": "Hovering near a point shows the observation date together with the unemployment-rate value.",
+                  "children": null
+                },
+                {
+                  "id": "interaction_01_tooltip_tooltip_content",
+                  "trigger": "hover",
+                  "target": "line_point",
+                  "effect": "show_tooltip_content",
+                  "expected": "The tooltip includes the relevant category/time/entity context and the corresponding numeric value from the data file.",
+                  "children": null
+                },
+                {
+                  "id": "interaction_02_zoom_trigger",
+                  "trigger": "click",
+                  "target": "date_range_control",
+                  "effect": "event_response",
+                  "expected": "The chart responds when the evaluator performs click on date_range_control.",
+                  "children": null
+                },
+                {
+                  "id": "interaction_02_zoom_expected_effect",
+                  "trigger": "click",
+                  "target": "date_range_control",
+                  "effect": "zoom",
+                  "expected": "Using preset buttons or custom date inputs changes the visible time range of the chart.",
+                  "children": null
+                },
+                {
+                  "id": "interaction_no_layout_shift",
+                  "trigger": "interaction",
+                  "target": "line",
+                  "effect": "stability",
+                  "expected": "Interactions do not permanently shift the layout, corrupt labels, or leave unrelated marks in an incorrect state.",
+                  "children": null
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "benchmark_task_id": "iC2C-C003-T01",
+      "legacy_task_id": "seed_0003_d01",
+      "difficulty": {
+        "version": "intrinsic_v1",
+        "label": "medium",
+        "score": 49,
+        "interaction_specification": 22,
+        "target_grounding": 15,
+        "visual_specification": 10,
+        "data_transformation": 2,
+        "signals": {
+          "semantic_action_count": 2,
+          "distinct_effect_count": 4,
+          "distinct_target_count": 2,
+          "data_rubric_leaf_count": 6,
+          "static_rubric_leaf_count": 13,
+          "interaction_rubric_leaf_count": 6,
+          "transformation_aspect_count": 0,
+          "data_file_count": 1
+        }
+      }
+    },
+    "seed_0003_d02": {
+      "task_summary": {
+        "chart_form": "line",
+        "layout": "single_view",
+        "data_family": "time_series",
+        "data_semantics": "938 rows using date, value",
+        "visual_intent": "line chart for Service Readiness Rate, matching the reference screenshot's layout, text hierarchy, and mark styling",
+        "interaction_intent": "1. tooltip: hover line_point. Expected effect: Hovering near a point shows the observation date together with the service-readiness value. 2. zoom: click date_range_control. Expected effect: Using preset buttons or custom date inputs changes the visible time range of the chart."
+      },
+      "canonical_interaction_verification": {
+        "status": "verified",
+        "evidence_path": "benchmark/rubrics/_evidence/seed_0003/interaction_verification.json",
+        "verified_interactions": [
+          {
+            "trigger": "hover_or_highlight",
+            "target": "primary_mark",
+            "series_index": 0,
+            "data_index": 3,
+            "before_screenshot": "benchmark/rubrics/_evidence/seed_0003/seed_0003_d02_interaction_before.png",
+            "after_hover_screenshot": "benchmark/rubrics/_evidence/seed_0003/seed_0003_d02_interaction_after.png",
+            "observed_text": "SERVICE READINESS RATE\nApr 1, 1948\n58.9%\n---\nSERVICE READINESS RATE\n---\nApr 1, 1948\n---\n58.9%\n---\nService Readiness Rate \nService Readiness Rate\n---\nService Readiness Rate\n---\n1Y\n5Y\n10Y\nMax\n---\n1Y\n5Y\n10Y\nMax",
+            "verified_effects": [
+              "show_tooltip_or_highlight"
+            ]
+          },
+          {
+            "trigger": "click",
+            "target": "date_range_control",
+            "before_state": {
+              "min": null,
+              "max": null,
+              "active": "Max"
+            },
+            "after_state": {
+              "min": null,
+              "max": null,
+              "active": "1Y"
+            },
+            "verified_effects": [
+              "range_state_changed"
+            ]
+          }
+        ],
+        "data_checks": {
+          "status": "passed",
+          "checks": [
+            {
+              "name": "series_length_matches_rows",
+              "passed": true,
+              "detail": "chart=938 rows=938"
+            },
+            {
+              "name": "first_value_matches_data",
+              "passed": true,
+              "detail": "chart=58.88 file=58.88"
+            },
+            {
+              "name": "last_value_matches_data",
+              "passed": true,
+              "detail": "chart=62.856488 file=62.856488"
+            }
+          ],
+          "warnings": []
+        },
+        "console_errors": []
+      },
+      "rubric_tree": {
+        "executability_gate": {
+          "description": "Whether the submitted HTML can be opened and rendered as an executable chart page.",
+          "children": [
+            {
+              "id": "exec_html_loads",
+              "item": "html_file",
+              "aspect": "loadability",
+              "expected": "The HTML file opens in a browser without fatal runtime errors.",
+              "children": null
+            },
+            {
+              "id": "exec_chart_renders",
+              "item": "chart",
+              "aspect": "rendering",
+              "expected": "The page renders a visible line chart with the expected marks and text.",
+              "children": null
+            },
+            {
+              "id": "exec_offline_runtime",
+              "item": "runtime",
+              "aspect": "offline_execution",
+              "expected": "The chart renders without depending on unavailable remote resources.",
+              "children": null
+            },
+            {
+              "id": "exec_container_fit",
+              "item": "container",
+              "aspect": "viewport_fit",
+              "expected": "The chart fits within the specified viewport and chart container.",
+              "children": null
+            }
+          ]
+        },
+        "data_fidelity": {
+          "description": "Whether the rendered chart faithfully represents the provided data file.",
+          "children": [
+            {
+              "description": "Schema, records, and domain.",
+              "children": [
+                {
+                  "id": "data_schema_columns",
+                  "item": "data_file",
+                  "aspect": "exact_match",
+                  "expected": "The chart is based on the provided data file columns exactly: date, value.",
+                  "children": null
+                },
+                {
+                  "id": "data_record_count",
+                  "item": "data_file",
+                  "aspect": "record_count",
+                  "expected": "The visualization accounts for all 938 non-empty data rows rather than dropping or fabricating rows.",
+                  "children": null
+                },
+                {
+                  "id": "data_first_last_records",
+                  "item": "data_file",
+                  "aspect": "range_match",
+                  "expected": "The displayed data domain is consistent with the first record ['1948-01-01', 58.88] and last record ['2026-02-01', 62.856488].",
+                  "children": null
+                },
+                {
+                  "id": "data_time_range",
+                  "item": "x_axis",
+                  "aspect": "time_range",
+                  "expected": "The x-axis uses the date column as the temporal domain and preserves chronological ordering.",
+                  "children": null
+                },
+                {
+                  "id": "data_no_fabrication",
+                  "item": "data_file",
+                  "aspect": "no_fabrication",
+                  "expected": "For this line (single_view) task based on 938 rows using date, value, the rendered chart should only present visible data records, categories/groups, series, regions, nodes, links, intervals, dates, and numeric values that come from the official data files or from derivations explicitly requested by the task. It must not add extra visible records, categories, series, regions, nodes, links, intervals, dates, or numeric values as if they were data. Axis ticks, gridline labels, rounded scale endpoints, continuous visual-map tick labels, legend labels, units, titles, subtitles, annotations, and control labels are acceptable presentation aids and should not be counted as fabricated data records unless they are presented as actual data marks or data labels.",
+                  "children": null
+                }
+              ]
+            },
+            {
+              "description": "Visual encodings.",
+              "children": [
+                {
+                  "id": "data_visual_mapping",
+                  "item": "mark",
+                  "aspect": "mapping_match",
+                  "expected": "For this line (single_view) task based on 938 rows using date, value, visible marks must encode the official data rather than arbitrary styling. The x-domain must follow the official date/year/order column, y-positions must encode the corresponding official numeric values, and each line or point must remain tied to its correct series/entity. Do not fail this item solely for static styling, label clipping, overlap, or layout issues unless those issues prevent verifying the required data marks or values.",
+                  "children": null
+                }
+              ]
+            }
+          ]
+        },
+        "static_visual_correctness": {
+          "description": "Whether the default visual state matches the intended chart design and reference visual characteristics.",
+          "children": [
+            {
+              "description": "Overall composition.",
+              "children": [
+                {
+                  "id": "static_single_line_chart_layout",
+                  "item": "chart_container",
+                  "aspect": "layout",
+                  "expected": "The default view contains one main time-series line chart panel without extra subplots, sidebars, map panels, dashboard cards, or narrative paragraphs.",
+                  "children": null
+                },
+                {
+                  "id": "static_plot_area_position",
+                  "item": "plot_area",
+                  "aspect": "position",
+                  "expected": "The plot area occupies the central portion of the container, leaving enough top space for the compact heading/source area and enough bottom space for the range chips.",
+                  "children": null
+                },
+                {
+                  "id": "static_time_series_line_form",
+                  "item": "line_mark",
+                  "aspect": "form",
+                  "expected": "The primary mark is a single continuous time-series line with small circular point markers, not bars, areas, scatter-only points, or multiple unrelated series.",
+                  "children": null
+                }
+              ]
+            },
+            {
+              "description": "Text, axes, and controls.",
+              "children": [
+                {
+                  "id": "static_title_text",
+                  "item": "title",
+                  "aspect": "presence",
+                  "expected": "The visible heading or series label identifies the metric as 'Service Readiness Rate' rather than a generic or unrelated title.",
+                  "children": null
+                },
+                {
+                  "id": "static_axis_label_readability",
+                  "item": "axis_label",
+                  "aspect": "readability",
+                  "expected": "Date labels on the x-axis and numeric labels on the y-axis are readable, remain inside the chart container, and do not severely overlap the line or range controls.",
+                  "children": null
+                },
+                {
+                  "id": "static_range_chip_presence",
+                  "item": "date_range_control",
+                  "aspect": "presence",
+                  "expected": "The default view shows the range controls as compact chip-style buttons: 1Y, 5Y, 10Y, and Max range chips, with Max active in the default state.",
+                  "children": null
+                },
+                {
+                  "id": "static_no_extra_legend",
+                  "item": "legend",
+                  "aspect": "presence",
+                  "expected": "No separate multi-series legend is added because the chart contains a single primary line series.",
+                  "children": null
+                },
+                {
+                  "id": "static_milestone_annotation_labels",
+                  "item": "milestone_annotation",
+                  "aspect": "text_presence",
+                  "expected": "The default chart includes the milestone annotation labels Reset, Lift, and Dip near their corresponding points on the line, and the labels remain readable without severe overlap with the line, axes, tooltip placeholder, or range controls.",
+                  "children": null
+                }
+              ]
+            },
+            {
+              "description": "Color and mark styling.",
+              "children": [
+                {
+                  "id": "static_background_color",
+                  "item": "background",
+                  "aspect": "color",
+                  "expected": "The page uses a pale blue dashboard background consistent with the canonical visual style, not a plain unstyled white page or a dark theme.",
+                  "children": null
+                },
+                {
+                  "id": "static_line_color",
+                  "item": "line_mark",
+                  "aspect": "color",
+                  "expected": "The primary time-series mark uses a teal line (#167C80) with sufficient contrast against the background.",
+                  "children": null
+                },
+                {
+                  "id": "static_line_stroke_and_markers",
+                  "item": "line_mark",
+                  "aspect": "stroke",
+                  "expected": "The line stroke is about 2.8px and uses small circular markers of about 6px so individual observations are visible without cluttering the chart.",
+                  "children": null
+                },
+                {
+                  "id": "static_axis_color",
+                  "item": "axis_x",
+                  "aspect": "color",
+                  "expected": "The x-axis uses a muted blue-gray x-axis line (#547280) rather than a heavy black axis line.",
+                  "children": null
+                },
+                {
+                  "id": "static_gridline_color",
+                  "item": "gridline",
+                  "aspect": "color",
+                  "expected": "The y-axis guide lines appear as pale blue dashed horizontal gridlines (#C9DCE5) and stay visually lighter than the primary line.",
+                  "children": null
+                },
+                {
+                  "id": "static_range_chip_style",
+                  "item": "date_range_control",
+                  "aspect": "color",
+                  "expected": "Inactive range chips use a subdued outline/fill treatment, while the active Max chip is visually distinct without overpowering the line chart.",
+                  "children": null
+                }
+              ]
+            }
+          ]
+        },
+        "interaction_correctness": {
+          "description": "Whether the task-specified interactions produce the required feedback.",
+          "children": [
+            {
+              "description": "Task interactions.",
+              "children": [
+                {
+                  "id": "interaction_01_tooltip_trigger",
+                  "trigger": "hover",
+                  "target": "line_point",
+                  "effect": "event_response",
+                  "expected": "The chart responds when the evaluator performs hover on line_point.",
+                  "children": null
+                },
+                {
+                  "id": "interaction_01_tooltip_expected_effect",
+                  "trigger": "hover",
+                  "target": "line_point",
+                  "effect": "tooltip",
+                  "expected": "Hovering near a point shows the observation date together with the service-readiness value.",
+                  "children": null
+                },
+                {
+                  "id": "interaction_01_tooltip_tooltip_content",
+                  "trigger": "hover",
+                  "target": "line_point",
+                  "effect": "show_tooltip_content",
+                  "expected": "The tooltip includes the relevant category/time/entity context and the corresponding numeric value from the data file.",
+                  "children": null
+                },
+                {
+                  "id": "interaction_02_zoom_trigger",
+                  "trigger": "click",
+                  "target": "date_range_control",
+                  "effect": "event_response",
+                  "expected": "The chart responds when the evaluator performs click on date_range_control.",
+                  "children": null
+                },
+                {
+                  "id": "interaction_02_zoom_expected_effect",
+                  "trigger": "click",
+                  "target": "date_range_control",
+                  "effect": "zoom",
+                  "expected": "Using preset buttons or custom date inputs changes the visible time range of the chart.",
+                  "children": null
+                },
+                {
+                  "id": "interaction_no_layout_shift",
+                  "trigger": "interaction",
+                  "target": "line",
+                  "effect": "stability",
+                  "expected": "Interactions do not permanently shift the layout, corrupt labels, or leave unrelated marks in an incorrect state.",
+                  "children": null
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "benchmark_task_id": "iC2C-C003-T02",
+      "legacy_task_id": "seed_0003_d02",
+      "difficulty": {
+        "version": "intrinsic_v1",
+        "label": "medium",
+        "score": 51,
+        "interaction_specification": 22,
+        "target_grounding": 15,
+        "visual_specification": 12,
+        "data_transformation": 2,
+        "signals": {
+          "semantic_action_count": 2,
+          "distinct_effect_count": 4,
+          "distinct_target_count": 2,
+          "data_rubric_leaf_count": 6,
+          "static_rubric_leaf_count": 14,
+          "interaction_rubric_leaf_count": 6,
+          "transformation_aspect_count": 0,
+          "data_file_count": 1
+        }
+      }
+    },
+    "seed_0003_d03": {
+      "task_summary": {
+        "chart_form": "line",
+        "layout": "single_view",
+        "data_family": "time_series",
+        "data_semantics": "938 rows using date, value",
+        "visual_intent": "line chart for Subscription Churn Rate, matching the reference screenshot's layout, text hierarchy, and mark styling",
+        "interaction_intent": "1. tooltip: hover line_point. Expected effect: Hovering near a point shows the observation date together with the churn-rate value. 2. zoom: click date_range_control. Expected effect: Using preset buttons or custom date inputs changes the visible time range of the chart."
+      },
+      "canonical_interaction_verification": {
+        "status": "verified",
+        "evidence_path": "benchmark/rubrics/_evidence/seed_0003/interaction_verification.json",
+        "verified_interactions": [
+          {
+            "trigger": "hover_or_highlight",
+            "target": "primary_mark",
+            "series_index": 0,
+            "data_index": 3,
+            "before_screenshot": "benchmark/rubrics/_evidence/seed_0003/seed_0003_d03_interaction_before.png",
+            "after_hover_screenshot": "benchmark/rubrics/_evidence/seed_0003/seed_0003_d03_interaction_after.png",
+            "observed_text": "Churn Rate\n---\nCHURN RATE\nApr 1, 1948\n7.8%\n---\nCHURN RATE\nApr 1, 1948\n7.8%\n---\nCHURN RATE\nApr 1, 1948\n7.8%\n---\nCHURN RATE\nApr 1, 1948\n7.8%\n---\nCHURN RATE\n---\nApr 1, 1948\n---\n7.8%",
+            "verified_effects": [
+              "show_tooltip_or_highlight"
+            ]
+          },
+          {
+            "trigger": "click",
+            "target": "date_range_control",
+            "before_state": {
+              "min": null,
+              "max": null,
+              "active": "Max"
+            },
+            "after_state": {
+              "min": null,
+              "max": null,
+              "active": "1Y"
+            },
+            "verified_effects": [
+              "range_state_changed"
+            ]
+          }
+        ],
+        "data_checks": {
+          "status": "passed",
+          "checks": [
+            {
+              "name": "series_length_matches_rows",
+              "passed": true,
+              "detail": "chart=938 rows=938"
+            },
+            {
+              "name": "first_value_matches_data",
+              "passed": true,
+              "detail": "chart=7.88 file=7.88"
+            },
+            {
+              "name": "last_value_matches_data",
+              "passed": true,
+              "detail": "chart=2.542583 file=2.542583"
+            }
+          ],
+          "warnings": []
+        },
+        "console_errors": []
+      },
+      "rubric_tree": {
+        "executability_gate": {
+          "description": "Whether the submitted HTML can be opened and rendered as an executable chart page.",
+          "children": [
+            {
+              "id": "exec_html_loads",
+              "item": "html_file",
+              "aspect": "loadability",
+              "expected": "The HTML file opens in a browser without fatal runtime errors.",
+              "children": null
+            },
+            {
+              "id": "exec_chart_renders",
+              "item": "chart",
+              "aspect": "rendering",
+              "expected": "The page renders a visible line chart with the expected marks and text.",
+              "children": null
+            },
+            {
+              "id": "exec_offline_runtime",
+              "item": "runtime",
+              "aspect": "offline_execution",
+              "expected": "The chart renders without depending on unavailable remote resources.",
+              "children": null
+            },
+            {
+              "id": "exec_container_fit",
+              "item": "container",
+              "aspect": "viewport_fit",
+              "expected": "The chart fits within the specified viewport and chart container.",
+              "children": null
+            }
+          ]
+        },
+        "data_fidelity": {
+          "description": "Whether the rendered chart faithfully represents the provided data file.",
+          "children": [
+            {
+              "description": "Schema, records, and domain.",
+              "children": [
+                {
+                  "id": "data_schema_columns",
+                  "item": "data_file",
+                  "aspect": "exact_match",
+                  "expected": "The chart is based on the provided data file columns exactly: date, value.",
+                  "children": null
+                },
+                {
+                  "id": "data_record_count",
+                  "item": "data_file",
+                  "aspect": "record_count",
+                  "expected": "The visualization accounts for all 938 non-empty data rows rather than dropping or fabricating rows.",
+                  "children": null
+                },
+                {
+                  "id": "data_first_last_records",
+                  "item": "data_file",
+                  "aspect": "range_match",
+                  "expected": "The displayed data domain is consistent with the first record ['1948-01-01', 7.88] and last record ['2026-02-01', 2.542583].",
+                  "children": null
+                },
+                {
+                  "id": "data_time_range",
+                  "item": "x_axis",
+                  "aspect": "time_range",
+                  "expected": "The x-axis uses the date column as the temporal domain and preserves chronological ordering.",
+                  "children": null
+                },
+                {
+                  "id": "data_no_fabrication",
+                  "item": "data_file",
+                  "aspect": "no_fabrication",
+                  "expected": "For this line (single_view) task based on 938 rows using date, value, the rendered chart should only present visible data records, categories/groups, series, regions, nodes, links, intervals, dates, and numeric values that come from the official data files or from derivations explicitly requested by the task. It must not add extra visible records, categories, series, regions, nodes, links, intervals, dates, or numeric values as if they were data. Axis ticks, gridline labels, rounded scale endpoints, continuous visual-map tick labels, legend labels, units, titles, subtitles, annotations, and control labels are acceptable presentation aids and should not be counted as fabricated data records unless they are presented as actual data marks or data labels.",
+                  "children": null
+                }
+              ]
+            },
+            {
+              "description": "Visual encodings.",
+              "children": [
+                {
+                  "id": "data_visual_mapping",
+                  "item": "mark",
+                  "aspect": "mapping_match",
+                  "expected": "For this line (single_view) task based on 938 rows using date, value, visible marks must encode the official data rather than arbitrary styling. The x-domain must follow the official date/year/order column, y-positions must encode the corresponding official numeric values, and each line or point must remain tied to its correct series/entity. Do not fail this item solely for static styling, label clipping, overlap, or layout issues unless those issues prevent verifying the required data marks or values.",
+                  "children": null
+                }
+              ]
+            }
+          ]
+        },
+        "static_visual_correctness": {
+          "description": "Whether the default visual state matches the intended chart design and reference visual characteristics.",
+          "children": [
+            {
+              "description": "Overall composition.",
+              "children": [
+                {
+                  "id": "static_single_line_chart_layout",
+                  "item": "chart_container",
+                  "aspect": "layout",
+                  "expected": "The default view contains one main time-series line chart panel without extra subplots, sidebars, map panels, dashboard cards, or narrative paragraphs.",
+                  "children": null
+                },
+                {
+                  "id": "static_plot_area_position",
+                  "item": "plot_area",
+                  "aspect": "position",
+                  "expected": "The plot area occupies the central portion of the container, leaving enough top space for the compact heading/source area and enough bottom space for the range chips.",
+                  "children": null
+                },
+                {
+                  "id": "static_time_series_line_form",
+                  "item": "line_mark",
+                  "aspect": "form",
+                  "expected": "The primary mark is a single continuous time-series line with small circular point markers, not bars, areas, scatter-only points, or multiple unrelated series.",
+                  "children": null
+                }
+              ]
+            },
+            {
+              "description": "Text, axes, and controls.",
+              "children": [
+                {
+                  "id": "static_title_text",
+                  "item": "title",
+                  "aspect": "presence",
+                  "expected": "The visible heading or series label identifies the metric as 'Churn Rate' rather than a generic or unrelated title.",
+                  "children": null
+                },
+                {
+                  "id": "static_axis_label_readability",
+                  "item": "axis_label",
+                  "aspect": "readability",
+                  "expected": "Date labels on the x-axis and numeric labels on the y-axis are readable, remain inside the chart container, and do not severely overlap the line or range controls.",
+                  "children": null
+                },
+                {
+                  "id": "static_range_chip_presence",
+                  "item": "date_range_control",
+                  "aspect": "presence",
+                  "expected": "The default view shows the range controls as compact chip-style buttons: 1Y, 5Y, and Max range chips, with Max active in the default state.",
+                  "children": null
+                },
+                {
+                  "id": "static_no_extra_legend",
+                  "item": "legend",
+                  "aspect": "presence",
+                  "expected": "No separate multi-series legend is added because the chart contains a single primary line series.",
+                  "children": null
+                }
+              ]
+            },
+            {
+              "description": "Color and mark styling.",
+              "children": [
+                {
+                  "id": "static_background_color",
+                  "item": "background",
+                  "aspect": "color",
+                  "expected": "The page uses a warm paper beige background consistent with the canonical visual style, not a plain unstyled white page or a dark theme.",
+                  "children": null
+                },
+                {
+                  "id": "static_line_color",
+                  "item": "line_mark",
+                  "aspect": "color",
+                  "expected": "The primary time-series mark uses a an orange line (#d97706) with sufficient contrast against the background.",
+                  "children": null
+                },
+                {
+                  "id": "static_line_stroke_and_markers",
+                  "item": "line_mark",
+                  "aspect": "stroke",
+                  "expected": "The line stroke is about 3px and uses small circular markers of about 6px so individual observations are visible without cluttering the chart.",
+                  "children": null
+                },
+                {
+                  "id": "static_axis_color",
+                  "item": "axis_x",
+                  "aspect": "color",
+                  "expected": "The x-axis uses a muted blue-gray x-axis line (#55667a) rather than a heavy black axis line.",
+                  "children": null
+                },
+                {
+                  "id": "static_gridline_color",
+                  "item": "gridline",
+                  "aspect": "color",
+                  "expected": "The y-axis guide lines appear as light beige dashed horizontal gridlines (#d9cdb8) and stay visually lighter than the primary line.",
+                  "children": null
+                },
+                {
+                  "id": "static_range_chip_style",
+                  "item": "date_range_control",
+                  "aspect": "color",
+                  "expected": "Inactive range chips use a subdued outline/fill treatment, while the active Max chip is visually distinct without overpowering the line chart.",
+                  "children": null
+                }
+              ]
+            }
+          ]
+        },
+        "interaction_correctness": {
+          "description": "Whether the task-specified interactions produce the required feedback.",
+          "children": [
+            {
+              "description": "Task interactions.",
+              "children": [
+                {
+                  "id": "interaction_01_tooltip_trigger",
+                  "trigger": "hover",
+                  "target": "line_point",
+                  "effect": "event_response",
+                  "expected": "The chart responds when the evaluator performs hover on line_point.",
+                  "children": null
+                },
+                {
+                  "id": "interaction_01_tooltip_expected_effect",
+                  "trigger": "hover",
+                  "target": "line_point",
+                  "effect": "tooltip",
+                  "expected": "Hovering near a point shows the observation date together with the churn-rate value.",
+                  "children": null
+                },
+                {
+                  "id": "interaction_01_tooltip_tooltip_content",
+                  "trigger": "hover",
+                  "target": "line_point",
+                  "effect": "show_tooltip_content",
+                  "expected": "The tooltip includes the relevant category/time/entity context and the corresponding numeric value from the data file.",
+                  "children": null
+                },
+                {
+                  "id": "interaction_02_zoom_trigger",
+                  "trigger": "click",
+                  "target": "date_range_control",
+                  "effect": "event_response",
+                  "expected": "The chart responds when the evaluator performs click on date_range_control.",
+                  "children": null
+                },
+                {
+                  "id": "interaction_02_zoom_expected_effect",
+                  "trigger": "click",
+                  "target": "date_range_control",
+                  "effect": "zoom",
+                  "expected": "Using preset buttons or custom date inputs changes the visible time range of the chart.",
+                  "children": null
+                },
+                {
+                  "id": "interaction_no_layout_shift",
+                  "trigger": "interaction",
+                  "target": "line",
+                  "effect": "stability",
+                  "expected": "Interactions do not permanently shift the layout, corrupt labels, or leave unrelated marks in an incorrect state.",
+                  "children": null
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "benchmark_task_id": "iC2C-C003-T03",
+      "legacy_task_id": "seed_0003_d03",
+      "difficulty": {
+        "version": "intrinsic_v1",
+        "label": "medium",
+        "score": 49,
+        "interaction_specification": 22,
+        "target_grounding": 15,
+        "visual_specification": 10,
+        "data_transformation": 2,
+        "signals": {
+          "semantic_action_count": 2,
+          "distinct_effect_count": 4,
+          "distinct_target_count": 2,
+          "data_rubric_leaf_count": 6,
+          "static_rubric_leaf_count": 13,
+          "interaction_rubric_leaf_count": 6,
+          "transformation_aspect_count": 0,
+          "data_file_count": 1
+        }
+      }
+    },
+    "seed_0003_d05": {
+      "task_summary": {
+        "chart_form": "line",
+        "layout": "single_view",
+        "data_family": "time_series",
+        "data_semantics": "938 rows using date, value",
+        "visual_intent": "line chart for Request Volume (Change Index), matching the reference screenshot's layout, text hierarchy, and mark styling",
+        "interaction_intent": "1. tooltip: hover line_point. Expected effect: Hovering near a point shows the observation date together with the request-volume index value. 2. zoom: click date_range_control. Expected effect: Using preset buttons or custom date inputs changes the visible time range of the chart."
+      },
+      "canonical_interaction_verification": {
+        "status": "verified",
+        "evidence_path": "benchmark/rubrics/_evidence/seed_0003/interaction_verification.json",
+        "verified_interactions": [
+          {
+            "trigger": "hover_or_highlight",
+            "target": "primary_mark",
+            "series_index": 0,
+            "data_index": 3,
+            "before_screenshot": "benchmark/rubrics/_evidence/seed_0003/seed_0003_d05_interaction_before.png",
+            "after_hover_screenshot": "benchmark/rubrics/_evidence/seed_0003/seed_0003_d05_interaction_after.png",
+            "observed_text": "Request Volume (Change Index)\n---\nREQUEST VOLUME (CHANGE INDEX)\nApr 1, 1948\n97.5\n---\nREQUEST VOLUME (CHANGE INDEX)\nApr 1, 1948\n97.5\n---\nREQUEST VOLUME (CHANGE INDEX)\nApr 1, 1948\n97.5\n---\nREQUEST VOLUME (CHANGE INDEX)\nApr 1, 1948\n97.5\n---\nREQUEST VOLUME (CHANGE INDEX)\n---\nApr 1, 1948\n---\n97.5",
+            "verified_effects": [
+              "show_tooltip_or_highlight"
+            ]
+          },
+          {
+            "trigger": "click",
+            "target": "date_range_control",
+            "before_state": {
+              "min": null,
+              "max": null,
+              "active": "Max"
+            },
+            "after_state": {
+              "min": null,
+              "max": null,
+              "active": "1Y"
+            },
+            "verified_effects": [
+              "range_state_changed"
+            ]
+          }
+        ],
+        "data_checks": {
+          "status": "passed",
+          "checks": [
+            {
+              "name": "series_length_matches_rows",
+              "passed": true,
+              "detail": "chart=938 rows=938"
+            },
+            {
+              "name": "first_value_matches_data",
+              "passed": true,
+              "detail": "chart=100 file=100"
+            },
+            {
+              "name": "last_value_matches_data",
+              "passed": true,
+              "detail": "chart=102.325581 file=102.325581"
+            }
+          ],
+          "warnings": []
+        },
+        "console_errors": []
+      },
+      "rubric_tree": {
+        "executability_gate": {
+          "description": "Whether the submitted HTML can be opened and rendered as an executable chart page.",
+          "children": [
+            {
+              "id": "exec_html_loads",
+              "item": "html_file",
+              "aspect": "loadability",
+              "expected": "The HTML file opens in a browser without fatal runtime errors.",
+              "children": null
+            },
+            {
+              "id": "exec_chart_renders",
+              "item": "chart",
+              "aspect": "rendering",
+              "expected": "The page renders a visible line chart with the expected marks and text.",
+              "children": null
+            },
+            {
+              "id": "exec_offline_runtime",
+              "item": "runtime",
+              "aspect": "offline_execution",
+              "expected": "The chart renders without depending on unavailable remote resources.",
+              "children": null
+            },
+            {
+              "id": "exec_container_fit",
+              "item": "container",
+              "aspect": "viewport_fit",
+              "expected": "The chart fits within the specified viewport and chart container.",
+              "children": null
+            }
+          ]
+        },
+        "data_fidelity": {
+          "description": "Whether the rendered chart faithfully represents the provided data file.",
+          "children": [
+            {
+              "description": "Schema, records, and domain.",
+              "children": [
+                {
+                  "id": "data_schema_columns",
+                  "item": "data_file",
+                  "aspect": "exact_match",
+                  "expected": "The chart is based on the provided data file columns exactly: date, value.",
+                  "children": null
+                },
+                {
+                  "id": "data_record_count",
+                  "item": "data_file",
+                  "aspect": "record_count",
+                  "expected": "The visualization accounts for all 938 non-empty data rows rather than dropping or fabricating rows.",
+                  "children": null
+                },
+                {
+                  "id": "data_first_last_records",
+                  "item": "data_file",
+                  "aspect": "range_match",
+                  "expected": "The displayed data domain is consistent with the first record ['1948-01-01', 100] and last record ['2026-02-01', 102.325581].",
+                  "children": null
+                },
+                {
+                  "id": "data_time_range",
+                  "item": "x_axis",
+                  "aspect": "time_range",
+                  "expected": "The x-axis uses the date column as the temporal domain and preserves chronological ordering.",
+                  "children": null
+                },
+                {
+                  "id": "data_no_fabrication",
+                  "item": "data_file",
+                  "aspect": "no_fabrication",
+                  "expected": "For this line (single_view) task based on 938 rows using date, value, the rendered chart should only present visible data records, categories/groups, series, regions, nodes, links, intervals, dates, and numeric values that come from the official data files or from derivations explicitly requested by the task. It must not add extra visible records, categories, series, regions, nodes, links, intervals, dates, or numeric values as if they were data. Axis ticks, gridline labels, rounded scale endpoints, continuous visual-map tick labels, legend labels, units, titles, subtitles, annotations, and control labels are acceptable presentation aids and should not be counted as fabricated data records unless they are presented as actual data marks or data labels.",
+                  "children": null
+                }
+              ]
+            },
+            {
+              "description": "Visual encodings.",
+              "children": [
+                {
+                  "id": "data_visual_mapping",
+                  "item": "mark",
+                  "aspect": "mapping_match",
+                  "expected": "For this line (single_view) task based on 938 rows using date, value, visible marks must encode the official data rather than arbitrary styling. The x-domain must follow the official date/year/order column, y-positions must encode the corresponding official numeric values, and each line or point must remain tied to its correct series/entity. Do not fail this item solely for static styling, label clipping, overlap, or layout issues unless those issues prevent verifying the required data marks or values.",
+                  "children": null
+                }
+              ]
+            }
+          ]
+        },
+        "static_visual_correctness": {
+          "description": "Whether the default visual state matches the intended chart design and reference visual characteristics.",
+          "children": [
+            {
+              "description": "Overall composition.",
+              "children": [
+                {
+                  "id": "static_single_line_chart_layout",
+                  "item": "chart_container",
+                  "aspect": "layout",
+                  "expected": "The default view contains one main time-series line chart panel without extra subplots, sidebars, map panels, dashboard cards, or narrative paragraphs.",
+                  "children": null
+                },
+                {
+                  "id": "static_plot_area_position",
+                  "item": "plot_area",
+                  "aspect": "position",
+                  "expected": "The plot area occupies the central portion of the container, leaving enough top space for the compact heading/source area and enough bottom space for the range chips.",
+                  "children": null
+                },
+                {
+                  "id": "static_time_series_line_form",
+                  "item": "line_mark",
+                  "aspect": "form",
+                  "expected": "The primary mark is a single continuous time-series line with small circular point markers, not bars, areas, scatter-only points, or multiple unrelated series.",
+                  "children": null
+                }
+              ]
+            },
+            {
+              "description": "Text, axes, and controls.",
+              "children": [
+                {
+                  "id": "static_title_text",
+                  "item": "title",
+                  "aspect": "presence",
+                  "expected": "The visible heading or series label identifies the metric as 'Request Volume (Change Index)' rather than a generic or unrelated title.",
+                  "children": null
+                },
+                {
+                  "id": "static_axis_label_readability",
+                  "item": "axis_label",
+                  "aspect": "readability",
+                  "expected": "Date labels on the x-axis and numeric labels on the y-axis are readable, remain inside the chart container, and do not severely overlap the line or range controls.",
+                  "children": null
+                },
+                {
+                  "id": "static_range_chip_presence",
+                  "item": "date_range_control",
+                  "aspect": "presence",
+                  "expected": "The default view shows the range controls as compact chip-style buttons: 1Y, 5Y, 10Y, and Max range chips, with Max active in the default state.",
+                  "children": null
+                },
+                {
+                  "id": "static_no_extra_legend",
+                  "item": "legend",
+                  "aspect": "presence",
+                  "expected": "No separate multi-series legend is added because the chart contains a single primary line series.",
+                  "children": null
+                }
+              ]
+            },
+            {
+              "description": "Color and mark styling.",
+              "children": [
+                {
+                  "id": "static_background_color",
+                  "item": "background",
+                  "aspect": "color",
+                  "expected": "The page uses a pale lavender background consistent with the canonical visual style, not a plain unstyled white page or a dark theme.",
+                  "children": null
+                },
+                {
+                  "id": "static_line_color",
+                  "item": "line_mark",
+                  "aspect": "color",
+                  "expected": "The primary time-series mark uses a purple line (#8B4FB3) with sufficient contrast against the background.",
+                  "children": null
+                },
+                {
+                  "id": "static_line_stroke_and_markers",
+                  "item": "line_mark",
+                  "aspect": "stroke",
+                  "expected": "The line stroke is about 3.2px and uses small circular markers of about 6px so individual observations are visible without cluttering the chart.",
+                  "children": null
+                },
+                {
+                  "id": "static_axis_color",
+                  "item": "axis_x",
+                  "aspect": "color",
+                  "expected": "The x-axis uses a muted purple x-axis line (#866FA0) rather than a heavy black axis line.",
+                  "children": null
+                },
+                {
+                  "id": "static_gridline_color",
+                  "item": "gridline",
+                  "aspect": "color",
+                  "expected": "The y-axis guide lines appear as pale lavender dashed horizontal gridlines (#DDCFEA) and stay visually lighter than the primary line.",
+                  "children": null
+                },
+                {
+                  "id": "static_range_chip_style",
+                  "item": "date_range_control",
+                  "aspect": "color",
+                  "expected": "Inactive range chips use a subdued outline/fill treatment, while the active Max chip is visually distinct without overpowering the line chart.",
+                  "children": null
+                }
+              ]
+            }
+          ]
+        },
+        "interaction_correctness": {
+          "description": "Whether the task-specified interactions produce the required feedback.",
+          "children": [
+            {
+              "description": "Task interactions.",
+              "children": [
+                {
+                  "id": "interaction_01_tooltip_trigger",
+                  "trigger": "hover",
+                  "target": "line_point",
+                  "effect": "event_response",
+                  "expected": "The chart responds when the evaluator performs hover on line_point.",
+                  "children": null
+                },
+                {
+                  "id": "interaction_01_tooltip_expected_effect",
+                  "trigger": "hover",
+                  "target": "line_point",
+                  "effect": "tooltip",
+                  "expected": "Hovering near a point shows the observation date together with the request-volume index value.",
+                  "children": null
+                },
+                {
+                  "id": "interaction_01_tooltip_tooltip_content",
+                  "trigger": "hover",
+                  "target": "line_point",
+                  "effect": "show_tooltip_content",
+                  "expected": "The tooltip includes the relevant category/time/entity context and the corresponding numeric value from the data file.",
+                  "children": null
+                },
+                {
+                  "id": "interaction_02_zoom_trigger",
+                  "trigger": "click",
+                  "target": "date_range_control",
+                  "effect": "event_response",
+                  "expected": "The chart responds when the evaluator performs click on date_range_control.",
+                  "children": null
+                },
+                {
+                  "id": "interaction_02_zoom_expected_effect",
+                  "trigger": "click",
+                  "target": "date_range_control",
+                  "effect": "zoom",
+                  "expected": "Using preset buttons or custom date inputs changes the visible time range of the chart.",
+                  "children": null
+                },
+                {
+                  "id": "interaction_no_layout_shift",
+                  "trigger": "interaction",
+                  "target": "line",
+                  "effect": "stability",
+                  "expected": "Interactions do not permanently shift the layout, corrupt labels, or leave unrelated marks in an incorrect state.",
+                  "children": null
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "benchmark_task_id": "iC2C-C003-T05",
+      "legacy_task_id": "seed_0003_d05",
+      "difficulty": {
+        "version": "intrinsic_v1",
+        "label": "medium",
+        "score": 49,
+        "interaction_specification": 22,
+        "target_grounding": 15,
+        "visual_specification": 10,
+        "data_transformation": 2,
+        "signals": {
+          "semantic_action_count": 2,
+          "distinct_effect_count": 4,
+          "distinct_target_count": 2,
+          "data_rubric_leaf_count": 6,
+          "static_rubric_leaf_count": 13,
+          "interaction_rubric_leaf_count": 6,
+          "transformation_aspect_count": 0,
+          "data_file_count": 1
+        }
+      }
+    },
+    "seed_0003_d06": {
+      "task_summary": {
+        "chart_form": "line",
+        "layout": "single_view",
+        "data_family": "time_series",
+        "data_semantics": "938 rows using date, value",
+        "visual_intent": "line chart for Unemployment Rate, matching the reference screenshot's layout, text hierarchy, and mark styling",
+        "interaction_intent": "1. tooltip: hover line_point. Expected effect: Hovering near a point shows the observation date together with the unemployment-rate value. 2. zoom: click date_range_control. Expected effect: Using preset buttons or custom date inputs changes the visible time range of the chart."
+      },
+      "canonical_interaction_verification": {
+        "status": "verified",
+        "evidence_path": "benchmark/rubrics/_evidence/seed_0003/interaction_verification.json",
+        "verified_interactions": [
+          {
+            "trigger": "hover_or_highlight",
+            "target": "primary_mark",
+            "series_index": 0,
+            "data_index": 3,
+            "before_screenshot": "benchmark/rubrics/_evidence/seed_0003/seed_0003_d06_interaction_before.png",
+            "after_hover_screenshot": "benchmark/rubrics/_evidence/seed_0003/seed_0003_d06_interaction_after.png",
+            "observed_text": "Unemployment Rate\n---\nUNEMPLOYMENT RATE\nApr 1, 1948\n3.9%\n---\nUNEMPLOYMENT RATE\nApr 1, 1948\n3.9%\n---\nUNEMPLOYMENT RATE\nApr 1, 1948\n3.9%\n---\nUNEMPLOYMENT RATE\nApr 1, 1948\n3.9%\n---\nUNEMPLOYMENT RATE\n---\nApr 1, 1948\n---\n3.9%",
+            "verified_effects": [
+              "show_tooltip_or_highlight"
+            ]
+          },
+          {
+            "trigger": "click",
+            "target": "date_range_control",
+            "before_state": {
+              "min": null,
+              "max": null,
+              "active": "Max"
+            },
+            "after_state": {
+              "min": null,
+              "max": null,
+              "active": "1Y"
+            },
+            "verified_effects": [
+              "range_state_changed"
+            ]
+          }
+        ],
+        "data_checks": {
+          "status": "passed",
+          "checks": [
+            {
+              "name": "series_length_matches_rows",
+              "passed": true,
+              "detail": "chart=938 rows=938"
+            },
+            {
+              "name": "first_value_matches_data",
+              "passed": true,
+              "detail": "chart=3.4 file=3.4"
+            },
+            {
+              "name": "last_value_matches_data",
+              "passed": true,
+              "detail": "chart=4.4 file=4.4"
+            }
+          ],
+          "warnings": []
+        },
+        "console_errors": []
+      },
+      "rubric_tree": {
+        "executability_gate": {
+          "description": "Whether the submitted HTML can be opened and rendered as an executable chart page.",
+          "children": [
+            {
+              "id": "exec_html_loads",
+              "item": "html_file",
+              "aspect": "loadability",
+              "expected": "The HTML file opens in a browser without fatal runtime errors.",
+              "children": null
+            },
+            {
+              "id": "exec_chart_renders",
+              "item": "chart",
+              "aspect": "rendering",
+              "expected": "The page renders a visible line chart with the expected marks and text.",
+              "children": null
+            },
+            {
+              "id": "exec_offline_runtime",
+              "item": "runtime",
+              "aspect": "offline_execution",
+              "expected": "The chart renders without depending on unavailable remote resources.",
+              "children": null
+            },
+            {
+              "id": "exec_container_fit",
+              "item": "container",
+              "aspect": "viewport_fit",
+              "expected": "The chart fits within the specified viewport and chart container.",
+              "children": null
+            }
+          ]
+        },
+        "data_fidelity": {
+          "description": "Whether the rendered chart faithfully represents the provided data file.",
+          "children": [
+            {
+              "description": "Schema, records, and domain.",
+              "children": [
+                {
+                  "id": "data_schema_columns",
+                  "item": "data_file",
+                  "aspect": "exact_match",
+                  "expected": "The chart is based on the provided data file columns exactly: date, value.",
+                  "children": null
+                },
+                {
+                  "id": "data_record_count",
+                  "item": "data_file",
+                  "aspect": "record_count",
+                  "expected": "The visualization accounts for all 938 non-empty data rows rather than dropping or fabricating rows.",
+                  "children": null
+                },
+                {
+                  "id": "data_first_last_records",
+                  "item": "data_file",
+                  "aspect": "range_match",
+                  "expected": "The displayed data domain is consistent with the first record ['1948-01-01', 3.4] and last record ['2026-02-01', 4.4].",
+                  "children": null
+                },
+                {
+                  "id": "data_time_range",
+                  "item": "x_axis",
+                  "aspect": "time_range",
+                  "expected": "The x-axis uses the date column as the temporal domain and preserves chronological ordering.",
+                  "children": null
+                },
+                {
+                  "id": "data_no_fabrication",
+                  "item": "data_file",
+                  "aspect": "no_fabrication",
+                  "expected": "For this line (single_view) task based on 938 rows using date, value, the rendered chart should only present visible data records, categories/groups, series, regions, nodes, links, intervals, dates, and numeric values that come from the official data files or from derivations explicitly requested by the task. It must not add extra visible records, categories, series, regions, nodes, links, intervals, dates, or numeric values as if they were data. Axis ticks, gridline labels, rounded scale endpoints, continuous visual-map tick labels, legend labels, units, titles, subtitles, annotations, and control labels are acceptable presentation aids and should not be counted as fabricated data records unless they are presented as actual data marks or data labels.",
+                  "children": null
+                }
+              ]
+            },
+            {
+              "description": "Visual encodings.",
+              "children": [
+                {
+                  "id": "data_visual_mapping",
+                  "item": "mark",
+                  "aspect": "mapping_match",
+                  "expected": "For this line (single_view) task based on 938 rows using date, value, visible marks must encode the official data rather than arbitrary styling. The x-domain must follow the official date/year/order column, y-positions must encode the corresponding official numeric values, and each line or point must remain tied to its correct series/entity. Do not fail this item solely for static styling, label clipping, overlap, or layout issues unless those issues prevent verifying the required data marks or values.",
+                  "children": null
+                }
+              ]
+            }
+          ]
+        },
+        "static_visual_correctness": {
+          "description": "Whether the default visual state matches the intended chart design and reference visual characteristics.",
+          "children": [
+            {
+              "description": "Overall composition.",
+              "children": [
+                {
+                  "id": "static_single_line_chart_layout",
+                  "item": "chart_container",
+                  "aspect": "layout",
+                  "expected": "The default view contains one main time-series line chart panel without extra subplots, sidebars, map panels, dashboard cards, or narrative paragraphs.",
+                  "children": null
+                },
+                {
+                  "id": "static_plot_area_position",
+                  "item": "plot_area",
+                  "aspect": "position",
+                  "expected": "The plot area occupies the central portion of the container, leaving enough top space for the compact heading/source area and enough bottom space for the range chips.",
+                  "children": null
+                },
+                {
+                  "id": "static_time_series_line_form",
+                  "item": "line_mark",
+                  "aspect": "form",
+                  "expected": "The primary mark is a single continuous time-series line with small circular point markers, not bars, areas, scatter-only points, or multiple unrelated series.",
+                  "children": null
+                }
+              ]
+            },
+            {
+              "description": "Text, axes, and controls.",
+              "children": [
+                {
+                  "id": "static_title_text",
+                  "item": "title",
+                  "aspect": "presence",
+                  "expected": "The visible heading or series label identifies the metric as 'Unemployment Rate' rather than a generic or unrelated title.",
+                  "children": null
+                },
+                {
+                  "id": "static_subtitle_text",
+                  "item": "subtitle",
+                  "aspect": "presence",
+                  "expected": "The default view includes the subtitle text 'FRED monthly series, full range visible' near the chart heading, and it remains visually secondary to the main title.",
+                  "children": null
+                },
+                {
+                  "id": "static_axis_label_readability",
+                  "item": "axis_label",
+                  "aspect": "readability",
+                  "expected": "Date labels on the x-axis and numeric labels on the y-axis are readable, remain inside the chart container, and do not severely overlap the line or range controls.",
+                  "children": null
+                },
+                {
+                  "id": "static_range_chip_presence",
+                  "item": "date_range_control",
+                  "aspect": "presence",
+                  "expected": "The default view shows the range controls as compact chip-style buttons: 1Y, 5Y, 10Y, and Max range chips, with Max active in the default state.",
+                  "children": null
+                },
+                {
+                  "id": "static_no_extra_legend",
+                  "item": "legend",
+                  "aspect": "presence",
+                  "expected": "No separate multi-series legend is added because the chart contains a single primary line series.",
+                  "children": null
+                },
+                {
+                  "id": "static_extrema_value_labels",
+                  "item": "extrema_label",
+                  "aspect": "text_presence",
+                  "expected": "The default chart includes three compact peak-value labels 14.8%, 10.8%, and 10.0% near the highest local maxima of the line, and these labels stay readable without covering the title, axes, or range controls.",
+                  "children": null
+                }
+              ]
+            },
+            {
+              "description": "Color and mark styling.",
+              "children": [
+                {
+                  "id": "static_background_color",
+                  "item": "background",
+                  "aspect": "color",
+                  "expected": "The page uses a pale green background consistent with the canonical visual style, not a plain unstyled white page or a dark theme.",
+                  "children": null
+                },
+                {
+                  "id": "static_line_color",
+                  "item": "line_mark",
+                  "aspect": "color",
+                  "expected": "The primary time-series mark uses a green line (#2E6F62) with sufficient contrast against the background.",
+                  "children": null
+                },
+                {
+                  "id": "static_line_stroke_and_markers",
+                  "item": "line_mark",
+                  "aspect": "stroke",
+                  "expected": "The line stroke is about 3px and uses small circular markers of about 6px so individual observations are visible without cluttering the chart.",
+                  "children": null
+                },
+                {
+                  "id": "static_axis_color",
+                  "item": "axis_x",
+                  "aspect": "color",
+                  "expected": "The x-axis uses a muted green x-axis line (#607B70) rather than a heavy black axis line.",
+                  "children": null
+                },
+                {
+                  "id": "static_gridline_color",
+                  "item": "gridline",
+                  "aspect": "color",
+                  "expected": "The y-axis guide lines appear as pale green dashed horizontal gridlines (#CFE0D5) and stay visually lighter than the primary line.",
+                  "children": null
+                },
+                {
+                  "id": "static_range_chip_style",
+                  "item": "date_range_control",
+                  "aspect": "color",
+                  "expected": "Inactive range chips use a subdued outline/fill treatment, while the active Max chip is visually distinct without overpowering the line chart.",
+                  "children": null
+                }
+              ]
+            }
+          ]
+        },
+        "interaction_correctness": {
+          "description": "Whether the task-specified interactions produce the required feedback.",
+          "children": [
+            {
+              "description": "Task interactions.",
+              "children": [
+                {
+                  "id": "interaction_01_tooltip_trigger",
+                  "trigger": "hover",
+                  "target": "line_point",
+                  "effect": "event_response",
+                  "expected": "The chart responds when the evaluator performs hover on line_point.",
+                  "children": null
+                },
+                {
+                  "id": "interaction_01_tooltip_expected_effect",
+                  "trigger": "hover",
+                  "target": "line_point",
+                  "effect": "tooltip",
+                  "expected": "Hovering near a point shows the observation date together with the unemployment-rate value.",
+                  "children": null
+                },
+                {
+                  "id": "interaction_01_tooltip_tooltip_content",
+                  "trigger": "hover",
+                  "target": "line_point",
+                  "effect": "show_tooltip_content",
+                  "expected": "The tooltip includes the relevant category/time/entity context and the corresponding numeric value from the data file.",
+                  "children": null
+                },
+                {
+                  "id": "interaction_02_zoom_trigger",
+                  "trigger": "click",
+                  "target": "date_range_control",
+                  "effect": "event_response",
+                  "expected": "The chart responds when the evaluator performs click on date_range_control.",
+                  "children": null
+                },
+                {
+                  "id": "interaction_02_zoom_expected_effect",
+                  "trigger": "click",
+                  "target": "date_range_control",
+                  "effect": "zoom",
+                  "expected": "Using preset buttons or custom date inputs changes the visible time range of the chart.",
+                  "children": null
+                },
+                {
+                  "id": "interaction_no_layout_shift",
+                  "trigger": "interaction",
+                  "target": "line",
+                  "effect": "stability",
+                  "expected": "Interactions do not permanently shift the layout, corrupt labels, or leave unrelated marks in an incorrect state.",
+                  "children": null
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "benchmark_task_id": "iC2C-C003-T06",
+      "legacy_task_id": "seed_0003_d06",
+      "difficulty": {
+        "version": "intrinsic_v1",
+        "label": "medium",
+        "score": 51,
+        "interaction_specification": 22,
+        "target_grounding": 15,
+        "visual_specification": 12,
+        "data_transformation": 2,
+        "signals": {
+          "semantic_action_count": 2,
+          "distinct_effect_count": 4,
+          "distinct_target_count": 2,
+          "data_rubric_leaf_count": 6,
+          "static_rubric_leaf_count": 15,
+          "interaction_rubric_leaf_count": 6,
+          "transformation_aspect_count": 0,
+          "data_file_count": 1
+        }
+      }
+    }
+  }
+}

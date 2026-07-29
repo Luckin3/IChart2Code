@@ -1,0 +1,34 @@
+{
+  "derived_task_id": "seed_0001_d01",
+  "parent_seed_id": "seed_0001",
+  "status": "draft",
+  "selected_operators": [
+    "style_change"
+  ],
+  "operator_rationale": "Create a low-risk visual-only derived rebuild task from the parent seed.",
+  "planned_changes": [
+    {
+      "operator_type": "style_change",
+      "changes": [
+        "Change the bar color palette.",
+        "Change the chart background style.",
+        "Change the gridline style.",
+        "Change the tooltip appearance."
+      ],
+      "forbidden_changes": [
+        "Do not change the underlying data values.",
+        "Do not change the chart form.",
+        "Do not change the required interaction set.",
+        "Do not introduce a title, legend, or extra controls."
+      ],
+      "compatibility_notes": "Single-series bar chart; style-only changes preserve rebuild stability."
+    }
+  ],
+  "derivation_notes": "TODO",
+  "approval": {
+    "reviewed": false,
+    "reviewer": "TODO",
+    "decision": "pending",
+    "notes": "TODO"
+  }
+}

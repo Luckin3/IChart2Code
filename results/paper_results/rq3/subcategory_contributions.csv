@@ -1,0 +1,22 @@
+﻿domain,subcategory,applicable_tasks,failed_units,failure_contribution,aggregation_unit
+data,Missing or extraneous records,1220,920,0.13176034348165497,mean within-task share of failed rubric leaves
+data,Incorrect data-to-visual mapping,1220,658,0.09070647931303669,mean within-task share of failed rubric leaves
+data,Fabricated or extraneous data,1220,182,0.02593286494925839,mean within-task share of failed rubric leaves
+data,Schema or ordering mismatch,1220,38,0.0049375487900078065,mean within-task share of failed rubric leaves
+data,Incorrect aggregation or derivation,1220,34,0.004410616705698672,mean within-task share of failed rubric leaves
+data,Incorrect or missing values,1220,3,0.0003708040593286495,mean within-task share of failed rubric leaves
+execution,Runtime or load error,1508,163,0.10809018567639257,mutually exclusive primary candidate cause
+execution,Blank or incomplete rendering,1508,123,0.08156498673740054,mutually exclusive primary candidate cause
+execution,Offline dependency failure,1508,2,0.001326259946949602,mutually exclusive primary candidate cause
+interaction,Incorrect content or feedback,1220,1383,0.10934152778075658,mean within-task share of failed rubric leaves
+interaction,Missing or non-responsive interaction,1220,1235,0.09735060901853396,mean within-task share of failed rubric leaves
+interaction,Incorrect state transition,1220,883,0.05942594418064524,mean within-task share of failed rubric leaves
+interaction,State persistence or recovery failure,1220,126,0.009719126332903423,mean within-task share of failed rubric leaves
+interaction,Cross-view inconsistency,1220,29,0.002055935867411277,mean within-task share of failed rubric leaves
+static,Text and annotations,1220,2002,0.1352623971844078,mean within-task share of failed rubric leaves
+static,Color and styling,1220,1268,0.08342816664477706,mean within-task share of failed rubric leaves
+static,Legend,1220,936,0.06277025081689981,mean within-task share of failed rubric leaves
+static,Marks and geometry,1220,694,0.047753616789296634,mean within-task share of failed rubric leaves
+static,"Axes, scales, and grid",1220,650,0.042838219050851646,mean within-task share of failed rubric leaves
+static,Layout and composition,1220,486,0.03312774489787508,mean within-task share of failed rubric leaves
+static,Other visual mismatch,1220,126,0.008191033559283318,mean within-task share of failed rubric leaves

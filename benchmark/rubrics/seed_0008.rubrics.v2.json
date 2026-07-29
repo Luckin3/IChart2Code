@@ -1,0 +1,1770 @@
+{
+  "seed_id": "seed_0008",
+  "rubric_version": "v2_item_aspect_effect",
+  "design_guideline": "docs/benchmark/rubric-design-guidelines.md",
+  "score_reporting": {
+    "executability_gate": "hard_gate",
+    "reported_scores": [
+      "data_score",
+      "static_score",
+      "interaction_score"
+    ],
+    "aggregation": "Report the three scored dimensions separately; do not force a final combined score."
+  },
+  "task_count": 5,
+  "tasks": {
+    "seed_0008_d01": {
+      "task_summary": {
+        "chart_form": "treemap",
+        "layout": "hierarchical_single_view",
+        "data_family": "hierarchical",
+        "data_semantics": "14 rows using Category, Subcategory, Percentage",
+        "visual_intent": "treemap chart for Rebalanced cloud spend by service family globally in 2019, matching the reference screenshot's layout, text hierarchy, and mark styling",
+        "interaction_intent": "1. tooltip: hover treemap_node. Expected effect: Hovering over a treemap node shows its label, hierarchy path, and exact value in a tooltip. 2. highlight: hover treemap_node. Expected effect: Hovering over a treemap node applies a visible emphasis border or highlight to the hovered node while keeping the surrounding treemap layout stable."
+      },
+      "canonical_interaction_verification": {
+        "status": "verified",
+        "evidence_path": "benchmark/rubrics/_evidence/seed_0008/interaction_verification.json",
+        "verified_interactions": [
+          {
+            "trigger": "hover_or_highlight",
+            "target": "primary_mark",
+            "series_index": 0,
+            "data_index": 3,
+            "before_screenshot": "benchmark/rubrics/_evidence/seed_0008/seed_0008_d01_interaction_before.png",
+            "after_hover_screenshot": "benchmark/rubrics/_evidence/seed_0008/seed_0008_d01_interaction_after.png",
+            "observed_text": "TREEMAP\n\nRebalanced cloud spend by service family globally in 2019\n\nArea is proportional to transformed cloud spend in 2019.\n\nStorage\nCore Infrastructure > Storage\n14.0%\n---\nTREEMAP\n\nRebalanced cloud spend by service family globally in 2019\n\nArea is proportional to transformed cloud spend in 2019.\n\nStorage\nCore Infrastructure > Storage\n14.0%\n---\nStorage\nCore Infrastructure > Storage\n14.0%\n---\nStorage\nCore Infrastructure > Storage\n14.0%\n---\nStorage\nCore Infrastructure > Storage\n14.0%\n---\nStorage\n---\nCore Infrastructure > Storage\n---\n14.0%",
+            "verified_effects": [
+              "show_tooltip_or_highlight",
+              "highlight_feedback"
+            ]
+          }
+        ],
+        "data_checks": {
+          "status": "passed",
+          "checks": [
+            {
+              "name": "treemap_child_count_matches_rows",
+              "passed": true,
+              "detail": "chart=14 rows=14"
+            }
+          ],
+          "warnings": []
+        },
+        "console_errors": []
+      },
+      "rubric_tree": {
+        "executability_gate": {
+          "description": "Whether the submitted HTML can be opened and rendered as an executable chart page.",
+          "children": [
+            {
+              "id": "exec_html_loads",
+              "item": "html_file",
+              "aspect": "loadability",
+              "expected": "The HTML file opens in a browser without fatal runtime errors.",
+              "children": null
+            },
+            {
+              "id": "exec_chart_renders",
+              "item": "chart",
+              "aspect": "rendering",
+              "expected": "The page renders a visible treemap chart with the expected marks and text.",
+              "children": null
+            },
+            {
+              "id": "exec_offline_runtime",
+              "item": "runtime",
+              "aspect": "offline_execution",
+              "expected": "The chart renders without depending on unavailable remote resources.",
+              "children": null
+            },
+            {
+              "id": "exec_container_fit",
+              "item": "container",
+              "aspect": "viewport_fit",
+              "expected": "The chart fits within the specified viewport and chart container.",
+              "children": null
+            }
+          ]
+        },
+        "data_fidelity": {
+          "description": "Whether the rendered chart faithfully represents the provided data file.",
+          "children": [
+            {
+              "description": "Schema, records, and domain.",
+              "children": [
+                {
+                  "id": "data_schema_columns",
+                  "item": "data_file",
+                  "aspect": "exact_match",
+                  "expected": "The chart is based on the provided data file columns exactly: Category, Subcategory, Percentage.",
+                  "children": null
+                },
+                {
+                  "id": "data_record_count",
+                  "item": "data_file",
+                  "aspect": "record_count",
+                  "expected": "The visualization accounts for all 14 non-empty data rows rather than dropping or fabricating rows.",
+                  "children": null
+                },
+                {
+                  "id": "data_first_last_records",
+                  "item": "data_file",
+                  "aspect": "range_match",
+                  "expected": "The displayed data domain is consistent with the first record ['Core Infrastructure', 'Compute', 27] and last record ['Workplace', 'Productivity', 1].",
+                  "children": null
+                },
+                {
+                  "id": "data_treemap_hierarchy",
+                  "item": "treemap_node",
+                  "aspect": "hierarchy_match",
+                  "expected": "Category values form parent treemap groups, Subcategory values form child rectangles, and Percentage controls the child area size.",
+                  "children": null
+                },
+                {
+                  "id": "data_no_fabrication",
+                  "item": "data_file",
+                  "aspect": "no_fabrication",
+                  "expected": "For this treemap (hierarchical_single_view) task based on 14 rows using Category, Subcategory, Percentage, the rendered chart should only present visible data records, categories/groups, series, regions, nodes, links, intervals, dates, and numeric values that come from the official data files or from derivations explicitly requested by the task. It must not add extra visible records, categories, series, regions, nodes, links, intervals, dates, or numeric values as if they were data. Axis ticks, gridline labels, rounded scale endpoints, continuous visual-map tick labels, legend labels, units, titles, subtitles, annotations, and control labels are acceptable presentation aids and should not be counted as fabricated data records unless they are presented as actual data marks or data labels.",
+                  "children": null
+                }
+              ]
+            },
+            {
+              "description": "Visual encodings.",
+              "children": [
+                {
+                  "id": "data_visual_mapping",
+                  "item": "mark",
+                  "aspect": "mapping_match",
+                  "expected": "For this treemap (hierarchical_single_view) task based on 14 rows using Category, Subcategory, Percentage, visible marks must encode the official data rather than arbitrary styling. Each leaf and parent group must come from the official hierarchy rows, and rectangle area must correspond directionally to the official numeric value. Do not fail this item solely for static styling, label clipping, overlap, or layout issues unless those issues prevent verifying the required data marks or values.",
+                  "children": null
+                }
+              ]
+            }
+          ]
+        },
+        "static_visual_correctness": {
+          "description": "Whether the default visual state matches the intended chart design and reference visual characteristics.",
+          "children": [
+            {
+              "description": "Overall composition.",
+              "children": [
+                {
+                  "id": "static_single_treemap_panel",
+                  "item": "chart_container",
+                  "aspect": "layout",
+                  "expected": "The default view contains one treemap panel inside the chart card, with the header above and no unrelated secondary chart.",
+                  "children": null
+                },
+                {
+                  "id": "static_header_plot_spacing",
+                  "item": "spacing",
+                  "aspect": "readability",
+                  "expected": "The title block, optional note strip, and treemap body have enough vertical spacing that parent headers and leaf labels remain readable.",
+                  "children": null
+                },
+                {
+                  "id": "static_page_frame_background",
+                  "item": "background",
+                  "aspect": "color",
+                  "expected": "The page, centered page surface, and chart frame use the canonical background colors html/body=#f7f2e8, .page=#f7f2e8, and .frame=#f7f2e8; the treemap should not appear on an unrelated default theme.",
+                  "children": null
+                }
+              ]
+            },
+            {
+              "description": "Text labels and hierarchy annotations.",
+              "children": [
+                {
+                  "id": "static_kicker_text",
+                  "item": "kicker",
+                  "aspect": "presence",
+                  "expected": "The small kicker label 'TREEMAP' appears above the main title when present in the canonical view.",
+                  "children": null
+                },
+                {
+                  "id": "static_title_text",
+                  "item": "title",
+                  "aspect": "presence",
+                  "expected": "The default view shows the exact chart title 'Rebalanced cloud spend by service family globally in 2019' near the top of the card.",
+                  "children": null
+                },
+                {
+                  "id": "static_subtitle_text",
+                  "item": "subtitle",
+                  "aspect": "presence",
+                  "expected": "The subtitle 'Area is proportional to transformed cloud spend in 2019.' appears below the title and remains separated from the treemap body.",
+                  "children": null
+                },
+                {
+                  "id": "static_parent_group_labels",
+                  "item": "treemap_parent_label",
+                  "aspect": "text_presence",
+                  "expected": "Parent treemap headers are visible for the hierarchy groups: Core Infrastructure, Data & AI, Security & Governance, Application Services, Workplace.",
+                  "children": null
+                },
+                {
+                  "id": "static_leaf_labels",
+                  "item": "treemap_leaf_label",
+                  "aspect": "text_presence",
+                  "expected": "Visible child rectangles use leaf labels from the data, including examples such as Compute, Storage, Networking, Data Warehouse, Model Serving, Streaming, Identity, Threat Detection, Compliance, Messaging, API Gateway, Caching, and 2 more; labels should not be replaced by unrelated text.",
+                  "children": null
+                },
+                {
+                  "id": "static_no_breadcrumb_bar",
+                  "item": "breadcrumb",
+                  "aspect": "absence",
+                  "expected": "The default view does not show a treemap breadcrumb bar because the canonical chart disables breadcrumbs and node drill navigation.",
+                  "children": null
+                }
+              ]
+            },
+            {
+              "description": "Treemap marks, colors, and separators.",
+              "children": [
+                {
+                  "id": "static_treemap_hierarchy_form",
+                  "item": "treemap_node",
+                  "aspect": "form",
+                  "expected": "The chart is a single treemap with 5 parent groups and 14 child rectangles, not a bar chart, pie chart, or multi-panel layout.",
+                  "children": null
+                },
+                {
+                  "id": "static_parent_area_grouping",
+                  "item": "treemap_parent_region",
+                  "aspect": "layout",
+                  "expected": "Child rectangles are visually nested inside their parent category regions so the hierarchy is readable in the default state.",
+                  "children": null
+                },
+                {
+                  "id": "static_area_encodes_percentage",
+                  "item": "treemap_node",
+                  "aspect": "size_mapping",
+                  "expected": "Child rectangle area is proportional to the Percentage values from the data file, with larger values occupying visibly larger regions than smaller values.",
+                  "children": null
+                },
+                {
+                  "id": "static_parent_color_mapping",
+                  "item": "color_palette",
+                  "aspect": "mapping_consistency",
+                  "expected": "Each top-level parent uses its own base color family, matching the canonical parent color mapping: Core Infrastructure=#385f73, Data & AI=#4e8ba3, Security & Governance=#6aa9bb, Application Services=#4b6d5e, Workplace=#a3653b.",
+                  "children": null
+                },
+                {
+                  "id": "static_child_color_shading",
+                  "item": "treemap_leaf",
+                  "aspect": "color",
+                  "expected": "Children within the same parent use related shades of that parent's color family rather than unrelated repeated colors.",
+                  "children": null
+                },
+                {
+                  "id": "static_rect_separator_style",
+                  "item": "treemap_node",
+                  "aspect": "stroke",
+                  "expected": "Treemap rectangles use visible separators with border color #ffffff and gap width 2 so adjacent regions remain distinct.",
+                  "children": null
+                },
+                {
+                  "id": "static_rounded_rectangles",
+                  "item": "treemap_node",
+                  "aspect": "shape",
+                  "expected": "Treemap rectangles keep the canonical rounded-corner treatment with radius about 6 pixels.",
+                  "children": null
+                }
+              ]
+            }
+          ]
+        },
+        "interaction_correctness": {
+          "description": "Whether the task-specified interactions produce the required feedback.",
+          "children": [
+            {
+              "description": "Task interactions.",
+              "children": [
+                {
+                  "id": "interaction_01_tooltip_trigger",
+                  "trigger": "hover",
+                  "target": "treemap_node",
+                  "effect": "event_response",
+                  "expected": "The chart responds when the evaluator performs hover on treemap_node.",
+                  "children": null
+                },
+                {
+                  "id": "interaction_01_tooltip_expected_effect",
+                  "trigger": "hover",
+                  "target": "treemap_node",
+                  "effect": "tooltip",
+                  "expected": "Hovering over a treemap node shows its label, hierarchy path, and exact value in a tooltip.",
+                  "children": null
+                },
+                {
+                  "id": "interaction_01_tooltip_tooltip_content",
+                  "trigger": "hover",
+                  "target": "treemap_node",
+                  "effect": "show_tooltip_content",
+                  "expected": "The tooltip includes the relevant category/time/entity context and the corresponding numeric value from the data file.",
+                  "children": null
+                },
+                {
+                  "id": "interaction_02_highlight_trigger",
+                  "trigger": "hover",
+                  "target": "treemap_node",
+                  "effect": "event_response",
+                  "expected": "The chart responds when the evaluator performs hover on treemap_node.",
+                  "children": null
+                },
+                {
+                  "id": "interaction_02_highlight_expected_effect",
+                  "trigger": "hover",
+                  "target": "treemap_node",
+                  "effect": "highlight",
+                  "expected": "Hovering over a treemap node applies a visible emphasis border or highlight to the hovered node while keeping the surrounding treemap layout stable.",
+                  "children": null
+                },
+                {
+                  "id": "interaction_02_highlight_highlight_feedback",
+                  "trigger": "hover",
+                  "target": "treemap_node",
+                  "effect": "highlight",
+                  "expected": "The target mark receives visible emphasis while unrelated marks remain visually subordinate.",
+                  "children": null
+                },
+                {
+                  "id": "interaction_no_layout_shift",
+                  "trigger": "interaction",
+                  "target": "treemap",
+                  "effect": "stability",
+                  "expected": "Interactions do not permanently shift the layout, corrupt labels, or leave unrelated marks in an incorrect state.",
+                  "children": null
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "benchmark_task_id": "iC2C-C008-T01",
+      "legacy_task_id": "seed_0008_d01",
+      "difficulty": {
+        "version": "intrinsic_v1",
+        "label": "medium",
+        "score": 41,
+        "interaction_specification": 8,
+        "target_grounding": 12,
+        "visual_specification": 16,
+        "data_transformation": 5,
+        "signals": {
+          "semantic_action_count": 1,
+          "distinct_effect_count": 4,
+          "distinct_target_count": 1,
+          "data_rubric_leaf_count": 6,
+          "static_rubric_leaf_count": 16,
+          "interaction_rubric_leaf_count": 7,
+          "transformation_aspect_count": 1,
+          "data_file_count": 1
+        }
+      }
+    },
+    "seed_0008_d02": {
+      "task_summary": {
+        "chart_form": "treemap",
+        "layout": "hierarchical_single_view",
+        "data_family": "hierarchical",
+        "data_semantics": "15 rows using Category, Subcategory, Percentage",
+        "visual_intent": "treemap chart for Product roadmap effort by initiative family in Q4 2024, matching the reference screenshot's layout, text hierarchy, and mark styling",
+        "interaction_intent": "1. tooltip: hover treemap_node. Expected effect: Hovering over a treemap node shows its label, hierarchy path, and exact value in a tooltip. 2. highlight: hover treemap_node. Expected effect: Hovering over a treemap node applies a visible emphasis border or highlight to the hovered node while keeping the surrounding treemap layout stable."
+      },
+      "canonical_interaction_verification": {
+        "status": "verified",
+        "evidence_path": "benchmark/rubrics/_evidence/seed_0008/interaction_verification.json",
+        "verified_interactions": [
+          {
+            "trigger": "hover_or_highlight",
+            "target": "primary_mark",
+            "series_index": 0,
+            "data_index": 3,
+            "before_screenshot": "benchmark/rubrics/_evidence/seed_0008/seed_0008_d02_interaction_before.png",
+            "after_hover_screenshot": "benchmark/rubrics/_evidence/seed_0008/seed_0008_d02_interaction_after.png",
+            "observed_text": "Product roadmap effort by initiative family in Q4 2024\n\nFragmented roadmap hierarchy with a broader workstream mix.\n\nActivation prompts\nGrowth programs > Activation prompts\n10.0%\n---\nProduct roadmap effort by initiative family in Q4 2024\n\nFragmented roadmap hierarchy with a broader workstream mix.\n\nActivation prompts\nGrowth programs > Activation prompts\n10.0%\n---\nActivation prompts\nGrowth programs > Activation prompts\n10.0%\n---\nActivation prompts\nGrowth programs > Activation prompts\n10.0%\n---\nActivation prompts\nGrowth programs > Activation prompts\n10.0%\n---\nActivation prompts\n---\nGrowth programs > Activation prompts\n---\n10.0%",
+            "verified_effects": [
+              "show_tooltip_or_highlight",
+              "highlight_feedback"
+            ]
+          }
+        ],
+        "data_checks": {
+          "status": "passed",
+          "checks": [
+            {
+              "name": "treemap_child_count_matches_rows",
+              "passed": true,
+              "detail": "chart=15 rows=15"
+            }
+          ],
+          "warnings": []
+        },
+        "console_errors": []
+      },
+      "rubric_tree": {
+        "executability_gate": {
+          "description": "Whether the submitted HTML can be opened and rendered as an executable chart page.",
+          "children": [
+            {
+              "id": "exec_html_loads",
+              "item": "html_file",
+              "aspect": "loadability",
+              "expected": "The HTML file opens in a browser without fatal runtime errors.",
+              "children": null
+            },
+            {
+              "id": "exec_chart_renders",
+              "item": "chart",
+              "aspect": "rendering",
+              "expected": "The page renders a visible treemap chart with the expected marks and text.",
+              "children": null
+            },
+            {
+              "id": "exec_offline_runtime",
+              "item": "runtime",
+              "aspect": "offline_execution",
+              "expected": "The chart renders without depending on unavailable remote resources.",
+              "children": null
+            },
+            {
+              "id": "exec_container_fit",
+              "item": "container",
+              "aspect": "viewport_fit",
+              "expected": "The chart fits within the specified viewport and chart container.",
+              "children": null
+            }
+          ]
+        },
+        "data_fidelity": {
+          "description": "Whether the rendered chart faithfully represents the provided data file.",
+          "children": [
+            {
+              "description": "Schema, records, and domain.",
+              "children": [
+                {
+                  "id": "data_schema_columns",
+                  "item": "data_file",
+                  "aspect": "exact_match",
+                  "expected": "The chart is based on the provided data file columns exactly: Category, Subcategory, Percentage.",
+                  "children": null
+                },
+                {
+                  "id": "data_record_count",
+                  "item": "data_file",
+                  "aspect": "record_count",
+                  "expected": "The visualization accounts for all 15 non-empty data rows rather than dropping or fabricating rows.",
+                  "children": null
+                },
+                {
+                  "id": "data_first_last_records",
+                  "item": "data_file",
+                  "aspect": "range_match",
+                  "expected": "The displayed data domain is consistent with the first record ['Growth programs', 'Guided setup', 12] and last record ['Research backlog', 'Discovery interviews', 4].",
+                  "children": null
+                },
+                {
+                  "id": "data_treemap_hierarchy",
+                  "item": "treemap_node",
+                  "aspect": "hierarchy_match",
+                  "expected": "Category values form parent treemap groups, Subcategory values form child rectangles, and Percentage controls the child area size.",
+                  "children": null
+                },
+                {
+                  "id": "data_no_fabrication",
+                  "item": "data_file",
+                  "aspect": "no_fabrication",
+                  "expected": "For this treemap (hierarchical_single_view) task based on 15 rows using Category, Subcategory, Percentage, the rendered chart should only present visible data records, categories/groups, series, regions, nodes, links, intervals, dates, and numeric values that come from the official data files or from derivations explicitly requested by the task. It must not add extra visible records, categories, series, regions, nodes, links, intervals, dates, or numeric values as if they were data. Axis ticks, gridline labels, rounded scale endpoints, continuous visual-map tick labels, legend labels, units, titles, subtitles, annotations, and control labels are acceptable presentation aids and should not be counted as fabricated data records unless they are presented as actual data marks or data labels.",
+                  "children": null
+                }
+              ]
+            },
+            {
+              "description": "Visual encodings.",
+              "children": [
+                {
+                  "id": "data_visual_mapping",
+                  "item": "mark",
+                  "aspect": "mapping_match",
+                  "expected": "For this treemap (hierarchical_single_view) task based on 15 rows using Category, Subcategory, Percentage, visible marks must encode the official data rather than arbitrary styling. Each leaf and parent group must come from the official hierarchy rows, and rectangle area must correspond directionally to the official numeric value. Do not fail this item solely for static styling, label clipping, overlap, or layout issues unless those issues prevent verifying the required data marks or values.",
+                  "children": null
+                }
+              ]
+            }
+          ]
+        },
+        "static_visual_correctness": {
+          "description": "Whether the default visual state matches the intended chart design and reference visual characteristics.",
+          "children": [
+            {
+              "description": "Overall composition.",
+              "children": [
+                {
+                  "id": "static_single_treemap_panel",
+                  "item": "chart_container",
+                  "aspect": "layout",
+                  "expected": "The default view contains one treemap panel inside the chart card, with the header above and no unrelated secondary chart.",
+                  "children": null
+                },
+                {
+                  "id": "static_header_plot_spacing",
+                  "item": "spacing",
+                  "aspect": "readability",
+                  "expected": "The title block, optional note strip, and treemap body have enough vertical spacing that parent headers and leaf labels remain readable.",
+                  "children": null
+                },
+                {
+                  "id": "static_page_frame_background",
+                  "item": "background",
+                  "aspect": "color",
+                  "expected": "The page, centered page surface, and chart frame use the canonical background colors html/body=#ffffff, .page=#ffffff, and .frame=#ffffff; the treemap should not appear on an unrelated default theme.",
+                  "children": null
+                }
+              ]
+            },
+            {
+              "description": "Text labels and hierarchy annotations.",
+              "children": [
+                {
+                  "id": "static_title_text",
+                  "item": "title",
+                  "aspect": "presence",
+                  "expected": "The default view shows the exact chart title 'Product roadmap effort by initiative family in Q4 2024' near the top of the card.",
+                  "children": null
+                },
+                {
+                  "id": "static_subtitle_text",
+                  "item": "subtitle",
+                  "aspect": "presence",
+                  "expected": "The subtitle 'Fragmented roadmap hierarchy with a broader workstream mix.' appears below the title and remains separated from the treemap body.",
+                  "children": null
+                },
+                {
+                  "id": "static_parent_group_labels",
+                  "item": "treemap_parent_label",
+                  "aspect": "text_presence",
+                  "expected": "Parent treemap headers are visible for the hierarchy groups: Growth programs, Platform foundations, Retention loops, Trust controls, Revenue experiments, Localization, Research backlog.",
+                  "children": null
+                },
+                {
+                  "id": "static_leaf_labels",
+                  "item": "treemap_leaf_label",
+                  "aspect": "text_presence",
+                  "expected": "Visible child rectangles use leaf labels from the data, including examples such as Guided setup, Activation prompts, Trial conversion, Referral hooks, Event pipeline, API hardening, Release tooling, Workflow saves, Re-engagement cues, Permission clarity, Audit logs, Plan packaging, and 3 more; labels should not be replaced by unrelated text.",
+                  "children": null
+                },
+                {
+                  "id": "static_no_breadcrumb_bar",
+                  "item": "breadcrumb",
+                  "aspect": "absence",
+                  "expected": "The default view does not show a treemap breadcrumb bar because the canonical chart disables breadcrumbs and node drill navigation.",
+                  "children": null
+                }
+              ]
+            },
+            {
+              "description": "Treemap marks, colors, and separators.",
+              "children": [
+                {
+                  "id": "static_treemap_hierarchy_form",
+                  "item": "treemap_node",
+                  "aspect": "form",
+                  "expected": "The chart is a single treemap with 7 parent groups and 15 child rectangles, not a bar chart, pie chart, or multi-panel layout.",
+                  "children": null
+                },
+                {
+                  "id": "static_parent_area_grouping",
+                  "item": "treemap_parent_region",
+                  "aspect": "layout",
+                  "expected": "Child rectangles are visually nested inside their parent category regions so the hierarchy is readable in the default state.",
+                  "children": null
+                },
+                {
+                  "id": "static_area_encodes_percentage",
+                  "item": "treemap_node",
+                  "aspect": "size_mapping",
+                  "expected": "Child rectangle area is proportional to the Percentage values from the data file, with larger values occupying visibly larger regions than smaller values.",
+                  "children": null
+                },
+                {
+                  "id": "static_parent_color_mapping",
+                  "item": "color_palette",
+                  "aspect": "mapping_consistency",
+                  "expected": "Each top-level parent uses its own base color family, matching the canonical parent color mapping: Growth programs=#215b78, Platform foundations=#3a7792, Retention loops=#4f9270, Trust controls=#c8693e, Revenue experiments=#7c5ea7, Localization=#4b7d9a, Research backlog=#b58d3b.",
+                  "children": null
+                },
+                {
+                  "id": "static_child_color_shading",
+                  "item": "treemap_leaf",
+                  "aspect": "color",
+                  "expected": "Children within the same parent use related shades of that parent's color family rather than unrelated repeated colors.",
+                  "children": null
+                },
+                {
+                  "id": "static_rect_separator_style",
+                  "item": "treemap_node",
+                  "aspect": "stroke",
+                  "expected": "Treemap rectangles use visible separators with border color #ffffff and gap width 2 so adjacent regions remain distinct.",
+                  "children": null
+                },
+                {
+                  "id": "static_rounded_rectangles",
+                  "item": "treemap_node",
+                  "aspect": "shape",
+                  "expected": "Treemap rectangles keep the canonical rounded-corner treatment with radius about 6 pixels.",
+                  "children": null
+                }
+              ]
+            }
+          ]
+        },
+        "interaction_correctness": {
+          "description": "Whether the task-specified interactions produce the required feedback.",
+          "children": [
+            {
+              "description": "Task interactions.",
+              "children": [
+                {
+                  "id": "interaction_01_tooltip_trigger",
+                  "trigger": "hover",
+                  "target": "treemap_node",
+                  "effect": "event_response",
+                  "expected": "The chart responds when the evaluator performs hover on treemap_node.",
+                  "children": null
+                },
+                {
+                  "id": "interaction_01_tooltip_expected_effect",
+                  "trigger": "hover",
+                  "target": "treemap_node",
+                  "effect": "tooltip",
+                  "expected": "Hovering over a treemap node shows its label, hierarchy path, and exact value in a tooltip.",
+                  "children": null
+                },
+                {
+                  "id": "interaction_01_tooltip_tooltip_content",
+                  "trigger": "hover",
+                  "target": "treemap_node",
+                  "effect": "show_tooltip_content",
+                  "expected": "The tooltip includes the relevant category/time/entity context and the corresponding numeric value from the data file.",
+                  "children": null
+                },
+                {
+                  "id": "interaction_02_highlight_trigger",
+                  "trigger": "hover",
+                  "target": "treemap_node",
+                  "effect": "event_response",
+                  "expected": "The chart responds when the evaluator performs hover on treemap_node.",
+                  "children": null
+                },
+                {
+                  "id": "interaction_02_highlight_expected_effect",
+                  "trigger": "hover",
+                  "target": "treemap_node",
+                  "effect": "highlight",
+                  "expected": "Hovering over a treemap node applies a visible emphasis border or highlight to the hovered node while keeping the surrounding treemap layout stable.",
+                  "children": null
+                },
+                {
+                  "id": "interaction_02_highlight_highlight_feedback",
+                  "trigger": "hover",
+                  "target": "treemap_node",
+                  "effect": "highlight",
+                  "expected": "The target mark receives visible emphasis while unrelated marks remain visually subordinate.",
+                  "children": null
+                },
+                {
+                  "id": "interaction_no_layout_shift",
+                  "trigger": "interaction",
+                  "target": "treemap",
+                  "effect": "stability",
+                  "expected": "Interactions do not permanently shift the layout, corrupt labels, or leave unrelated marks in an incorrect state.",
+                  "children": null
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "benchmark_task_id": "iC2C-C008-T02",
+      "legacy_task_id": "seed_0008_d02",
+      "difficulty": {
+        "version": "intrinsic_v1",
+        "label": "medium",
+        "score": 41,
+        "interaction_specification": 8,
+        "target_grounding": 12,
+        "visual_specification": 16,
+        "data_transformation": 5,
+        "signals": {
+          "semantic_action_count": 1,
+          "distinct_effect_count": 4,
+          "distinct_target_count": 1,
+          "data_rubric_leaf_count": 6,
+          "static_rubric_leaf_count": 15,
+          "interaction_rubric_leaf_count": 7,
+          "transformation_aspect_count": 1,
+          "data_file_count": 1
+        }
+      }
+    },
+    "seed_0008_d03": {
+      "task_summary": {
+        "chart_form": "treemap",
+        "layout": "hierarchical_single_view",
+        "data_family": "hierarchical",
+        "data_semantics": "14 rows using Category, Subcategory, Percentage",
+        "visual_intent": "treemap chart for Program risk concentration by failure mode in 2024, matching the reference screenshot's layout, text hierarchy, and mark styling",
+        "interaction_intent": "1. tooltip: hover treemap_node. Expected effect: Hovering over a treemap node shows its label, hierarchy path, and exact value in a tooltip. 2. highlight: hover treemap_node. Expected effect: Hovering over a treemap node applies a visible emphasis border or highlight to the hovered node while keeping the surrounding treemap layout stable."
+      },
+      "canonical_interaction_verification": {
+        "status": "verified",
+        "evidence_path": "benchmark/rubrics/_evidence/seed_0008/interaction_verification.json",
+        "verified_interactions": [
+          {
+            "trigger": "hover_or_highlight",
+            "target": "primary_mark",
+            "series_index": 0,
+            "data_index": 3,
+            "before_screenshot": "benchmark/rubrics/_evidence/seed_0008/seed_0008_d03_interaction_before.png",
+            "after_hover_screenshot": "benchmark/rubrics/_evidence/seed_0008/seed_0008_d03_interaction_after.png",
+            "observed_text": "RISK FOCUS\n\nProgram risk concentration by failure mode in 2024\nOpening focus: Execution risk\nDependency slips\nExecution risk > Dependency slips\n12.0%\n---\nOpening focus: Execution risk\n---\nDependency slips\nExecution risk > Dependency slips\n12.0%\n---\nDependency slips\nExecution risk > Dependency slips\n12.0%\n---\nDependency slips\nExecution risk > Dependency slips\n12.0%\n---\nDependency slips\n---\nExecution risk > Dependency slips\n---\n12.0%",
+            "verified_effects": [
+              "show_tooltip_or_highlight",
+              "highlight_feedback"
+            ]
+          }
+        ],
+        "data_checks": {
+          "status": "passed",
+          "checks": [
+            {
+              "name": "treemap_child_count_matches_rows",
+              "passed": true,
+              "detail": "chart=14 rows=14"
+            }
+          ],
+          "warnings": []
+        },
+        "console_errors": []
+      },
+      "rubric_tree": {
+        "executability_gate": {
+          "description": "Whether the submitted HTML can be opened and rendered as an executable chart page.",
+          "children": [
+            {
+              "id": "exec_html_loads",
+              "item": "html_file",
+              "aspect": "loadability",
+              "expected": "The HTML file opens in a browser without fatal runtime errors.",
+              "children": null
+            },
+            {
+              "id": "exec_chart_renders",
+              "item": "chart",
+              "aspect": "rendering",
+              "expected": "The page renders a visible treemap chart with the expected marks and text.",
+              "children": null
+            },
+            {
+              "id": "exec_offline_runtime",
+              "item": "runtime",
+              "aspect": "offline_execution",
+              "expected": "The chart renders without depending on unavailable remote resources.",
+              "children": null
+            },
+            {
+              "id": "exec_container_fit",
+              "item": "container",
+              "aspect": "viewport_fit",
+              "expected": "The chart fits within the specified viewport and chart container.",
+              "children": null
+            }
+          ]
+        },
+        "data_fidelity": {
+          "description": "Whether the rendered chart faithfully represents the provided data file.",
+          "children": [
+            {
+              "description": "Schema, records, and domain.",
+              "children": [
+                {
+                  "id": "data_schema_columns",
+                  "item": "data_file",
+                  "aspect": "exact_match",
+                  "expected": "The chart is based on the provided data file columns exactly: Category, Subcategory, Percentage.",
+                  "children": null
+                },
+                {
+                  "id": "data_record_count",
+                  "item": "data_file",
+                  "aspect": "record_count",
+                  "expected": "The visualization accounts for all 14 non-empty data rows rather than dropping or fabricating rows.",
+                  "children": null
+                },
+                {
+                  "id": "data_first_last_records",
+                  "item": "data_file",
+                  "aspect": "range_match",
+                  "expected": "The displayed data domain is consistent with the first record ['Execution risk', 'Scope churn', 16] and last record ['Adoption risk', 'Change fatigue', 2].",
+                  "children": null
+                },
+                {
+                  "id": "data_treemap_hierarchy",
+                  "item": "treemap_node",
+                  "aspect": "hierarchy_match",
+                  "expected": "Category values form parent treemap groups, Subcategory values form child rectangles, and Percentage controls the child area size.",
+                  "children": null
+                },
+                {
+                  "id": "data_no_fabrication",
+                  "item": "data_file",
+                  "aspect": "no_fabrication",
+                  "expected": "For this treemap (hierarchical_single_view) task based on 14 rows using Category, Subcategory, Percentage, the rendered chart should only present visible data records, categories/groups, series, regions, nodes, links, intervals, dates, and numeric values that come from the official data files or from derivations explicitly requested by the task. It must not add extra visible records, categories, series, regions, nodes, links, intervals, dates, or numeric values as if they were data. Axis ticks, gridline labels, rounded scale endpoints, continuous visual-map tick labels, legend labels, units, titles, subtitles, annotations, and control labels are acceptable presentation aids and should not be counted as fabricated data records unless they are presented as actual data marks or data labels.",
+                  "children": null
+                }
+              ]
+            },
+            {
+              "description": "Visual encodings.",
+              "children": [
+                {
+                  "id": "data_visual_mapping",
+                  "item": "mark",
+                  "aspect": "mapping_match",
+                  "expected": "For this treemap (hierarchical_single_view) task based on 14 rows using Category, Subcategory, Percentage, visible marks must encode the official data rather than arbitrary styling. Each leaf and parent group must come from the official hierarchy rows, and rectangle area must correspond directionally to the official numeric value. Do not fail this item solely for static styling, label clipping, overlap, or layout issues unless those issues prevent verifying the required data marks or values.",
+                  "children": null
+                }
+              ]
+            }
+          ]
+        },
+        "static_visual_correctness": {
+          "description": "Whether the default visual state matches the intended chart design and reference visual characteristics.",
+          "children": [
+            {
+              "description": "Overall composition.",
+              "children": [
+                {
+                  "id": "static_single_treemap_panel",
+                  "item": "chart_container",
+                  "aspect": "layout",
+                  "expected": "The default view contains one treemap panel inside the chart card, with the header above and no unrelated secondary chart.",
+                  "children": null
+                },
+                {
+                  "id": "static_header_plot_spacing",
+                  "item": "spacing",
+                  "aspect": "readability",
+                  "expected": "The title block, optional note strip, and treemap body have enough vertical spacing that parent headers and leaf labels remain readable.",
+                  "children": null
+                },
+                {
+                  "id": "static_page_frame_background",
+                  "item": "background",
+                  "aspect": "color",
+                  "expected": "The page, centered page surface, and chart frame use the canonical background colors html/body=#101722, .page=#101722, and .frame=#101722; the treemap should not appear on an unrelated default theme. The visible note strip uses background rgba(24,35,50,0.9).",
+                  "children": null
+                }
+              ]
+            },
+            {
+              "description": "Text labels and hierarchy annotations.",
+              "children": [
+                {
+                  "id": "static_kicker_text",
+                  "item": "kicker",
+                  "aspect": "presence",
+                  "expected": "The small kicker label 'RISK FOCUS' appears above the main title when present in the canonical view.",
+                  "children": null
+                },
+                {
+                  "id": "static_title_text",
+                  "item": "title",
+                  "aspect": "presence",
+                  "expected": "The default view shows the exact chart title 'Program risk concentration by failure mode in 2024' near the top of the card.",
+                  "children": null
+                },
+                {
+                  "id": "static_parent_group_labels",
+                  "item": "treemap_parent_label",
+                  "aspect": "text_presence",
+                  "expected": "Parent treemap headers are visible for the hierarchy groups: Execution risk, Technical risk, Compliance risk, Market risk, Operating risk, Vendor risk, Adoption risk.",
+                  "children": null
+                },
+                {
+                  "id": "static_leaf_labels",
+                  "item": "treemap_leaf_label",
+                  "aspect": "text_presence",
+                  "expected": "Visible child rectangles use leaf labels from the data, including examples such as Scope churn, Dependency slips, Staffing gaps, Release overlap, Architecture debt, Integration failures, Data quality, Regulatory changes, Contract obligations, Demand shifts, Pricing pressure, Incident response, and 2 more; labels should not be replaced by unrelated text.",
+                  "children": null
+                },
+                {
+                  "id": "static_no_breadcrumb_bar",
+                  "item": "breadcrumb",
+                  "aspect": "absence",
+                  "expected": "The default view does not show a treemap breadcrumb bar because the canonical chart disables breadcrumbs and node drill navigation.",
+                  "children": null
+                },
+                {
+                  "id": "static_note_strip_text",
+                  "item": "annotation",
+                  "aspect": "presence",
+                  "expected": "The default view includes the note strip text 'Opening focus: Execution risk' above the treemap body without covering data rectangles.",
+                  "children": null
+                }
+              ]
+            },
+            {
+              "description": "Treemap marks, colors, and separators.",
+              "children": [
+                {
+                  "id": "static_treemap_hierarchy_form",
+                  "item": "treemap_node",
+                  "aspect": "form",
+                  "expected": "The chart is a single treemap with 7 parent groups and 14 child rectangles, not a bar chart, pie chart, or multi-panel layout.",
+                  "children": null
+                },
+                {
+                  "id": "static_parent_area_grouping",
+                  "item": "treemap_parent_region",
+                  "aspect": "layout",
+                  "expected": "Child rectangles are visually nested inside their parent category regions so the hierarchy is readable in the default state.",
+                  "children": null
+                },
+                {
+                  "id": "static_area_encodes_percentage",
+                  "item": "treemap_node",
+                  "aspect": "size_mapping",
+                  "expected": "Child rectangle area is proportional to the Percentage values from the data file, with larger values occupying visibly larger regions than smaller values.",
+                  "children": null
+                },
+                {
+                  "id": "static_parent_color_mapping",
+                  "item": "color_palette",
+                  "aspect": "mapping_consistency",
+                  "expected": "Each top-level parent uses its own base color family, matching the canonical parent color mapping: Execution risk=#f97316, Technical risk=#fb7185, Compliance risk=#8b5cf6, Market risk=#06b6d4, Operating risk=#14b8a6, Vendor risk=#64748b, Adoption risk=#f59e0b.",
+                  "children": null
+                },
+                {
+                  "id": "static_child_color_shading",
+                  "item": "treemap_leaf",
+                  "aspect": "color",
+                  "expected": "Children within the same parent use related shades of that parent's color family rather than unrelated repeated colors.",
+                  "children": null
+                },
+                {
+                  "id": "static_rect_separator_style",
+                  "item": "treemap_node",
+                  "aspect": "stroke",
+                  "expected": "Treemap rectangles use visible separators with border color #1c2533 and gap width 4 so adjacent regions remain distinct.",
+                  "children": null
+                },
+                {
+                  "id": "static_rounded_rectangles",
+                  "item": "treemap_node",
+                  "aspect": "shape",
+                  "expected": "Treemap rectangles keep the canonical rounded-corner treatment with radius about 6 pixels.",
+                  "children": null
+                }
+              ]
+            }
+          ]
+        },
+        "interaction_correctness": {
+          "description": "Whether the task-specified interactions produce the required feedback.",
+          "children": [
+            {
+              "description": "Task interactions.",
+              "children": [
+                {
+                  "id": "interaction_01_tooltip_trigger",
+                  "trigger": "hover",
+                  "target": "treemap_node",
+                  "effect": "event_response",
+                  "expected": "The chart responds when the evaluator performs hover on treemap_node.",
+                  "children": null
+                },
+                {
+                  "id": "interaction_01_tooltip_expected_effect",
+                  "trigger": "hover",
+                  "target": "treemap_node",
+                  "effect": "tooltip",
+                  "expected": "Hovering over a treemap node shows its label, hierarchy path, and exact value in a tooltip.",
+                  "children": null
+                },
+                {
+                  "id": "interaction_01_tooltip_tooltip_content",
+                  "trigger": "hover",
+                  "target": "treemap_node",
+                  "effect": "show_tooltip_content",
+                  "expected": "The tooltip includes the relevant category/time/entity context and the corresponding numeric value from the data file.",
+                  "children": null
+                },
+                {
+                  "id": "interaction_02_highlight_trigger",
+                  "trigger": "hover",
+                  "target": "treemap_node",
+                  "effect": "event_response",
+                  "expected": "The chart responds when the evaluator performs hover on treemap_node.",
+                  "children": null
+                },
+                {
+                  "id": "interaction_02_highlight_expected_effect",
+                  "trigger": "hover",
+                  "target": "treemap_node",
+                  "effect": "highlight",
+                  "expected": "Hovering over a treemap node applies a visible emphasis border or highlight to the hovered node while keeping the surrounding treemap layout stable.",
+                  "children": null
+                },
+                {
+                  "id": "interaction_02_highlight_highlight_feedback",
+                  "trigger": "hover",
+                  "target": "treemap_node",
+                  "effect": "highlight",
+                  "expected": "The target mark receives visible emphasis while unrelated marks remain visually subordinate.",
+                  "children": null
+                },
+                {
+                  "id": "interaction_no_layout_shift",
+                  "trigger": "interaction",
+                  "target": "treemap",
+                  "effect": "stability",
+                  "expected": "Interactions do not permanently shift the layout, corrupt labels, or leave unrelated marks in an incorrect state.",
+                  "children": null
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "benchmark_task_id": "iC2C-C008-T03",
+      "legacy_task_id": "seed_0008_d03",
+      "difficulty": {
+        "version": "intrinsic_v1",
+        "label": "medium",
+        "score": 41,
+        "interaction_specification": 8,
+        "target_grounding": 12,
+        "visual_specification": 16,
+        "data_transformation": 5,
+        "signals": {
+          "semantic_action_count": 1,
+          "distinct_effect_count": 4,
+          "distinct_target_count": 1,
+          "data_rubric_leaf_count": 6,
+          "static_rubric_leaf_count": 16,
+          "interaction_rubric_leaf_count": 7,
+          "transformation_aspect_count": 1,
+          "data_file_count": 1
+        }
+      }
+    },
+    "seed_0008_d05": {
+      "task_summary": {
+        "chart_form": "treemap",
+        "layout": "hierarchical_single_view",
+        "data_family": "hierarchical",
+        "data_semantics": "15 rows using Category, Subcategory, Percentage",
+        "visual_intent": "treemap chart for Account-loss drivers by segment in 2024 (Focus View), matching the reference screenshot's layout, text hierarchy, and mark styling",
+        "interaction_intent": "1. tooltip: hover treemap_node. Expected effect: Hovering over a treemap node shows its label, hierarchy path, and exact value in a tooltip. 2. highlight: hover treemap_node. Expected effect: Hovering over a treemap node applies a visible emphasis border or highlight to the hovered node while keeping the surrounding treemap layout stable."
+      },
+      "canonical_interaction_verification": {
+        "status": "verified",
+        "evidence_path": "benchmark/rubrics/_evidence/seed_0008/interaction_verification.json",
+        "verified_interactions": [
+          {
+            "trigger": "hover_or_highlight",
+            "target": "primary_mark",
+            "series_index": 0,
+            "data_index": 3,
+            "before_screenshot": "benchmark/rubrics/_evidence/seed_0008/seed_0008_d05_interaction_before.png",
+            "after_hover_screenshot": "benchmark/rubrics/_evidence/seed_0008/seed_0008_d05_interaction_after.png",
+            "observed_text": "FOCUS VIEW\n\nAccount-loss drivers by segment in 2024 (Focus View)\nOpening segment: Product fit\nWorkflow mismatch\nProduct fit > Workflow mismatch\n13.0%\n---\nOpening segment: Product fit\n---\nWorkflow mismatch\nProduct fit > Workflow mismatch\n13.0%\n---\nWorkflow mismatch\nProduct fit > Workflow mismatch\n13.0%\n---\nWorkflow mismatch\nProduct fit > Workflow mismatch\n13.0%\n---\nWorkflow mismatch\n---\nProduct fit > Workflow mismatch\n---\n13.0%",
+            "verified_effects": [
+              "show_tooltip_or_highlight",
+              "highlight_feedback"
+            ]
+          }
+        ],
+        "data_checks": {
+          "status": "passed",
+          "checks": [
+            {
+              "name": "treemap_child_count_matches_rows",
+              "passed": true,
+              "detail": "chart=15 rows=15"
+            }
+          ],
+          "warnings": []
+        },
+        "console_errors": []
+      },
+      "rubric_tree": {
+        "executability_gate": {
+          "description": "Whether the submitted HTML can be opened and rendered as an executable chart page.",
+          "children": [
+            {
+              "id": "exec_html_loads",
+              "item": "html_file",
+              "aspect": "loadability",
+              "expected": "The HTML file opens in a browser without fatal runtime errors.",
+              "children": null
+            },
+            {
+              "id": "exec_chart_renders",
+              "item": "chart",
+              "aspect": "rendering",
+              "expected": "The page renders a visible treemap chart with the expected marks and text.",
+              "children": null
+            },
+            {
+              "id": "exec_offline_runtime",
+              "item": "runtime",
+              "aspect": "offline_execution",
+              "expected": "The chart renders without depending on unavailable remote resources.",
+              "children": null
+            },
+            {
+              "id": "exec_container_fit",
+              "item": "container",
+              "aspect": "viewport_fit",
+              "expected": "The chart fits within the specified viewport and chart container.",
+              "children": null
+            }
+          ]
+        },
+        "data_fidelity": {
+          "description": "Whether the rendered chart faithfully represents the provided data file.",
+          "children": [
+            {
+              "description": "Schema, records, and domain.",
+              "children": [
+                {
+                  "id": "data_schema_columns",
+                  "item": "data_file",
+                  "aspect": "exact_match",
+                  "expected": "The chart is based on the provided data file columns exactly: Category, Subcategory, Percentage.",
+                  "children": null
+                },
+                {
+                  "id": "data_record_count",
+                  "item": "data_file",
+                  "aspect": "record_count",
+                  "expected": "The visualization accounts for all 15 non-empty data rows rather than dropping or fabricating rows.",
+                  "children": null
+                },
+                {
+                  "id": "data_first_last_records",
+                  "item": "data_file",
+                  "aspect": "range_match",
+                  "expected": "The displayed data domain is consistent with the first record ['Product fit', 'Feature gaps', 18] and last record ['Timing', 'Renewal freeze', 3].",
+                  "children": null
+                },
+                {
+                  "id": "data_treemap_hierarchy",
+                  "item": "treemap_node",
+                  "aspect": "hierarchy_match",
+                  "expected": "Category values form parent treemap groups, Subcategory values form child rectangles, and Percentage controls the child area size.",
+                  "children": null
+                },
+                {
+                  "id": "data_no_fabrication",
+                  "item": "data_file",
+                  "aspect": "no_fabrication",
+                  "expected": "For this treemap (hierarchical_single_view) task based on 15 rows using Category, Subcategory, Percentage, the rendered chart should only present visible data records, categories/groups, series, regions, nodes, links, intervals, dates, and numeric values that come from the official data files or from derivations explicitly requested by the task. It must not add extra visible records, categories, series, regions, nodes, links, intervals, dates, or numeric values as if they were data. Axis ticks, gridline labels, rounded scale endpoints, continuous visual-map tick labels, legend labels, units, titles, subtitles, annotations, and control labels are acceptable presentation aids and should not be counted as fabricated data records unless they are presented as actual data marks or data labels.",
+                  "children": null
+                }
+              ]
+            },
+            {
+              "description": "Visual encodings.",
+              "children": [
+                {
+                  "id": "data_visual_mapping",
+                  "item": "mark",
+                  "aspect": "mapping_match",
+                  "expected": "For this treemap (hierarchical_single_view) task based on 15 rows using Category, Subcategory, Percentage, visible marks must encode the official data rather than arbitrary styling. Each leaf and parent group must come from the official hierarchy rows, and rectangle area must correspond directionally to the official numeric value. Do not fail this item solely for static styling, label clipping, overlap, or layout issues unless those issues prevent verifying the required data marks or values.",
+                  "children": null
+                }
+              ]
+            }
+          ]
+        },
+        "static_visual_correctness": {
+          "description": "Whether the default visual state matches the intended chart design and reference visual characteristics.",
+          "children": [
+            {
+              "description": "Overall composition.",
+              "children": [
+                {
+                  "id": "static_single_treemap_panel",
+                  "item": "chart_container",
+                  "aspect": "layout",
+                  "expected": "The default view contains one treemap panel inside the chart card, with the header above and no unrelated secondary chart.",
+                  "children": null
+                },
+                {
+                  "id": "static_header_plot_spacing",
+                  "item": "spacing",
+                  "aspect": "readability",
+                  "expected": "The title block, optional note strip, and treemap body have enough vertical spacing that parent headers and leaf labels remain readable.",
+                  "children": null
+                },
+                {
+                  "id": "static_page_frame_background",
+                  "item": "background",
+                  "aspect": "color",
+                  "expected": "The page, centered page surface, and chart frame use the canonical background colors html/body=#FFF4EA, .page=#FFF4EA, and .frame=#FFF4EA; the treemap should not appear on an unrelated default theme. The visible note strip uses background rgba(255,250,245,0.94).",
+                  "children": null
+                }
+              ]
+            },
+            {
+              "description": "Text labels and hierarchy annotations.",
+              "children": [
+                {
+                  "id": "static_kicker_text",
+                  "item": "kicker",
+                  "aspect": "presence",
+                  "expected": "The small kicker label 'FOCUS VIEW' appears above the main title when present in the canonical view.",
+                  "children": null
+                },
+                {
+                  "id": "static_title_text",
+                  "item": "title",
+                  "aspect": "presence",
+                  "expected": "The default view shows the exact chart title 'Account-loss drivers by segment in 2024 (Focus View)' near the top of the card.",
+                  "children": null
+                },
+                {
+                  "id": "static_parent_group_labels",
+                  "item": "treemap_parent_label",
+                  "aspect": "text_presence",
+                  "expected": "Parent treemap headers are visible for the hierarchy groups: Product fit, Service quality, Commercial terms, Competitive pressure, Trust, Migration effort, Org change, Timing.",
+                  "children": null
+                },
+                {
+                  "id": "static_leaf_labels",
+                  "item": "treemap_leaf_label",
+                  "aspect": "text_presence",
+                  "expected": "Visible child rectangles use leaf labels from the data, including examples such as Feature gaps, Workflow mismatch, Performance friction, Slow support, Onboarding delays, Budget cuts, Procurement freeze, Suite coverage, Discount pressure, Security concern, Reliability concern, Switching cost, and 3 more; labels should not be replaced by unrelated text.",
+                  "children": null
+                },
+                {
+                  "id": "static_no_breadcrumb_bar",
+                  "item": "breadcrumb",
+                  "aspect": "absence",
+                  "expected": "The default view does not show a treemap breadcrumb bar because the canonical chart disables breadcrumbs and node drill navigation.",
+                  "children": null
+                },
+                {
+                  "id": "static_note_strip_text",
+                  "item": "annotation",
+                  "aspect": "presence",
+                  "expected": "The default view includes the note strip text 'Opening segment: Product fit' above the treemap body without covering data rectangles.",
+                  "children": null
+                }
+              ]
+            },
+            {
+              "description": "Treemap marks, colors, and separators.",
+              "children": [
+                {
+                  "id": "static_treemap_hierarchy_form",
+                  "item": "treemap_node",
+                  "aspect": "form",
+                  "expected": "The chart is a single treemap with 8 parent groups and 15 child rectangles, not a bar chart, pie chart, or multi-panel layout.",
+                  "children": null
+                },
+                {
+                  "id": "static_parent_area_grouping",
+                  "item": "treemap_parent_region",
+                  "aspect": "layout",
+                  "expected": "Child rectangles are visually nested inside their parent category regions so the hierarchy is readable in the default state.",
+                  "children": null
+                },
+                {
+                  "id": "static_area_encodes_percentage",
+                  "item": "treemap_node",
+                  "aspect": "size_mapping",
+                  "expected": "Child rectangle area is proportional to the Percentage values from the data file, with larger values occupying visibly larger regions than smaller values.",
+                  "children": null
+                },
+                {
+                  "id": "static_parent_color_mapping",
+                  "item": "color_palette",
+                  "aspect": "mapping_consistency",
+                  "expected": "Each top-level parent uses its own base color family, matching the canonical parent color mapping: Product fit=#c75b39, Service quality=#d9952f, Commercial terms=#9a6f5a, Competitive pressure=#5f8b72, Trust=#4c7c92, Migration effort=#c9895d, Org change=#b56576, Timing=#8f7ab8.",
+                  "children": null
+                },
+                {
+                  "id": "static_child_color_shading",
+                  "item": "treemap_leaf",
+                  "aspect": "color",
+                  "expected": "Children within the same parent use related shades of that parent's color family rather than unrelated repeated colors.",
+                  "children": null
+                },
+                {
+                  "id": "static_rect_separator_style",
+                  "item": "treemap_node",
+                  "aspect": "stroke",
+                  "expected": "Treemap rectangles use visible separators with border color #fff9f4 and gap width 4 so adjacent regions remain distinct.",
+                  "children": null
+                },
+                {
+                  "id": "static_rounded_rectangles",
+                  "item": "treemap_node",
+                  "aspect": "shape",
+                  "expected": "Treemap rectangles keep the canonical rounded-corner treatment with radius about 6 pixels.",
+                  "children": null
+                }
+              ]
+            }
+          ]
+        },
+        "interaction_correctness": {
+          "description": "Whether the task-specified interactions produce the required feedback.",
+          "children": [
+            {
+              "description": "Task interactions.",
+              "children": [
+                {
+                  "id": "interaction_01_tooltip_trigger",
+                  "trigger": "hover",
+                  "target": "treemap_node",
+                  "effect": "event_response",
+                  "expected": "The chart responds when the evaluator performs hover on treemap_node.",
+                  "children": null
+                },
+                {
+                  "id": "interaction_01_tooltip_expected_effect",
+                  "trigger": "hover",
+                  "target": "treemap_node",
+                  "effect": "tooltip",
+                  "expected": "Hovering over a treemap node shows its label, hierarchy path, and exact value in a tooltip.",
+                  "children": null
+                },
+                {
+                  "id": "interaction_01_tooltip_tooltip_content",
+                  "trigger": "hover",
+                  "target": "treemap_node",
+                  "effect": "show_tooltip_content",
+                  "expected": "The tooltip includes the relevant category/time/entity context and the corresponding numeric value from the data file.",
+                  "children": null
+                },
+                {
+                  "id": "interaction_02_highlight_trigger",
+                  "trigger": "hover",
+                  "target": "treemap_node",
+                  "effect": "event_response",
+                  "expected": "The chart responds when the evaluator performs hover on treemap_node.",
+                  "children": null
+                },
+                {
+                  "id": "interaction_02_highlight_expected_effect",
+                  "trigger": "hover",
+                  "target": "treemap_node",
+                  "effect": "highlight",
+                  "expected": "Hovering over a treemap node applies a visible emphasis border or highlight to the hovered node while keeping the surrounding treemap layout stable.",
+                  "children": null
+                },
+                {
+                  "id": "interaction_02_highlight_highlight_feedback",
+                  "trigger": "hover",
+                  "target": "treemap_node",
+                  "effect": "highlight",
+                  "expected": "The target mark receives visible emphasis while unrelated marks remain visually subordinate.",
+                  "children": null
+                },
+                {
+                  "id": "interaction_no_layout_shift",
+                  "trigger": "interaction",
+                  "target": "treemap",
+                  "effect": "stability",
+                  "expected": "Interactions do not permanently shift the layout, corrupt labels, or leave unrelated marks in an incorrect state.",
+                  "children": null
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "benchmark_task_id": "iC2C-C008-T05",
+      "legacy_task_id": "seed_0008_d05",
+      "difficulty": {
+        "version": "intrinsic_v1",
+        "label": "medium",
+        "score": 41,
+        "interaction_specification": 8,
+        "target_grounding": 12,
+        "visual_specification": 16,
+        "data_transformation": 5,
+        "signals": {
+          "semantic_action_count": 1,
+          "distinct_effect_count": 4,
+          "distinct_target_count": 1,
+          "data_rubric_leaf_count": 6,
+          "static_rubric_leaf_count": 16,
+          "interaction_rubric_leaf_count": 7,
+          "transformation_aspect_count": 1,
+          "data_file_count": 1
+        }
+      }
+    },
+    "seed_0008_d06": {
+      "task_summary": {
+        "chart_form": "treemap",
+        "layout": "hierarchical_single_view",
+        "data_family": "hierarchical",
+        "data_semantics": "22 rows using Category, Subcategory, Percentage",
+        "visual_intent": "treemap chart for What do people die from? Causes of death globally in 2019, matching the reference screenshot's layout, text hierarchy, and mark styling",
+        "interaction_intent": "1. tooltip: hover treemap_node. Expected effect: Hovering over a treemap node shows its label, hierarchy path, and exact value in a tooltip. 2. highlight: hover treemap_node. Expected effect: Hovering over a treemap node applies a visible emphasis border or highlight to the hovered node while keeping the surrounding treemap layout stable."
+      },
+      "canonical_interaction_verification": {
+        "status": "verified",
+        "evidence_path": "benchmark/rubrics/_evidence/seed_0008/interaction_verification.json",
+        "verified_interactions": [
+          {
+            "trigger": "hover_or_highlight",
+            "target": "primary_mark",
+            "series_index": 0,
+            "data_index": 2,
+            "before_screenshot": "benchmark/rubrics/_evidence/seed_0008/seed_0008_d06_interaction_before.png",
+            "after_hover_screenshot": "benchmark/rubrics/_evidence/seed_0008/seed_0008_d06_interaction_after.png",
+            "observed_text": "TREEMAP\n\nWhat do people die from? Causes of death globally in 2019\nLayout branch: stronger title block and annotation strip while preserving the same treemap semantics.\nHeart disease\nNoncommunicable > Heart disease\n32.6%\n---\nLayout branch: stronger title block and annotation strip while preserving the same treemap semantics.\n---\nHeart disease\nNoncommunicable > Heart disease\n32.6%\n---\nHeart disease\nNoncommunicable > Heart disease\n32.6%\n---\nHeart disease\nNoncommunicable > Heart disease\n32.6%\n---\nHeart disease\n---\nNoncommunicable > Heart disease\n---\n32.6%",
+            "verified_effects": [
+              "show_tooltip_or_highlight",
+              "highlight_feedback"
+            ]
+          }
+        ],
+        "data_checks": {
+          "status": "passed",
+          "checks": [
+            {
+              "name": "treemap_child_count_matches_rows",
+              "passed": true,
+              "detail": "chart=22 rows=22"
+            }
+          ],
+          "warnings": []
+        },
+        "console_errors": []
+      },
+      "rubric_tree": {
+        "executability_gate": {
+          "description": "Whether the submitted HTML can be opened and rendered as an executable chart page.",
+          "children": [
+            {
+              "id": "exec_html_loads",
+              "item": "html_file",
+              "aspect": "loadability",
+              "expected": "The HTML file opens in a browser without fatal runtime errors.",
+              "children": null
+            },
+            {
+              "id": "exec_chart_renders",
+              "item": "chart",
+              "aspect": "rendering",
+              "expected": "The page renders a visible treemap chart with the expected marks and text.",
+              "children": null
+            },
+            {
+              "id": "exec_offline_runtime",
+              "item": "runtime",
+              "aspect": "offline_execution",
+              "expected": "The chart renders without depending on unavailable remote resources.",
+              "children": null
+            },
+            {
+              "id": "exec_container_fit",
+              "item": "container",
+              "aspect": "viewport_fit",
+              "expected": "The chart fits within the specified viewport and chart container.",
+              "children": null
+            }
+          ]
+        },
+        "data_fidelity": {
+          "description": "Whether the rendered chart faithfully represents the provided data file.",
+          "children": [
+            {
+              "description": "Schema, records, and domain.",
+              "children": [
+                {
+                  "id": "data_schema_columns",
+                  "item": "data_file",
+                  "aspect": "exact_match",
+                  "expected": "The chart is based on the provided data file columns exactly: Category, Subcategory, Percentage.",
+                  "children": null
+                },
+                {
+                  "id": "data_record_count",
+                  "item": "data_file",
+                  "aspect": "record_count",
+                  "expected": "The visualization accounts for all 22 non-empty data rows rather than dropping or fabricating rows.",
+                  "children": null
+                },
+                {
+                  "id": "data_first_last_records",
+                  "item": "data_file",
+                  "aspect": "range_match",
+                  "expected": "The displayed data domain is consistent with the first record ['Noncommunicable', 'Heart disease', 32.65] and last record ['Other', 'Nutritional deficiencies', 0.4].",
+                  "children": null
+                },
+                {
+                  "id": "data_treemap_hierarchy",
+                  "item": "treemap_node",
+                  "aspect": "hierarchy_match",
+                  "expected": "Category values form parent treemap groups, Subcategory values form child rectangles, and Percentage controls the child area size.",
+                  "children": null
+                },
+                {
+                  "id": "data_no_fabrication",
+                  "item": "data_file",
+                  "aspect": "no_fabrication",
+                  "expected": "For this treemap (hierarchical_single_view) task based on 22 rows using Category, Subcategory, Percentage, the rendered chart should only present visible data records, categories/groups, series, regions, nodes, links, intervals, dates, and numeric values that come from the official data files or from derivations explicitly requested by the task. It must not add extra visible records, categories, series, regions, nodes, links, intervals, dates, or numeric values as if they were data. Axis ticks, gridline labels, rounded scale endpoints, continuous visual-map tick labels, legend labels, units, titles, subtitles, annotations, and control labels are acceptable presentation aids and should not be counted as fabricated data records unless they are presented as actual data marks or data labels.",
+                  "children": null
+                }
+              ]
+            },
+            {
+              "description": "Visual encodings.",
+              "children": [
+                {
+                  "id": "data_visual_mapping",
+                  "item": "mark",
+                  "aspect": "mapping_match",
+                  "expected": "For this treemap (hierarchical_single_view) task based on 22 rows using Category, Subcategory, Percentage, visible marks must encode the official data rather than arbitrary styling. Each leaf and parent group must come from the official hierarchy rows, and rectangle area must correspond directionally to the official numeric value. Do not fail this item solely for static styling, label clipping, overlap, or layout issues unless those issues prevent verifying the required data marks or values.",
+                  "children": null
+                }
+              ]
+            }
+          ]
+        },
+        "static_visual_correctness": {
+          "description": "Whether the default visual state matches the intended chart design and reference visual characteristics.",
+          "children": [
+            {
+              "description": "Overall composition.",
+              "children": [
+                {
+                  "id": "static_single_treemap_panel",
+                  "item": "chart_container",
+                  "aspect": "layout",
+                  "expected": "The default view contains one treemap panel inside the chart card, with the header above and no unrelated secondary chart.",
+                  "children": null
+                },
+                {
+                  "id": "static_header_plot_spacing",
+                  "item": "spacing",
+                  "aspect": "readability",
+                  "expected": "The title block, optional note strip, and treemap body have enough vertical spacing that parent headers and leaf labels remain readable.",
+                  "children": null
+                },
+                {
+                  "id": "static_page_frame_background",
+                  "item": "background",
+                  "aspect": "color",
+                  "expected": "The page, centered page surface, and chart frame use the canonical background colors html/body=#ffffff, .page=#ffffff, and .frame=#ffffff; the treemap should not appear on an unrelated default theme. The visible note strip uses background rgba(248,250,252,0.92).",
+                  "children": null
+                }
+              ]
+            },
+            {
+              "description": "Text labels and hierarchy annotations.",
+              "children": [
+                {
+                  "id": "static_kicker_text",
+                  "item": "kicker",
+                  "aspect": "presence",
+                  "expected": "The small kicker label 'TREEMAP' appears above the main title when present in the canonical view.",
+                  "children": null
+                },
+                {
+                  "id": "static_title_text",
+                  "item": "title",
+                  "aspect": "presence",
+                  "expected": "The default view shows the exact chart title 'What do people die from? Causes of death globally in 2019' near the top of the card.",
+                  "children": null
+                },
+                {
+                  "id": "static_parent_group_labels",
+                  "item": "treemap_parent_label",
+                  "aspect": "text_presence",
+                  "expected": "Parent treemap headers are visible for the hierarchy groups: Noncommunicable, Infectious, Other.",
+                  "children": null
+                },
+                {
+                  "id": "static_leaf_labels",
+                  "item": "treemap_leaf_label",
+                  "aspect": "text_presence",
+                  "expected": "Visible child rectangles use leaf labels from the data, including examples such as Heart disease, Cancers, Chronic respiratory diseases, Other noncommunicable diseases, Digestive diseases, Neurological diseases, Diabetes, Pneumonia, Diarrheal diseases, Other infectious diseases, Tuberculosis, HIV/AIDS, and 10 more; labels should not be replaced by unrelated text.",
+                  "children": null
+                },
+                {
+                  "id": "static_no_breadcrumb_bar",
+                  "item": "breadcrumb",
+                  "aspect": "absence",
+                  "expected": "The default view does not show a treemap breadcrumb bar because the canonical chart disables breadcrumbs and node drill navigation.",
+                  "children": null
+                },
+                {
+                  "id": "static_note_strip_text",
+                  "item": "annotation",
+                  "aspect": "presence",
+                  "expected": "The default view includes the note strip text 'Layout branch: stronger title block and annotation strip while preserving the same treemap semantics.' above the treemap body without covering data rectangles.",
+                  "children": null
+                }
+              ]
+            },
+            {
+              "description": "Treemap marks, colors, and separators.",
+              "children": [
+                {
+                  "id": "static_treemap_hierarchy_form",
+                  "item": "treemap_node",
+                  "aspect": "form",
+                  "expected": "The chart is a single treemap with 3 parent groups and 22 child rectangles, not a bar chart, pie chart, or multi-panel layout.",
+                  "children": null
+                },
+                {
+                  "id": "static_parent_area_grouping",
+                  "item": "treemap_parent_region",
+                  "aspect": "layout",
+                  "expected": "Child rectangles are visually nested inside their parent category regions so the hierarchy is readable in the default state.",
+                  "children": null
+                },
+                {
+                  "id": "static_area_encodes_percentage",
+                  "item": "treemap_node",
+                  "aspect": "size_mapping",
+                  "expected": "Child rectangle area is proportional to the Percentage values from the data file, with larger values occupying visibly larger regions than smaller values.",
+                  "children": null
+                },
+                {
+                  "id": "static_parent_color_mapping",
+                  "item": "color_palette",
+                  "aspect": "mapping_consistency",
+                  "expected": "Each top-level parent uses its own base color family, matching the canonical parent color mapping: Noncommunicable=#155575, Infectious=#A1194D, Other=#239D76.",
+                  "children": null
+                },
+                {
+                  "id": "static_child_color_shading",
+                  "item": "treemap_leaf",
+                  "aspect": "color",
+                  "expected": "Children within the same parent use related shades of that parent's color family rather than unrelated repeated colors.",
+                  "children": null
+                },
+                {
+                  "id": "static_rect_separator_style",
+                  "item": "treemap_node",
+                  "aspect": "stroke",
+                  "expected": "Treemap rectangles use visible separators with border color #ffffff and gap width 2 so adjacent regions remain distinct.",
+                  "children": null
+                },
+                {
+                  "id": "static_rounded_rectangles",
+                  "item": "treemap_node",
+                  "aspect": "shape",
+                  "expected": "Treemap rectangles keep the canonical rounded-corner treatment with radius about 6 pixels.",
+                  "children": null
+                }
+              ]
+            }
+          ]
+        },
+        "interaction_correctness": {
+          "description": "Whether the task-specified interactions produce the required feedback.",
+          "children": [
+            {
+              "description": "Task interactions.",
+              "children": [
+                {
+                  "id": "interaction_01_tooltip_trigger",
+                  "trigger": "hover",
+                  "target": "treemap_node",
+                  "effect": "event_response",
+                  "expected": "The chart responds when the evaluator performs hover on treemap_node.",
+                  "children": null
+                },
+                {
+                  "id": "interaction_01_tooltip_expected_effect",
+                  "trigger": "hover",
+                  "target": "treemap_node",
+                  "effect": "tooltip",
+                  "expected": "Hovering over a treemap node shows its label, hierarchy path, and exact value in a tooltip.",
+                  "children": null
+                },
+                {
+                  "id": "interaction_01_tooltip_tooltip_content",
+                  "trigger": "hover",
+                  "target": "treemap_node",
+                  "effect": "show_tooltip_content",
+                  "expected": "The tooltip includes the relevant category/time/entity context and the corresponding numeric value from the data file.",
+                  "children": null
+                },
+                {
+                  "id": "interaction_02_highlight_trigger",
+                  "trigger": "hover",
+                  "target": "treemap_node",
+                  "effect": "event_response",
+                  "expected": "The chart responds when the evaluator performs hover on treemap_node.",
+                  "children": null
+                },
+                {
+                  "id": "interaction_02_highlight_expected_effect",
+                  "trigger": "hover",
+                  "target": "treemap_node",
+                  "effect": "highlight",
+                  "expected": "Hovering over a treemap node applies a visible emphasis border or highlight to the hovered node while keeping the surrounding treemap layout stable.",
+                  "children": null
+                },
+                {
+                  "id": "interaction_02_highlight_highlight_feedback",
+                  "trigger": "hover",
+                  "target": "treemap_node",
+                  "effect": "highlight",
+                  "expected": "The target mark receives visible emphasis while unrelated marks remain visually subordinate.",
+                  "children": null
+                },
+                {
+                  "id": "interaction_no_layout_shift",
+                  "trigger": "interaction",
+                  "target": "treemap",
+                  "effect": "stability",
+                  "expected": "Interactions do not permanently shift the layout, corrupt labels, or leave unrelated marks in an incorrect state.",
+                  "children": null
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "benchmark_task_id": "iC2C-C008-T06",
+      "legacy_task_id": "seed_0008_d06",
+      "difficulty": {
+        "version": "intrinsic_v1",
+        "label": "medium",
+        "score": 41,
+        "interaction_specification": 8,
+        "target_grounding": 12,
+        "visual_specification": 16,
+        "data_transformation": 5,
+        "signals": {
+          "semantic_action_count": 1,
+          "distinct_effect_count": 4,
+          "distinct_target_count": 1,
+          "data_rubric_leaf_count": 6,
+          "static_rubric_leaf_count": 16,
+          "interaction_rubric_leaf_count": 7,
+          "transformation_aspect_count": 1,
+          "data_file_count": 1
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,8 @@
+Iso3,Location,Scenario,Year,Rail,Metro,Bus,Bike,Walk,Ride-hail,Shuttle,Other
+WLD,World,Derived transition baseline,2020,14.357,12.2,10.135,16.334,13.781,9.346,13.564,10.284
+WLD,World,Derived transition baseline,2025,13.994,12.376,8,16.875,12.044,11.599,13.136,11.976
+WLD,World,Derived transition baseline,2030,12.859,13.761,8.256,16.523,10.344,12.138,13.561,12.558
+WLD,World,Derived transition baseline,2035,11.42,14.63,10.993,15.243,10.058,11.125,14.588,11.943
+WLD,World,Derived transition baseline,2040,10.328,13.781,14.333,13.726,11.329,9.967,15.515,11.02
+WLD,World,Derived transition baseline,2045,10.058,11.461,15.529,13.018,12.891,10.368,15.611,11.064
+WLD,World,Derived transition baseline,2050,10.318,9.703,13.625,13.517,12.883,12.56,14.916,12.479

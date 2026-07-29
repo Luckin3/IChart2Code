@@ -1,0 +1,683 @@
+{
+  "seed_id": "seed_0019",
+  "rubric_version": "v2_item_aspect_effect",
+  "design_guideline": "docs/benchmark/rubric-design-guidelines.md",
+  "score_reporting": {
+    "executability_gate": "hard_gate",
+    "reported_scores": [
+      "data_score",
+      "static_score",
+      "interaction_score"
+    ],
+    "aggregation": "Report the three scored dimensions separately; do not force a final combined score."
+  },
+  "task_count": 2,
+  "tasks": {
+    "seed_0019_d02": {
+      "task_summary": {
+        "chart_form": "scatter",
+        "layout": "single_view_with_legend",
+        "data_family": "point_cloud",
+        "data_semantics": "42 rows using NUTS2 Region, Country, Real GVA, Total hours",
+        "visual_intent": "scatter chart for Case resolution change versus workload change, matching the current canonical default screenshot's layout, text hierarchy, and mark styling",
+        "interaction_intent": "1. tooltip: hover data_point. Expected effect: Hovering over a point shows tooltip details and dashed crosshair guides to axis values. 2. legend_toggle: click legend_item. Expected effect: Clicking a legend item toggles visibility for points in the selected country group."
+      },
+      "canonical_interaction_verification": {
+        "status": "verified",
+        "evidence_path": "benchmark/rubrics/_evidence/seed_0019/interaction_verification.json",
+        "verified_interactions": [
+          {
+            "trigger": "hover_or_highlight",
+            "target": "primary_mark",
+            "series_index": 0,
+            "data_index": 3,
+            "before_screenshot": "benchmark/rubrics/_evidence/seed_0019/seed_0019_d02_interaction_before.png",
+            "after_hover_screenshot": "benchmark/rubrics/_evidence/seed_0019/seed_0019_d02_interaction_after.png",
+            "observed_text": "Case resolution change versus workload change\nService North District 04\nService north\nHours worked: 0.020\nReal GVA: 0.160\n\nSource: Synthetic operations benchmark\n---\nCase resolution change versus workload change\nService North District 04\nService north\nHours worked: 0.020\nReal GVA: 0.160\n\nSource: Synthetic operations benchmark\n---\nService North District 04\nService north\nHours worked: 0.020\nReal GVA: 0.160\n---\nService North District 04\nService north\nHours worked: 0.020\nReal GVA: 0.160\n---\nService North District 04\n---\nService north\n---\nHours worked: 0.020\n---\nReal GVA: 0.160",
+            "verified_effects": [
+              "show_tooltip_or_highlight"
+            ]
+          },
+          {
+            "trigger": "click",
+            "target": "legend_item",
+            "observed_state": {
+              "firstName": "Service north",
+              "before": {},
+              "after": {
+                "Service north": false,
+                "Service west": true,
+                "Service east": true,
+                "Service central": true
+              }
+            },
+            "verified_effects": [
+              "legend_selection_changed"
+            ]
+          }
+        ],
+        "data_checks": {
+          "status": "passed",
+          "checks": [
+            {
+              "name": "scatter_point_count_matches_rows",
+              "passed": true,
+              "detail": "chart=42 rows=42"
+            }
+          ],
+          "warnings": []
+        },
+        "console_errors": []
+      },
+      "rubric_tree": {
+        "executability_gate": {
+          "description": "Whether the submitted HTML can be opened and rendered as an executable chart page.",
+          "children": [
+            {
+              "id": "exec_html_loads",
+              "item": "html_file",
+              "aspect": "loadability",
+              "expected": "The HTML file opens in a browser without fatal runtime errors.",
+              "children": null
+            },
+            {
+              "id": "exec_chart_renders",
+              "item": "chart",
+              "aspect": "rendering",
+              "expected": "The page renders a visible scatter chart with the expected marks and text.",
+              "children": null
+            },
+            {
+              "id": "exec_offline_runtime",
+              "item": "runtime",
+              "aspect": "offline_execution",
+              "expected": "The chart renders without depending on unavailable remote resources.",
+              "children": null
+            },
+            {
+              "id": "exec_container_fit",
+              "item": "container",
+              "aspect": "viewport_fit",
+              "expected": "The chart fits within the specified viewport and chart container.",
+              "children": null
+            }
+          ]
+        },
+        "data_fidelity": {
+          "description": "Whether the rendered chart faithfully represents the provided data file.",
+          "children": [
+            {
+              "description": "Schema, records, and domain.",
+              "children": [
+                {
+                  "id": "data_schema_columns",
+                  "item": "data_file",
+                  "aspect": "exact_match",
+                  "expected": "The chart is based on the provided data file columns exactly: NUTS2 Region, Country, Real GVA, Total hours.",
+                  "children": null
+                },
+                {
+                  "id": "data_record_count",
+                  "item": "data_file",
+                  "aspect": "record_count",
+                  "expected": "The visualization accounts for all 42 non-empty data rows rather than dropping or fabricating rows.",
+                  "children": null
+                },
+                {
+                  "id": "data_first_last_records",
+                  "item": "data_file",
+                  "aspect": "range_match",
+                  "expected": "The displayed data domain is consistent with the first record ['Service North District 01', 'Service north', 0.206, 0.093] and last record ['Service Central District 11', 'Service central', 0.265, 0.141].",
+                  "children": null
+                },
+                {
+                  "id": "data_scatter_mapping",
+                  "item": "point_mark",
+                  "aspect": "mapping_match",
+                  "expected": "Each point maps one row: entity/code/region identify the point, life_satisfaction maps the y-position, and gdp_per_capita maps the x-position.",
+                  "children": null
+                },
+                {
+                  "id": "data_no_fabrication",
+                  "item": "data_file",
+                  "aspect": "no_fabrication",
+                  "expected": "For this scatter (single_view_with_legend) task based on 42 rows using NUTS2 Region, Country, Real GVA, Total hours, the rendered chart should only present visible data records, categories/groups, series, regions, nodes, links, intervals, dates, and numeric values that come from the official data files or from derivations explicitly requested by the task. It must not add extra visible records, categories, series, regions, nodes, links, intervals, dates, or numeric values as if they were data. Axis ticks, gridline labels, rounded scale endpoints, continuous visual-map tick labels, legend labels, units, titles, subtitles, annotations, and control labels are acceptable presentation aids and should not be counted as fabricated data records unless they are presented as actual data marks or data labels.",
+                  "children": null
+                }
+              ]
+            },
+            {
+              "description": "Visual encodings.",
+              "children": [
+                {
+                  "id": "data_visual_mapping",
+                  "item": "mark",
+                  "aspect": "mapping_match",
+                  "expected": "For this scatter (single_view_with_legend) task based on 42 rows using NUTS2 Region, Country, Real GVA, Total hours, visible marks must encode the official data rather than arbitrary styling. Each point must correspond to an official row, x/y position must encode the official numeric columns, and color/size/grouping must follow official group or value columns when used. Do not fail this item solely for static styling, label clipping, overlap, or layout issues unless those issues prevent verifying the required data marks or values.",
+                  "children": null
+                }
+              ]
+            }
+          ]
+        },
+        "static_visual_correctness": {
+          "description": "Whether the default visual state matches the intended chart design and reference visual characteristics.",
+          "children": [
+            {
+              "description": "Scatter plot composition.",
+              "children": [
+                {
+                  "id": "static_single_scatter_panel",
+                  "item": "chart_container",
+                  "aspect": "layout",
+                  "expected": "The default view contains one scatter plot with x/y axes, point groups, and reference annotations.",
+                  "children": null
+                },
+                {
+                  "id": "static_title_text",
+                  "item": "title",
+                  "aspect": "presence",
+                  "expected": "The title 'Case resolution change versus workload change' is visible above the scatter plot in the canonical header position with clear spacing from the legend and plot area.",
+                  "children": null
+                }
+              ]
+            },
+            {
+              "description": "Axes, groups, and annotations.",
+              "children": [
+                {
+                  "id": "static_axis_names",
+                  "item": "axis_label",
+                  "aspect": "text_presence",
+                  "expected": "The x-axis is labeled 'Workload change' and the y-axis is labeled 'Case resolution change'.",
+                  "children": null
+                },
+                {
+                  "id": "static_point_group_labels",
+                  "item": "legend",
+                  "aspect": "text_presence",
+                  "expected": "The visible group labels or legend identify the point groups: Service north, Service west, Service east, Service central.",
+                  "children": null
+                },
+                {
+                  "id": "static_reference_annotations",
+                  "item": "annotation",
+                  "aspect": "presence",
+                  "expected": "The default view includes the quadrant/reference annotations: Resolution gains\noutpace\nworkload growth, Resolution gains\ntrail\nworkload growth.",
+                  "children": null
+                },
+                {
+                  "id": "static_diagonal_separator",
+                  "item": "annotation_line",
+                  "aspect": "presence",
+                  "expected": "The diagonal separator/reference line runs from [-0.1, -0.1] to [0.4, 0.4] using a solid stroke, width 2.2, and color #44474e.",
+                  "children": null
+                }
+              ]
+            },
+            {
+              "description": "Point marks and color mapping.",
+              "children": [
+                {
+                  "id": "static_scatter_point_count",
+                  "item": "point_mark",
+                  "aspect": "presence",
+                  "expected": "The chart renders the provided point cloud of 42 data points, not a small illustrative subset.",
+                  "children": null
+                },
+                {
+                  "id": "static_point_shape_style",
+                  "item": "point_mark",
+                  "aspect": "shape_style",
+                  "expected": "The points are solid filled circular marks: about 9 px diameter, filled with their group color, with only a subtle 1.3 px outline and opacity about 0.88.",
+                  "children": null
+                },
+                {
+                  "id": "static_point_color_mapping",
+                  "item": "color_palette",
+                  "aspect": "mapping_consistency",
+                  "expected": "Point colors match the canonical group-color mapping: Service north=#78AFC7, Service west=#3B9B58, Service east=#3E73B0, Service central=#69205F.",
+                  "children": null
+                },
+                {
+                  "id": "static_axis_domains",
+                  "item": "axis",
+                  "aspect": "scale_domain",
+                  "expected": "The x-axis domain is [-0.1, 0.4] and the y-axis domain is [-0.1, 0.4], matching the canonical scatter configuration.",
+                  "children": null
+                }
+              ]
+            }
+          ]
+        },
+        "interaction_correctness": {
+          "description": "Whether the task-specified interactions produce the required feedback.",
+          "children": [
+            {
+              "description": "Task interactions.",
+              "children": [
+                {
+                  "id": "interaction_01_tooltip_trigger",
+                  "trigger": "hover",
+                  "target": "data_point",
+                  "effect": "event_response",
+                  "expected": "The chart responds when the evaluator performs hover on data_point.",
+                  "children": null
+                },
+                {
+                  "id": "interaction_01_tooltip_expected_effect",
+                  "trigger": "hover",
+                  "target": "data_point",
+                  "effect": "tooltip",
+                  "expected": "Hovering over a point shows tooltip details and dashed crosshair guides to axis values.",
+                  "children": null
+                },
+                {
+                  "id": "interaction_01_tooltip_tooltip_content",
+                  "trigger": "hover",
+                  "target": "data_point",
+                  "effect": "show_tooltip_content",
+                  "expected": "The tooltip includes the relevant category/time/entity context and the corresponding numeric value from the data file.",
+                  "children": null
+                },
+                {
+                  "id": "interaction_02_legend_toggle_trigger",
+                  "trigger": "click",
+                  "target": "legend_item",
+                  "effect": "event_response",
+                  "expected": "The chart responds when the evaluator performs click on legend_item.",
+                  "children": null
+                },
+                {
+                  "id": "interaction_02_legend_toggle_expected_effect",
+                  "trigger": "click",
+                  "target": "legend_item",
+                  "effect": "legend_toggle",
+                  "expected": "Clicking a legend item toggles visibility for points in the selected country group.",
+                  "children": null
+                },
+                {
+                  "id": "interaction_02_legend_toggle_toggle_visibility",
+                  "trigger": "click",
+                  "target": "legend_item",
+                  "effect": "toggle_visibility",
+                  "expected": "The interaction changes only the selected group or series visibility state rather than hiding unrelated groups by mistake.",
+                  "children": null
+                },
+                {
+                  "id": "interaction_no_layout_shift",
+                  "trigger": "interaction",
+                  "target": "scatter",
+                  "effect": "stability",
+                  "expected": "Interactions do not permanently shift the layout, corrupt labels, or leave unrelated marks in an incorrect state.",
+                  "children": null
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "benchmark_task_id": "iC2C-C019-T02",
+      "legacy_task_id": "seed_0019_d02",
+      "difficulty": {
+        "version": "intrinsic_v1",
+        "label": "medium",
+        "score": 42,
+        "interaction_specification": 19,
+        "target_grounding": 15,
+        "visual_specification": 6,
+        "data_transformation": 2,
+        "signals": {
+          "semantic_action_count": 2,
+          "distinct_effect_count": 5,
+          "distinct_target_count": 2,
+          "data_rubric_leaf_count": 6,
+          "static_rubric_leaf_count": 10,
+          "interaction_rubric_leaf_count": 7,
+          "transformation_aspect_count": 0,
+          "data_file_count": 1
+        }
+      }
+    },
+    "seed_0019_d05": {
+      "task_summary": {
+        "chart_form": "scatter",
+        "layout": "single_view_with_legend",
+        "data_family": "point_cloud",
+        "data_semantics": "42 rows using NUTS2 Region, Country, Real GVA, Total hours",
+        "visual_intent": "scatter chart for Dispatch completion change versus escalation load change, matching the current canonical default screenshot's layout, text hierarchy, and mark styling",
+        "interaction_intent": "1. tooltip: hover data_point. Expected effect: Hovering over a visible point shows tooltip values and dashed crosshair guides. 2. legend_toggle: click legend_item. Expected effect: Clicking a legend item toggles visibility of the associated zone-group points."
+      },
+      "canonical_interaction_verification": {
+        "status": "verified",
+        "evidence_path": "benchmark/rubrics/_evidence/seed_0019/interaction_verification.json",
+        "verified_interactions": [
+          {
+            "trigger": "hover_or_highlight",
+            "target": "primary_mark",
+            "series_index": 0,
+            "data_index": 3,
+            "before_screenshot": "benchmark/rubrics/_evidence/seed_0019/seed_0019_d05_interaction_before.png",
+            "after_hover_screenshot": "benchmark/rubrics/_evidence/seed_0019/seed_0019_d05_interaction_after.png",
+            "observed_text": "Dispatch completion change versus escalation load change\nZone Alpha Unit 04\nZone alpha\nHours worked: 0.037\nReal GVA: 0.262\n---\nDispatch completion change versus escalation load change\nZone Alpha Unit 04\nZone alpha\nHours worked: 0.037\nReal GVA: 0.262\n---\nZone Alpha Unit 04\nZone alpha\nHours worked: 0.037\nReal GVA: 0.262\n---\nZone Alpha Unit 04\nZone alpha\nHours worked: 0.037\nReal GVA: 0.262\n---\nZone Alpha Unit 04\n---\nZone alpha\n---\nHours worked: 0.037\n---\nReal GVA: 0.262",
+            "verified_effects": [
+              "show_tooltip_or_highlight"
+            ]
+          },
+          {
+            "trigger": "click",
+            "target": "legend_item",
+            "observed_state": {
+              "firstName": "Zone alpha",
+              "before": {},
+              "after": {
+                "Zone alpha": false,
+                "Zone beta": true,
+                "Zone gamma": true,
+                "Zone delta": true
+              }
+            },
+            "verified_effects": [
+              "legend_selection_changed"
+            ]
+          }
+        ],
+        "data_checks": {
+          "status": "passed",
+          "checks": [
+            {
+              "name": "scatter_point_count_matches_rows",
+              "passed": true,
+              "detail": "chart=42 rows=42"
+            }
+          ],
+          "warnings": []
+        },
+        "console_errors": []
+      },
+      "rubric_tree": {
+        "executability_gate": {
+          "description": "Whether the submitted HTML can be opened and rendered as an executable chart page.",
+          "children": [
+            {
+              "id": "exec_html_loads",
+              "item": "html_file",
+              "aspect": "loadability",
+              "expected": "The HTML file opens in a browser without fatal runtime errors.",
+              "children": null
+            },
+            {
+              "id": "exec_chart_renders",
+              "item": "chart",
+              "aspect": "rendering",
+              "expected": "The page renders a visible scatter chart with the expected marks and text.",
+              "children": null
+            },
+            {
+              "id": "exec_offline_runtime",
+              "item": "runtime",
+              "aspect": "offline_execution",
+              "expected": "The chart renders without depending on unavailable remote resources.",
+              "children": null
+            },
+            {
+              "id": "exec_container_fit",
+              "item": "container",
+              "aspect": "viewport_fit",
+              "expected": "The chart fits within the specified viewport and chart container.",
+              "children": null
+            }
+          ]
+        },
+        "data_fidelity": {
+          "description": "Whether the rendered chart faithfully represents the provided data file.",
+          "children": [
+            {
+              "description": "Schema, records, and domain.",
+              "children": [
+                {
+                  "id": "data_schema_columns",
+                  "item": "data_file",
+                  "aspect": "exact_match",
+                  "expected": "The chart is based on the provided data file columns exactly: NUTS2 Region, Country, Real GVA, Total hours.",
+                  "children": null
+                },
+                {
+                  "id": "data_record_count",
+                  "item": "data_file",
+                  "aspect": "record_count",
+                  "expected": "The visualization accounts for all 42 non-empty data rows rather than dropping or fabricating rows.",
+                  "children": null
+                },
+                {
+                  "id": "data_first_last_records",
+                  "item": "data_file",
+                  "aspect": "range_match",
+                  "expected": "The displayed data domain is consistent with the first record ['Zone Alpha Unit 01', 'Zone alpha', 0.268, 0.012] and last record ['Zone Delta Unit 11', 'Zone delta', 0.045, 0.218].",
+                  "children": null
+                },
+                {
+                  "id": "data_scatter_mapping",
+                  "item": "point_mark",
+                  "aspect": "mapping_match",
+                  "expected": "Each point maps one row: entity/code/region identify the point, life_satisfaction maps the y-position, and gdp_per_capita maps the x-position.",
+                  "children": null
+                },
+                {
+                  "id": "data_no_fabrication",
+                  "item": "data_file",
+                  "aspect": "no_fabrication",
+                  "expected": "For this scatter (single_view_with_legend) task based on 42 rows using NUTS2 Region, Country, Real GVA, Total hours, the rendered chart should only present visible data records, categories/groups, series, regions, nodes, links, intervals, dates, and numeric values that come from the official data files or from derivations explicitly requested by the task. It must not add extra visible records, categories, series, regions, nodes, links, intervals, dates, or numeric values as if they were data. Axis ticks, gridline labels, rounded scale endpoints, continuous visual-map tick labels, legend labels, units, titles, subtitles, annotations, and control labels are acceptable presentation aids and should not be counted as fabricated data records unless they are presented as actual data marks or data labels.",
+                  "children": null
+                }
+              ]
+            },
+            {
+              "description": "Visual encodings.",
+              "children": [
+                {
+                  "id": "data_visual_mapping",
+                  "item": "mark",
+                  "aspect": "mapping_match",
+                  "expected": "For this scatter (single_view_with_legend) task based on 42 rows using NUTS2 Region, Country, Real GVA, Total hours, visible marks must encode the official data rather than arbitrary styling. Each point must correspond to an official row, x/y position must encode the official numeric columns, and color/size/grouping must follow official group or value columns when used. Do not fail this item solely for static styling, label clipping, overlap, or layout issues unless those issues prevent verifying the required data marks or values.",
+                  "children": null
+                }
+              ]
+            }
+          ]
+        },
+        "static_visual_correctness": {
+          "description": "Whether the default visual state matches the intended chart design and reference visual characteristics.",
+          "children": [
+            {
+              "description": "Scatter plot composition.",
+              "children": [
+                {
+                  "id": "static_single_scatter_panel",
+                  "item": "chart_container",
+                  "aspect": "layout",
+                  "expected": "The default view contains one scatter plot with x/y axes, point groups, and reference annotations.",
+                  "children": null
+                },
+                {
+                  "id": "static_title_text",
+                  "item": "title",
+                  "aspect": "presence",
+                  "expected": "The title 'Dispatch completion change versus escalation load change' is visible above the scatter plot in the canonical header position with clear spacing from the legend and plot area.",
+                  "children": null
+                }
+              ]
+            },
+            {
+              "description": "Axes, groups, and annotations.",
+              "children": [
+                {
+                  "id": "static_axis_names",
+                  "item": "axis_label",
+                  "aspect": "text_presence",
+                  "expected": "The x-axis is labeled 'Escalation load change' and the y-axis is labeled 'Dispatch completion change'.",
+                  "children": null
+                },
+                {
+                  "id": "static_point_group_labels",
+                  "item": "legend",
+                  "aspect": "text_presence",
+                  "expected": "The visible group labels or legend identify the point groups: Zone alpha, Zone beta, Zone gamma, Zone delta.",
+                  "children": null
+                },
+                {
+                  "id": "static_reference_annotations",
+                  "item": "annotation",
+                  "aspect": "presence",
+                  "expected": "The default view includes the quadrant/reference annotations: Faster dispatch\nabove boundary, Slower dispatch\nbelow boundary.",
+                  "children": null
+                },
+                {
+                  "id": "static_diagonal_separator",
+                  "item": "annotation_line",
+                  "aspect": "presence",
+                  "expected": "The diagonal separator/reference line runs from [0.0, 0.24] to [0.24, 0.06] using a dashed stroke, width 2.0, and color #4B5563.",
+                  "children": null
+                }
+              ]
+            },
+            {
+              "description": "Point marks and color mapping.",
+              "children": [
+                {
+                  "id": "static_scatter_point_count",
+                  "item": "point_mark",
+                  "aspect": "presence",
+                  "expected": "The chart renders the provided point cloud of 42 data points, not a small illustrative subset.",
+                  "children": null
+                },
+                {
+                  "id": "static_point_shape_style",
+                  "item": "point_mark",
+                  "aspect": "shape_style",
+                  "expected": "The points are hollow circular marks: about 11 px diameter, white centers, 2.1 px colored outlines, and opacity about 0.96.",
+                  "children": null
+                },
+                {
+                  "id": "static_point_color_mapping",
+                  "item": "color_palette",
+                  "aspect": "mapping_consistency",
+                  "expected": "Point colors match the canonical group-color mapping: Zone alpha=#D8A6B8, Zone beta=#78B58A, Zone gamma=#6A8FCD, Zone delta=#87527C.",
+                  "children": null
+                },
+                {
+                  "id": "static_axis_domains",
+                  "item": "axis",
+                  "aspect": "scale_domain",
+                  "expected": "The x-axis domain is [0.0, 0.24] and the y-axis domain is [0.0, 0.32], matching the canonical scatter configuration.",
+                  "children": null
+                },
+                {
+                  "id": "static_two_tone_background_regions",
+                  "item": "plot_background",
+                  "aspect": "color_region",
+                  "expected": "The plot area is divided behind the points into two translucent contextual regions, with the upper side in pale red and the lower side in pale blue (upper=rgba(245, 201, 210, 0.18), lower=rgba(207, 224, 247, 0.18)).",
+                  "children": null
+                },
+                {
+                  "id": "static_no_source_note",
+                  "item": "source_note",
+                  "aspect": "absence",
+                  "expected": "The default chart does not show the source note text 'Source: Synthetic service operations benchmark'.",
+                  "children": null
+                }
+              ]
+            }
+          ]
+        },
+        "interaction_correctness": {
+          "description": "Whether the task-specified interactions produce the required feedback.",
+          "children": [
+            {
+              "description": "Task interactions.",
+              "children": [
+                {
+                  "id": "interaction_01_tooltip_trigger",
+                  "trigger": "hover",
+                  "target": "data_point",
+                  "effect": "event_response",
+                  "expected": "The chart responds when the evaluator performs hover on data_point.",
+                  "children": null
+                },
+                {
+                  "id": "interaction_01_tooltip_expected_effect",
+                  "trigger": "hover",
+                  "target": "data_point",
+                  "effect": "tooltip",
+                  "expected": "Hovering over a visible point shows tooltip values and dashed crosshair guides.",
+                  "children": null
+                },
+                {
+                  "id": "interaction_01_tooltip_tooltip_content",
+                  "trigger": "hover",
+                  "target": "data_point",
+                  "effect": "show_tooltip_content",
+                  "expected": "The tooltip includes the relevant category/time/entity context and the corresponding numeric value from the data file.",
+                  "children": null
+                },
+                {
+                  "id": "interaction_02_legend_toggle_trigger",
+                  "trigger": "click",
+                  "target": "legend_item",
+                  "effect": "event_response",
+                  "expected": "The chart responds when the evaluator performs click on legend_item.",
+                  "children": null
+                },
+                {
+                  "id": "interaction_02_legend_toggle_expected_effect",
+                  "trigger": "click",
+                  "target": "legend_item",
+                  "effect": "legend_toggle",
+                  "expected": "Clicking a legend item toggles visibility of the associated zone-group points.",
+                  "children": null
+                },
+                {
+                  "id": "interaction_02_legend_toggle_toggle_visibility",
+                  "trigger": "click",
+                  "target": "legend_item",
+                  "effect": "toggle_visibility",
+                  "expected": "The interaction changes only the selected group or series visibility state rather than hiding unrelated groups by mistake.",
+                  "children": null
+                },
+                {
+                  "id": "interaction_no_layout_shift",
+                  "trigger": "interaction",
+                  "target": "scatter",
+                  "effect": "stability",
+                  "expected": "Interactions do not permanently shift the layout, corrupt labels, or leave unrelated marks in an incorrect state.",
+                  "children": null
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "benchmark_task_id": "iC2C-C019-T05",
+      "legacy_task_id": "seed_0019_d05",
+      "difficulty": {
+        "version": "intrinsic_v1",
+        "label": "medium",
+        "score": 45,
+        "interaction_specification": 19,
+        "target_grounding": 15,
+        "visual_specification": 9,
+        "data_transformation": 2,
+        "signals": {
+          "semantic_action_count": 2,
+          "distinct_effect_count": 5,
+          "distinct_target_count": 2,
+          "data_rubric_leaf_count": 6,
+          "static_rubric_leaf_count": 12,
+          "interaction_rubric_leaf_count": 7,
+          "transformation_aspect_count": 0,
+          "data_file_count": 1
+        }
+      }
+    }
+  }
+}

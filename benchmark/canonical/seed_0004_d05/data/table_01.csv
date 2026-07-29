@@ -1,0 +1,165 @@
+﻿Entity,Code,Year,Workload share
+Managed accounts,MNGD,1960,42.411
+Managed accounts,MNGD,1961,42.619
+Managed accounts,MNGD,1962,42.884
+Managed accounts,MNGD,1963,43.199
+Managed accounts,MNGD,1964,43.556
+Managed accounts,MNGD,1965,43.941
+Managed accounts,MNGD,1966,44.34
+Managed accounts,MNGD,1967,44.739
+Managed accounts,MNGD,1968,45.124
+Managed accounts,MNGD,1969,45.481
+Managed accounts,MNGD,1970,45.796
+Managed accounts,MNGD,1971,46.061
+Managed accounts,MNGD,1972,46.269
+Managed accounts,MNGD,1973,46.415
+Managed accounts,MNGD,1974,46.499
+Managed accounts,MNGD,1975,46.525
+Managed accounts,MNGD,1976,46.498
+Managed accounts,MNGD,1977,46.429
+Managed accounts,MNGD,1978,46.329
+Managed accounts,MNGD,1979,46.211
+Managed accounts,MNGD,1980,46.09
+Managed accounts,MNGD,1981,45.982
+Managed accounts,MNGD,1982,45.899
+Managed accounts,MNGD,1983,45.854
+Managed accounts,MNGD,1984,45.859
+Managed accounts,MNGD,1985,45.92
+Managed accounts,MNGD,1986,46.041
+Managed accounts,MNGD,1987,46.225
+Managed accounts,MNGD,1988,46.469
+Managed accounts,MNGD,1989,46.766
+Managed accounts,MNGD,1990,47.107
+Managed accounts,MNGD,1991,47.483
+Managed accounts,MNGD,1992,47.878
+Managed accounts,MNGD,1993,48.279
+Managed accounts,MNGD,1994,48.672
+Managed accounts,MNGD,1995,49.041
+Managed accounts,MNGD,1996,49.373
+Managed accounts,MNGD,1997,49.659
+Managed accounts,MNGD,1998,49.89
+Managed accounts,MNGD,1999,50.06
+Managed accounts,MNGD,2000,50.168
+Self-serve,SELF,1960,22.631
+Self-serve,SELF,1961,22.77
+Self-serve,SELF,1962,22.909
+Self-serve,SELF,1963,23.039
+Self-serve,SELF,1964,23.153
+Self-serve,SELF,1965,23.242
+Self-serve,SELF,1966,23.3
+Self-serve,SELF,1967,23.324
+Self-serve,SELF,1968,23.31
+Self-serve,SELF,1969,23.257
+Self-serve,SELF,1970,23.167
+Self-serve,SELF,1971,23.043
+Self-serve,SELF,1972,22.889
+Self-serve,SELF,1973,22.712
+Self-serve,SELF,1974,22.519
+Self-serve,SELF,1975,22.32
+Self-serve,SELF,1976,22.122
+Self-serve,SELF,1977,21.934
+Self-serve,SELF,1978,21.764
+Self-serve,SELF,1979,21.62
+Self-serve,SELF,1980,21.508
+Self-serve,SELF,1981,21.43
+Self-serve,SELF,1982,21.391
+Self-serve,SELF,1983,21.391
+Self-serve,SELF,1984,21.427
+Self-serve,SELF,1985,21.497
+Self-serve,SELF,1986,21.596
+Self-serve,SELF,1987,21.716
+Self-serve,SELF,1988,21.85
+Self-serve,SELF,1989,21.99
+Self-serve,SELF,1990,22.127
+Self-serve,SELF,1991,22.252
+Self-serve,SELF,1992,22.358
+Self-serve,SELF,1993,22.437
+Self-serve,SELF,1994,22.483
+Self-serve,SELF,1995,22.494
+Self-serve,SELF,1996,22.466
+Self-serve,SELF,1997,22.4
+Self-serve,SELF,1998,22.297
+Self-serve,SELF,1999,22.162
+Self-serve,SELF,2000,21.999
+Partner-led,PART,1960,21.751
+Partner-led,PART,1961,21.805
+Partner-led,PART,1962,21.866
+Partner-led,PART,1963,21.928
+Partner-led,PART,1964,21.987
+Partner-led,PART,1965,22.038
+Partner-led,PART,1966,22.077
+Partner-led,PART,1967,22.1
+Partner-led,PART,1968,22.105
+Partner-led,PART,1969,22.089
+Partner-led,PART,1970,22.05
+Partner-led,PART,1971,21.989
+Partner-led,PART,1972,21.905
+Partner-led,PART,1973,21.8
+Partner-led,PART,1974,21.677
+Partner-led,PART,1975,21.538
+Partner-led,PART,1976,21.387
+Partner-led,PART,1977,21.228
+Partner-led,PART,1978,21.066
+Partner-led,PART,1979,20.905
+Partner-led,PART,1980,20.751
+Partner-led,PART,1981,20.607
+Partner-led,PART,1982,20.477
+Partner-led,PART,1983,20.364
+Partner-led,PART,1984,20.272
+Partner-led,PART,1985,20.202
+Partner-led,PART,1986,20.154
+Partner-led,PART,1987,20.129
+Partner-led,PART,1988,20.126
+Partner-led,PART,1989,20.142
+Partner-led,PART,1990,20.176
+Partner-led,PART,1991,20.222
+Partner-led,PART,1992,20.279
+Partner-led,PART,1993,20.34
+Partner-led,PART,1994,20.401
+Partner-led,PART,1995,20.459
+Partner-led,PART,1996,20.508
+Partner-led,PART,1997,20.544
+Partner-led,PART,1998,20.563
+Partner-led,PART,1999,20.564
+Partner-led,PART,2000,20.543
+Dormant base,DORM,1960,13.207
+Dormant base,DORM,1961,12.806
+Dormant base,DORM,1962,12.341
+Dormant base,DORM,1963,11.834
+Dormant base,DORM,1964,11.304
+Dormant base,DORM,1965,10.779
+Dormant base,DORM,1966,10.283
+Dormant base,DORM,1967,9.837
+Dormant base,DORM,1968,9.461
+Dormant base,DORM,1969,9.173
+Dormant base,DORM,1970,8.987
+Dormant base,DORM,1971,8.907
+Dormant base,DORM,1972,8.937
+Dormant base,DORM,1973,9.073
+Dormant base,DORM,1974,9.305
+Dormant base,DORM,1975,9.617
+Dormant base,DORM,1976,9.993
+Dormant base,DORM,1977,10.409
+Dormant base,DORM,1978,10.841
+Dormant base,DORM,1979,11.264
+Dormant base,DORM,1980,11.651
+Dormant base,DORM,1981,11.981
+Dormant base,DORM,1982,12.233
+Dormant base,DORM,1983,12.391
+Dormant base,DORM,1984,12.442
+Dormant base,DORM,1985,12.381
+Dormant base,DORM,1986,12.209
+Dormant base,DORM,1987,11.93
+Dormant base,DORM,1988,11.555
+Dormant base,DORM,1989,11.102
+Dormant base,DORM,1990,10.59
+Dormant base,DORM,1991,10.043
+Dormant base,DORM,1992,9.485
+Dormant base,DORM,1993,8.944
+Dormant base,DORM,1994,8.444
+Dormant base,DORM,1995,8.006
+Dormant base,DORM,1996,7.653
+Dormant base,DORM,1997,7.397
+Dormant base,DORM,1998,7.25
+Dormant base,DORM,1999,7.214
+Dormant base,DORM,2000,7.29

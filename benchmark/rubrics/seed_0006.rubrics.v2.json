@@ -1,0 +1,2012 @@
+{
+  "seed_id": "seed_0006",
+  "rubric_version": "v2_item_aspect_effect",
+  "design_guideline": "docs/benchmark/rubric-design-guidelines.md",
+  "score_reporting": {
+    "executability_gate": "hard_gate",
+    "reported_scores": [
+      "data_score",
+      "static_score",
+      "interaction_score"
+    ],
+    "aggregation": "Report the three scored dimensions separately; do not force a final combined score."
+  },
+  "task_count": 5,
+  "tasks": {
+    "seed_0006_d01": {
+      "task_summary": {
+        "chart_form": "scatter",
+        "layout": "single_view_with_filter",
+        "data_family": "point_cloud",
+        "data_semantics": "102 rows using entity, code, year, life_satisfaction, gdp_per_capita, region",
+        "visual_intent": "scatter chart for Percentile customer trust score vs. service coverage index, 2024, matching the reference screenshot's layout, text hierarchy, and mark styling",
+        "interaction_intent": "1. tooltip: hover scatter_point. Expected effect: Hovering over a point shows the country name together with its life-satisfaction and GDP-per-capita values. 2. filter: click legend_item. Expected effect: Clicking a legend item toggles the corresponding point group on or off while preserving the scatter axes. 3. highlight: hover legend_item. Expected effect: Hovering over a legend item highlights the corresponding point group while keeping the other groups visually subordinate."
+      },
+      "canonical_interaction_verification": {
+        "status": "verified",
+        "evidence_path": "benchmark/rubrics/_evidence/seed_0006/interaction_verification.json",
+        "verified_interactions": [
+          {
+            "trigger": "hover_or_highlight",
+            "target": "primary_mark",
+            "series_index": 0,
+            "data_index": 3,
+            "before_screenshot": "benchmark/rubrics/_evidence/seed_0006/seed_0006_d01_interaction_before.png",
+            "after_hover_screenshot": "benchmark/rubrics/_evidence/seed_0006/seed_0006_d01_interaction_after.png",
+            "observed_text": "Metro Core Hub 14\nMetro Core\nLife satisfaction: 45.5\nGDP per capita: 24.0\n---\nMetro Core Hub 14\nMetro Core\nLife satisfaction: 45.5\nGDP per capita: 24.0\n---\nMetro Core Hub 14\nMetro Core\nLife satisfaction: 45.5\nGDP per capita: 24.0\n---\nMetro Core Hub 14\nMetro Core\nLife satisfaction: 45.5\nGDP per capita: 24.0\n---\nMetro Core Hub 14\n---\nMetro Core\n---\nLife satisfaction: 45.5\n---\nGDP per capita: 24.0",
+            "verified_effects": [
+              "show_tooltip_or_highlight",
+              "highlight_feedback"
+            ]
+          },
+          {
+            "trigger": "hover",
+            "target": "legend_item",
+            "before_screenshot": "benchmark/rubrics/_evidence/seed_0006/seed_0006_d01_legend_hover_before.png",
+            "after_hover_screenshot": "benchmark/rubrics/_evidence/seed_0006/seed_0006_d01_legend_hover_after.png",
+            "observed_state": {
+              "highlightedName": "Metro Core",
+              "seriesNames": [
+                "Metro Core",
+                "Growth Belt",
+                "Remote Network",
+                "Coastal Tier",
+                "Field Markets",
+                "Special Zones"
+              ]
+            },
+            "verified_effects": [
+              "legend_series_highlighted"
+            ]
+          },
+          {
+            "trigger": "click",
+            "target": "legend_item",
+            "observed_state": {
+              "firstName": "Metro Core",
+              "before": {
+                "Metro Core": true,
+                "Growth Belt": true,
+                "Remote Network": true,
+                "Coastal Tier": true,
+                "Field Markets": true,
+                "Special Zones": true
+              },
+              "after": {
+                "Metro Core": false,
+                "Growth Belt": true,
+                "Remote Network": true,
+                "Coastal Tier": true,
+                "Field Markets": true,
+                "Special Zones": true
+              }
+            },
+            "verified_effects": [
+              "legend_selection_changed"
+            ]
+          }
+        ],
+        "data_checks": {
+          "status": "passed",
+          "checks": [
+            {
+              "name": "scatter_point_count_matches_rows",
+              "passed": true,
+              "detail": "chart=102 rows=102"
+            }
+          ],
+          "warnings": []
+        },
+        "console_errors": []
+      },
+      "rubric_tree": {
+        "executability_gate": {
+          "description": "Whether the submitted HTML can be opened and rendered as an executable chart page.",
+          "children": [
+            {
+              "id": "exec_html_loads",
+              "item": "html_file",
+              "aspect": "loadability",
+              "expected": "The HTML file opens in a browser without fatal runtime errors.",
+              "children": null
+            },
+            {
+              "id": "exec_chart_renders",
+              "item": "chart",
+              "aspect": "rendering",
+              "expected": "The page renders a visible scatter chart with the expected marks and text.",
+              "children": null
+            },
+            {
+              "id": "exec_offline_runtime",
+              "item": "runtime",
+              "aspect": "offline_execution",
+              "expected": "The chart renders without depending on unavailable remote resources.",
+              "children": null
+            },
+            {
+              "id": "exec_container_fit",
+              "item": "container",
+              "aspect": "viewport_fit",
+              "expected": "The chart fits within the specified viewport and chart container.",
+              "children": null
+            }
+          ]
+        },
+        "data_fidelity": {
+          "description": "Whether the rendered chart faithfully represents the provided data file.",
+          "children": [
+            {
+              "description": "Schema, records, and domain.",
+              "children": [
+                {
+                  "id": "data_schema_columns",
+                  "item": "data_file",
+                  "aspect": "exact_match",
+                  "expected": "The chart is based on the provided data file columns exactly: entity, code, year, life_satisfaction, gdp_per_capita, region.",
+                  "children": null
+                },
+                {
+                  "id": "data_record_count",
+                  "item": "data_file",
+                  "aspect": "record_count",
+                  "expected": "The visualization accounts for all 102 non-empty data rows rather than dropping or fabricating rows.",
+                  "children": null
+                },
+                {
+                  "id": "data_first_last_records",
+                  "item": "data_file",
+                  "aspect": "range_match",
+                  "expected": "The displayed data domain is consistent with the first record ['Metro Core Hub 12', 'MCX1', 2024, 48.078, 16.513, 'Metro Core'] and last record ['Special Zones Hub 07', 'SZX6', 2024, 79.34, 100.967, 'Special Zones'].",
+                  "children": null
+                },
+                {
+                  "id": "data_scatter_mapping",
+                  "item": "point_mark",
+                  "aspect": "mapping_match",
+                  "expected": "Each point maps one row: entity/code/region identify the point, life_satisfaction maps the y-position, and gdp_per_capita maps the x-position.",
+                  "children": null
+                },
+                {
+                  "id": "data_no_fabrication",
+                  "item": "data_file",
+                  "aspect": "no_fabrication",
+                  "expected": "For this scatter (single_view_with_filter) task based on 102 rows using entity, code, year, life_satisfaction, gdp_per_capita, region, the rendered chart should only present visible data records, categories/groups, series, regions, nodes, links, intervals, dates, and numeric values that come from the official data files or from derivations explicitly requested by the task. It must not add extra visible records, categories, series, regions, nodes, links, intervals, dates, or numeric values as if they were data. Axis ticks, gridline labels, rounded scale endpoints, continuous visual-map tick labels, legend labels, units, titles, subtitles, annotations, and control labels are acceptable presentation aids and should not be counted as fabricated data records unless they are presented as actual data marks or data labels.",
+                  "children": null
+                }
+              ]
+            },
+            {
+              "description": "Visual encodings.",
+              "children": [
+                {
+                  "id": "data_visual_mapping",
+                  "item": "mark",
+                  "aspect": "mapping_match",
+                  "expected": "For this scatter (single_view_with_filter) task based on 102 rows using entity, code, year, life_satisfaction, gdp_per_capita, region, visible marks must encode the official data rather than arbitrary styling. Each point must correspond to an official row, x/y position must encode the official numeric columns, and color/size/grouping must follow official group or value columns when used. Do not fail this item solely for static styling, label clipping, overlap, or layout issues unless those issues prevent verifying the required data marks or values.",
+                  "children": null
+                }
+              ]
+            }
+          ]
+        },
+        "static_visual_correctness": {
+          "description": "Whether the default visual state matches the intended chart design and reference visual characteristics.",
+          "children": [
+            {
+              "description": "Overall composition.",
+              "children": [
+                {
+                  "id": "static_single_scatter_panel",
+                  "item": "chart_container",
+                  "aspect": "layout",
+                  "expected": "The default view is one scatterplot card with a single shared x/y plotting area and no unrelated dashboard panels or subplots.",
+                  "children": null
+                },
+                {
+                  "id": "static_plot_legend_spacing",
+                  "item": "plot_area",
+                  "aspect": "spacing",
+                  "expected": "The plot, title, axis labels, and legend have enough spacing that labels and markers are readable without severe overlap.",
+                  "children": null
+                }
+              ]
+            },
+            {
+              "description": "Text, axes, and legend.",
+              "children": [
+                {
+                  "id": "static_title_text",
+                  "item": "title",
+                  "aspect": "presence",
+                  "expected": "The default view shows the exact chart title 'Percentile customer trust score vs. service coverage index, 2024' near the top of the chart.",
+                  "children": null
+                },
+                {
+                  "id": "static_axis_labels",
+                  "item": "axis_label",
+                  "aspect": "text_presence",
+                  "expected": "The x-axis is labeled 'GDP per capita' and the y-axis is labeled 'Life satisfaction'.",
+                  "children": null
+                },
+                {
+                  "id": "static_group_labels",
+                  "item": "legend",
+                  "aspect": "text_presence",
+                  "expected": "The point groups are identifiable through a horizontal legend row above the plot area, and the labels include exactly: Metro Core, Growth Belt, Remote Network, Coastal Tier, Field Markets, Special Zones.",
+                  "children": null
+                },
+                {
+                  "id": "static_no_extra_controls",
+                  "item": "control",
+                  "aspect": "absence",
+                  "expected": "The default view does not add search boxes, sliders, or extra filter panels; group filtering is exposed through the visible legend items.",
+                  "children": null
+                }
+              ]
+            },
+            {
+              "description": "Color, marker, and plot styling.",
+              "children": [
+                {
+                  "id": "static_scatter_point_cloud_form",
+                  "item": "point_mark",
+                  "aspect": "form",
+                  "expected": "The primary visualization is a single scatterplot point cloud with 102 points distributed across the two numeric axes.",
+                  "children": null
+                },
+                {
+                  "id": "static_point_color_mapping",
+                  "item": "point_mark",
+                  "aspect": "color_mapping",
+                  "expected": "Point and legend colors follow the group order mapping: Metro Core=#EA7A66, Growth Belt=#B65CA5, Remote Network=#8461C8, Coastal Tier=#4A7AB7, Field Markets=#2E9D9B, Special Zones=#61A65B.",
+                  "children": null
+                },
+                {
+                  "id": "static_marker_shape_mapping",
+                  "item": "point_mark",
+                  "aspect": "shape_mapping",
+                  "expected": "Point symbols follow the group order mapping: Metro Core=circle, Growth Belt=diamond, Remote Network=rect, Coastal Tier=triangle, Field Markets=roundRect, Special Zones=pin.",
+                  "children": null
+                },
+                {
+                  "id": "static_marker_mode",
+                  "item": "point_mark",
+                  "aspect": "fill_and_stroke",
+                  "expected": "The scatter marks use hollow markers with white fill and colored outlines with symbol size around 10px.",
+                  "children": null
+                },
+                {
+                  "id": "static_background_grid_style",
+                  "item": "background_and_grid",
+                  "aspect": "color_and_stroke",
+                  "expected": "The chart surface uses background #FCFAF4, dashed gridlines use #eadfce, and axis text uses #61758b.",
+                  "children": null
+                },
+                {
+                  "id": "static_quadrant_bands",
+                  "item": "plot_background_band",
+                  "aspect": "presence",
+                  "expected": "The plot includes exactly 4 subtle colored background bands with fills rgba(233, 203, 165, 0.18), rgba(185, 213, 226, 0.18), rgba(221, 208, 236, 0.15), rgba(198, 227, 206, 0.16) behind the scatter points, and those bands remain visually subordinate to the point marks.",
+                  "children": null
+                }
+              ]
+            }
+          ]
+        },
+        "interaction_correctness": {
+          "description": "Whether the task-specified interactions produce the required feedback.",
+          "children": [
+            {
+              "description": "Task interactions.",
+              "children": [
+                {
+                  "id": "interaction_01_tooltip_trigger",
+                  "trigger": "hover",
+                  "target": "scatter_point",
+                  "effect": "event_response",
+                  "expected": "The chart responds when the evaluator performs hover on scatter_point.",
+                  "children": null
+                },
+                {
+                  "id": "interaction_01_tooltip_expected_effect",
+                  "trigger": "hover",
+                  "target": "scatter_point",
+                  "effect": "tooltip",
+                  "expected": "Hovering over a point shows the country name together with its life-satisfaction and GDP-per-capita values.",
+                  "children": null
+                },
+                {
+                  "id": "interaction_01_tooltip_tooltip_content",
+                  "trigger": "hover",
+                  "target": "scatter_point",
+                  "effect": "show_tooltip_content",
+                  "expected": "The tooltip includes the relevant category/time/entity context and the corresponding numeric value from the data file.",
+                  "children": null
+                },
+                {
+                  "id": "interaction_02_filter_trigger",
+                  "trigger": "click",
+                  "target": "legend_item",
+                  "effect": "event_response",
+                  "expected": "The chart responds when the evaluator performs click on legend_item.",
+                  "children": null
+                },
+                {
+                  "id": "interaction_02_filter_expected_effect",
+                  "trigger": "click",
+                  "target": "legend_item",
+                  "effect": "filter",
+                  "expected": "Clicking a legend item toggles the corresponding point group on or off while preserving the scatter axes.",
+                  "children": null
+                },
+                {
+                  "id": "interaction_02_filter_toggle_visibility",
+                  "trigger": "click",
+                  "target": "legend_item",
+                  "effect": "toggle_visibility",
+                  "expected": "The interaction changes only the selected group or series visibility state rather than hiding unrelated groups by mistake.",
+                  "children": null
+                },
+                {
+                  "id": "interaction_02_filter_preserve_axes_or_layout",
+                  "trigger": "click",
+                  "target": "legend_item",
+                  "effect": "preserve_layout",
+                  "expected": "The interaction preserves the chart's axis/grid layout and does not rescale or shift the main plotting region unexpectedly.",
+                  "children": null
+                },
+                {
+                  "id": "interaction_03_highlight_trigger",
+                  "trigger": "hover",
+                  "target": "legend_item",
+                  "effect": "event_response",
+                  "expected": "The chart responds when the evaluator performs hover on legend_item.",
+                  "children": null
+                },
+                {
+                  "id": "interaction_03_highlight_expected_effect",
+                  "trigger": "hover",
+                  "target": "legend_item",
+                  "effect": "highlight",
+                  "expected": "Hovering over a legend item highlights the corresponding point group while keeping the other groups visually subordinate.",
+                  "children": null
+                },
+                {
+                  "id": "interaction_03_highlight_highlight_feedback",
+                  "trigger": "hover",
+                  "target": "legend_item",
+                  "effect": "highlight",
+                  "expected": "The target mark receives visible emphasis while unrelated marks remain visually subordinate.",
+                  "children": null
+                },
+                {
+                  "id": "interaction_no_layout_shift",
+                  "trigger": "interaction",
+                  "target": "scatter",
+                  "effect": "stability",
+                  "expected": "Interactions do not permanently shift the layout, corrupt labels, or leave unrelated marks in an incorrect state.",
+                  "children": null
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "benchmark_task_id": "iC2C-C006-T01",
+      "legacy_task_id": "seed_0006_d01",
+      "difficulty": {
+        "version": "intrinsic_v1",
+        "label": "medium",
+        "score": 51,
+        "interaction_specification": 25,
+        "target_grounding": 15,
+        "visual_specification": 9,
+        "data_transformation": 2,
+        "signals": {
+          "semantic_action_count": 3,
+          "distinct_effect_count": 7,
+          "distinct_target_count": 2,
+          "data_rubric_leaf_count": 6,
+          "static_rubric_leaf_count": 12,
+          "interaction_rubric_leaf_count": 11,
+          "transformation_aspect_count": 0,
+          "data_file_count": 1
+        }
+      }
+    },
+    "seed_0006_d02": {
+      "task_summary": {
+        "chart_form": "scatter",
+        "layout": "single_view_with_filter",
+        "data_family": "point_cloud",
+        "data_semantics": "117 rows using entity, code, year, life_satisfaction, gdp_per_capita, region",
+        "visual_intent": "scatter chart for Store conversion rate vs. visit density, 2024, matching the reference screenshot's layout, text hierarchy, and mark styling",
+        "interaction_intent": "1. tooltip: hover scatter_point. Expected effect: Hovering over a point shows the entity name together with its conversion rate and visit density values. 2. filter: click legend_item. Expected effect: Clicking a legend item toggles the corresponding point group on or off while preserving the scatter axes. 3. highlight: hover legend_item. Expected effect: Hovering over a legend item highlights the corresponding point group while keeping the other groups visually subordinate."
+      },
+      "canonical_interaction_verification": {
+        "status": "verified",
+        "evidence_path": "benchmark/rubrics/_evidence/seed_0006/interaction_verification.json",
+        "verified_interactions": [
+          {
+            "trigger": "hover_or_highlight",
+            "target": "primary_mark",
+            "series_index": 0,
+            "data_index": 3,
+            "before_screenshot": "benchmark/rubrics/_evidence/seed_0006/seed_0006_d02_interaction_before.png",
+            "after_hover_screenshot": "benchmark/rubrics/_evidence/seed_0006/seed_0006_d02_interaction_after.png",
+            "observed_text": "Flagship Hub 06\nFlagship\nconversion rate: 17.4\nvisit density index: 28.3\n---\nFlagship Hub 06\nFlagship\nconversion rate: 17.4\nvisit density index: 28.3\n---\nFlagship Hub 06\nFlagship\nconversion rate: 17.4\nvisit density index: 28.3\n---\nFlagship Hub 06\nFlagship\nconversion rate: 17.4\nvisit density index: 28.3\n---\nFlagship Hub 06\n---\nFlagship\n---\nconversion rate: 17.4\n---\nvisit density index: 28.3",
+            "verified_effects": [
+              "show_tooltip_or_highlight",
+              "highlight_feedback"
+            ]
+          },
+          {
+            "trigger": "hover",
+            "target": "legend_item",
+            "before_screenshot": "benchmark/rubrics/_evidence/seed_0006/seed_0006_d02_legend_hover_before.png",
+            "after_hover_screenshot": "benchmark/rubrics/_evidence/seed_0006/seed_0006_d02_legend_hover_after.png",
+            "observed_state": {
+              "highlightedName": "Flagship",
+              "seriesNames": [
+                "Flagship",
+                "Convenience",
+                "Outlet",
+                "Mall Anchor",
+                "Transit Kiosk",
+                "Suburban Box",
+                "Tourism Strip"
+              ]
+            },
+            "verified_effects": [
+              "legend_series_highlighted"
+            ]
+          },
+          {
+            "trigger": "click",
+            "target": "legend_item",
+            "observed_state": {
+              "firstName": "Flagship",
+              "before": {
+                "Flagship": true,
+                "Convenience": true,
+                "Outlet": true,
+                "Mall Anchor": true,
+                "Transit Kiosk": true,
+                "Suburban Box": true,
+                "Tourism Strip": true
+              },
+              "after": {
+                "Flagship": false,
+                "Convenience": true,
+                "Outlet": true,
+                "Mall Anchor": true,
+                "Transit Kiosk": true,
+                "Suburban Box": true,
+                "Tourism Strip": true
+              }
+            },
+            "verified_effects": [
+              "legend_selection_changed"
+            ]
+          }
+        ],
+        "data_checks": {
+          "status": "passed",
+          "checks": [
+            {
+              "name": "scatter_point_count_matches_rows",
+              "passed": true,
+              "detail": "chart=117 rows=117"
+            }
+          ],
+          "warnings": []
+        },
+        "console_errors": []
+      },
+      "rubric_tree": {
+        "executability_gate": {
+          "description": "Whether the submitted HTML can be opened and rendered as an executable chart page.",
+          "children": [
+            {
+              "id": "exec_html_loads",
+              "item": "html_file",
+              "aspect": "loadability",
+              "expected": "The HTML file opens in a browser without fatal runtime errors.",
+              "children": null
+            },
+            {
+              "id": "exec_chart_renders",
+              "item": "chart",
+              "aspect": "rendering",
+              "expected": "The page renders a visible scatter chart with the expected marks and text.",
+              "children": null
+            },
+            {
+              "id": "exec_offline_runtime",
+              "item": "runtime",
+              "aspect": "offline_execution",
+              "expected": "The chart renders without depending on unavailable remote resources.",
+              "children": null
+            },
+            {
+              "id": "exec_container_fit",
+              "item": "container",
+              "aspect": "viewport_fit",
+              "expected": "The chart fits within the specified viewport and chart container.",
+              "children": null
+            }
+          ]
+        },
+        "data_fidelity": {
+          "description": "Whether the rendered chart faithfully represents the provided data file.",
+          "children": [
+            {
+              "description": "Schema, records, and domain.",
+              "children": [
+                {
+                  "id": "data_schema_columns",
+                  "item": "data_file",
+                  "aspect": "exact_match",
+                  "expected": "The chart is based on the provided data file columns exactly: entity, code, year, life_satisfaction, gdp_per_capita, region.",
+                  "children": null
+                },
+                {
+                  "id": "data_record_count",
+                  "item": "data_file",
+                  "aspect": "record_count",
+                  "expected": "The visualization accounts for all 117 non-empty data rows rather than dropping or fabricating rows.",
+                  "children": null
+                },
+                {
+                  "id": "data_first_last_records",
+                  "item": "data_file",
+                  "aspect": "range_match",
+                  "expected": "The displayed data domain is consistent with the first record ['Flagship Hub 12', 'FXX1', 2024, 18.501, 24, 'Flagship'] and last record ['Tourism Strip Hub 05', 'TSX4', 2024, 2.376, 209.029, 'Tourism Strip'].",
+                  "children": null
+                },
+                {
+                  "id": "data_scatter_mapping",
+                  "item": "point_mark",
+                  "aspect": "mapping_match",
+                  "expected": "Each point maps one row: entity/code/region identify the point, life_satisfaction maps the y-position, and gdp_per_capita maps the x-position.",
+                  "children": null
+                },
+                {
+                  "id": "data_no_fabrication",
+                  "item": "data_file",
+                  "aspect": "no_fabrication",
+                  "expected": "For this scatter (single_view_with_filter) task based on 117 rows using entity, code, year, life_satisfaction, gdp_per_capita, region, the rendered chart should only present visible data records, categories/groups, series, regions, nodes, links, intervals, dates, and numeric values that come from the official data files or from derivations explicitly requested by the task. It must not add extra visible records, categories, series, regions, nodes, links, intervals, dates, or numeric values as if they were data. Axis ticks, gridline labels, rounded scale endpoints, continuous visual-map tick labels, legend labels, units, titles, subtitles, annotations, and control labels are acceptable presentation aids and should not be counted as fabricated data records unless they are presented as actual data marks or data labels.",
+                  "children": null
+                }
+              ]
+            },
+            {
+              "description": "Visual encodings.",
+              "children": [
+                {
+                  "id": "data_visual_mapping",
+                  "item": "mark",
+                  "aspect": "mapping_match",
+                  "expected": "For this scatter (single_view_with_filter) task based on 117 rows using entity, code, year, life_satisfaction, gdp_per_capita, region, visible marks must encode the official data rather than arbitrary styling. Each point must correspond to an official row, x/y position must encode the official numeric columns, and color/size/grouping must follow official group or value columns when used. Do not fail this item solely for static styling, label clipping, overlap, or layout issues unless those issues prevent verifying the required data marks or values.",
+                  "children": null
+                }
+              ]
+            }
+          ]
+        },
+        "static_visual_correctness": {
+          "description": "Whether the default visual state matches the intended chart design and reference visual characteristics.",
+          "children": [
+            {
+              "description": "Overall composition.",
+              "children": [
+                {
+                  "id": "static_single_scatter_panel",
+                  "item": "chart_container",
+                  "aspect": "layout",
+                  "expected": "The default view is one scatterplot card with a single shared x/y plotting area and no unrelated dashboard panels or subplots.",
+                  "children": null
+                },
+                {
+                  "id": "static_plot_legend_spacing",
+                  "item": "plot_area",
+                  "aspect": "spacing",
+                  "expected": "The plot, title, axis labels, and legend have enough spacing that labels and markers are readable without severe overlap.",
+                  "children": null
+                }
+              ]
+            },
+            {
+              "description": "Text, axes, and legend.",
+              "children": [
+                {
+                  "id": "static_title_text",
+                  "item": "title",
+                  "aspect": "presence",
+                  "expected": "The default view shows the exact chart title 'Store conversion rate vs. visit density, 2024' near the top of the chart.",
+                  "children": null
+                },
+                {
+                  "id": "static_axis_labels",
+                  "item": "axis_label",
+                  "aspect": "text_presence",
+                  "expected": "The x-axis is labeled 'visit density index' and the y-axis is labeled 'conversion rate'.",
+                  "children": null
+                },
+                {
+                  "id": "static_group_labels",
+                  "item": "legend",
+                  "aspect": "text_presence",
+                  "expected": "The point groups are identifiable through a vertical legend panel on the right side of the card, and the labels include exactly: Flagship, Convenience, Outlet, Mall Anchor, Transit Kiosk, Suburban Box, Tourism Strip.",
+                  "children": null
+                },
+                {
+                  "id": "static_no_extra_controls",
+                  "item": "control",
+                  "aspect": "absence",
+                  "expected": "The default view does not add search boxes, sliders, or extra filter panels; group filtering is exposed through the visible legend items.",
+                  "children": null
+                }
+              ]
+            },
+            {
+              "description": "Color, marker, and plot styling.",
+              "children": [
+                {
+                  "id": "static_scatter_point_cloud_form",
+                  "item": "point_mark",
+                  "aspect": "form",
+                  "expected": "The primary visualization is a single scatterplot point cloud with 117 points distributed across the two numeric axes.",
+                  "children": null
+                },
+                {
+                  "id": "static_point_color_mapping",
+                  "item": "point_mark",
+                  "aspect": "color_mapping",
+                  "expected": "Point and legend colors follow the group order mapping: Flagship=#EA7A66, Convenience=#B65CA5, Outlet=#8461C8, Mall Anchor=#4A7AB7, Transit Kiosk=#2E9D9B, Suburban Box=#61A65B, Tourism Strip=#D3943A.",
+                  "children": null
+                },
+                {
+                  "id": "static_marker_shape_mapping",
+                  "item": "point_mark",
+                  "aspect": "shape_mapping",
+                  "expected": "Point symbols follow the group order mapping: Flagship=circle, Convenience=circle, Outlet=circle, Mall Anchor=circle, Transit Kiosk=circle, Suburban Box=circle, Tourism Strip=circle.",
+                  "children": null
+                },
+                {
+                  "id": "static_marker_mode",
+                  "item": "point_mark",
+                  "aspect": "fill_and_stroke",
+                  "expected": "The scatter marks use solid filled circular markers with symbol size around 10px.",
+                  "children": null
+                },
+                {
+                  "id": "static_background_grid_style",
+                  "item": "background_and_grid",
+                  "aspect": "color_and_stroke",
+                  "expected": "The chart surface uses background #F7FAFC, dashed gridlines use #e3ebf3, and axis text uses #61758b.",
+                  "children": null
+                }
+              ]
+            }
+          ]
+        },
+        "interaction_correctness": {
+          "description": "Whether the task-specified interactions produce the required feedback.",
+          "children": [
+            {
+              "description": "Task interactions.",
+              "children": [
+                {
+                  "id": "interaction_01_tooltip_trigger",
+                  "trigger": "hover",
+                  "target": "scatter_point",
+                  "effect": "event_response",
+                  "expected": "The chart responds when the evaluator performs hover on scatter_point.",
+                  "children": null
+                },
+                {
+                  "id": "interaction_01_tooltip_expected_effect",
+                  "trigger": "hover",
+                  "target": "scatter_point",
+                  "effect": "tooltip",
+                  "expected": "Hovering over a point shows the entity name together with its conversion rate and visit density values.",
+                  "children": null
+                },
+                {
+                  "id": "interaction_01_tooltip_tooltip_content",
+                  "trigger": "hover",
+                  "target": "scatter_point",
+                  "effect": "show_tooltip_content",
+                  "expected": "The tooltip includes the relevant category/time/entity context and the corresponding numeric value from the data file.",
+                  "children": null
+                },
+                {
+                  "id": "interaction_02_filter_trigger",
+                  "trigger": "click",
+                  "target": "legend_item",
+                  "effect": "event_response",
+                  "expected": "The chart responds when the evaluator performs click on legend_item.",
+                  "children": null
+                },
+                {
+                  "id": "interaction_02_filter_expected_effect",
+                  "trigger": "click",
+                  "target": "legend_item",
+                  "effect": "filter",
+                  "expected": "Clicking a legend item toggles the corresponding point group on or off while preserving the scatter axes.",
+                  "children": null
+                },
+                {
+                  "id": "interaction_02_filter_toggle_visibility",
+                  "trigger": "click",
+                  "target": "legend_item",
+                  "effect": "toggle_visibility",
+                  "expected": "The interaction changes only the selected group or series visibility state rather than hiding unrelated groups by mistake.",
+                  "children": null
+                },
+                {
+                  "id": "interaction_02_filter_preserve_axes_or_layout",
+                  "trigger": "click",
+                  "target": "legend_item",
+                  "effect": "preserve_layout",
+                  "expected": "The interaction preserves the chart's axis/grid layout and does not rescale or shift the main plotting region unexpectedly.",
+                  "children": null
+                },
+                {
+                  "id": "interaction_03_highlight_trigger",
+                  "trigger": "hover",
+                  "target": "legend_item",
+                  "effect": "event_response",
+                  "expected": "The chart responds when the evaluator performs hover on legend_item.",
+                  "children": null
+                },
+                {
+                  "id": "interaction_03_highlight_expected_effect",
+                  "trigger": "hover",
+                  "target": "legend_item",
+                  "effect": "highlight",
+                  "expected": "Hovering over a legend item highlights the corresponding point group while keeping the other groups visually subordinate.",
+                  "children": null
+                },
+                {
+                  "id": "interaction_03_highlight_highlight_feedback",
+                  "trigger": "hover",
+                  "target": "legend_item",
+                  "effect": "highlight",
+                  "expected": "The target mark receives visible emphasis while unrelated marks remain visually subordinate.",
+                  "children": null
+                },
+                {
+                  "id": "interaction_no_layout_shift",
+                  "trigger": "interaction",
+                  "target": "scatter",
+                  "effect": "stability",
+                  "expected": "Interactions do not permanently shift the layout, corrupt labels, or leave unrelated marks in an incorrect state.",
+                  "children": null
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "benchmark_task_id": "iC2C-C006-T02",
+      "legacy_task_id": "seed_0006_d02",
+      "difficulty": {
+        "version": "intrinsic_v1",
+        "label": "medium",
+        "score": 50,
+        "interaction_specification": 25,
+        "target_grounding": 15,
+        "visual_specification": 8,
+        "data_transformation": 2,
+        "signals": {
+          "semantic_action_count": 3,
+          "distinct_effect_count": 7,
+          "distinct_target_count": 2,
+          "data_rubric_leaf_count": 6,
+          "static_rubric_leaf_count": 11,
+          "interaction_rubric_leaf_count": 11,
+          "transformation_aspect_count": 0,
+          "data_file_count": 1
+        }
+      }
+    },
+    "seed_0006_d03": {
+      "task_summary": {
+        "chart_form": "scatter",
+        "layout": "single_view_with_filter",
+        "data_family": "point_cloud",
+        "data_semantics": "83 rows using entity, code, year, life_satisfaction, gdp_per_capita, region",
+        "visual_intent": "scatter chart for Escalation clearance vs. ticket load pressure, 2024, matching the reference screenshot's layout, text hierarchy, and mark styling",
+        "interaction_intent": "1. tooltip: hover scatter_point. Expected effect: Hovering over a point shows the entity name together with its clearance rate and ticket load pressure values. 2. filter: click legend_item. Expected effect: Clicking a legend item toggles the corresponding point group on or off while preserving the scatter axes. 3. highlight: hover legend_item. Expected effect: Hovering over a legend item highlights the corresponding point group while keeping the other groups visually subordinate."
+      },
+      "canonical_interaction_verification": {
+        "status": "verified",
+        "evidence_path": "benchmark/rubrics/_evidence/seed_0006/interaction_verification.json",
+        "verified_interactions": [
+          {
+            "trigger": "hover_or_highlight",
+            "target": "primary_mark",
+            "series_index": 0,
+            "data_index": 3,
+            "before_screenshot": "benchmark/rubrics/_evidence/seed_0006/seed_0006_d03_interaction_before.png",
+            "after_hover_screenshot": "benchmark/rubrics/_evidence/seed_0006/seed_0006_d03_interaction_after.png",
+            "observed_text": "Rapid Response Hub 08\nRapid Response\nclearance rate: 47.0\nticket load pressure: 18.0\n---\nRapid Response Hub 08\nRapid Response\nclearance rate: 47.0\nticket load pressure: 18.0\n---\nRapid Response Hub 08\nRapid Response\nclearance rate: 47.0\nticket load pressure: 18.0\n---\nRapid Response Hub 08\nRapid Response\nclearance rate: 47.0\nticket load pressure: 18.0\n---\nRapid Response Hub 08\n---\nRapid Response\n---\nclearance rate: 47.0\n---\nticket load pressure: 18.0",
+            "verified_effects": [
+              "show_tooltip_or_highlight",
+              "highlight_feedback"
+            ]
+          },
+          {
+            "trigger": "hover",
+            "target": "legend_item",
+            "before_screenshot": "benchmark/rubrics/_evidence/seed_0006/seed_0006_d03_legend_hover_before.png",
+            "after_hover_screenshot": "benchmark/rubrics/_evidence/seed_0006/seed_0006_d03_legend_hover_after.png",
+            "observed_state": {
+              "highlightedName": "Rapid Response",
+              "seriesNames": [
+                "Rapid Response",
+                "Enterprise Queue",
+                "Field Escalations",
+                "Partner Desk",
+                "Overflow Bench"
+              ]
+            },
+            "verified_effects": [
+              "legend_series_highlighted"
+            ]
+          },
+          {
+            "trigger": "click",
+            "target": "legend_item",
+            "observed_state": {
+              "firstName": "Rapid Response",
+              "before": {
+                "Rapid Response": true,
+                "Enterprise Queue": true,
+                "Field Escalations": true,
+                "Partner Desk": true,
+                "Overflow Bench": true
+              },
+              "after": {
+                "Rapid Response": false,
+                "Enterprise Queue": true,
+                "Field Escalations": true,
+                "Partner Desk": true,
+                "Overflow Bench": true
+              }
+            },
+            "verified_effects": [
+              "legend_selection_changed"
+            ]
+          }
+        ],
+        "data_checks": {
+          "status": "passed",
+          "checks": [
+            {
+              "name": "scatter_point_count_matches_rows",
+              "passed": true,
+              "detail": "chart=83 rows=83"
+            }
+          ],
+          "warnings": []
+        },
+        "console_errors": []
+      },
+      "rubric_tree": {
+        "executability_gate": {
+          "description": "Whether the submitted HTML can be opened and rendered as an executable chart page.",
+          "children": [
+            {
+              "id": "exec_html_loads",
+              "item": "html_file",
+              "aspect": "loadability",
+              "expected": "The HTML file opens in a browser without fatal runtime errors.",
+              "children": null
+            },
+            {
+              "id": "exec_chart_renders",
+              "item": "chart",
+              "aspect": "rendering",
+              "expected": "The page renders a visible scatter chart with the expected marks and text.",
+              "children": null
+            },
+            {
+              "id": "exec_offline_runtime",
+              "item": "runtime",
+              "aspect": "offline_execution",
+              "expected": "The chart renders without depending on unavailable remote resources.",
+              "children": null
+            },
+            {
+              "id": "exec_container_fit",
+              "item": "container",
+              "aspect": "viewport_fit",
+              "expected": "The chart fits within the specified viewport and chart container.",
+              "children": null
+            }
+          ]
+        },
+        "data_fidelity": {
+          "description": "Whether the rendered chart faithfully represents the provided data file.",
+          "children": [
+            {
+              "description": "Schema, records, and domain.",
+              "children": [
+                {
+                  "id": "data_schema_columns",
+                  "item": "data_file",
+                  "aspect": "exact_match",
+                  "expected": "The chart is based on the provided data file columns exactly: entity, code, year, life_satisfaction, gdp_per_capita, region.",
+                  "children": null
+                },
+                {
+                  "id": "data_record_count",
+                  "item": "data_file",
+                  "aspect": "record_count",
+                  "expected": "The visualization accounts for all 83 non-empty data rows rather than dropping or fabricating rows.",
+                  "children": null
+                },
+                {
+                  "id": "data_first_last_records",
+                  "item": "data_file",
+                  "aspect": "range_match",
+                  "expected": "The displayed data domain is consistent with the first record ['Rapid Response Hub 11', 'RRX0', 2024, 41.138, 18, 'Rapid Response'] and last record ['Overflow Bench Hub 14', 'OBX3', 2024, 38.634, 98.626, 'Overflow Bench'].",
+                  "children": null
+                },
+                {
+                  "id": "data_scatter_mapping",
+                  "item": "point_mark",
+                  "aspect": "mapping_match",
+                  "expected": "Each point maps one row: entity/code/region identify the point, life_satisfaction maps the y-position, and gdp_per_capita maps the x-position.",
+                  "children": null
+                },
+                {
+                  "id": "data_no_fabrication",
+                  "item": "data_file",
+                  "aspect": "no_fabrication",
+                  "expected": "For this scatter (single_view_with_filter) task based on 83 rows using entity, code, year, life_satisfaction, gdp_per_capita, region, the rendered chart should only present visible data records, categories/groups, series, regions, nodes, links, intervals, dates, and numeric values that come from the official data files or from derivations explicitly requested by the task. It must not add extra visible records, categories, series, regions, nodes, links, intervals, dates, or numeric values as if they were data. Axis ticks, gridline labels, rounded scale endpoints, continuous visual-map tick labels, legend labels, units, titles, subtitles, annotations, and control labels are acceptable presentation aids and should not be counted as fabricated data records unless they are presented as actual data marks or data labels.",
+                  "children": null
+                }
+              ]
+            },
+            {
+              "description": "Visual encodings.",
+              "children": [
+                {
+                  "id": "data_visual_mapping",
+                  "item": "mark",
+                  "aspect": "mapping_match",
+                  "expected": "For this scatter (single_view_with_filter) task based on 83 rows using entity, code, year, life_satisfaction, gdp_per_capita, region, visible marks must encode the official data rather than arbitrary styling. Each point must correspond to an official row, x/y position must encode the official numeric columns, and color/size/grouping must follow official group or value columns when used. Do not fail this item solely for static styling, label clipping, overlap, or layout issues unless those issues prevent verifying the required data marks or values.",
+                  "children": null
+                }
+              ]
+            }
+          ]
+        },
+        "static_visual_correctness": {
+          "description": "Whether the default visual state matches the intended chart design and reference visual characteristics.",
+          "children": [
+            {
+              "description": "Overall composition.",
+              "children": [
+                {
+                  "id": "static_single_scatter_panel",
+                  "item": "chart_container",
+                  "aspect": "layout",
+                  "expected": "The default view is one scatterplot card with a single shared x/y plotting area and no unrelated dashboard panels or subplots.",
+                  "children": null
+                },
+                {
+                  "id": "static_plot_legend_spacing",
+                  "item": "plot_area",
+                  "aspect": "spacing",
+                  "expected": "The plot, title, axis labels, and legend have enough spacing that labels and markers are readable without severe overlap.",
+                  "children": null
+                }
+              ]
+            },
+            {
+              "description": "Text, axes, and legend.",
+              "children": [
+                {
+                  "id": "static_title_text",
+                  "item": "title",
+                  "aspect": "presence",
+                  "expected": "The default view shows the exact chart title 'Escalation clearance vs. ticket load pressure, 2024' near the top of the chart.",
+                  "children": null
+                },
+                {
+                  "id": "static_axis_labels",
+                  "item": "axis_label",
+                  "aspect": "text_presence",
+                  "expected": "The x-axis is labeled 'ticket load pressure' and the y-axis is labeled 'clearance rate'.",
+                  "children": null
+                },
+                {
+                  "id": "static_group_labels",
+                  "item": "legend",
+                  "aspect": "text_presence",
+                  "expected": "The point groups are identifiable through a horizontal legend row above the plot area, and the labels include exactly: Rapid Response, Enterprise Queue, Field Escalations, Partner Desk, Overflow Bench.",
+                  "children": null
+                },
+                {
+                  "id": "static_no_extra_controls",
+                  "item": "control",
+                  "aspect": "absence",
+                  "expected": "The default view does not add search boxes, sliders, or extra filter panels; group filtering is exposed through the visible legend items.",
+                  "children": null
+                }
+              ]
+            },
+            {
+              "description": "Color, marker, and plot styling.",
+              "children": [
+                {
+                  "id": "static_scatter_point_cloud_form",
+                  "item": "point_mark",
+                  "aspect": "form",
+                  "expected": "The primary visualization is a single scatterplot point cloud with 83 points distributed across the two numeric axes.",
+                  "children": null
+                },
+                {
+                  "id": "static_point_color_mapping",
+                  "item": "point_mark",
+                  "aspect": "color_mapping",
+                  "expected": "Point and legend colors follow the group order mapping: Rapid Response=#0B7285, Enterprise Queue=#F59F00, Field Escalations=#91A7FF, Partner Desk=#74C69D, Overflow Bench=#E76F51.",
+                  "children": null
+                },
+                {
+                  "id": "static_marker_shape_mapping",
+                  "item": "point_mark",
+                  "aspect": "shape_mapping",
+                  "expected": "Point symbols follow the group order mapping: Rapid Response=diamond, Enterprise Queue=roundRect, Field Escalations=triangle, Partner Desk=circle, Overflow Bench=pin.",
+                  "children": null
+                },
+                {
+                  "id": "static_marker_mode",
+                  "item": "point_mark",
+                  "aspect": "fill_and_stroke",
+                  "expected": "The scatter marks use solid markers on a dark background with symbol size around 11px.",
+                  "children": null
+                },
+                {
+                  "id": "static_background_grid_style",
+                  "item": "background_and_grid",
+                  "aspect": "color_and_stroke",
+                  "expected": "The chart surface uses background #122630, dashed gridlines use rgba(202, 221, 232, 0.22), and axis text uses #C9D9E4.",
+                  "children": null
+                }
+              ]
+            }
+          ]
+        },
+        "interaction_correctness": {
+          "description": "Whether the task-specified interactions produce the required feedback.",
+          "children": [
+            {
+              "description": "Task interactions.",
+              "children": [
+                {
+                  "id": "interaction_01_tooltip_trigger",
+                  "trigger": "hover",
+                  "target": "scatter_point",
+                  "effect": "event_response",
+                  "expected": "The chart responds when the evaluator performs hover on scatter_point.",
+                  "children": null
+                },
+                {
+                  "id": "interaction_01_tooltip_expected_effect",
+                  "trigger": "hover",
+                  "target": "scatter_point",
+                  "effect": "tooltip",
+                  "expected": "Hovering over a point shows the entity name together with its clearance rate and ticket load pressure values.",
+                  "children": null
+                },
+                {
+                  "id": "interaction_01_tooltip_tooltip_content",
+                  "trigger": "hover",
+                  "target": "scatter_point",
+                  "effect": "show_tooltip_content",
+                  "expected": "The tooltip includes the relevant category/time/entity context and the corresponding numeric value from the data file.",
+                  "children": null
+                },
+                {
+                  "id": "interaction_02_filter_trigger",
+                  "trigger": "click",
+                  "target": "legend_item",
+                  "effect": "event_response",
+                  "expected": "The chart responds when the evaluator performs click on legend_item.",
+                  "children": null
+                },
+                {
+                  "id": "interaction_02_filter_expected_effect",
+                  "trigger": "click",
+                  "target": "legend_item",
+                  "effect": "filter",
+                  "expected": "Clicking a legend item toggles the corresponding point group on or off while preserving the scatter axes.",
+                  "children": null
+                },
+                {
+                  "id": "interaction_02_filter_toggle_visibility",
+                  "trigger": "click",
+                  "target": "legend_item",
+                  "effect": "toggle_visibility",
+                  "expected": "The interaction changes only the selected group or series visibility state rather than hiding unrelated groups by mistake.",
+                  "children": null
+                },
+                {
+                  "id": "interaction_02_filter_preserve_axes_or_layout",
+                  "trigger": "click",
+                  "target": "legend_item",
+                  "effect": "preserve_layout",
+                  "expected": "The interaction preserves the chart's axis/grid layout and does not rescale or shift the main plotting region unexpectedly.",
+                  "children": null
+                },
+                {
+                  "id": "interaction_03_highlight_trigger",
+                  "trigger": "hover",
+                  "target": "legend_item",
+                  "effect": "event_response",
+                  "expected": "The chart responds when the evaluator performs hover on legend_item.",
+                  "children": null
+                },
+                {
+                  "id": "interaction_03_highlight_expected_effect",
+                  "trigger": "hover",
+                  "target": "legend_item",
+                  "effect": "highlight",
+                  "expected": "Hovering over a legend item highlights the corresponding point group while keeping the other groups visually subordinate.",
+                  "children": null
+                },
+                {
+                  "id": "interaction_03_highlight_highlight_feedback",
+                  "trigger": "hover",
+                  "target": "legend_item",
+                  "effect": "highlight",
+                  "expected": "The target mark receives visible emphasis while unrelated marks remain visually subordinate.",
+                  "children": null
+                },
+                {
+                  "id": "interaction_no_layout_shift",
+                  "trigger": "interaction",
+                  "target": "scatter",
+                  "effect": "stability",
+                  "expected": "Interactions do not permanently shift the layout, corrupt labels, or leave unrelated marks in an incorrect state.",
+                  "children": null
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "benchmark_task_id": "iC2C-C006-T03",
+      "legacy_task_id": "seed_0006_d03",
+      "difficulty": {
+        "version": "intrinsic_v1",
+        "label": "medium",
+        "score": 50,
+        "interaction_specification": 25,
+        "target_grounding": 15,
+        "visual_specification": 8,
+        "data_transformation": 2,
+        "signals": {
+          "semantic_action_count": 3,
+          "distinct_effect_count": 7,
+          "distinct_target_count": 2,
+          "data_rubric_leaf_count": 6,
+          "static_rubric_leaf_count": 11,
+          "interaction_rubric_leaf_count": 11,
+          "transformation_aspect_count": 0,
+          "data_file_count": 1
+        }
+      }
+    },
+    "seed_0006_d05": {
+      "task_summary": {
+        "chart_form": "scatter",
+        "layout": "single_view_with_filter",
+        "data_family": "point_cloud",
+        "data_semantics": "134 rows using entity, code, year, life_satisfaction, gdp_per_capita, region",
+        "visual_intent": "scatter chart for Lab turnaround stability vs. sample volume, 2024, matching the reference screenshot's layout, text hierarchy, and mark styling",
+        "interaction_intent": "1. tooltip: hover scatter_point. Expected effect: Hovering over a point shows the entity name together with its turnaround stability and sample volume values. 2. filter: click legend_item. Expected effect: Clicking a legend item toggles the corresponding point group on or off while preserving the scatter axes. 3. highlight: hover legend_item. Expected effect: Hovering over a legend item highlights the corresponding point group while keeping the other groups visually subordinate."
+      },
+      "canonical_interaction_verification": {
+        "status": "verified",
+        "evidence_path": "benchmark/rubrics/_evidence/seed_0006/interaction_verification.json",
+        "verified_interactions": [
+          {
+            "trigger": "hover_or_highlight",
+            "target": "primary_mark",
+            "series_index": 0,
+            "data_index": 3,
+            "before_screenshot": "benchmark/rubrics/_evidence/seed_0006/seed_0006_d05_interaction_before.png",
+            "after_hover_screenshot": "benchmark/rubrics/_evidence/seed_0006/seed_0006_d05_interaction_after.png",
+            "observed_text": "Rapid PCR Hub 09\nRapid PCR\nturnaround stability: 65.9\nsample volume: 74.0\n---\nRapid PCR Hub 09\nRapid PCR\nturnaround stability: 65.9\nsample volume: 74.0\n---\nRapid PCR Hub 09\nRapid PCR\nturnaround stability: 65.9\nsample volume: 74.0\n---\nRapid PCR Hub 09\nRapid PCR\nturnaround stability: 65.9\nsample volume: 74.0\n---\nRapid PCR Hub 09\n---\nRapid PCR\n---\nturnaround stability: 65.9\n---\nsample volume: 74.0",
+            "verified_effects": [
+              "show_tooltip_or_highlight",
+              "highlight_feedback"
+            ]
+          },
+          {
+            "trigger": "hover",
+            "target": "legend_item",
+            "before_screenshot": "benchmark/rubrics/_evidence/seed_0006/seed_0006_d05_legend_hover_before.png",
+            "after_hover_screenshot": "benchmark/rubrics/_evidence/seed_0006/seed_0006_d05_legend_hover_after.png",
+            "observed_state": {
+              "highlightedName": "Rapid PCR",
+              "seriesNames": [
+                "Rapid PCR",
+                "Routine Panels",
+                "Reference Labs",
+                "Night Shift",
+                "Field Collection",
+                "Special Projects",
+                "Regional Hubs",
+                "Overflow Bench"
+              ]
+            },
+            "verified_effects": [
+              "legend_series_highlighted"
+            ]
+          },
+          {
+            "trigger": "click",
+            "target": "legend_item",
+            "observed_state": {
+              "firstName": "Rapid PCR",
+              "before": {
+                "Rapid PCR": true,
+                "Routine Panels": true,
+                "Reference Labs": true,
+                "Night Shift": true,
+                "Field Collection": true,
+                "Special Projects": true,
+                "Regional Hubs": true,
+                "Overflow Bench": true
+              },
+              "after": {
+                "Rapid PCR": false,
+                "Routine Panels": true,
+                "Reference Labs": true,
+                "Night Shift": true,
+                "Field Collection": true,
+                "Special Projects": true,
+                "Regional Hubs": true,
+                "Overflow Bench": true
+              }
+            },
+            "verified_effects": [
+              "legend_selection_changed"
+            ]
+          }
+        ],
+        "data_checks": {
+          "status": "passed",
+          "checks": [
+            {
+              "name": "scatter_point_count_matches_rows",
+              "passed": true,
+              "detail": "chart=134 rows=134"
+            }
+          ],
+          "warnings": []
+        },
+        "console_errors": []
+      },
+      "rubric_tree": {
+        "executability_gate": {
+          "description": "Whether the submitted HTML can be opened and rendered as an executable chart page.",
+          "children": [
+            {
+              "id": "exec_html_loads",
+              "item": "html_file",
+              "aspect": "loadability",
+              "expected": "The HTML file opens in a browser without fatal runtime errors.",
+              "children": null
+            },
+            {
+              "id": "exec_chart_renders",
+              "item": "chart",
+              "aspect": "rendering",
+              "expected": "The page renders a visible scatter chart with the expected marks and text.",
+              "children": null
+            },
+            {
+              "id": "exec_offline_runtime",
+              "item": "runtime",
+              "aspect": "offline_execution",
+              "expected": "The chart renders without depending on unavailable remote resources.",
+              "children": null
+            },
+            {
+              "id": "exec_container_fit",
+              "item": "container",
+              "aspect": "viewport_fit",
+              "expected": "The chart fits within the specified viewport and chart container.",
+              "children": null
+            }
+          ]
+        },
+        "data_fidelity": {
+          "description": "Whether the rendered chart faithfully represents the provided data file.",
+          "children": [
+            {
+              "description": "Schema, records, and domain.",
+              "children": [
+                {
+                  "id": "data_schema_columns",
+                  "item": "data_file",
+                  "aspect": "exact_match",
+                  "expected": "The chart is based on the provided data file columns exactly: entity, code, year, life_satisfaction, gdp_per_capita, region.",
+                  "children": null
+                },
+                {
+                  "id": "data_record_count",
+                  "item": "data_file",
+                  "aspect": "record_count",
+                  "expected": "The visualization accounts for all 134 non-empty data rows rather than dropping or fabricating rows.",
+                  "children": null
+                },
+                {
+                  "id": "data_first_last_records",
+                  "item": "data_file",
+                  "aspect": "range_match",
+                  "expected": "The displayed data domain is consistent with the first record ['Rapid PCR Hub 12', 'RPX1', 2024, 60, 64, 'Rapid PCR'] and last record ['Overflow Bench Hub 06', 'OBX5', 2024, 94.183, 383.175, 'Overflow Bench'].",
+                  "children": null
+                },
+                {
+                  "id": "data_scatter_mapping",
+                  "item": "point_mark",
+                  "aspect": "mapping_match",
+                  "expected": "Each point maps one row: entity/code/region identify the point, life_satisfaction maps the y-position, and gdp_per_capita maps the x-position.",
+                  "children": null
+                },
+                {
+                  "id": "data_no_fabrication",
+                  "item": "data_file",
+                  "aspect": "no_fabrication",
+                  "expected": "For this scatter (single_view_with_filter) task based on 134 rows using entity, code, year, life_satisfaction, gdp_per_capita, region, the rendered chart should only present visible data records, categories/groups, series, regions, nodes, links, intervals, dates, and numeric values that come from the official data files or from derivations explicitly requested by the task. It must not add extra visible records, categories, series, regions, nodes, links, intervals, dates, or numeric values as if they were data. Axis ticks, gridline labels, rounded scale endpoints, continuous visual-map tick labels, legend labels, units, titles, subtitles, annotations, and control labels are acceptable presentation aids and should not be counted as fabricated data records unless they are presented as actual data marks or data labels.",
+                  "children": null
+                }
+              ]
+            },
+            {
+              "description": "Visual encodings.",
+              "children": [
+                {
+                  "id": "data_visual_mapping",
+                  "item": "mark",
+                  "aspect": "mapping_match",
+                  "expected": "For this scatter (single_view_with_filter) task based on 134 rows using entity, code, year, life_satisfaction, gdp_per_capita, region, visible marks must encode the official data rather than arbitrary styling. Each point must correspond to an official row, x/y position must encode the official numeric columns, and color/size/grouping must follow official group or value columns when used. Do not fail this item solely for static styling, label clipping, overlap, or layout issues unless those issues prevent verifying the required data marks or values.",
+                  "children": null
+                }
+              ]
+            }
+          ]
+        },
+        "static_visual_correctness": {
+          "description": "Whether the default visual state matches the intended chart design and reference visual characteristics.",
+          "children": [
+            {
+              "description": "Overall composition.",
+              "children": [
+                {
+                  "id": "static_single_scatter_panel",
+                  "item": "chart_container",
+                  "aspect": "layout",
+                  "expected": "The default view is one scatterplot card with a single shared x/y plotting area and no unrelated dashboard panels or subplots.",
+                  "children": null
+                },
+                {
+                  "id": "static_plot_legend_spacing",
+                  "item": "plot_area",
+                  "aspect": "spacing",
+                  "expected": "The plot, title, axis labels, and legend have enough spacing that labels and markers are readable without severe overlap.",
+                  "children": null
+                }
+              ]
+            },
+            {
+              "description": "Text, axes, and legend.",
+              "children": [
+                {
+                  "id": "static_title_text",
+                  "item": "title",
+                  "aspect": "presence",
+                  "expected": "The default view shows the exact chart title 'Lab turnaround stability vs. sample volume, 2024' near the top of the chart.",
+                  "children": null
+                },
+                {
+                  "id": "static_axis_labels",
+                  "item": "axis_label",
+                  "aspect": "text_presence",
+                  "expected": "The x-axis is labeled 'sample volume' and the y-axis is labeled 'turnaround stability'.",
+                  "children": null
+                },
+                {
+                  "id": "static_group_labels",
+                  "item": "legend",
+                  "aspect": "text_presence",
+                  "expected": "The point groups are identifiable through a vertical legend panel on the right side of the card, and the labels include exactly: Rapid PCR, Routine Panels, Reference Labs, Night Shift, Field Collection, Special Projects, Regional Hubs, Overflow Bench.",
+                  "children": null
+                },
+                {
+                  "id": "static_no_extra_controls",
+                  "item": "control",
+                  "aspect": "absence",
+                  "expected": "The default view does not add search boxes, sliders, or extra filter panels; group filtering is exposed through the visible legend items.",
+                  "children": null
+                }
+              ]
+            },
+            {
+              "description": "Color, marker, and plot styling.",
+              "children": [
+                {
+                  "id": "static_scatter_point_cloud_form",
+                  "item": "point_mark",
+                  "aspect": "form",
+                  "expected": "The primary visualization is a single scatterplot point cloud with 134 points distributed across the two numeric axes.",
+                  "children": null
+                },
+                {
+                  "id": "static_point_color_mapping",
+                  "item": "point_mark",
+                  "aspect": "color_mapping",
+                  "expected": "Point and legend colors follow the group order mapping: Rapid PCR=#355070, Routine Panels=#6D597A, Reference Labs=#B56576, Night Shift=#E56B6F, Field Collection=#EAAC8B, Special Projects=#5C677D, Regional Hubs=#7D8597, Overflow Bench=#9AA5B1.",
+                  "children": null
+                },
+                {
+                  "id": "static_marker_shape_mapping",
+                  "item": "point_mark",
+                  "aspect": "shape_mapping",
+                  "expected": "Point symbols follow the group order mapping: Rapid PCR=rect, Routine Panels=diamond, Reference Labs=circle, Night Shift=triangle, Field Collection=pin, Special Projects=roundRect, Regional Hubs=arrow, Overflow Bench=custom_path.",
+                  "children": null
+                },
+                {
+                  "id": "static_marker_mode",
+                  "item": "point_mark",
+                  "aspect": "fill_and_stroke",
+                  "expected": "The scatter marks use semi-opaque paper-toned markers with symbol size around 10px.",
+                  "children": null
+                },
+                {
+                  "id": "static_background_grid_style",
+                  "item": "background_and_grid",
+                  "aspect": "color_and_stroke",
+                  "expected": "The chart surface uses background #F4EFE6, dashed gridlines use #e3ebf3, and axis text uses #61758b.",
+                  "children": null
+                }
+              ]
+            }
+          ]
+        },
+        "interaction_correctness": {
+          "description": "Whether the task-specified interactions produce the required feedback.",
+          "children": [
+            {
+              "description": "Task interactions.",
+              "children": [
+                {
+                  "id": "interaction_01_tooltip_trigger",
+                  "trigger": "hover",
+                  "target": "scatter_point",
+                  "effect": "event_response",
+                  "expected": "The chart responds when the evaluator performs hover on scatter_point.",
+                  "children": null
+                },
+                {
+                  "id": "interaction_01_tooltip_expected_effect",
+                  "trigger": "hover",
+                  "target": "scatter_point",
+                  "effect": "tooltip",
+                  "expected": "Hovering over a point shows the entity name together with its turnaround stability and sample volume values.",
+                  "children": null
+                },
+                {
+                  "id": "interaction_01_tooltip_tooltip_content",
+                  "trigger": "hover",
+                  "target": "scatter_point",
+                  "effect": "show_tooltip_content",
+                  "expected": "The tooltip includes the relevant category/time/entity context and the corresponding numeric value from the data file.",
+                  "children": null
+                },
+                {
+                  "id": "interaction_02_filter_trigger",
+                  "trigger": "click",
+                  "target": "legend_item",
+                  "effect": "event_response",
+                  "expected": "The chart responds when the evaluator performs click on legend_item.",
+                  "children": null
+                },
+                {
+                  "id": "interaction_02_filter_expected_effect",
+                  "trigger": "click",
+                  "target": "legend_item",
+                  "effect": "filter",
+                  "expected": "Clicking a legend item toggles the corresponding point group on or off while preserving the scatter axes.",
+                  "children": null
+                },
+                {
+                  "id": "interaction_02_filter_toggle_visibility",
+                  "trigger": "click",
+                  "target": "legend_item",
+                  "effect": "toggle_visibility",
+                  "expected": "The interaction changes only the selected group or series visibility state rather than hiding unrelated groups by mistake.",
+                  "children": null
+                },
+                {
+                  "id": "interaction_02_filter_preserve_axes_or_layout",
+                  "trigger": "click",
+                  "target": "legend_item",
+                  "effect": "preserve_layout",
+                  "expected": "The interaction preserves the chart's axis/grid layout and does not rescale or shift the main plotting region unexpectedly.",
+                  "children": null
+                },
+                {
+                  "id": "interaction_03_highlight_trigger",
+                  "trigger": "hover",
+                  "target": "legend_item",
+                  "effect": "event_response",
+                  "expected": "The chart responds when the evaluator performs hover on legend_item.",
+                  "children": null
+                },
+                {
+                  "id": "interaction_03_highlight_expected_effect",
+                  "trigger": "hover",
+                  "target": "legend_item",
+                  "effect": "highlight",
+                  "expected": "Hovering over a legend item highlights the corresponding point group while keeping the other groups visually subordinate.",
+                  "children": null
+                },
+                {
+                  "id": "interaction_03_highlight_highlight_feedback",
+                  "trigger": "hover",
+                  "target": "legend_item",
+                  "effect": "highlight",
+                  "expected": "The target mark receives visible emphasis while unrelated marks remain visually subordinate.",
+                  "children": null
+                },
+                {
+                  "id": "interaction_no_layout_shift",
+                  "trigger": "interaction",
+                  "target": "scatter",
+                  "effect": "stability",
+                  "expected": "Interactions do not permanently shift the layout, corrupt labels, or leave unrelated marks in an incorrect state.",
+                  "children": null
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "benchmark_task_id": "iC2C-C006-T05",
+      "legacy_task_id": "seed_0006_d05",
+      "difficulty": {
+        "version": "intrinsic_v1",
+        "label": "medium",
+        "score": 50,
+        "interaction_specification": 25,
+        "target_grounding": 15,
+        "visual_specification": 8,
+        "data_transformation": 2,
+        "signals": {
+          "semantic_action_count": 3,
+          "distinct_effect_count": 7,
+          "distinct_target_count": 2,
+          "data_rubric_leaf_count": 6,
+          "static_rubric_leaf_count": 11,
+          "interaction_rubric_leaf_count": 11,
+          "transformation_aspect_count": 0,
+          "data_file_count": 1
+        }
+      }
+    },
+    "seed_0006_d06": {
+      "task_summary": {
+        "chart_form": "scatter",
+        "layout": "single_view_with_filter",
+        "data_family": "point_cloud",
+        "data_semantics": "142 rows using entity, code, year, life_satisfaction, gdp_per_capita, region",
+        "visual_intent": "scatter chart for Self-reported life satisfaction vs. GDP per capita, 2024, matching the reference screenshot's layout, text hierarchy, and mark styling",
+        "interaction_intent": "1. tooltip: hover scatter_point. Expected effect: Hovering over a point shows the country name together with its life-satisfaction and GDP-per-capita values. 2. filter: click legend_item. Expected effect: Clicking a legend item toggles the corresponding point group on or off while preserving the scatter axes. 3. highlight: hover legend_item. Expected effect: Hovering over a legend item highlights the corresponding point group while keeping the other groups visually subordinate."
+      },
+      "canonical_interaction_verification": {
+        "status": "verified",
+        "evidence_path": "benchmark/rubrics/_evidence/seed_0006/interaction_verification.json",
+        "verified_interactions": [
+          {
+            "trigger": "hover_or_highlight",
+            "target": "primary_mark",
+            "series_index": 0,
+            "data_index": 3,
+            "before_screenshot": "benchmark/rubrics/_evidence/seed_0006/seed_0006_d06_interaction_before.png",
+            "after_hover_screenshot": "benchmark/rubrics/_evidence/seed_0006/seed_0006_d06_interaction_after.png",
+            "observed_text": "Dominican Republic\nNorth America\nLife satisfaction: 5.85\nGDP per capita (log scale): 24,230\n---\nDominican Republic\nNorth America\nLife satisfaction: 5.85\nGDP per capita (log scale): 24,230\n---\nDominican Republic\nNorth America\nLife satisfaction: 5.85\nGDP per capita (log scale): 24,230\n---\nDominican Republic\nNorth America\nLife satisfaction: 5.85\nGDP per capita (log scale): 24,230\n---\nDominican Republic\n---\nNorth America\n---\nLife satisfaction: 5.85\n---\nGDP per capita (log scale): 24,230",
+            "verified_effects": [
+              "show_tooltip_or_highlight",
+              "highlight_feedback"
+            ]
+          },
+          {
+            "trigger": "hover",
+            "target": "legend_item",
+            "before_screenshot": "benchmark/rubrics/_evidence/seed_0006/seed_0006_d06_legend_hover_before.png",
+            "after_hover_screenshot": "benchmark/rubrics/_evidence/seed_0006/seed_0006_d06_legend_hover_after.png",
+            "observed_state": {
+              "highlightedName": "North America",
+              "seriesNames": [
+                "North America",
+                "South America",
+                "Africa",
+                "Europe",
+                "Asia",
+                "Oceania"
+              ]
+            },
+            "verified_effects": [
+              "legend_series_highlighted"
+            ]
+          },
+          {
+            "trigger": "click",
+            "target": "legend_item",
+            "observed_state": {
+              "firstName": "North America",
+              "before": {
+                "North America": true,
+                "South America": true,
+                "Africa": true,
+                "Europe": true,
+                "Asia": true,
+                "Oceania": true
+              },
+              "after": {
+                "North America": false,
+                "South America": true,
+                "Africa": true,
+                "Europe": true,
+                "Asia": true,
+                "Oceania": true
+              }
+            },
+            "verified_effects": [
+              "legend_selection_changed"
+            ]
+          }
+        ],
+        "data_checks": {
+          "status": "passed",
+          "checks": [
+            {
+              "name": "scatter_point_count_matches_rows",
+              "passed": true,
+              "detail": "chart=142 rows=142"
+            }
+          ],
+          "warnings": []
+        },
+        "console_errors": []
+      },
+      "rubric_tree": {
+        "executability_gate": {
+          "description": "Whether the submitted HTML can be opened and rendered as an executable chart page.",
+          "children": [
+            {
+              "id": "exec_html_loads",
+              "item": "html_file",
+              "aspect": "loadability",
+              "expected": "The HTML file opens in a browser without fatal runtime errors.",
+              "children": null
+            },
+            {
+              "id": "exec_chart_renders",
+              "item": "chart",
+              "aspect": "rendering",
+              "expected": "The page renders a visible scatter chart with the expected marks and text.",
+              "children": null
+            },
+            {
+              "id": "exec_offline_runtime",
+              "item": "runtime",
+              "aspect": "offline_execution",
+              "expected": "The chart renders without depending on unavailable remote resources.",
+              "children": null
+            },
+            {
+              "id": "exec_container_fit",
+              "item": "container",
+              "aspect": "viewport_fit",
+              "expected": "The chart fits within the specified viewport and chart container.",
+              "children": null
+            }
+          ]
+        },
+        "data_fidelity": {
+          "description": "Whether the rendered chart faithfully represents the provided data file.",
+          "children": [
+            {
+              "description": "Schema, records, and domain.",
+              "children": [
+                {
+                  "id": "data_schema_columns",
+                  "item": "data_file",
+                  "aspect": "exact_match",
+                  "expected": "The chart is based on the provided data file columns exactly: entity, code, year, life_satisfaction, gdp_per_capita, region.",
+                  "children": null
+                },
+                {
+                  "id": "data_record_count",
+                  "item": "data_file",
+                  "aspect": "record_count",
+                  "expected": "The visualization accounts for all 142 non-empty data rows rather than dropping or fabricating rows.",
+                  "children": null
+                },
+                {
+                  "id": "data_first_last_records",
+                  "item": "data_file",
+                  "aspect": "range_match",
+                  "expected": "The displayed data domain is consistent with the first record ['Albania', 'ALB', 2024, 5.411, 21641.074, 'Europe'] and last record ['Zimbabwe', 'ZWE', 2024, 3.396, 5215.253, 'Africa'].",
+                  "children": null
+                },
+                {
+                  "id": "data_scatter_mapping",
+                  "item": "point_mark",
+                  "aspect": "mapping_match",
+                  "expected": "Each point maps one row: entity/code/region identify the point, life_satisfaction maps the y-position, and gdp_per_capita maps the x-position.",
+                  "children": null
+                },
+                {
+                  "id": "data_no_fabrication",
+                  "item": "data_file",
+                  "aspect": "no_fabrication",
+                  "expected": "For this scatter (single_view_with_filter) task based on 142 rows using entity, code, year, life_satisfaction, gdp_per_capita, region, the rendered chart should only present visible data records, categories/groups, series, regions, nodes, links, intervals, dates, and numeric values that come from the official data files or from derivations explicitly requested by the task. It must not add extra visible records, categories, series, regions, nodes, links, intervals, dates, or numeric values as if they were data. Axis ticks, gridline labels, rounded scale endpoints, continuous visual-map tick labels, legend labels, units, titles, subtitles, annotations, and control labels are acceptable presentation aids and should not be counted as fabricated data records unless they are presented as actual data marks or data labels.",
+                  "children": null
+                }
+              ]
+            },
+            {
+              "description": "Visual encodings.",
+              "children": [
+                {
+                  "id": "data_visual_mapping",
+                  "item": "mark",
+                  "aspect": "mapping_match",
+                  "expected": "For this scatter (single_view_with_filter) task based on 142 rows using entity, code, year, life_satisfaction, gdp_per_capita, region, visible marks must encode the official data rather than arbitrary styling. Each point must correspond to an official row, x/y position must encode the official numeric columns, and color/size/grouping must follow official group or value columns when used. Do not fail this item solely for static styling, label clipping, overlap, or layout issues unless those issues prevent verifying the required data marks or values.",
+                  "children": null
+                }
+              ]
+            }
+          ]
+        },
+        "static_visual_correctness": {
+          "description": "Whether the default visual state matches the intended chart design and reference visual characteristics.",
+          "children": [
+            {
+              "description": "Overall composition.",
+              "children": [
+                {
+                  "id": "static_single_scatter_panel",
+                  "item": "chart_container",
+                  "aspect": "layout",
+                  "expected": "The default view is one scatterplot card with a single shared x/y plotting area and no unrelated dashboard panels or subplots.",
+                  "children": null
+                },
+                {
+                  "id": "static_plot_legend_spacing",
+                  "item": "plot_area",
+                  "aspect": "spacing",
+                  "expected": "The plot, title, axis labels, and legend have enough spacing that labels and markers are readable without severe overlap.",
+                  "children": null
+                }
+              ]
+            },
+            {
+              "description": "Text, axes, and legend.",
+              "children": [
+                {
+                  "id": "static_title_text",
+                  "item": "title",
+                  "aspect": "presence",
+                  "expected": "The default view shows the exact chart title 'Self-reported life satisfaction vs. GDP per capita, 2024' near the top of the chart.",
+                  "children": null
+                },
+                {
+                  "id": "static_axis_labels",
+                  "item": "axis_label",
+                  "aspect": "text_presence",
+                  "expected": "The x-axis is labeled 'GDP per capita (log scale)' and the y-axis is labeled 'Life satisfaction'.",
+                  "children": null
+                },
+                {
+                  "id": "static_group_labels",
+                  "item": "legend",
+                  "aspect": "text_presence",
+                  "expected": "The point groups are identifiable through a horizontal legend centered below the plot area, and the labels include exactly: North America, South America, Africa, Europe, Asia, Oceania.",
+                  "children": null
+                },
+                {
+                  "id": "static_no_extra_controls",
+                  "item": "control",
+                  "aspect": "absence",
+                  "expected": "The default view does not add search boxes, sliders, or extra filter panels; group filtering is exposed through the visible legend items.",
+                  "children": null
+                }
+              ]
+            },
+            {
+              "description": "Color, marker, and plot styling.",
+              "children": [
+                {
+                  "id": "static_scatter_point_cloud_form",
+                  "item": "point_mark",
+                  "aspect": "form",
+                  "expected": "The primary visualization is a single scatterplot point cloud with 142 points distributed across the two numeric axes.",
+                  "children": null
+                },
+                {
+                  "id": "static_point_color_mapping",
+                  "item": "point_mark",
+                  "aspect": "color_mapping",
+                  "expected": "Point and legend colors follow the group order mapping: North America=#EA7A66, South America=#B65CA5, Africa=#8461C8, Europe=#4A7AB7, Asia=#2E9D9B, Oceania=#61A65B.",
+                  "children": null
+                },
+                {
+                  "id": "static_marker_shape_mapping",
+                  "item": "point_mark",
+                  "aspect": "shape_mapping",
+                  "expected": "Point symbols follow the group order mapping: North America=rect, South America=diamond, Africa=triangle, Europe=circle, Asia=pin, Oceania=roundRect.",
+                  "children": null
+                },
+                {
+                  "id": "static_marker_mode",
+                  "item": "point_mark",
+                  "aspect": "fill_and_stroke",
+                  "expected": "The scatter marks use filled markers with visible colored outlines with symbol size around 11px.",
+                  "children": null
+                },
+                {
+                  "id": "static_background_grid_style",
+                  "item": "background_and_grid",
+                  "aspect": "color_and_stroke",
+                  "expected": "The chart surface uses background #F7FAFC, dashed gridlines use #e3ebf3, and axis text uses #61758b.",
+                  "children": null
+                },
+                {
+                  "id": "static_log_x_axis",
+                  "item": "x_axis",
+                  "aspect": "scale_domain",
+                  "expected": "The x-axis uses a logarithmic scale, visible through non-linear tick spacing and comma-formatted GDP-per-capita tick labels.",
+                  "children": null
+                }
+              ]
+            }
+          ]
+        },
+        "interaction_correctness": {
+          "description": "Whether the task-specified interactions produce the required feedback.",
+          "children": [
+            {
+              "description": "Task interactions.",
+              "children": [
+                {
+                  "id": "interaction_01_tooltip_trigger",
+                  "trigger": "hover",
+                  "target": "scatter_point",
+                  "effect": "event_response",
+                  "expected": "The chart responds when the evaluator performs hover on scatter_point.",
+                  "children": null
+                },
+                {
+                  "id": "interaction_01_tooltip_expected_effect",
+                  "trigger": "hover",
+                  "target": "scatter_point",
+                  "effect": "tooltip",
+                  "expected": "Hovering over a point shows the country name together with its life-satisfaction and GDP-per-capita values.",
+                  "children": null
+                },
+                {
+                  "id": "interaction_01_tooltip_tooltip_content",
+                  "trigger": "hover",
+                  "target": "scatter_point",
+                  "effect": "show_tooltip_content",
+                  "expected": "The tooltip includes the relevant category/time/entity context and the corresponding numeric value from the data file.",
+                  "children": null
+                },
+                {
+                  "id": "interaction_02_filter_trigger",
+                  "trigger": "click",
+                  "target": "legend_item",
+                  "effect": "event_response",
+                  "expected": "The chart responds when the evaluator performs click on legend_item.",
+                  "children": null
+                },
+                {
+                  "id": "interaction_02_filter_expected_effect",
+                  "trigger": "click",
+                  "target": "legend_item",
+                  "effect": "filter",
+                  "expected": "Clicking a legend item toggles the corresponding point group on or off while preserving the scatter axes.",
+                  "children": null
+                },
+                {
+                  "id": "interaction_02_filter_toggle_visibility",
+                  "trigger": "click",
+                  "target": "legend_item",
+                  "effect": "toggle_visibility",
+                  "expected": "The interaction changes only the selected group or series visibility state rather than hiding unrelated groups by mistake.",
+                  "children": null
+                },
+                {
+                  "id": "interaction_02_filter_preserve_axes_or_layout",
+                  "trigger": "click",
+                  "target": "legend_item",
+                  "effect": "preserve_layout",
+                  "expected": "The interaction preserves the chart's axis/grid layout and does not rescale or shift the main plotting region unexpectedly.",
+                  "children": null
+                },
+                {
+                  "id": "interaction_03_highlight_trigger",
+                  "trigger": "hover",
+                  "target": "legend_item",
+                  "effect": "event_response",
+                  "expected": "The chart responds when the evaluator performs hover on legend_item.",
+                  "children": null
+                },
+                {
+                  "id": "interaction_03_highlight_expected_effect",
+                  "trigger": "hover",
+                  "target": "legend_item",
+                  "effect": "highlight",
+                  "expected": "Hovering over a legend item highlights the corresponding point group while keeping the other groups visually subordinate.",
+                  "children": null
+                },
+                {
+                  "id": "interaction_03_highlight_highlight_feedback",
+                  "trigger": "hover",
+                  "target": "legend_item",
+                  "effect": "highlight",
+                  "expected": "The target mark receives visible emphasis while unrelated marks remain visually subordinate.",
+                  "children": null
+                },
+                {
+                  "id": "interaction_no_layout_shift",
+                  "trigger": "interaction",
+                  "target": "scatter",
+                  "effect": "stability",
+                  "expected": "Interactions do not permanently shift the layout, corrupt labels, or leave unrelated marks in an incorrect state.",
+                  "children": null
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "benchmark_task_id": "iC2C-C006-T06",
+      "legacy_task_id": "seed_0006_d06",
+      "difficulty": {
+        "version": "intrinsic_v1",
+        "label": "medium",
+        "score": 51,
+        "interaction_specification": 25,
+        "target_grounding": 15,
+        "visual_specification": 9,
+        "data_transformation": 2,
+        "signals": {
+          "semantic_action_count": 3,
+          "distinct_effect_count": 7,
+          "distinct_target_count": 2,
+          "data_rubric_leaf_count": 6,
+          "static_rubric_leaf_count": 12,
+          "interaction_rubric_leaf_count": 11,
+          "transformation_aspect_count": 0,
+          "data_file_count": 1
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,13 @@
+pydantic>=2.7,<3
+pandas>=2.2,<3
+openpyxl>=3.0,<4
+pyyaml>=6.0,<7
+jsonschema>=4.23,<5
+playwright>=1.52,<2
+Pillow>=10,<12
+scikit-image>=0.23,<1
+nltk>=3.8,<4
+torch>=2.0,<3
+transformers>=4.40,<5
+pytesseract>=0.3,<1
+easyocr>=1.7,<2

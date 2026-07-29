@@ -1,0 +1,10 @@
+{
+  "api_key": "<YOUR_API_KEY>",
+  "base_url": "<OPENAI_COMPATIBLE_BASE_URL>",
+  "model": "your-openai-compatible-model",
+  "max_tokens": 8192,
+  "temperature": 0.2,
+  "top_p": 0.95,
+  "n": 1,
+  "stop": []
+}

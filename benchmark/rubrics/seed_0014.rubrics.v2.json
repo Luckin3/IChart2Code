@@ -1,0 +1,601 @@
+{
+  "seed_id": "seed_0014",
+  "rubric_version": "v2_item_aspect_effect",
+  "design_guideline": "docs/benchmark/rubric-design-guidelines.md",
+  "score_reporting": {
+    "executability_gate": "hard_gate",
+    "reported_scores": [
+      "data_score",
+      "static_score",
+      "interaction_score"
+    ],
+    "aggregation": "Report the three scored dimensions separately; do not force a final combined score."
+  },
+  "task_count": 2,
+  "tasks": {
+    "seed_0014_d02": {
+      "task_summary": {
+        "chart_form": "boxplot",
+        "layout": "distribution_single_view",
+        "data_family": "distribution_summary",
+        "data_semantics": "7 rows using YE quarter, min, lower quartile, median, upper quartile, max",
+        "visual_intent": "boxplot chart for Quarterly route-delay spread, composite, matching the current canonical default screenshot's layout, text hierarchy, and mark styling",
+        "interaction_intent": "1. tooltip: hover box_item. Expected effect: Hovering a box shows replacement minimum, lower quartile, median, upper quartile, and maximum values."
+      },
+      "canonical_interaction_verification": {
+        "status": "verified",
+        "evidence_path": "benchmark/rubrics/_evidence/seed_0014/interaction_verification.json",
+        "verified_interactions": [
+          {
+            "trigger": "hover_or_highlight",
+            "target": "primary_mark",
+            "series_index": 0,
+            "data_index": 3,
+            "before_screenshot": "benchmark/rubrics/_evidence/seed_0014/seed_0014_d02_interaction_before.png",
+            "after_hover_screenshot": "benchmark/rubrics/_evidence/seed_0014/seed_0014_d02_interaction_after.png",
+            "observed_text": "YE Mar 22\nMin: 3\nQ1: 45,100\nMedian: 57,100\nQ3: 61,100\nMax: 65,400\n---\nYE Mar 22\nMin: 3\nQ1: 45,100\nMedian: 57,100\nQ3: 61,100\nMax: 65,400\n---\nYE Mar 22\n---\nMin: 3\n---\nQ1: 45,100\n---\nMedian: 57,100\n---\nQ3: 61,100\n---\nMax: 65,400",
+            "verified_effects": [
+              "show_tooltip_or_highlight"
+            ]
+          }
+        ],
+        "data_checks": {
+          "status": "passed",
+          "checks": [
+            {
+              "name": "boxplot_item_count_matches_rows",
+              "passed": true,
+              "detail": "chart=7 rows=7"
+            },
+            {
+              "name": "boxplot_schema_has_five_number_columns",
+              "passed": true,
+              "detail": "columns=['YE quarter', 'min', 'lower quartile', 'median', 'upper quartile', 'max']"
+            }
+          ],
+          "warnings": []
+        },
+        "console_errors": []
+      },
+      "rubric_tree": {
+        "executability_gate": {
+          "description": "Whether the submitted HTML can be opened and rendered as an executable chart page.",
+          "children": [
+            {
+              "id": "exec_html_loads",
+              "item": "html_file",
+              "aspect": "loadability",
+              "expected": "The HTML file opens in a browser without fatal runtime errors.",
+              "children": null
+            },
+            {
+              "id": "exec_chart_renders",
+              "item": "chart",
+              "aspect": "rendering",
+              "expected": "The page renders a visible boxplot chart with the expected marks and text.",
+              "children": null
+            },
+            {
+              "id": "exec_offline_runtime",
+              "item": "runtime",
+              "aspect": "offline_execution",
+              "expected": "The chart renders without depending on unavailable remote resources.",
+              "children": null
+            },
+            {
+              "id": "exec_container_fit",
+              "item": "container",
+              "aspect": "viewport_fit",
+              "expected": "The chart fits within the specified viewport and chart container.",
+              "children": null
+            }
+          ]
+        },
+        "data_fidelity": {
+          "description": "Whether the rendered chart faithfully represents the provided data file.",
+          "children": [
+            {
+              "description": "Schema, records, and domain.",
+              "children": [
+                {
+                  "id": "data_schema_columns",
+                  "item": "data_file",
+                  "aspect": "exact_match",
+                  "expected": "The chart is based on the provided data file columns exactly: YE quarter, min, lower quartile, median, upper quartile, max.",
+                  "children": null
+                },
+                {
+                  "id": "data_record_count",
+                  "item": "data_file",
+                  "aspect": "record_count",
+                  "expected": "The visualization accounts for all 7 non-empty data rows rather than dropping or fabricating rows.",
+                  "children": null
+                },
+                {
+                  "id": "data_first_last_records",
+                  "item": "data_file",
+                  "aspect": "range_match",
+                  "expected": "The displayed data domain is consistent with the first record ['YE Jun 21', '40200', '59800', '63800', '70200', '97200'] and last record ['YE Dec 22', '28100', '49700', '57200', '64300', '121800'].",
+                  "children": null
+                },
+                {
+                  "id": "data_boxplot_quantiles",
+                  "item": "box_item",
+                  "aspect": "five_number_summary",
+                  "expected": "Each box encodes the provided minimum, lower quartile, median, upper quartile, and maximum values for its quarter.",
+                  "children": null
+                },
+                {
+                  "id": "data_no_fabrication",
+                  "item": "data_file",
+                  "aspect": "no_fabrication",
+                  "expected": "For this boxplot (distribution_single_view) task based on 7 rows using YE quarter, min, lower quartile, median, upper quartile, max, the rendered chart should only present visible data records, categories/groups, series, regions, nodes, links, intervals, dates, and numeric values that come from the official data files or from derivations explicitly requested by the task. It must not add extra visible records, categories, series, regions, nodes, links, intervals, dates, or numeric values as if they were data. Axis ticks, gridline labels, rounded scale endpoints, continuous visual-map tick labels, legend labels, units, titles, subtitles, annotations, and control labels are acceptable presentation aids and should not be counted as fabricated data records unless they are presented as actual data marks or data labels.",
+                  "children": null
+                }
+              ]
+            },
+            {
+              "description": "Visual encodings.",
+              "children": [
+                {
+                  "id": "data_visual_mapping",
+                  "item": "mark",
+                  "aspect": "mapping_match",
+                  "expected": "For this boxplot (distribution_single_view) task based on 7 rows using YE quarter, min, lower quartile, median, upper quartile, max, visible marks must encode the official data rather than arbitrary styling. Each boxplot group must come from official distribution rows, and whisker, quartile, and median positions must encode the official min/lower/median/upper/max values. Do not fail this item solely for static styling, label clipping, overlap, or layout issues unless those issues prevent verifying the required data marks or values.",
+                  "children": null
+                }
+              ]
+            }
+          ]
+        },
+        "static_visual_correctness": {
+          "description": "Whether the default visual state matches the intended chart design and reference visual characteristics.",
+          "children": [
+            {
+              "description": "Overall composition.",
+              "children": [
+                {
+                  "id": "static_page_background",
+                  "item": "page_background",
+                  "aspect": "color",
+                  "expected": "The page and chart frame use the canonical background #ffffff, with no dark panel or extra dashboard cards.",
+                  "children": null
+                },
+                {
+                  "id": "static_single_boxplot_panel",
+                  "item": "chart_container",
+                  "aspect": "layout",
+                  "expected": "The default view contains exactly one boxplot panel with category labels and one numeric value axis; no extra bar, line, or scatter subplot is added.",
+                  "children": null
+                },
+                {
+                  "id": "static_title_text_and_style",
+                  "item": "title",
+                  "aspect": "text_style",
+                  "expected": "The exact title 'Quarterly route-delay spread, composite' is visible in the canonical title position and style, using dark text and enough spacing from the plotting grid.",
+                  "children": null
+                },
+                {
+                  "id": "static_optional_side_caption",
+                  "item": "title_panel",
+                  "aspect": "layout",
+                  "expected": "No side-caption column is present; the title is above the plot and the chart grid uses the full central width.",
+                  "children": null
+                },
+                {
+                  "id": "static_plot_orientation",
+                  "item": "boxplot_panel",
+                  "aspect": "form",
+                  "expected": "The d02 variant uses a vertical boxplot layout, with category labels on the x-axis and numeric values on the y-axis.",
+                  "children": null
+                }
+              ]
+            },
+            {
+              "description": "Axes, highlight, and boxplot marks.",
+              "children": [
+                {
+                  "id": "static_boxplot_category_labels",
+                  "item": "axis_category",
+                  "aspect": "text_presence",
+                  "expected": "The category axis includes the box labels exactly in canonical order: YE Jun 21, YE Sep 21, YE Dec 21, YE Mar 22, YE Jun 22, YE Sep 22, YE Dec 22.",
+                  "children": null
+                },
+                {
+                  "id": "static_value_axis_scale",
+                  "item": "axis_value",
+                  "aspect": "scale_domain",
+                  "expected": "The numeric axis spans the full min-to-max range of the five-number summaries, with dashed gridlines and no clipped whiskers.",
+                  "children": null
+                },
+                {
+                  "id": "static_highlight_last_categories",
+                  "item": "highlight_band",
+                  "aspect": "presence",
+                  "expected": "A pale red translucent rectangular band sits behind the final three categories (YE Jun 22, YE Sep 22, YE Dec 22) and stays behind the boxplot marks.",
+                  "children": null
+                },
+                {
+                  "id": "static_boxplot_five_number_shape",
+                  "item": "box_item",
+                  "aspect": "form",
+                  "expected": "Each category is rendered as a box-and-whisker mark representing min, Q1, median, Q3, and max, rather than a simple interval bar.",
+                  "children": null
+                },
+                {
+                  "id": "static_box_style_and_median",
+                  "item": "box_item",
+                  "aspect": "styling",
+                  "expected": "Boxes use the canonical translucent fill with a saturated blue/orange outline; median lines and whiskers remain visible against the fill.",
+                  "children": null
+                },
+                {
+                  "id": "static_boxplot_median_visibility",
+                  "item": "box_item",
+                  "aspect": "readability",
+                  "expected": "The median line inside each box remains distinguishable from the box border, and whisker caps are visible for all categories.",
+                  "children": null
+                }
+              ]
+            }
+          ]
+        },
+        "interaction_correctness": {
+          "description": "Whether the task-specified interactions produce the required feedback.",
+          "children": [
+            {
+              "description": "Task interactions.",
+              "children": [
+                {
+                  "id": "interaction_01_tooltip_trigger",
+                  "trigger": "hover",
+                  "target": "box_item",
+                  "effect": "event_response",
+                  "expected": "The chart responds when the evaluator performs hover on box_item.",
+                  "children": null
+                },
+                {
+                  "id": "interaction_01_tooltip_expected_effect",
+                  "trigger": "hover",
+                  "target": "box_item",
+                  "effect": "tooltip",
+                  "expected": "Hovering a box shows replacement minimum, lower quartile, median, upper quartile, and maximum values.",
+                  "children": null
+                },
+                {
+                  "id": "interaction_01_tooltip_tooltip_content",
+                  "trigger": "hover",
+                  "target": "box_item",
+                  "effect": "show_tooltip_content",
+                  "expected": "The tooltip includes the relevant category/time/entity context and the corresponding numeric value from the data file.",
+                  "children": null
+                },
+                {
+                  "id": "interaction_no_layout_shift",
+                  "trigger": "interaction",
+                  "target": "boxplot",
+                  "effect": "stability",
+                  "expected": "Interactions do not permanently shift the layout, corrupt labels, or leave unrelated marks in an incorrect state.",
+                  "children": null
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "benchmark_task_id": "iC2C-C014-T02",
+      "legacy_task_id": "seed_0014_d02",
+      "difficulty": {
+        "version": "intrinsic_v1",
+        "label": "easy",
+        "score": 27,
+        "interaction_specification": 6,
+        "target_grounding": 8,
+        "visual_specification": 8,
+        "data_transformation": 5,
+        "signals": {
+          "semantic_action_count": 1,
+          "distinct_effect_count": 3,
+          "distinct_target_count": 1,
+          "data_rubric_leaf_count": 6,
+          "static_rubric_leaf_count": 11,
+          "interaction_rubric_leaf_count": 4,
+          "transformation_aspect_count": 1,
+          "data_file_count": 1
+        }
+      }
+    },
+    "seed_0014_d06": {
+      "task_summary": {
+        "chart_form": "boxplot",
+        "layout": "distribution_single_view",
+        "data_family": "distribution_summary",
+        "data_semantics": "7 rows using YE quarter, min, lower quartile, median, upper quartile, max",
+        "visual_intent": "boxplot chart for EU emigration simulation boxplots, year ending (YE) quarterly, composite, matching the current canonical default screenshot's layout, text hierarchy, and mark styling",
+        "interaction_intent": "1. tooltip: hover box_item. Expected effect: Hovering a box still displays minimum, quartile, median, and maximum values."
+      },
+      "canonical_interaction_verification": {
+        "status": "verified",
+        "evidence_path": "benchmark/rubrics/_evidence/seed_0014/interaction_verification.json",
+        "verified_interactions": [
+          {
+            "trigger": "hover_or_highlight",
+            "target": "primary_mark",
+            "series_index": 0,
+            "data_index": 3,
+            "before_screenshot": "benchmark/rubrics/_evidence/seed_0014/seed_0014_d06_interaction_before.png",
+            "after_hover_screenshot": "benchmark/rubrics/_evidence/seed_0014/seed_0014_d06_interaction_after.png",
+            "observed_text": "YE Mar 22\nMin: 3\nQ1: 231,212\nMedian: 234,757\nQ3: 235,857\nMax: 236,996\n---\nYE Mar 22\nMin: 3\nQ1: 231,212\nMedian: 234,757\nQ3: 235,857\nMax: 236,996\n---\nYE Mar 22\n---\nMin: 3\n---\nQ1: 231,212\n---\nMedian: 234,757\n---\nQ3: 235,857\n---\nMax: 236,996",
+            "verified_effects": [
+              "show_tooltip_or_highlight"
+            ]
+          }
+        ],
+        "data_checks": {
+          "status": "passed",
+          "checks": [
+            {
+              "name": "boxplot_item_count_matches_rows",
+              "passed": true,
+              "detail": "chart=7 rows=7"
+            },
+            {
+              "name": "boxplot_schema_has_five_number_columns",
+              "passed": true,
+              "detail": "columns=['YE quarter', 'min', 'lower quartile', 'median', 'upper quartile', 'max']"
+            }
+          ],
+          "warnings": []
+        },
+        "console_errors": []
+      },
+      "rubric_tree": {
+        "executability_gate": {
+          "description": "Whether the submitted HTML can be opened and rendered as an executable chart page.",
+          "children": [
+            {
+              "id": "exec_html_loads",
+              "item": "html_file",
+              "aspect": "loadability",
+              "expected": "The HTML file opens in a browser without fatal runtime errors.",
+              "children": null
+            },
+            {
+              "id": "exec_chart_renders",
+              "item": "chart",
+              "aspect": "rendering",
+              "expected": "The page renders a visible boxplot chart with the expected marks and text.",
+              "children": null
+            },
+            {
+              "id": "exec_offline_runtime",
+              "item": "runtime",
+              "aspect": "offline_execution",
+              "expected": "The chart renders without depending on unavailable remote resources.",
+              "children": null
+            },
+            {
+              "id": "exec_container_fit",
+              "item": "container",
+              "aspect": "viewport_fit",
+              "expected": "The chart fits within the specified viewport and chart container.",
+              "children": null
+            }
+          ]
+        },
+        "data_fidelity": {
+          "description": "Whether the rendered chart faithfully represents the provided data file.",
+          "children": [
+            {
+              "description": "Schema, records, and domain.",
+              "children": [
+                {
+                  "id": "data_schema_columns",
+                  "item": "data_file",
+                  "aspect": "exact_match",
+                  "expected": "The chart is based on the provided data file columns exactly: YE quarter, min, lower quartile, median, upper quartile, max.",
+                  "children": null
+                },
+                {
+                  "id": "data_record_count",
+                  "item": "data_file",
+                  "aspect": "record_count",
+                  "expected": "The visualization accounts for all 7 non-empty data rows rather than dropping or fabricating rows.",
+                  "children": null
+                },
+                {
+                  "id": "data_first_last_records",
+                  "item": "data_file",
+                  "aspect": "range_match",
+                  "expected": "The displayed data domain is consistent with the first record ['YE Jun 21', '161648', '194928', '197479', '199798', '213476'] and last record ['YE Dec 22', '108251', '185730', '203432', '222812', '394460'].",
+                  "children": null
+                },
+                {
+                  "id": "data_boxplot_quantiles",
+                  "item": "box_item",
+                  "aspect": "five_number_summary",
+                  "expected": "Each box encodes the provided minimum, lower quartile, median, upper quartile, and maximum values for its quarter.",
+                  "children": null
+                },
+                {
+                  "id": "data_no_fabrication",
+                  "item": "data_file",
+                  "aspect": "no_fabrication",
+                  "expected": "For this boxplot (distribution_single_view) task based on 7 rows using YE quarter, min, lower quartile, median, upper quartile, max, the rendered chart should only present visible data records, categories/groups, series, regions, nodes, links, intervals, dates, and numeric values that come from the official data files or from derivations explicitly requested by the task. It must not add extra visible records, categories, series, regions, nodes, links, intervals, dates, or numeric values as if they were data. Axis ticks, gridline labels, rounded scale endpoints, continuous visual-map tick labels, legend labels, units, titles, subtitles, annotations, and control labels are acceptable presentation aids and should not be counted as fabricated data records unless they are presented as actual data marks or data labels.",
+                  "children": null
+                }
+              ]
+            },
+            {
+              "description": "Visual encodings.",
+              "children": [
+                {
+                  "id": "data_visual_mapping",
+                  "item": "mark",
+                  "aspect": "mapping_match",
+                  "expected": "For this boxplot (distribution_single_view) task based on 7 rows using YE quarter, min, lower quartile, median, upper quartile, max, visible marks must encode the official data rather than arbitrary styling. Each boxplot group must come from official distribution rows, and whisker, quartile, and median positions must encode the official min/lower/median/upper/max values. Do not fail this item solely for static styling, label clipping, overlap, or layout issues unless those issues prevent verifying the required data marks or values.",
+                  "children": null
+                }
+              ]
+            }
+          ]
+        },
+        "static_visual_correctness": {
+          "description": "Whether the default visual state matches the intended chart design and reference visual characteristics.",
+          "children": [
+            {
+              "description": "Overall composition.",
+              "children": [
+                {
+                  "id": "static_page_background",
+                  "item": "page_background",
+                  "aspect": "color",
+                  "expected": "The page and chart frame use the canonical background #ffffff, with no dark panel or extra dashboard cards.",
+                  "children": null
+                },
+                {
+                  "id": "static_single_boxplot_panel",
+                  "item": "chart_container",
+                  "aspect": "layout",
+                  "expected": "The default view contains exactly one boxplot panel with category labels and one numeric value axis; no extra bar, line, or scatter subplot is added.",
+                  "children": null
+                },
+                {
+                  "id": "static_title_text_and_style",
+                  "item": "title",
+                  "aspect": "text_style",
+                  "expected": "The exact title 'EU emigration simulation boxplots, year ending (YE) quarterly, composite' is visible in the canonical title position and style, using dark text and enough spacing from the plotting grid.",
+                  "children": null
+                },
+                {
+                  "id": "static_optional_side_caption",
+                  "item": "title_panel",
+                  "aspect": "layout",
+                  "expected": "The side-caption layout reserves a wide left title/caption column and shifts the boxplot grid right; the title 'EU emigration simulation boxplots, year ending (YE) quarterly, composite' is left-aligned in that side column.",
+                  "children": null
+                },
+                {
+                  "id": "static_plot_orientation",
+                  "item": "boxplot_panel",
+                  "aspect": "form",
+                  "expected": "The d06 side-caption variant uses a horizontal boxplot layout, with category labels on the y-axis and numeric values on the x-axis.",
+                  "children": null
+                }
+              ]
+            },
+            {
+              "description": "Axes, highlight, and boxplot marks.",
+              "children": [
+                {
+                  "id": "static_boxplot_category_labels",
+                  "item": "axis_category",
+                  "aspect": "text_presence",
+                  "expected": "The category axis includes the box labels exactly in canonical order: YE Jun 21, YE Sep 21, YE Dec 21, YE Mar 22, YE Jun 22, YE Sep 22, YE Dec 22.",
+                  "children": null
+                },
+                {
+                  "id": "static_value_axis_scale",
+                  "item": "axis_value",
+                  "aspect": "scale_domain",
+                  "expected": "The numeric axis spans the full min-to-max range of the five-number summaries, with dashed gridlines and no clipped whiskers.",
+                  "children": null
+                },
+                {
+                  "id": "static_highlight_last_categories",
+                  "item": "highlight_band",
+                  "aspect": "presence",
+                  "expected": "This side-caption variant does not use the final-category highlight band; the reserved side title column is the distinguishing layout feature.",
+                  "children": null
+                },
+                {
+                  "id": "static_boxplot_five_number_shape",
+                  "item": "box_item",
+                  "aspect": "form",
+                  "expected": "Each category is rendered as a box-and-whisker mark representing min, Q1, median, Q3, and max, rather than a simple interval bar.",
+                  "children": null
+                },
+                {
+                  "id": "static_box_style_and_median",
+                  "item": "box_item",
+                  "aspect": "styling",
+                  "expected": "Boxes use the canonical translucent fill with a saturated blue/orange outline; median lines and whiskers remain visible against the fill.",
+                  "children": null
+                },
+                {
+                  "id": "static_boxplot_median_visibility",
+                  "item": "box_item",
+                  "aspect": "readability",
+                  "expected": "The median line inside each box remains distinguishable from the box border, and whisker caps are visible for all categories.",
+                  "children": null
+                }
+              ]
+            }
+          ]
+        },
+        "interaction_correctness": {
+          "description": "Whether the task-specified interactions produce the required feedback.",
+          "children": [
+            {
+              "description": "Task interactions.",
+              "children": [
+                {
+                  "id": "interaction_01_tooltip_trigger",
+                  "trigger": "hover",
+                  "target": "box_item",
+                  "effect": "event_response",
+                  "expected": "The chart responds when the evaluator performs hover on box_item.",
+                  "children": null
+                },
+                {
+                  "id": "interaction_01_tooltip_expected_effect",
+                  "trigger": "hover",
+                  "target": "box_item",
+                  "effect": "tooltip",
+                  "expected": "Hovering a box still displays minimum, quartile, median, and maximum values.",
+                  "children": null
+                },
+                {
+                  "id": "interaction_01_tooltip_tooltip_content",
+                  "trigger": "hover",
+                  "target": "box_item",
+                  "effect": "show_tooltip_content",
+                  "expected": "The tooltip includes the relevant category/time/entity context and the corresponding numeric value from the data file.",
+                  "children": null
+                },
+                {
+                  "id": "interaction_no_layout_shift",
+                  "trigger": "interaction",
+                  "target": "boxplot",
+                  "effect": "stability",
+                  "expected": "Interactions do not permanently shift the layout, corrupt labels, or leave unrelated marks in an incorrect state.",
+                  "children": null
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "benchmark_task_id": "iC2C-C014-T06",
+      "legacy_task_id": "seed_0014_d06",
+      "difficulty": {
+        "version": "intrinsic_v1",
+        "label": "easy",
+        "score": 27,
+        "interaction_specification": 6,
+        "target_grounding": 8,
+        "visual_specification": 8,
+        "data_transformation": 5,
+        "signals": {
+          "semantic_action_count": 1,
+          "distinct_effect_count": 3,
+          "distinct_target_count": 1,
+          "data_rubric_leaf_count": 6,
+          "static_rubric_leaf_count": 11,
+          "interaction_rubric_leaf_count": 4,
+          "transformation_aspect_count": 1,
+          "data_file_count": 1
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,18 @@
+{
+  "selected_tasks": 100,
+  "models": [
+    "Gemini 3.1 Flash",
+    "Qwen3-VL-8B-Instruct"
+  ],
+  "generated_charts": 200,
+  "distinct_rubric_definitions_across_tasks": 2895,
+  "rubric_item_evaluation_instances": 5790,
+  "instances_by_dimension": {
+    "data_fidelity": 1166,
+    "static_visual": 2386,
+    "interaction_correctness": 2238
+  },
+  "annotators": 3,
+  "raw_human_judgments": 17370,
+  "reference_labels": "adjudicated human labels"
+}

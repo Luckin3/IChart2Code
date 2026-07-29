@@ -1,0 +1,653 @@
+{
+  "seed_id": "seed_0015",
+  "rubric_version": "v2_item_aspect_effect",
+  "design_guideline": "docs/benchmark/rubric-design-guidelines.md",
+  "score_reporting": {
+    "executability_gate": "hard_gate",
+    "reported_scores": [
+      "data_score",
+      "static_score",
+      "interaction_score"
+    ],
+    "aggregation": "Report the three scored dimensions separately; do not force a final combined score."
+  },
+  "task_count": 2,
+  "tasks": {
+    "seed_0015_d02": {
+      "task_summary": {
+        "chart_form": "radar",
+        "layout": "radar_profile",
+        "data_family": "multivariate_profile",
+        "data_semantics": "6 rows using indicator, Atlas team, Beacon team, Cinder team",
+        "visual_intent": "radar chart for Capability profile across delivery models, matching the current canonical default screenshot's layout, text hierarchy, and mark styling",
+        "interaction_intent": "1. tooltip: hover line. Expected effect: Hovering radar regions shows indicator values for the corresponding country profile. 2. legend_toggle: click legend_item. Expected effect: Clicking legend entries hides or shows each replacement country series."
+      },
+      "canonical_interaction_verification": {
+        "status": "verified",
+        "evidence_path": "benchmark/rubrics/_evidence/seed_0015/interaction_verification.json",
+        "verified_interactions": [
+          {
+            "trigger": "hover_or_highlight",
+            "target": "primary_mark",
+            "series_index": 0,
+            "data_index": 2,
+            "before_screenshot": "benchmark/rubrics/_evidence/seed_0015/seed_0015_d02_interaction_before.png",
+            "after_hover_screenshot": "benchmark/rubrics/_evidence/seed_0015/seed_0015_d02_interaction_after.png",
+            "observed_text": "Cinder team\n---\nBacklog health\n50\nRelease reliability\n46\nPlatform automation\n43\nIncident readiness\n48\nCustomer loop\n52\nKnowledge sharing\n58\n---\nBacklog health\n50\n---\nRelease reliability\n46\n---\nPlatform automation\n43\n---\nIncident readiness\n48\n---\nCustomer loop\n52\n---\nKnowledge sharing\n58",
+            "verified_effects": [
+              "show_tooltip_or_highlight"
+            ]
+          },
+          {
+            "trigger": "click",
+            "target": "legend_item",
+            "observed_state": {
+              "firstName": "Atlas team",
+              "before": {},
+              "after": {
+                "Atlas team": false
+              }
+            },
+            "verified_effects": [
+              "legend_selection_changed"
+            ]
+          }
+        ],
+        "data_checks": {
+          "status": "passed",
+          "checks": [
+            {
+              "name": "radar_profile_count_matches_value_columns",
+              "passed": true,
+              "detail": "chart=3 profiles=3"
+            },
+            {
+              "name": "radar_indicator_count_matches_rows",
+              "passed": true,
+              "detail": "chart=6 rows=6"
+            }
+          ],
+          "warnings": []
+        },
+        "console_errors": []
+      },
+      "rubric_tree": {
+        "executability_gate": {
+          "description": "Whether the submitted HTML can be opened and rendered as an executable chart page.",
+          "children": [
+            {
+              "id": "exec_html_loads",
+              "item": "html_file",
+              "aspect": "loadability",
+              "expected": "The HTML file opens in a browser without fatal runtime errors.",
+              "children": null
+            },
+            {
+              "id": "exec_chart_renders",
+              "item": "chart",
+              "aspect": "rendering",
+              "expected": "The page renders a visible radar chart with the expected marks and text.",
+              "children": null
+            },
+            {
+              "id": "exec_offline_runtime",
+              "item": "runtime",
+              "aspect": "offline_execution",
+              "expected": "The chart renders without depending on unavailable remote resources.",
+              "children": null
+            },
+            {
+              "id": "exec_container_fit",
+              "item": "container",
+              "aspect": "viewport_fit",
+              "expected": "The chart fits within the specified viewport and chart container.",
+              "children": null
+            }
+          ]
+        },
+        "data_fidelity": {
+          "description": "Whether the rendered chart faithfully represents the provided data file.",
+          "children": [
+            {
+              "description": "Schema, records, and domain.",
+              "children": [
+                {
+                  "id": "data_schema_columns",
+                  "item": "data_file",
+                  "aspect": "exact_match",
+                  "expected": "The chart is based on the provided data file columns exactly: indicator, Atlas team, Beacon team, Cinder team.",
+                  "children": null
+                },
+                {
+                  "id": "data_record_count",
+                  "item": "data_file",
+                  "aspect": "record_count",
+                  "expected": "The visualization accounts for all 6 non-empty data rows rather than dropping or fabricating rows.",
+                  "children": null
+                },
+                {
+                  "id": "data_first_last_records",
+                  "item": "data_file",
+                  "aspect": "range_match",
+                  "expected": "The displayed data domain is consistent with the first record ['Backlog health', '78', '69', '62'] and last record ['Knowledge sharing', '74', '68', '71'].",
+                  "children": null
+                },
+                {
+                  "id": "data_radar_profile_mapping",
+                  "item": "radar_profile",
+                  "aspect": "indicator_series_mapping",
+                  "expected": "The radar indicators come from the indicator rows, and the profile series correspond to: Atlas team, Beacon team, Cinder team.",
+                  "children": null
+                },
+                {
+                  "id": "data_no_fabrication",
+                  "item": "data_file",
+                  "aspect": "no_fabrication",
+                  "expected": "For this radar (radar_profile) task based on 6 rows using indicator, Atlas team, Beacon team, Cinder team, the rendered chart should only present visible data records, categories/groups, series, regions, nodes, links, intervals, dates, and numeric values that come from the official data files or from derivations explicitly requested by the task. It must not add extra visible records, categories, series, regions, nodes, links, intervals, dates, or numeric values as if they were data. Axis ticks, gridline labels, rounded scale endpoints, continuous visual-map tick labels, legend labels, units, titles, subtitles, annotations, and control labels are acceptable presentation aids and should not be counted as fabricated data records unless they are presented as actual data marks or data labels.",
+                  "children": null
+                }
+              ]
+            },
+            {
+              "description": "Visual encodings.",
+              "children": [
+                {
+                  "id": "data_visual_mapping",
+                  "item": "mark",
+                  "aspect": "mapping_match",
+                  "expected": "For this radar (radar_profile) task based on 6 rows using indicator, Atlas team, Beacon team, Cinder team, visible marks must encode the official data rather than arbitrary styling. Radar axes must come from official indicator rows, profile series must come from official series columns, and radial distances must encode the corresponding official values. Do not fail this item solely for static styling, label clipping, overlap, or layout issues unless those issues prevent verifying the required data marks or values.",
+                  "children": null
+                }
+              ]
+            }
+          ]
+        },
+        "static_visual_correctness": {
+          "description": "Whether the default visual state matches the intended chart design and reference visual characteristics.",
+          "children": [
+            {
+              "description": "Overall radar composition.",
+              "children": [
+                {
+                  "id": "static_page_background",
+                  "item": "page_background",
+                  "aspect": "color",
+                  "expected": "The page and radar frame use the canonical light background #ffffff; no dark theme or unrelated card background is added.",
+                  "children": null
+                },
+                {
+                  "id": "static_single_radar_panel",
+                  "item": "chart_container",
+                  "aspect": "layout",
+                  "expected": "The default view contains one radar/spider chart as the main visualization, not Cartesian bars, lines, or multiple unrelated panels.",
+                  "children": null
+                },
+                {
+                  "id": "static_title_text_and_style",
+                  "item": "title",
+                  "aspect": "text_style",
+                  "expected": "The title 'Capability profile across delivery models' is visible above the radar in the canonical dark, bold heading style with enough clearance from indicator labels.",
+                  "children": null
+                },
+                {
+                  "id": "static_radar_center_radius",
+                  "item": "radar_grid",
+                  "aspect": "position",
+                  "expected": "The standard variant centers the radar near the middle of the frame at about 50%/60% with a 62% radius.",
+                  "children": null
+                }
+              ]
+            },
+            {
+              "description": "Radar grid, indicators, legend, and profile marks.",
+              "children": [
+                {
+                  "id": "static_indicator_labels",
+                  "item": "axis_radial",
+                  "aspect": "text_presence",
+                  "expected": "The radar perimeter lists all indicator labels from the data, including Backlog health, Release reliability, Platform automation, Incident readiness, Customer loop, Knowledge sharing, using wrapped muted-gray text when labels are long.",
+                  "children": null
+                },
+                {
+                  "id": "static_radar_grid_rings",
+                  "item": "radar_grid",
+                  "aspect": "form",
+                  "expected": "The radar grid shows five split rings with light gray radial spokes and alternating very pale split areas, matching the canonical spider-chart structure.",
+                  "children": null
+                },
+                {
+                  "id": "static_legend_profile_labels",
+                  "item": "legend",
+                  "aspect": "text_presence",
+                  "expected": "The ECharts legend appears near the upper-left below the title and lists the profiles: Atlas team, Beacon team, Cinder team.",
+                  "children": null
+                },
+                {
+                  "id": "static_profile_polygon_form",
+                  "item": "radar_profile",
+                  "aspect": "form",
+                  "expected": "The chart draws 3 colored radar profiles as closed polygons or connected lines across the same indicator axes, one profile for each legend label.",
+                  "children": null
+                },
+                {
+                  "id": "static_series_fill_and_line_style",
+                  "item": "radar_profile",
+                  "aspect": "styling",
+                  "expected": "Each radar profile uses a visible colored line, small circular vertex symbols, and a light translucent area fill so overlapping profiles remain distinguishable.",
+                  "children": null
+                },
+                {
+                  "id": "static_radar_color_mapping",
+                  "item": "color_palette",
+                  "aspect": "mapping_consistency",
+                  "expected": "Profile line, fill, symbol, and legend colors match the canonical mapping: Atlas team=#8b5cf6, Beacon team=#f97316, Cinder team=#2563eb.",
+                  "children": null
+                }
+              ]
+            }
+          ]
+        },
+        "interaction_correctness": {
+          "description": "Whether the task-specified interactions produce the required feedback.",
+          "children": [
+            {
+              "description": "Task interactions.",
+              "children": [
+                {
+                  "id": "interaction_01_tooltip_trigger",
+                  "trigger": "hover",
+                  "target": "line",
+                  "effect": "event_response",
+                  "expected": "The chart responds when the evaluator performs hover on line.",
+                  "children": null
+                },
+                {
+                  "id": "interaction_01_tooltip_expected_effect",
+                  "trigger": "hover",
+                  "target": "line",
+                  "effect": "tooltip",
+                  "expected": "Hovering radar regions shows indicator values for the corresponding country profile.",
+                  "children": null
+                },
+                {
+                  "id": "interaction_01_tooltip_tooltip_content",
+                  "trigger": "hover",
+                  "target": "line",
+                  "effect": "show_tooltip_content",
+                  "expected": "The tooltip includes the relevant category/time/entity context and the corresponding numeric value from the data file.",
+                  "children": null
+                },
+                {
+                  "id": "interaction_02_legend_toggle_trigger",
+                  "trigger": "click",
+                  "target": "legend_item",
+                  "effect": "event_response",
+                  "expected": "The chart responds when the evaluator performs click on legend_item.",
+                  "children": null
+                },
+                {
+                  "id": "interaction_02_legend_toggle_expected_effect",
+                  "trigger": "click",
+                  "target": "legend_item",
+                  "effect": "legend_toggle",
+                  "expected": "Clicking legend entries hides or shows each replacement country series.",
+                  "children": null
+                },
+                {
+                  "id": "interaction_no_layout_shift",
+                  "trigger": "interaction",
+                  "target": "radar",
+                  "effect": "stability",
+                  "expected": "Interactions do not permanently shift the layout, corrupt labels, or leave unrelated marks in an incorrect state.",
+                  "children": null
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "benchmark_task_id": "iC2C-C015-T02",
+      "legacy_task_id": "seed_0015_d02",
+      "difficulty": {
+        "version": "intrinsic_v1",
+        "label": "easy",
+        "score": 39,
+        "interaction_specification": 17,
+        "target_grounding": 11,
+        "visual_specification": 6,
+        "data_transformation": 5,
+        "signals": {
+          "semantic_action_count": 2,
+          "distinct_effect_count": 4,
+          "distinct_target_count": 2,
+          "data_rubric_leaf_count": 6,
+          "static_rubric_leaf_count": 10,
+          "interaction_rubric_leaf_count": 6,
+          "transformation_aspect_count": 1,
+          "data_file_count": 1
+        }
+      }
+    },
+    "seed_0015_d06": {
+      "task_summary": {
+        "chart_form": "radar",
+        "layout": "radar_profile",
+        "data_family": "multivariate_profile",
+        "data_semantics": "6 rows using indicator, Australia, France, Spain",
+        "visual_intent": "radar chart for Education spending profile per student, matching the reference screenshot's layout, text hierarchy, and mark styling",
+        "interaction_intent": "1. tooltip: hover line. Expected effect: Hovering radar regions still shows indicator values for active series. 2. legend_toggle: click legend_item. Expected effect: Legend items remain clickable to hide/show corresponding country series."
+      },
+      "canonical_interaction_verification": {
+        "status": "verified",
+        "evidence_path": "benchmark/rubrics/_evidence/seed_0015/interaction_verification.json",
+        "verified_interactions": [
+          {
+            "trigger": "hover_or_highlight",
+            "target": "primary_mark",
+            "series_index": 0,
+            "data_index": 2,
+            "before_screenshot": "benchmark/rubrics/_evidence/seed_0015/seed_0015_d06_interaction_before.png",
+            "after_hover_screenshot": "benchmark/rubrics/_evidence/seed_0015/seed_0015_d06_interaction_after.png",
+            "observed_text": "Spain\n---\nTeacher salary cost per student (primary)\n5,241\nTeacher salary cost per student (lower secondary)\n7,048\nTotal spending per student (primary)\n11,516\nTotal spending per student (primary to tertiary)\n11,953\nCore education spending per student\n11,547\nAncillary services spending per student\n609\n---\nTeacher salary cost per student (primary)\n5,241\n---\nTeacher salary cost per student (lower secondary)\n7,048\n---\nTotal spending per student (primary)\n11,516\n---\nTotal spending per student (primary to tertiary)\n11,953\n---\nCore education spending per student\n11,547\n---\nAncillary services spending per student\n609",
+            "verified_effects": [
+              "show_tooltip_or_highlight"
+            ]
+          },
+          {
+            "trigger": "click",
+            "target": "legend_item",
+            "observed_state": {
+              "firstName": "Australia",
+              "before": {
+                "Australia": true,
+                "France": true,
+                "Spain": true
+              },
+              "after": {
+                "Australia": false,
+                "France": true,
+                "Spain": true
+              }
+            },
+            "verified_effects": [
+              "legend_selection_changed"
+            ]
+          }
+        ],
+        "data_checks": {
+          "status": "passed",
+          "checks": [
+            {
+              "name": "radar_profile_count_matches_value_columns",
+              "passed": true,
+              "detail": "chart=3 profiles=3"
+            },
+            {
+              "name": "radar_indicator_count_matches_rows",
+              "passed": true,
+              "detail": "chart=6 rows=6"
+            }
+          ],
+          "warnings": []
+        },
+        "console_errors": []
+      },
+      "rubric_tree": {
+        "executability_gate": {
+          "description": "Whether the submitted HTML can be opened and rendered as an executable chart page.",
+          "children": [
+            {
+              "id": "exec_html_loads",
+              "item": "html_file",
+              "aspect": "loadability",
+              "expected": "The HTML file opens in a browser without fatal runtime errors.",
+              "children": null
+            },
+            {
+              "id": "exec_chart_renders",
+              "item": "chart",
+              "aspect": "rendering",
+              "expected": "The page renders a visible radar chart with the expected marks and text.",
+              "children": null
+            },
+            {
+              "id": "exec_offline_runtime",
+              "item": "runtime",
+              "aspect": "offline_execution",
+              "expected": "The chart renders without depending on unavailable remote resources.",
+              "children": null
+            },
+            {
+              "id": "exec_container_fit",
+              "item": "container",
+              "aspect": "viewport_fit",
+              "expected": "The chart fits within the specified viewport and chart container.",
+              "children": null
+            }
+          ]
+        },
+        "data_fidelity": {
+          "description": "Whether the rendered chart faithfully represents the provided data file.",
+          "children": [
+            {
+              "description": "Schema, records, and domain.",
+              "children": [
+                {
+                  "id": "data_schema_columns",
+                  "item": "data_file",
+                  "aspect": "exact_match",
+                  "expected": "The chart is based on the provided data file columns exactly: indicator, Australia, France, Spain.",
+                  "children": null
+                },
+                {
+                  "id": "data_record_count",
+                  "item": "data_file",
+                  "aspect": "record_count",
+                  "expected": "The visualization accounts for all 6 non-empty data rows rather than dropping or fabricating rows.",
+                  "children": null
+                },
+                {
+                  "id": "data_first_last_records",
+                  "item": "data_file",
+                  "aspect": "range_match",
+                  "expected": "The displayed data domain is consistent with the first record ['Teacher salary cost per student (primary)', '4908', '2825', '5,241'] and last record ['Ancillary services spending per student', '393', '1,454', '609'].",
+                  "children": null
+                },
+                {
+                  "id": "data_radar_profile_mapping",
+                  "item": "radar_profile",
+                  "aspect": "indicator_series_mapping",
+                  "expected": "The radar indicators come from the indicator rows, and the profile series correspond to: Australia, France, Spain.",
+                  "children": null
+                },
+                {
+                  "id": "data_no_fabrication",
+                  "item": "data_file",
+                  "aspect": "no_fabrication",
+                  "expected": "For this radar (radar_profile) task based on 6 rows using indicator, Australia, France, Spain, the rendered chart should only present visible data records, categories/groups, series, regions, nodes, links, intervals, dates, and numeric values that come from the official data files or from derivations explicitly requested by the task. It must not add extra visible records, categories, series, regions, nodes, links, intervals, dates, or numeric values as if they were data. Axis ticks, gridline labels, rounded scale endpoints, continuous visual-map tick labels, legend labels, units, titles, subtitles, annotations, and control labels are acceptable presentation aids and should not be counted as fabricated data records unless they are presented as actual data marks or data labels.",
+                  "children": null
+                }
+              ]
+            },
+            {
+              "description": "Visual encodings.",
+              "children": [
+                {
+                  "id": "data_visual_mapping",
+                  "item": "mark",
+                  "aspect": "mapping_match",
+                  "expected": "For this radar (radar_profile) task based on 6 rows using indicator, Australia, France, Spain, visible marks must encode the official data rather than arbitrary styling. Radar axes must come from official indicator rows, profile series must come from official series columns, and radial distances must encode the corresponding official values. Do not fail this item solely for static styling, label clipping, overlap, or layout issues unless those issues prevent verifying the required data marks or values.",
+                  "children": null
+                }
+              ]
+            }
+          ]
+        },
+        "static_visual_correctness": {
+          "description": "Whether the default visual state matches the intended chart design and reference visual characteristics.",
+          "children": [
+            {
+              "description": "Overall radar composition.",
+              "children": [
+                {
+                  "id": "static_page_background",
+                  "item": "page_background",
+                  "aspect": "color",
+                  "expected": "The page and radar frame use the canonical light background #ffffff; no dark theme or unrelated card background is added.",
+                  "children": null
+                },
+                {
+                  "id": "static_single_radar_panel",
+                  "item": "chart_container",
+                  "aspect": "layout",
+                  "expected": "The default view contains one radar/spider chart as the main visualization, not Cartesian bars, lines, or multiple unrelated panels.",
+                  "children": null
+                },
+                {
+                  "id": "static_title_text_and_style",
+                  "item": "title",
+                  "aspect": "text_style",
+                  "expected": "The title 'Education spending profile per student' is visible above the radar in the canonical dark, bold heading style with enough clearance from indicator labels.",
+                  "children": null
+                },
+                {
+                  "id": "static_radar_center_radius",
+                  "item": "radar_grid",
+                  "aspect": "position",
+                  "expected": "The direct-label variant places the radar slightly left of center at about 40%/58% with a 60% radius, leaving a right gutter for the custom label card.",
+                  "children": null
+                }
+              ]
+            },
+            {
+              "description": "Radar grid, indicators, legend, and profile marks.",
+              "children": [
+                {
+                  "id": "static_indicator_labels",
+                  "item": "axis_radial",
+                  "aspect": "text_presence",
+                  "expected": "The radar perimeter lists all indicator labels from the data, including Teacher salary cost per student (primary), Teacher salary cost per student (lower secondary), Total spending per student (primary), Total spending per student (primary to tertiary), Core education spending per student, Ancillary services spending per student, using wrapped muted-gray text when labels are long.",
+                  "children": null
+                },
+                {
+                  "id": "static_radar_grid_rings",
+                  "item": "radar_grid",
+                  "aspect": "form",
+                  "expected": "The radar grid shows five split rings with light gray radial spokes and alternating very pale split areas, matching the canonical spider-chart structure.",
+                  "children": null
+                },
+                {
+                  "id": "static_legend_profile_labels",
+                  "item": "legend",
+                  "aspect": "text_presence",
+                  "expected": "The legend is implemented as a custom right-side rounded card with colored line swatches and profile names: Australia, France, Spain.",
+                  "children": null
+                },
+                {
+                  "id": "static_profile_polygon_form",
+                  "item": "radar_profile",
+                  "aspect": "form",
+                  "expected": "The chart draws 3 colored radar profiles as closed polygons or connected lines across the same indicator axes, one profile for each legend label.",
+                  "children": null
+                },
+                {
+                  "id": "static_series_fill_and_line_style",
+                  "item": "radar_profile",
+                  "aspect": "styling",
+                  "expected": "Each radar profile uses a visible colored line, small circular vertex symbols, and a light translucent area fill so overlapping profiles remain distinguishable.",
+                  "children": null
+                },
+                {
+                  "id": "static_radar_color_mapping",
+                  "item": "color_palette",
+                  "aspect": "mapping_consistency",
+                  "expected": "Profile line, fill, symbol, and legend colors match the canonical mapping: Australia=#2a9d8f, France=#e76f51, Spain=#3b82f6.",
+                  "children": null
+                }
+              ]
+            }
+          ]
+        },
+        "interaction_correctness": {
+          "description": "Whether the task-specified interactions produce the required feedback.",
+          "children": [
+            {
+              "description": "Task interactions.",
+              "children": [
+                {
+                  "id": "interaction_01_tooltip_trigger",
+                  "trigger": "hover",
+                  "target": "line",
+                  "effect": "event_response",
+                  "expected": "The chart responds when the evaluator performs hover on line.",
+                  "children": null
+                },
+                {
+                  "id": "interaction_01_tooltip_expected_effect",
+                  "trigger": "hover",
+                  "target": "line",
+                  "effect": "tooltip",
+                  "expected": "Hovering radar regions still shows indicator values for active series.",
+                  "children": null
+                },
+                {
+                  "id": "interaction_01_tooltip_tooltip_content",
+                  "trigger": "hover",
+                  "target": "line",
+                  "effect": "show_tooltip_content",
+                  "expected": "The tooltip includes the relevant category/time/entity context and the corresponding numeric value from the data file.",
+                  "children": null
+                },
+                {
+                  "id": "interaction_02_legend_toggle_trigger",
+                  "trigger": "click",
+                  "target": "legend_item",
+                  "effect": "event_response",
+                  "expected": "The chart responds when the evaluator performs click on legend_item.",
+                  "children": null
+                },
+                {
+                  "id": "interaction_02_legend_toggle_expected_effect",
+                  "trigger": "click",
+                  "target": "legend_item",
+                  "effect": "legend_toggle",
+                  "expected": "Legend items remain clickable to hide/show corresponding country series.",
+                  "children": null
+                },
+                {
+                  "id": "interaction_no_layout_shift",
+                  "trigger": "interaction",
+                  "target": "radar",
+                  "effect": "stability",
+                  "expected": "Interactions do not permanently shift the layout, corrupt labels, or leave unrelated marks in an incorrect state.",
+                  "children": null
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "benchmark_task_id": "iC2C-C015-T06",
+      "legacy_task_id": "seed_0015_d06",
+      "difficulty": {
+        "version": "intrinsic_v1",
+        "label": "easy",
+        "score": 39,
+        "interaction_specification": 17,
+        "target_grounding": 11,
+        "visual_specification": 6,
+        "data_transformation": 5,
+        "signals": {
+          "semantic_action_count": 2,
+          "distinct_effect_count": 4,
+          "distinct_target_count": 2,
+          "data_rubric_leaf_count": 6,
+          "static_rubric_leaf_count": 10,
+          "interaction_rubric_leaf_count": 6,
+          "transformation_aspect_count": 1,
+          "data_file_count": 1
+        }
+      }
+    }
+  }
+}

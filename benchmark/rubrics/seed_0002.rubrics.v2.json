@@ -1,0 +1,633 @@
+{
+  "seed_id": "seed_0002",
+  "rubric_version": "v2_item_aspect_effect",
+  "design_guideline": "docs/benchmark/rubric-design-guidelines.md",
+  "score_reporting": {
+    "executability_gate": "hard_gate",
+    "reported_scores": [
+      "data_score",
+      "static_score",
+      "interaction_score"
+    ],
+    "aggregation": "Report the three scored dimensions separately; do not force a final combined score."
+  },
+  "task_count": 2,
+  "tasks": {
+    "seed_0002_d02": {
+      "task_summary": {
+        "chart_form": "pie",
+        "layout": "single_view",
+        "data_family": "categorical",
+        "data_semantics": "request counts by intake route",
+        "visual_intent": "single centered pie chart with a top-centered title, direct slice labels, leader lines, and a white dashboard-like background",
+        "interaction_intent": "hovering a pie slice shows a white tooltip with category, value, percentage, and slice emphasis"
+      },
+      "canonical_interaction_verification": {
+        "status": "verified",
+        "evidence_path": "benchmark/rubrics/_evidence/seed_0002/interaction_verification.json",
+        "verified_interactions": [
+          {
+            "trigger": "hover",
+            "target": "slice",
+            "category": "Self-service",
+            "value": 142,
+            "before_screenshot": "benchmark/rubrics/_evidence/seed_0002/seed_0002_d02_hover_before.png",
+            "after_hover_screenshot": "benchmark/rubrics/_evidence/seed_0002/seed_0002_d02_hover_after.png",
+            "observed_text": "SELF-SERVICE\n142 requests\n48.6% of total",
+            "console_errors": [],
+            "verified_effects": [
+              "show_tooltip",
+              "show_tooltip_content",
+              "highlight_target"
+            ]
+          }
+        ]
+      },
+      "rubric_tree": {
+        "executability_gate": {
+          "description": "Whether the submitted HTML can be opened and rendered as an executable chart page.",
+          "children": [
+            {
+              "id": "exec_html_loads",
+              "item": "html_file",
+              "aspect": "loadability",
+              "expected": "The HTML file opens in a browser without fatal runtime errors.",
+              "children": null
+            },
+            {
+              "id": "exec_chart_renders",
+              "item": "chart",
+              "aspect": "rendering",
+              "expected": "The page renders a visible pie chart with slice marks and direct labels.",
+              "children": null
+            },
+            {
+              "id": "exec_offline_runtime",
+              "item": "runtime",
+              "aspect": "offline_execution",
+              "expected": "The chart renders without depending on unavailable remote resources.",
+              "children": null
+            },
+            {
+              "id": "exec_container_fit",
+              "item": "container",
+              "aspect": "viewport_fit",
+              "expected": "The chart fits within the 1200 by 900 viewport and the 900 by 600 chart container.",
+              "children": null
+            }
+          ]
+        },
+        "data_fidelity": {
+          "description": "Whether the rendered chart faithfully represents the provided request-intake data file.",
+          "children": [
+            {
+              "description": "Data schema and categories.",
+              "children": [
+                {
+                  "id": "data_schema_columns",
+                  "item": "data_file",
+                  "aspect": "exact_match",
+                  "expected": "The chart is based on the two provided columns: category and value.",
+                  "children": null
+                },
+                {
+                  "id": "data_categories_present",
+                  "item": "category",
+                  "aspect": "presence",
+                  "expected": "The chart represents all three intake-route categories from the data file: Self-service, Assisted, and Partner-led.",
+                  "children": null
+                },
+                {
+                  "id": "data_category_order",
+                  "item": "category",
+                  "aspect": "order_match",
+                  "expected": "The slice data preserves the data-file category order: Self-service, Assisted, then Partner-led.",
+                  "children": null
+                }
+              ]
+            },
+            {
+              "description": "Numeric values and percentage mapping.",
+              "children": [
+                {
+                  "id": "data_values_present",
+                  "item": "value",
+                  "aspect": "presence",
+                  "expected": "The chart represents the values 142, 103, and 47 for Self-service, Assisted, and Partner-led respectively.",
+                  "children": null
+                },
+                {
+                  "id": "data_total_used_for_percent",
+                  "item": "derived_metric",
+                  "aspect": "aggregation_match",
+                  "expected": "Slice percentages are computed from the total value 292, yielding approximately 48.6%, 35.3%, and 16.1%.",
+                  "children": null
+                },
+                {
+                  "id": "data_slice_area_mapping",
+                  "item": "mark",
+                  "aspect": "mapping_match",
+                  "expected": "Pie slice angles correspond to the numeric values, with Self-service visibly largest and Partner-led visibly smallest.",
+                  "children": null
+                },
+                {
+                  "id": "data_no_fabrication",
+                  "item": "data_file",
+                  "aspect": "no_fabrication",
+                  "expected": "For this pie (single_view) task based on request counts by intake route, the rendered chart should only present visible data records, categories/groups, series, regions, nodes, links, intervals, dates, and numeric values that come from the official data files or from derivations explicitly requested by the task. It must not add extra visible records, categories, series, regions, nodes, links, intervals, dates, or numeric values as if they were data. Axis ticks, gridline labels, rounded scale endpoints, continuous visual-map tick labels, legend labels, units, titles, subtitles, annotations, and control labels are acceptable presentation aids and should not be counted as fabricated data records unless they are presented as actual data marks or data labels.",
+                  "children": null
+                }
+              ]
+            }
+          ]
+        },
+        "static_visual_correctness": {
+          "description": "Whether the default visual state matches the intended single-view pie design and reference visual characteristics.",
+          "children": [
+            {
+              "description": "Overall composition.",
+              "children": [
+                {
+                  "id": "static_single_view_layout",
+                  "item": "chart_container",
+                  "aspect": "layout",
+                  "expected": "The default view contains one main pie chart panel without extra subplots, sidebars, controls, or dashboard cards.",
+                  "children": null
+                },
+                {
+                  "id": "static_title_top_center",
+                  "item": "title",
+                  "aspect": "position",
+                  "expected": "The title 'Requests by intake route' is placed near the top center of the chart container.",
+                  "children": null
+                },
+                {
+                  "id": "static_pie_centered_below_title",
+                  "item": "plot_area",
+                  "aspect": "position",
+                  "expected": "The pie is visually centered in the main plotting area below the title and leaves enough room for labels.",
+                  "children": null
+                }
+              ]
+            },
+            {
+              "description": "Text and labels.",
+              "children": [
+                {
+                  "id": "static_direct_slice_labels",
+                  "item": "data_label",
+                  "aspect": "presence",
+                  "expected": "Each slice has a direct label showing its category name and percentage rather than relying on a separate legend.",
+                  "children": null
+                },
+                {
+                  "id": "static_label_readability",
+                  "item": "data_label",
+                  "aspect": "readability",
+                  "expected": "Slice labels and label lines are readable and not severely clipped or overlapped.",
+                  "children": null
+                },
+                {
+                  "id": "static_no_extra_subtitle",
+                  "item": "subtitle",
+                  "aspect": "presence",
+                  "expected": "No extra explanatory subtitle or paragraph is added under the title.",
+                  "children": null
+                },
+                {
+                  "id": "static_no_legend",
+                  "item": "legend",
+                  "aspect": "presence",
+                  "expected": "No separate legend is displayed because the categories are labeled directly on the pie.",
+                  "children": null
+                }
+              ]
+            },
+            {
+              "description": "Color and mark styling.",
+              "children": [
+                {
+                  "id": "static_white_background",
+                  "item": "background",
+                  "aspect": "color",
+                  "expected": "The page and chart container use a clean white background consistent with the reference screenshot.",
+                  "children": null
+                },
+                {
+                  "id": "static_unique_slice_colors",
+                  "item": "mark",
+                  "aspect": "color",
+                  "expected": "The three slices use clearly distinct category colors: blue for Self-service, green for Assisted, and yellow for Partner-led.",
+                  "children": null
+                },
+                {
+                  "id": "static_slice_separation",
+                  "item": "mark",
+                  "aspect": "shape",
+                  "expected": "Slices are separated by thin white borders so the categories remain visually distinct.",
+                  "children": null
+                },
+                {
+                  "id": "static_leader_lines_light",
+                  "item": "label_line",
+                  "aspect": "color",
+                  "expected": "Leader lines use a light neutral color and do not dominate the slice marks.",
+                  "children": null
+                }
+              ]
+            }
+          ]
+        },
+        "interaction_correctness": {
+          "description": "Whether required slice-hover interactions produce the expected tooltip and emphasis state.",
+          "children": [
+            {
+              "id": "interaction_hover_slice_show_tooltip",
+              "trigger": "hover",
+              "target": "slice",
+              "effect": "show_tooltip",
+              "expected": "Hovering over a pie slice displays a tooltip near the hovered slice.",
+              "children": null
+            },
+            {
+              "id": "interaction_hover_slice_tooltip_category",
+              "trigger": "hover",
+              "target": "slice",
+              "effect": "show_tooltip_content",
+              "expected": "The tooltip includes the hovered slice category name, such as Self-service.",
+              "children": null
+            },
+            {
+              "id": "interaction_hover_slice_tooltip_value",
+              "trigger": "hover",
+              "target": "slice",
+              "effect": "show_tooltip_content",
+              "expected": "The tooltip includes the hovered slice value with the request unit, such as 142 requests.",
+              "children": null
+            },
+            {
+              "id": "interaction_hover_slice_tooltip_percent",
+              "trigger": "hover",
+              "target": "slice",
+              "effect": "show_tooltip_content",
+              "expected": "The tooltip includes the hovered slice percentage of total, such as 48.6% of total for Self-service.",
+              "children": null
+            },
+            {
+              "id": "interaction_hover_slice_highlight",
+              "trigger": "hover",
+              "target": "slice",
+              "effect": "highlight_target",
+              "expected": "The hovered slice is visually emphasized without changing the underlying data or removing other slices.",
+              "children": null
+            },
+            {
+              "id": "interaction_hover_stability",
+              "trigger": "hover",
+              "target": "slice",
+              "effect": "reset_state",
+              "expected": "Moving away from the slice hides the tooltip or returns the chart to the default state without layout drift.",
+              "children": null
+            }
+          ]
+        }
+      },
+      "benchmark_task_id": "iC2C-C002-T02",
+      "legacy_task_id": "seed_0002_d02",
+      "difficulty": {
+        "version": "intrinsic_v1",
+        "label": "medium",
+        "score": 45,
+        "interaction_specification": 18,
+        "target_grounding": 12,
+        "visual_specification": 8,
+        "data_transformation": 7,
+        "signals": {
+          "semantic_action_count": 1,
+          "distinct_effect_count": 4,
+          "distinct_target_count": 1,
+          "data_rubric_leaf_count": 7,
+          "static_rubric_leaf_count": 11,
+          "interaction_rubric_leaf_count": 6,
+          "transformation_aspect_count": 1,
+          "data_file_count": 1
+        }
+      }
+    },
+    "seed_0002_d05": {
+      "task_summary": {
+        "chart_form": "pie",
+        "layout": "single_view_asymmetric",
+        "data_family": "categorical",
+        "data_semantics": "yes/no counts for pathogen-specific products",
+        "visual_intent": "right-shifted pie chart with compact left title block, subtitle, yes/no key chips, direct labels, and white background",
+        "interaction_intent": "hovering a pie slice shows a white tooltip with label, value, percentage, and slice emphasis"
+      },
+      "canonical_interaction_verification": {
+        "status": "verified",
+        "evidence_path": "benchmark/rubrics/_evidence/seed_0002/interaction_verification.json",
+        "verified_interactions": [
+          {
+            "trigger": "hover",
+            "target": "slice",
+            "category": "Yes",
+            "value": 152,
+            "before_screenshot": "benchmark/rubrics/_evidence/seed_0002/seed_0002_d05_hover_before.png",
+            "after_hover_screenshot": "benchmark/rubrics/_evidence/seed_0002/seed_0002_d05_hover_after.png",
+            "observed_text": "YES\n152 products\n52.1% of total",
+            "console_errors": [],
+            "verified_effects": [
+              "show_tooltip",
+              "show_tooltip_content",
+              "highlight_target"
+            ]
+          }
+        ]
+      },
+      "rubric_tree": {
+        "executability_gate": {
+          "description": "Whether the submitted HTML can be opened and rendered as an executable chart page.",
+          "children": [
+            {
+              "id": "exec_html_loads",
+              "item": "html_file",
+              "aspect": "loadability",
+              "expected": "The HTML file opens in a browser without fatal runtime errors.",
+              "children": null
+            },
+            {
+              "id": "exec_chart_renders",
+              "item": "chart",
+              "aspect": "rendering",
+              "expected": "The page renders a visible pie chart with Yes and No slices, title text, and key labels.",
+              "children": null
+            },
+            {
+              "id": "exec_offline_runtime",
+              "item": "runtime",
+              "aspect": "offline_execution",
+              "expected": "The chart renders without depending on unavailable remote resources.",
+              "children": null
+            },
+            {
+              "id": "exec_container_fit",
+              "item": "container",
+              "aspect": "viewport_fit",
+              "expected": "The chart fits within the 1400 by 1000 viewport and the 1100 by 700 chart container.",
+              "children": null
+            }
+          ]
+        },
+        "data_fidelity": {
+          "description": "Whether the rendered chart faithfully represents the provided yes/no product data file.",
+          "children": [
+            {
+              "description": "Data schema and categories.",
+              "children": [
+                {
+                  "id": "data_schema_columns",
+                  "item": "data_file",
+                  "aspect": "exact_match",
+                  "expected": "The chart is based on the two provided columns: category and value.",
+                  "children": null
+                },
+                {
+                  "id": "data_categories_present",
+                  "item": "category",
+                  "aspect": "presence",
+                  "expected": "The chart represents both categories from the data file: Yes and No.",
+                  "children": null
+                },
+                {
+                  "id": "data_category_order",
+                  "item": "category",
+                  "aspect": "order_match",
+                  "expected": "The slice data preserves the data-file category order: Yes followed by No.",
+                  "children": null
+                }
+              ]
+            },
+            {
+              "description": "Numeric values and percentage mapping.",
+              "children": [
+                {
+                  "id": "data_values_present",
+                  "item": "value",
+                  "aspect": "presence",
+                  "expected": "The chart represents the values 152 for Yes and 140 for No.",
+                  "children": null
+                },
+                {
+                  "id": "data_total_used_for_percent",
+                  "item": "derived_metric",
+                  "aspect": "aggregation_match",
+                  "expected": "Slice percentages are computed from the total value 292, yielding approximately 52.1% for Yes and 47.9% for No.",
+                  "children": null
+                },
+                {
+                  "id": "data_slice_area_mapping",
+                  "item": "mark",
+                  "aspect": "mapping_match",
+                  "expected": "Pie slice angles correspond to the numeric values, with Yes slightly larger than No.",
+                  "children": null
+                },
+                {
+                  "id": "data_no_fabrication",
+                  "item": "data_file",
+                  "aspect": "no_fabrication",
+                  "expected": "For this pie (single_view_asymmetric) task based on yes/no counts for pathogen-specific products, the rendered chart should only present visible data records, categories/groups, series, regions, nodes, links, intervals, dates, and numeric values that come from the official data files or from derivations explicitly requested by the task. It must not add extra visible records, categories, series, regions, nodes, links, intervals, dates, or numeric values as if they were data. Axis ticks, gridline labels, rounded scale endpoints, continuous visual-map tick labels, legend labels, units, titles, subtitles, annotations, and control labels are acceptable presentation aids and should not be counted as fabricated data records unless they are presented as actual data marks or data labels.",
+                  "children": null
+                }
+              ]
+            }
+          ]
+        },
+        "static_visual_correctness": {
+          "description": "Whether the default visual state matches the intended asymmetric pie layout and reference visual characteristics.",
+          "children": [
+            {
+              "description": "Overall composition.",
+              "children": [
+                {
+                  "id": "static_single_view_layout",
+                  "item": "chart_container",
+                  "aspect": "layout",
+                  "expected": "The default view contains one main pie chart panel without extra subplots, sidebars, controls, or narrative paragraphs.",
+                  "children": null
+                },
+                {
+                  "id": "static_left_title_block",
+                  "item": "title",
+                  "aspect": "position",
+                  "expected": "The title block is compact and positioned on the left side of the chart container.",
+                  "children": null
+                },
+                {
+                  "id": "static_right_shifted_pie",
+                  "item": "plot_area",
+                  "aspect": "position",
+                  "expected": "The pie chart is shifted to the right so it balances the left title block.",
+                  "children": null
+                },
+                {
+                  "id": "static_spacing_between_text_and_pie",
+                  "item": "spacing",
+                  "aspect": "spacing",
+                  "expected": "The title block, key chips, and pie have enough separation and do not overlap.",
+                  "children": null
+                }
+              ]
+            },
+            {
+              "description": "Text, key, and labels.",
+              "children": [
+                {
+                  "id": "static_title_text",
+                  "item": "title",
+                  "aspect": "exact_match",
+                  "expected": "The visible title reads 'G. No of pathogen-specific products'.",
+                  "children": null
+                },
+                {
+                  "id": "static_subtitle_text",
+                  "item": "subtitle",
+                  "aspect": "presence",
+                  "expected": "A compact subtitle indicates the meaning of Yes, such as '(Yes = pathogen-specific)'.",
+                  "children": null
+                },
+                {
+                  "id": "static_yes_no_key_visible",
+                  "item": "legend",
+                  "aspect": "presence",
+                  "expected": "A small Yes/No key or chip treatment is visible in the left title block.",
+                  "children": null
+                },
+                {
+                  "id": "static_direct_slice_labels",
+                  "item": "data_label",
+                  "aspect": "presence",
+                  "expected": "Both pie slices have direct labels showing category and percentage.",
+                  "children": null
+                },
+                {
+                  "id": "static_label_readability",
+                  "item": "data_label",
+                  "aspect": "readability",
+                  "expected": "The slice labels, key text, and title block are readable and not severely clipped or overlapped.",
+                  "children": null
+                }
+              ]
+            },
+            {
+              "description": "Color and mark styling.",
+              "children": [
+                {
+                  "id": "static_white_background",
+                  "item": "background",
+                  "aspect": "color",
+                  "expected": "The page and chart container use a clean white background consistent with the reference screenshot.",
+                  "children": null
+                },
+                {
+                  "id": "static_yes_no_color_mapping",
+                  "item": "color_palette",
+                  "aspect": "mapping_consistency",
+                  "expected": "Yes is encoded with green and No is encoded with red consistently across slices and key chips.",
+                  "children": null
+                },
+                {
+                  "id": "static_slice_separation",
+                  "item": "mark",
+                  "aspect": "shape",
+                  "expected": "Slices are separated by thin white borders so the two categories remain visually distinct.",
+                  "children": null
+                },
+                {
+                  "id": "static_leader_lines_light",
+                  "item": "label_line",
+                  "aspect": "color",
+                  "expected": "Leader lines use a light neutral color and do not dominate the slice marks.",
+                  "children": null
+                }
+              ]
+            }
+          ]
+        },
+        "interaction_correctness": {
+          "description": "Whether required slice-hover interactions produce the expected tooltip and emphasis state.",
+          "children": [
+            {
+              "id": "interaction_hover_slice_show_tooltip",
+              "trigger": "hover",
+              "target": "slice",
+              "effect": "show_tooltip",
+              "expected": "Hovering over a pie slice displays a tooltip near the hovered slice.",
+              "children": null
+            },
+            {
+              "id": "interaction_hover_slice_tooltip_category",
+              "trigger": "hover",
+              "target": "slice",
+              "effect": "show_tooltip_content",
+              "expected": "The tooltip includes the hovered slice label, such as Yes or No.",
+              "children": null
+            },
+            {
+              "id": "interaction_hover_slice_tooltip_value",
+              "trigger": "hover",
+              "target": "slice",
+              "effect": "show_tooltip_content",
+              "expected": "The tooltip includes the hovered slice value with the product unit, such as 152 products.",
+              "children": null
+            },
+            {
+              "id": "interaction_hover_slice_tooltip_percent",
+              "trigger": "hover",
+              "target": "slice",
+              "effect": "show_tooltip_content",
+              "expected": "The tooltip includes the hovered slice percentage of total, such as 52.1% of total for Yes.",
+              "children": null
+            },
+            {
+              "id": "interaction_hover_slice_highlight",
+              "trigger": "hover",
+              "target": "slice",
+              "effect": "highlight_target",
+              "expected": "The hovered slice is visually emphasized without changing the underlying data or removing the other slice.",
+              "children": null
+            },
+            {
+              "id": "interaction_hover_stability",
+              "trigger": "hover",
+              "target": "slice",
+              "effect": "reset_state",
+              "expected": "Moving away from the slice hides the tooltip or returns the chart to the default state without layout drift.",
+              "children": null
+            }
+          ]
+        }
+      },
+      "benchmark_task_id": "iC2C-C002-T05",
+      "legacy_task_id": "seed_0002_d05",
+      "difficulty": {
+        "version": "intrinsic_v1",
+        "label": "medium",
+        "score": 47,
+        "interaction_specification": 18,
+        "target_grounding": 12,
+        "visual_specification": 10,
+        "data_transformation": 7,
+        "signals": {
+          "semantic_action_count": 1,
+          "distinct_effect_count": 4,
+          "distinct_target_count": 1,
+          "data_rubric_leaf_count": 7,
+          "static_rubric_leaf_count": 13,
+          "interaction_rubric_leaf_count": 6,
+          "transformation_aspect_count": 1,
+          "data_file_count": 1
+        }
+      }
+    }
+  }
+}

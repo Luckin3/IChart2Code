@@ -1,0 +1,613 @@
+{
+  "seed_id": "seed_0001",
+  "rubric_version": "v2_item_aspect_effect",
+  "design_guideline": "docs/benchmark/rubric-design-guidelines.md",
+  "score_reporting": {
+    "executability_gate": "hard_gate",
+    "reported_scores": [
+      "data_score",
+      "static_score",
+      "interaction_score"
+    ],
+    "aggregation": "Report the three scored dimensions separately; do not force a final combined score."
+  },
+  "task_count": 2,
+  "tasks": {
+    "seed_0001_d01": {
+      "task_summary": {
+        "chart_form": "bar",
+        "layout": "single_view",
+        "data_family": "categorical",
+        "data_semantics": "weekly Day-Value values",
+        "visual_intent": "horizontal single-series bar chart with terracotta outlined/soft-filled bars, warm paper background, direct end labels, and no legend",
+        "interaction_intent": "hovering a bar shows an axis-triggered tooltip and highlights the active category"
+      },
+      "canonical_interaction_verification": {
+        "status": "verified",
+        "evidence_path": "benchmark/rubrics/_evidence/seed_0001/interaction_verification.json",
+        "verified_interactions": [
+          {
+            "trigger": "hover",
+            "target": "bar_mark",
+            "category": "Fri",
+            "value": 402,
+            "before_screenshot": "benchmark/rubrics/_evidence/seed_0001/seed_0001_d01_hover_before.png",
+            "after_hover_screenshot": "benchmark/rubrics/_evidence/seed_0001/seed_0001_d01_hover_after.png",
+            "observed_text": "DAY\nFri\n402",
+            "console_errors": [],
+            "verified_effects": [
+              "show_tooltip",
+              "show_tooltip_content",
+              "highlight_target"
+            ]
+          }
+        ]
+      },
+      "rubric_tree": {
+        "executability_gate": {
+          "description": "Whether the submitted HTML can be opened and rendered as an executable chart page.",
+          "children": [
+            {
+              "id": "exec_html_loads",
+              "item": "html_file",
+              "aspect": "loadability",
+              "expected": "The HTML file opens in a browser without fatal runtime errors.",
+              "children": null
+            },
+            {
+              "id": "exec_chart_renders",
+              "item": "chart",
+              "aspect": "rendering",
+              "expected": "The page renders a visible chart with bar marks, category labels, and value information.",
+              "children": null
+            },
+            {
+              "id": "exec_offline_runtime",
+              "item": "runtime",
+              "aspect": "offline_execution",
+              "expected": "The chart renders without depending on unavailable remote resources.",
+              "children": null
+            },
+            {
+              "id": "exec_container_fit",
+              "item": "container",
+              "aspect": "viewport_fit",
+              "expected": "The chart fits within the 1200 by 900 viewport and the 900 by 600 chart container.",
+              "children": null
+            }
+          ]
+        },
+        "data_fidelity": {
+          "description": "Whether the rendered chart faithfully represents the provided Day-Value data file.",
+          "children": [
+            {
+              "description": "Data schema and categories.",
+              "children": [
+                {
+                  "id": "data_schema_columns",
+                  "item": "data_file",
+                  "aspect": "exact_match",
+                  "expected": "The chart is based on the two provided columns: Day and Value.",
+                  "children": null
+                },
+                {
+                  "id": "data_categories_present",
+                  "item": "category",
+                  "aspect": "presence",
+                  "expected": "The chart represents all seven day categories from the data file: Mon, Tue, Wed, Thu, Fri, Sat, and Sun.",
+                  "children": null
+                },
+                {
+                  "id": "data_category_order",
+                  "item": "category",
+                  "aspect": "order_match",
+                  "expected": "The day categories preserve the data order from Mon through Sun.",
+                  "children": null
+                }
+              ]
+            },
+            {
+              "description": "Numeric values and mapping.",
+              "children": [
+                {
+                  "id": "data_values_present",
+                  "item": "value",
+                  "aspect": "presence",
+                  "expected": "The chart represents the values 18, 47, 186, 321, 402, 346, and 231 for Mon through Sun respectively.",
+                  "children": null
+                },
+                {
+                  "id": "data_bar_length_mapping",
+                  "item": "value",
+                  "aspect": "mapping_match",
+                  "expected": "Horizontal bar lengths correspond to the numeric Value column, with Fri visibly largest and Mon visibly smallest.",
+                  "children": null
+                },
+                {
+                  "id": "data_no_fabrication",
+                  "item": "data_file",
+                  "aspect": "no_fabrication",
+                  "expected": "For this bar (single_view) task based on weekly Day-Value values, the rendered chart should only present visible data records, categories/groups, series, regions, nodes, links, intervals, dates, and numeric values that come from the official data files or from derivations explicitly requested by the task. It must not add extra visible records, categories, series, regions, nodes, links, intervals, dates, or numeric values as if they were data. Axis ticks, gridline labels, rounded scale endpoints, continuous visual-map tick labels, legend labels, units, titles, subtitles, annotations, and control labels are acceptable presentation aids and should not be counted as fabricated data records unless they are presented as actual data marks or data labels.",
+                  "children": null
+                }
+              ]
+            }
+          ]
+        },
+        "static_visual_correctness": {
+          "description": "Whether the default visual state matches the intended horizontal bar design and reference visual characteristics.",
+          "children": [
+            {
+              "description": "Overall composition.",
+              "children": [
+                {
+                  "id": "static_single_view_layout",
+                  "item": "chart_container",
+                  "aspect": "layout",
+                  "expected": "The default view contains one main chart panel without extra subplots or side panels.",
+                  "children": null
+                },
+                {
+                  "id": "static_horizontal_bar_form",
+                  "item": "mark",
+                  "aspect": "orientation",
+                  "expected": "The primary marks are horizontal bars rather than vertical bars, lines, points, or areas.",
+                  "children": null
+                },
+                {
+                  "id": "static_plot_area_centered",
+                  "item": "plot_area",
+                  "aspect": "position",
+                  "expected": "The horizontal bar plot is placed cleanly within the chart container with enough margin for category labels and end labels.",
+                  "children": null
+                }
+              ]
+            },
+            {
+              "description": "Text and labels.",
+              "children": [
+                {
+                  "id": "static_no_added_title",
+                  "item": "title",
+                  "aspect": "presence",
+                  "expected": "The chart does not introduce an extra title because the task specifies no visible title.",
+                  "children": null
+                },
+                {
+                  "id": "static_category_labels_readable",
+                  "item": "label",
+                  "aspect": "readability",
+                  "expected": "The day category labels are readable and not severely clipped or overlapped.",
+                  "children": null
+                },
+                {
+                  "id": "static_direct_end_labels",
+                  "item": "data_label",
+                  "aspect": "position",
+                  "expected": "Value labels are shown directly near the bar ends rather than only in a separate legend or table.",
+                  "children": null
+                },
+                {
+                  "id": "static_value_labels_readable",
+                  "item": "data_label",
+                  "aspect": "readability",
+                  "expected": "The direct value labels are readable and do not collide severely with bars or container edges.",
+                  "children": null
+                }
+              ]
+            },
+            {
+              "description": "Color and styling.",
+              "children": [
+                {
+                  "id": "static_warm_background",
+                  "item": "background",
+                  "aspect": "color",
+                  "expected": "The chart uses a warm paper-like background consistent with the derived visual strategy.",
+                  "children": null
+                },
+                {
+                  "id": "static_terracotta_bars",
+                  "item": "mark",
+                  "aspect": "color",
+                  "expected": "The bars use a terracotta-toned color treatment rather than the baseline blue palette.",
+                  "children": null
+                },
+                {
+                  "id": "static_outlined_soft_fill_bars",
+                  "item": "mark",
+                  "aspect": "shape",
+                  "expected": "The bars use an outlined or soft-filled treatment consistent with the intended restyled branch.",
+                  "children": null
+                },
+                {
+                  "id": "static_minimal_grid",
+                  "item": "gridline",
+                  "aspect": "presence",
+                  "expected": "The chart avoids a full heavy grid and keeps only a minimal baseline or very light axis guide.",
+                  "children": null
+                },
+                {
+                  "id": "static_no_legend",
+                  "item": "legend",
+                  "aspect": "presence",
+                  "expected": "No legend is displayed because the chart is a single-series bar chart with direct labels.",
+                  "children": null
+                }
+              ]
+            }
+          ]
+        },
+        "interaction_correctness": {
+          "description": "Whether hover interaction on bar marks produces the required tooltip and active-category feedback.",
+          "children": [
+            {
+              "description": "Hover over bar marks.",
+              "children": [
+                {
+                  "id": "interaction_hover_bar_show_tooltip",
+                  "trigger": "hover",
+                  "target": "bar_mark",
+                  "effect": "show_tooltip",
+                  "expected": "Hovering over a horizontal bar displays a tooltip for that bar.",
+                  "children": null
+                },
+                {
+                  "id": "interaction_hover_bar_tooltip_content",
+                  "trigger": "hover",
+                  "target": "bar_mark",
+                  "effect": "show_tooltip_content",
+                  "expected": "The tooltip identifies the active day category and communicates the corresponding value.",
+                  "children": null
+                },
+                {
+                  "id": "interaction_hover_bar_shadow_highlight",
+                  "trigger": "hover",
+                  "target": "bar_mark",
+                  "effect": "highlight_target",
+                  "expected": "Hovering over a bar creates an axis-triggered shadow or active-category highlight for the hovered category.",
+                  "children": null
+                },
+                {
+                  "id": "interaction_hover_no_layout_shift",
+                  "trigger": "hover",
+                  "target": "bar_mark",
+                  "effect": "stability",
+                  "expected": "Hovering a bar does not shift the chart layout or permanently alter unrelated bars.",
+                  "children": null
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "benchmark_task_id": "iC2C-C001-T01",
+      "legacy_task_id": "seed_0001_d01",
+      "difficulty": {
+        "version": "intrinsic_v1",
+        "label": "easy",
+        "score": 27,
+        "interaction_specification": 8,
+        "target_grounding": 8,
+        "visual_specification": 9,
+        "data_transformation": 2,
+        "signals": {
+          "semantic_action_count": 1,
+          "distinct_effect_count": 4,
+          "distinct_target_count": 1,
+          "data_rubric_leaf_count": 6,
+          "static_rubric_leaf_count": 12,
+          "interaction_rubric_leaf_count": 4,
+          "transformation_aspect_count": 0,
+          "data_file_count": 1
+        }
+      }
+    },
+    "seed_0001_d02": {
+      "task_summary": {
+        "chart_form": "bar",
+        "layout": "single_view",
+        "data_family": "categorical",
+        "data_semantics": "website traffic by acquisition channel",
+        "visual_intent": "single-series vertical bar chart with replacement acquisition categories, light-blue bars, and darker blue emphasis for Direct and Ads",
+        "interaction_intent": "hovering a bar shows an item tooltip and changes the hovered bar to its active color while preserving the chart layout"
+      },
+      "canonical_interaction_verification": {
+        "status": "verified",
+        "evidence_path": "benchmark/rubrics/_evidence/seed_0001/interaction_verification.json",
+        "verified_interactions": [
+          {
+            "trigger": "hover",
+            "target": "bar_mark",
+            "category": "Direct",
+            "value": 205,
+            "before_screenshot": "benchmark/rubrics/_evidence/seed_0001/seed_0001_d02_hover_before.png",
+            "after_hover_screenshot": "benchmark/rubrics/_evidence/seed_0001/seed_0001_d02_direct_hover_after.png",
+            "observed_text": "CATEGORY\nDirect\n205",
+            "console_errors": [],
+            "verified_effects": [
+              "show_tooltip",
+              "show_tooltip_content",
+              "highlight_target"
+            ]
+          },
+          {
+            "trigger": "hover",
+            "target": "bar_mark",
+            "category": "Search",
+            "value": 148,
+            "before_screenshot": "benchmark/rubrics/_evidence/seed_0001/seed_0001_d02_search_hover_before.png",
+            "after_hover_screenshot": "benchmark/rubrics/_evidence/seed_0001/seed_0001_d02_search_hover_after.png",
+            "observed_text": "CATEGORY\nSearch\n148",
+            "console_errors": [],
+            "verified_effects": [
+              "show_tooltip",
+              "show_tooltip_content",
+              "highlight_target"
+            ]
+          }
+        ]
+      },
+      "rubric_tree": {
+        "executability_gate": {
+          "description": "Whether the submitted HTML can be opened and rendered as an executable chart page.",
+          "children": [
+            {
+              "id": "exec_html_loads",
+              "item": "html_file",
+              "aspect": "loadability",
+              "expected": "The HTML file opens in a browser without fatal runtime errors.",
+              "children": null
+            },
+            {
+              "id": "exec_chart_renders",
+              "item": "chart",
+              "aspect": "rendering",
+              "expected": "The page renders a visible chart with bar marks, category labels, and value information.",
+              "children": null
+            },
+            {
+              "id": "exec_offline_runtime",
+              "item": "runtime",
+              "aspect": "offline_execution",
+              "expected": "The chart renders without depending on unavailable remote resources.",
+              "children": null
+            },
+            {
+              "id": "exec_container_fit",
+              "item": "container",
+              "aspect": "viewport_fit",
+              "expected": "The chart fits within the 1200 by 900 viewport and the 900 by 600 chart container.",
+              "children": null
+            }
+          ]
+        },
+        "data_fidelity": {
+          "description": "Whether the rendered chart faithfully represents the provided acquisition-channel data file.",
+          "children": [
+            {
+              "description": "Data schema and categories.",
+              "children": [
+                {
+                  "id": "data_schema_columns",
+                  "item": "data_file",
+                  "aspect": "exact_match",
+                  "expected": "The chart is based on the two provided columns: Category and Value.",
+                  "children": null
+                },
+                {
+                  "id": "data_categories_present",
+                  "item": "category",
+                  "aspect": "presence",
+                  "expected": "The chart represents all six acquisition categories from the data file: Search, Social, Direct, Referral, Ads, and Partners.",
+                  "children": null
+                },
+                {
+                  "id": "data_category_order",
+                  "item": "category",
+                  "aspect": "order_match",
+                  "expected": "The acquisition categories preserve the data order: Search, Social, Direct, Referral, Ads, Partners.",
+                  "children": null
+                }
+              ]
+            },
+            {
+              "description": "Numeric values and mapping.",
+              "children": [
+                {
+                  "id": "data_values_present",
+                  "item": "value",
+                  "aspect": "presence",
+                  "expected": "The chart represents values 148, 93, 205, 117, 176, and 88 for Search, Social, Direct, Referral, Ads, and Partners respectively.",
+                  "children": null
+                },
+                {
+                  "id": "data_bar_height_mapping",
+                  "item": "value",
+                  "aspect": "mapping_match",
+                  "expected": "Vertical bar heights correspond to the numeric Value column, with Direct visibly largest and Partners visibly smallest.",
+                  "children": null
+                },
+                {
+                  "id": "data_no_fabrication",
+                  "item": "data_file",
+                  "aspect": "no_fabrication",
+                  "expected": "For this bar (single_view) task based on website traffic by acquisition channel, the rendered chart should only present visible data records, categories/groups, series, regions, nodes, links, intervals, dates, and numeric values that come from the official data files or from derivations explicitly requested by the task. It must not add extra visible records, categories, series, regions, nodes, links, intervals, dates, or numeric values as if they were data. Axis ticks, gridline labels, rounded scale endpoints, continuous visual-map tick labels, legend labels, units, titles, subtitles, annotations, and control labels are acceptable presentation aids and should not be counted as fabricated data records unless they are presented as actual data marks or data labels.",
+                  "children": null
+                }
+              ]
+            }
+          ]
+        },
+        "static_visual_correctness": {
+          "description": "Whether the default visual state matches the intended baseline vertical bar chart and reference visual characteristics.",
+          "children": [
+            {
+              "description": "Overall composition.",
+              "children": [
+                {
+                  "id": "static_single_view_layout",
+                  "item": "chart_container",
+                  "aspect": "layout",
+                  "expected": "The default view contains one main chart panel without extra subplots or side panels.",
+                  "children": null
+                },
+                {
+                  "id": "static_vertical_bar_form",
+                  "item": "mark",
+                  "aspect": "orientation",
+                  "expected": "The primary marks are vertical bars rather than horizontal bars, lines, points, or areas.",
+                  "children": null
+                },
+                {
+                  "id": "static_plot_area_position",
+                  "item": "plot_area",
+                  "aspect": "position",
+                  "expected": "The plot area is placed in the same general region as the reference screenshot and has sufficient room for category labels.",
+                  "children": null
+                }
+              ]
+            },
+            {
+              "description": "Text, axes, and labels.",
+              "children": [
+                {
+                  "id": "static_no_added_title",
+                  "item": "title",
+                  "aspect": "presence",
+                  "expected": "The chart does not introduce an extra title because the task specifies no visible title.",
+                  "children": null
+                },
+                {
+                  "id": "static_x_category_labels",
+                  "item": "axis_x",
+                  "aspect": "readability",
+                  "expected": "The x-axis category labels for Search, Social, Direct, Referral, Ads, and Partners are readable without severe overlap or clipping.",
+                  "children": null
+                },
+                {
+                  "id": "static_y_value_axis",
+                  "item": "axis_y",
+                  "aspect": "presence",
+                  "expected": "The y-axis or value scale is present enough to communicate the magnitude of the bars.",
+                  "children": null
+                },
+                {
+                  "id": "static_labels_inside_container",
+                  "item": "label",
+                  "aspect": "readability",
+                  "expected": "All important text remains inside the chart container and is not severely clipped.",
+                  "children": null
+                }
+              ]
+            },
+            {
+              "description": "Bars, colors, and legend.",
+              "children": [
+                {
+                  "id": "static_bar_spacing",
+                  "item": "mark",
+                  "aspect": "spacing",
+                  "expected": "Bars have visually consistent widths and spacing across the six categories.",
+                  "children": null
+                },
+                {
+                  "id": "static_bar_color_style",
+                  "item": "mark",
+                  "aspect": "color",
+                  "expected": "The bars use a consistent categorical emphasis style within the single series: Direct and Ads are dark blue, while Search, Social, Referral, and Partners are light blue.",
+                  "children": null
+                },
+                {
+                  "id": "static_baseline_chart_style",
+                  "item": "background",
+                  "aspect": "color",
+                  "expected": "The chart preserves a clean baseline chart style with a simple light background.",
+                  "children": null
+                },
+                {
+                  "id": "static_no_legend",
+                  "item": "legend",
+                  "aspect": "presence",
+                  "expected": "No legend is displayed because the chart is a single-series bar chart.",
+                  "children": null
+                }
+              ]
+            }
+          ]
+        },
+        "interaction_correctness": {
+          "description": "Whether hover interaction on bar marks produces the required item tooltip and hovered-bar color emphasis.",
+          "children": [
+            {
+              "description": "Hover over bar marks.",
+              "children": [
+                {
+                  "id": "interaction_hover_bar_show_tooltip",
+                  "trigger": "hover",
+                  "target": "bar_mark",
+                  "effect": "show_tooltip",
+                  "expected": "Hovering over a vertical bar displays a tooltip for that bar.",
+                  "children": null
+                },
+                {
+                  "id": "interaction_hover_bar_tooltip_category",
+                  "trigger": "hover",
+                  "target": "bar_mark",
+                  "effect": "show_tooltip_content",
+                  "expected": "The tooltip identifies the hovered acquisition category.",
+                  "children": null
+                },
+                {
+                  "id": "interaction_hover_bar_tooltip_value",
+                  "trigger": "hover",
+                  "target": "bar_mark",
+                  "effect": "show_tooltip_content",
+                  "expected": "The tooltip shows the numeric value for the hovered bar.",
+                  "children": null
+                },
+                {
+                  "id": "interaction_hover_bar_active_color",
+                  "trigger": "hover",
+                  "target": "bar_mark",
+                  "effect": "highlight_target",
+                  "expected": "Hovering over any bar changes only the hovered bar to a saturated blue active color with a white outline and soft blue shadow.",
+                  "children": null
+                },
+                {
+                  "id": "interaction_hover_no_layout_shift",
+                  "trigger": "hover",
+                  "target": "bar_mark",
+                  "effect": "stability",
+                  "expected": "Hovering a bar does not shift the chart layout or permanently alter unrelated bars.",
+                  "children": null
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "benchmark_task_id": "iC2C-C001-T02",
+      "legacy_task_id": "seed_0001_d02",
+      "difficulty": {
+        "version": "intrinsic_v1",
+        "label": "easy",
+        "score": 26,
+        "interaction_specification": 8,
+        "target_grounding": 8,
+        "visual_specification": 8,
+        "data_transformation": 2,
+        "signals": {
+          "semantic_action_count": 1,
+          "distinct_effect_count": 4,
+          "distinct_target_count": 1,
+          "data_rubric_leaf_count": 6,
+          "static_rubric_leaf_count": 11,
+          "interaction_rubric_leaf_count": 5,
+          "transformation_aspect_count": 0,
+          "data_file_count": 1
+        }
+      }
+    }
+  }
+}

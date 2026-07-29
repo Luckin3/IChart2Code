@@ -1,0 +1,101 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://chartbench.local/schema/review.schema.json",
+  "title": "ChartBench Seed Review",
+  "description": "Formal schema for the internal v1 seed review record.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "seed_id",
+    "auto_review",
+    "human_review",
+    "final_decision"
+  ],
+  "properties": {
+    "seed_id": {
+      "type": "string",
+      "pattern": "^seed_[0-9]{4}$"
+    },
+    "auto_review": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "render_ok",
+        "data_files_ok",
+        "spec_fields_ok"
+      ],
+      "properties": {
+        "render_ok": {
+          "type": "boolean"
+        },
+        "data_files_ok": {
+          "type": "boolean"
+        },
+        "spec_fields_ok": {
+          "type": "boolean"
+        }
+      }
+    },
+    "human_review": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "reviewed",
+        "semantic_match",
+        "interaction_match"
+      ],
+      "properties": {
+        "reviewed": {
+          "type": "boolean"
+        },
+        "reviewer": {
+          "type": "string",
+          "minLength": 1
+        },
+        "semantic_match": {
+          "type": "string",
+          "enum": [
+            "acceptable",
+            "borderline",
+            "unacceptable"
+          ]
+        },
+        "interaction_match": {
+          "type": "string",
+          "enum": [
+            "acceptable",
+            "borderline",
+            "unacceptable"
+          ]
+        },
+        "notes": {
+          "type": "string"
+        }
+      }
+    },
+    "final_decision": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "approved_for_benchmark",
+        "canonical_reference_image"
+      ],
+      "properties": {
+        "approved_for_benchmark": {
+          "type": "boolean"
+        },
+        "canonical_reference_image": {
+          "type": "string",
+          "minLength": 1
+        },
+        "canonical_reference_config": {
+          "type": "string",
+          "minLength": 1
+        },
+        "decision_note": {
+          "type": "string"
+        }
+      }
+    }
+  }
+}

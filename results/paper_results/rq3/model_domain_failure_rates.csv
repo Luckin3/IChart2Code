@@ -1,0 +1,17 @@
+﻿model,domain,primary_failure_mode,applicable_tasks,mean_score,failure_rate
+Gemini 3.1 Flash,execution,Execution / Rendering,377,0.9602122015915119,0.03978779840848812
+GPT-5.4-mini,execution,Execution / Rendering,377,0.8461538461538461,0.15384615384615385
+Qwen3-VL-Plus,execution,Execution / Rendering,377,0.8461538461538461,0.15384615384615385
+Qwen3-VL-8B-Instruct,execution,Execution / Rendering,377,0.583554376657825,0.41644562334217505
+Gemini 3.1 Flash,data,Data Fidelity,362,0.7977637463825309,0.2022362536174691
+GPT-5.4-mini,data,Data Fidelity,319,0.7942528735632184,0.2057471264367816
+Qwen3-VL-Plus,data,Data Fidelity,319,0.7190326914464845,0.2809673085535155
+Qwen3-VL-8B-Instruct,data,Data Fidelity,220,0.6071212121212121,0.39287878787878794
+Gemini 3.1 Flash,static,Static Visual Encoding,362,0.6187896531392632,0.38121034686073685
+GPT-5.4-mini,static,Static Visual Encoding,319,0.6864131954672246,0.31358680453277543
+Qwen3-VL-Plus,static,Static Visual Encoding,319,0.5629492495641306,0.4370507504358694
+Qwen3-VL-8B-Instruct,static,Static Visual Encoding,220,0.42335628312566814,0.5766437168743319
+Gemini 3.1 Flash,interaction,Interaction Behavior,362,0.816264631037543,0.183735368962457
+GPT-5.4-mini,interaction,Interaction Behavior,319,0.7456803106090498,0.2543196893909502
+Qwen3-VL-Plus,interaction,Interaction Behavior,319,0.7198537449919236,0.28014625500807644
+Qwen3-VL-8B-Instruct,interaction,Interaction Behavior,220,0.5362600233990609,0.46373997660093913

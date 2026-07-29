@@ -1,0 +1,8 @@
+{
+  "api_key": "<YOUR_API_KEY>",
+  "base_url": "<OPENAI_COMPATIBLE_BASE_URL>",
+  "request_path": "/resolve",
+  "backend": "showui",
+  "model": "showlab/ShowUI-2B",
+  "timeout_s": 300
+}

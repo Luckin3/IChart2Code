@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>ChartBench Seed Editor</title>
+    <link rel="stylesheet" href="/static/seed_editor.css" />
+  </head>
+  <body>
+    <div class="page-shell">
+      <header class="hero">
+        <div>
+          <p class="eyebrow">ChartBench Factory</p>
+          <h1>Seed Editor</h1>
+          <p class="hero-copy">
+            Edit one seed at a time, validate it against the current schemas, and save
+            the draft directly into <code>artifacts/</code>.
+          </p>
+        </div>
+        <div class="hero-actions">
+          <button id="load-button" class="ghost-button" type="button">Load Seed</button>
+          <button id="validate-button" class="ghost-button" type="button">Validate</button>
+          <button id="save-button" class="primary-button" type="button">Save</button>
+        </div>
+      </header>
+
+      <main class="layout">
+        <aside class="panel sidebar">
+          <section class="stack">
+            <h2>Basic Info</h2>
+            <label><span>Seed ID</span><input id="seed-id" type="text" placeholder="seed_0001" /><small class="field-help">使用稳定的 seed 编号，例如 seed_0001。</small></label>
+            <label><span>Source Type</span><select id="source-type"></select><small class="field-help">表示该 seed 的来源证据类型以及当前可依赖程度。</small></label>
+            <label><span>Source Ref</span><input id="source-ref" type="text" /><small class="field-help">填写原始网页链接、本地文件路径，或你自己的人工构造说明。</small></label>
+            <label><span>Review Status</span><select id="review-status"></select><small class="field-help">标记这个 seed 当前处于草稿、重建完成还是已经审核的阶段。</small></label>
+            <label><span>Confidence</span><select id="confidence"></select><small class="field-help">估计当前重建结果的可信度，高表示你更确信该 seed 描述准确。</small></label>
+          </section>
+
+          <section class="stack tip-box">
+            <h3>Source Tips</h3>
+            <p id="source-type-tip"></p>
+          </section>
+
+          <section class="stack status-box">
+            <h3>Status</h3>
+            <div id="status-summary">No validation yet.</div>
+            <div class="status-group"><h4>Errors</h4><ul id="status-errors"></ul></div>
+            <div class="status-group"><h4>Warnings</h4><ul id="status-warnings"></ul></div>
+          </section>
+        </aside>
+
+        <section class="main-column">
+          <section class="panel stack">
+            <h2>Evidence</h2>
+            <label><span>Observed Reference Image</span><input id="observed-reference-image" type="text" /><small class="field-help">填写你观察到的原始参考截图路径，通常来自真实网页或手工截屏。</small></label>
+            <div class="subsection">
+              <div class="subsection-head"><h3>Data Files</h3><button id="add-data-file" class="small-button" type="button">+ Add</button></div>
+              <p class="field-help">每行填写一个数据文件路径，建议放在 artifacts/evidence/&lt;seed_id&gt;/data/ 下。</p>
+              <div id="data-files-list" class="dynamic-list"></div>
+            </div>
+            <label><span>Visible Title</span><input id="visible-title" type="text" /><small class="field-help">如果原图中能直接看到标题，就把标题文本记录在这里。</small></label>
+            <div class="subsection">
+              <div class="subsection-head"><h3>Legend Labels</h3><button id="add-legend-label" class="small-button" type="button">+ Add</button></div>
+              <p class="field-help">如果图中有图例，就每行填写一个 legend 标签。</p>
+              <div id="legend-labels-list" class="dynamic-list"></div>
+            </div>
+            <div class="subsection">
+              <div class="subsection-head"><h3>Interaction Observations</h3><button id="add-interaction-observation" class="small-button" type="button">+ Add</button></div>
+              <p class="field-help">用简短自然语言描述用户做了什么动作，以及图表发生了什么变化。</p>
+              <div id="interaction-observations-list" class="dynamic-list"></div>
+            </div>
+          </section>
+
+          <section class="panel stack">
+            <h2>Normalized Spec</h2>
+            <div class="grid-two">
+              <label><span>Data Family</span><select id="data-family"></select><small class="field-help">描述底层数据结构类型，不只是图表表面看起来像什么。</small></label>
+              <label><span>Table Count</span><input id="table-count" type="number" min="1" /><small class="field-help">表示生成这个图表一共需要多少张源数据表。</small></label>
+              <label><span>Scale Tag</span><select id="scale-tag"></select><small class="field-help">用 small、medium、large 粗略标记数据表规模。</small></label>
+              <label><span>Difficulty</span><select id="difficulty"></select><small class="field-help">估计这个 seed 后续转成 benchmark 任务时的大致难度。</small></label>
+              <label><span>Chart Form</span><select id="chart-form"></select><small class="field-help">填写最终呈现给用户看到的主要图表形式。</small></label>
+              <label><span>Layout</span><select id="layout"></select><small class="field-help">只有确实包含多个联动视图时，才使用 multi_view。</small></label>
+            </div>
+            <div class="subsection">
+              <div class="subsection-head"><h3>Interactions</h3><button id="add-interaction" class="small-button" type="button">+ Add Interaction</button></div>
+              <p class="field-help">每张卡片描述一个可观察的交互语义，不需要一开始就写成可执行合约。</p>
+              <div id="interactions-list" class="interaction-stack"></div>
+            </div>
+          </section>
+
+          <section class="panel stack">
+            <h2>Task Derivation</h2>
+            <div class="checkbox-row">
+              <label class="inline-check"><input id="rebuild-enabled" type="checkbox" /><span>Rebuild Enabled</span></label>
+              <label class="inline-check"><input id="edit-enabled" type="checkbox" /><span>Edit Enabled</span></label>
+            </div>
+            <div class="subsection"><h3>Allowed Edits</h3><p class="field-help">选择这个 seed 后续适合派生哪些 edit 类型任务。</p><div id="allowed-edits-list" class="checkbox-grid"></div></div>
+          </section>
+
+          <section class="panel stack">
+            <h2>Review</h2>
+            <div class="subsection">
+              <h3>Auto Review</h3>
+              <p class="field-help">这些是当前草稿的快速状态检查项，可以先部分勾选，后续再补全。</p>
+              <div class="checkbox-row">
+                <label class="inline-check"><input id="render-ok" type="checkbox" /><span>render_ok</span></label>
+                <label class="inline-check"><input id="data-files-ok" type="checkbox" /><span>data_files_ok</span></label>
+                <label class="inline-check"><input id="spec-fields-ok" type="checkbox" /><span>spec_fields_ok</span></label>
+              </div>
+            </div>
+            <div class="subsection">
+              <h3>Human Review</h3>
+              <div class="grid-two">
+                <label class="inline-check block-span"><input id="reviewed" type="checkbox" /><span>Reviewed</span></label>
+                <label><span>Reviewer</span><input id="reviewer" type="text" /><small class="field-help">填写审核人姓名，草稿阶段也可以先保留为 TODO。</small></label>
+                <label><span>Semantic Match</span><select id="semantic-match"></select><small class="field-help">判断重建后的 seed 在语义上是否仍然和原图一致。</small></label>
+                <label><span>Interaction Match</span><select id="interaction-match"></select><small class="field-help">判断交互行为是否仍然符合原始观察到的交互语义。</small></label>
+                <label class="block-span"><span>Notes</span><textarea id="review-notes" rows="4"></textarea><small class="field-help">记录审核理由、边界情况、疑点或后续需要补充的信息。</small></label>
+              </div>
+            </div>
+            <div class="subsection">
+              <h3>Final Decision</h3>
+              <div class="grid-two">
+                <label class="inline-check block-span"><input id="approved-for-benchmark" type="checkbox" /><span>Approved For Benchmark</span></label>
+                <label class="block-span"><span>Canonical Reference Image</span><input id="canonical-reference-image" type="text" /><small class="field-help">这里填写最终对外使用的 canonical 截图路径。</small></label>
+                <label class="block-span"><span>Canonical Reference Config</span><input id="canonical-reference-config" type="text" /><small class="field-help">如果已经有 canonical 配置或 option 文件，就把路径写在这里。</small></label>
+                <label class="block-span"><span>Decision Note</span><textarea id="decision-note" rows="3"></textarea><small class="field-help">简要说明该 seed 为什么通过、暂缓或仍需继续修改。</small></label>
+              </div>
+            </div>
+          </section>
+        </section>
+      </main>
+    </div>
+
+    <template id="list-item-template">
+      <div class="dynamic-row">
+        <input type="text" />
+        <button class="danger-button" type="button">Delete</button>
+      </div>
+    </template>
+
+    <template id="interaction-card-template">
+      <article class="interaction-card">
+        <div class="card-head">
+          <h4>Interaction</h4>
+          <button class="danger-button delete-interaction" type="button">Delete</button>
+        </div>
+        <div class="grid-two">
+          <label><span>Interaction ID</span><input data-field="interaction_id" type="text" /><small class="field-help">保持稳定编号，例如 int_01、int_02。</small></label>
+          <label><span>Type</span><select data-field="type"></select><small class="field-help">选择交互类别，例如 tooltip、zoom、legend_toggle 等。</small></label>
+          <label><span>Trigger</span><select data-field="trigger"></select><small class="field-help">描述用户通过什么动作触发这个交互，例如 hover、click、drag。</small></label>
+          <label><span>Importance</span><select data-field="importance"></select><small class="field-help">required 表示后续评测时应优先关注这个交互。</small></label>
+          <label class="block-span"><span>Target</span><input data-field="target" type="text" /><small class="field-help">填写交互作用对象，例如 bar_item、plot_region、legend_item。</small></label>
+          <label class="block-span"><span>Expected Effect</span><input data-field="expected_effect" type="text" /><small class="field-help">描述触发之后用户能观察到的变化结果。</small></label>
+        </div>
+      </article>
+    </template>
+
+    <script src="/static/seed_editor.js"></script>
+  </body>
+</html>

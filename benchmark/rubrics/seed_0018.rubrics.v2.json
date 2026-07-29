@@ -1,0 +1,1629 @@
+{
+  "seed_id": "seed_0018",
+  "rubric_version": "v2_item_aspect_effect",
+  "design_guideline": "docs/benchmark/rubric-design-guidelines.md",
+  "score_reporting": {
+    "executability_gate": "hard_gate",
+    "reported_scores": [
+      "data_score",
+      "static_score",
+      "interaction_score"
+    ],
+    "aggregation": "Report the three scored dimensions separately; do not force a final combined score."
+  },
+  "task_count": 5,
+  "tasks": {
+    "seed_0018_d01": {
+      "task_summary": {
+        "chart_form": "map",
+        "layout": "choropleth_map",
+        "data_family": "regional_metric",
+        "data_semantics": "51 rows using region, metric_value",
+        "visual_intent": "map chart for Public library access coverage, 2024, matching the current canonical default screenshot's layout, text hierarchy, and mark styling",
+        "interaction_intent": "1. tooltip: hover map_region. Expected effect: Hovering over a country or region shows a detailed tooltip and indicates its aligned value location on the color-scale rail. 2. value_indicator: hover color_scale_segment. Expected effect: Hovering over the color-scale rail shows an indicator for the hovered value range while preserving the map layout. 3. highlight: click map_region. Expected effect: Clicking a map region keeps that region highlighted with a stronger border while dimming the other regions until another region is clicked or the clicked region is toggled off."
+      },
+      "canonical_interaction_verification": {
+        "status": "verified",
+        "evidence_path": "benchmark/rubrics/_evidence/seed_0018/interaction_verification.json",
+        "verified_interactions": [
+          {
+            "trigger": "hover_or_highlight",
+            "target": "primary_mark",
+            "series_index": 0,
+            "data_index": 3,
+            "before_screenshot": "benchmark/rubrics/_evidence/seed_0018/seed_0018_d01_interaction_before.png",
+            "after_hover_screenshot": "benchmark/rubrics/_evidence/seed_0018/seed_0018_d01_interaction_after.png",
+            "observed_text": "Public library access coverage, 2024\nBenin\n75.0\n---\nPublic library access coverage, 2024\nBenin\n75.0\n---\nBenin\n75.0\n---\nBenin\n75.0\n---\nBenin\n75.0\n---\nBenin\n---\n75.0",
+            "verified_effects": [
+              "show_tooltip_or_highlight",
+              "highlight_feedback"
+            ]
+          },
+          {
+            "trigger": "click",
+            "target": "map_region",
+            "observed_state": {
+              "firstRegion": "Somaliland",
+              "before": null,
+              "after": "Somaliland",
+              "clickedItemStyle": {
+                "opacity": 1,
+                "borderColor": "#334155",
+                "borderWidth": 1.1
+              }
+            },
+            "verified_effects": [
+              "click_region_persistent_highlight"
+            ]
+          }
+        ]
+      },
+      "rubric_tree": {
+        "executability_gate": {
+          "description": "Whether the submitted HTML can be opened and rendered as an executable chart page.",
+          "children": [
+            {
+              "id": "exec_html_loads",
+              "item": "html_file",
+              "aspect": "loadability",
+              "expected": "The HTML file opens in a browser without fatal runtime errors.",
+              "children": null
+            },
+            {
+              "id": "exec_chart_renders",
+              "item": "chart",
+              "aspect": "rendering",
+              "expected": "The page renders a visible map chart with the expected marks and text.",
+              "children": null
+            },
+            {
+              "id": "exec_offline_runtime",
+              "item": "runtime",
+              "aspect": "offline_execution",
+              "expected": "The chart renders without depending on unavailable remote resources.",
+              "children": null
+            },
+            {
+              "id": "exec_container_fit",
+              "item": "container",
+              "aspect": "viewport_fit",
+              "expected": "The chart fits within the specified viewport and chart container.",
+              "children": null
+            }
+          ]
+        },
+        "data_fidelity": {
+          "description": "Whether the rendered chart faithfully represents the provided data file.",
+          "children": [
+            {
+              "description": "Schema, records, and domain.",
+              "children": [
+                {
+                  "id": "data_schema_columns",
+                  "item": "data_file",
+                  "aspect": "exact_match",
+                  "expected": "The chart is based on the provided data file columns exactly: region, metric_value.",
+                  "children": null
+                },
+                {
+                  "id": "data_record_count",
+                  "item": "data_file",
+                  "aspect": "record_count",
+                  "expected": "The visualization accounts for all 51 non-empty data rows rather than dropping or fabricating rows.",
+                  "children": null
+                },
+                {
+                  "id": "data_first_last_records",
+                  "item": "data_file",
+                  "aspect": "range_match",
+                  "expected": "The displayed data domain is consistent with the first record ['ABV', '76.2'] and last record ['ZWE', '73.4'].",
+                  "children": null
+                },
+                {
+                  "id": "data_map_region_mapping",
+                  "item": "map_region",
+                  "aspect": "region_value_mapping",
+                  "expected": "Each region or country row maps to a map region, and the numeric metric column controls the choropleth color or scale location.",
+                  "children": null
+                },
+                {
+                  "id": "data_no_fabrication",
+                  "item": "data_file",
+                  "aspect": "no_fabrication",
+                  "expected": "For this map (choropleth_map) task based on 51 rows using region, metric_value, the rendered chart should only present visible data records, categories/groups, series, regions, nodes, links, intervals, dates, and numeric values that come from the official data files or from derivations explicitly requested by the task. It must not add extra visible records, categories, series, regions, nodes, links, intervals, dates, or numeric values as if they were data. Axis ticks, gridline labels, rounded scale endpoints, continuous visual-map tick labels, legend labels, units, titles, subtitles, annotations, and control labels are acceptable presentation aids and should not be counted as fabricated data records unless they are presented as actual data marks or data labels.",
+                  "children": null
+                }
+              ]
+            },
+            {
+              "description": "Visual encodings.",
+              "children": [
+                {
+                  "id": "data_visual_mapping",
+                  "item": "mark",
+                  "aspect": "mapping_match",
+                  "expected": "For this map (choropleth_map) task based on 51 rows using region, metric_value, visible marks must encode the official data rather than arbitrary styling. Each visible region must join to an official region identifier or permitted alias, and region color/intensity must correspond directionally to the official metric value. Do not fail this item solely for static styling, label clipping, overlap, or layout issues unless those issues prevent verifying the required data marks or values.",
+                  "children": null
+                }
+              ]
+            }
+          ]
+        },
+        "static_visual_correctness": {
+          "description": "Whether the default visual state matches the intended chart design and reference visual characteristics.",
+          "children": [
+            {
+              "description": "Choropleth map composition.",
+              "children": [
+                {
+                  "id": "static_single_map_panel",
+                  "item": "chart_container",
+                  "aspect": "layout",
+                  "expected": "The default view contains one country/region choropleth with a quantitative color scale, not disconnected arbitrary shapes or hand-drawn borders.",
+                  "children": null
+                },
+                {
+                  "id": "static_title_text",
+                  "item": "title",
+                  "aspect": "presence",
+                  "expected": "The title 'Public library access coverage, 2024' is shown in the canonical header position with dark bold text and enough spacing from the map.",
+                  "children": null
+                },
+                {
+                  "id": "static_map_position_size",
+                  "item": "map_region",
+                  "aspect": "position",
+                  "expected": "The map uses the canonical layout placement and scale so the African geography is prominent, centered as in the default screenshot, and not clipped.",
+                  "children": null
+                }
+              ]
+            },
+            {
+              "description": "Map regions and value scale.",
+              "children": [
+                {
+                  "id": "static_region_count_and_boundaries",
+                  "item": "map_region",
+                  "aspect": "presence",
+                  "expected": "The map renders the geographic regions from the canonical geojson/value map, covering about 51 valued regions with visible internal borders.",
+                  "children": null
+                },
+                {
+                  "id": "static_choropleth_color_mapping",
+                  "item": "map_region",
+                  "aspect": "color_mapping",
+                  "expected": "Region fill color maps values in the canonical visual domain 53.3 to 89.6 through the palette #EFF6FF, #DBEAFE, #BFDBFE, #93C5FD, #60A5FA, #3B82F6, #2563EB, #1D4ED8, #1E3A8A.",
+                  "children": null
+                },
+                {
+                  "id": "static_visual_map_presence",
+                  "item": "visual_scale",
+                  "aspect": "presence",
+                  "expected": "The chart shows a quantitative color-scale rail positioned in the same side or bottom region as the canonical default screenshot.",
+                  "children": null
+                },
+                {
+                  "id": "static_visual_map_ticks",
+                  "item": "visual_scale",
+                  "aspect": "labeling",
+                  "expected": "The color scale shows readable endpoint or bin labels for the 53.3 to 89.6 value range without colliding with the map.",
+                  "children": null
+                }
+              ]
+            }
+          ]
+        },
+        "interaction_correctness": {
+          "description": "Whether the task-specified interactions produce the required feedback.",
+          "children": [
+            {
+              "description": "Task interactions.",
+              "children": [
+                {
+                  "id": "interaction_01_tooltip_trigger",
+                  "trigger": "hover",
+                  "target": "map_region",
+                  "effect": "event_response",
+                  "expected": "The chart responds when the evaluator performs hover on map_region.",
+                  "children": null
+                },
+                {
+                  "id": "interaction_01_tooltip_expected_effect",
+                  "trigger": "hover",
+                  "target": "map_region",
+                  "effect": "tooltip",
+                  "expected": "Hovering over a country or region shows a detailed tooltip and indicates its aligned value location on the color-scale rail.",
+                  "children": null
+                },
+                {
+                  "id": "interaction_01_tooltip_tooltip_content",
+                  "trigger": "hover",
+                  "target": "map_region",
+                  "effect": "show_tooltip_content",
+                  "expected": "The tooltip includes the relevant category/time/entity context and the corresponding numeric value from the data file.",
+                  "children": null
+                },
+                {
+                  "id": "interaction_02_highlight_trigger",
+                  "trigger": "hover",
+                  "target": "color_scale_segment",
+                  "effect": "event_response",
+                  "expected": "The chart responds when the evaluator performs hover on color_scale_segment.",
+                  "children": null
+                },
+                {
+                  "id": "interaction_02_highlight_expected_effect",
+                  "trigger": "hover",
+                  "target": "color_scale_segment",
+                  "effect": "value_indicator",
+                  "expected": "Hovering over the color-scale rail shows an indicator for the hovered value range while preserving the map layout.",
+                  "children": null
+                },
+                {
+                  "id": "interaction_02_highlight_hover_highlight_feedback",
+                  "trigger": "hover",
+                  "target": "color_scale_segment",
+                  "effect": "value_indicator",
+                  "expected": "The hovered scale location receives a visible value indicator without corrupting the map or scale.",
+                  "children": null
+                },
+                {
+                  "id": "interaction_03_highlight_trigger",
+                  "trigger": "click",
+                  "target": "map_region",
+                  "effect": "event_response",
+                  "expected": "The chart responds when the evaluator performs click on map_region.",
+                  "children": null
+                },
+                {
+                  "id": "interaction_03_highlight_expected_effect",
+                  "trigger": "click",
+                  "target": "map_region",
+                  "effect": "highlight",
+                  "expected": "Clicking a map region keeps that region highlighted with a stronger border while dimming the other regions until another region is clicked or the clicked region is toggled off.",
+                  "children": null
+                },
+                {
+                  "id": "interaction_03_highlight_toggle_visibility",
+                  "trigger": "click",
+                  "target": "map_region",
+                  "effect": "toggle_visibility",
+                  "expected": "The interaction changes only the selected group, mark, or series state rather than modifying unrelated items by mistake.",
+                  "children": null
+                },
+                {
+                  "id": "interaction_03_highlight_click_highlight_feedback",
+                  "trigger": "click",
+                  "target": "map_region",
+                  "effect": "highlight",
+                  "expected": "The target mark receives visible emphasis when the evaluator performs click on map_region, while unrelated marks remain visually subordinate.",
+                  "children": null
+                },
+                {
+                  "id": "interaction_no_layout_shift",
+                  "trigger": "interaction",
+                  "target": "map",
+                  "effect": "stability",
+                  "expected": "Interactions do not permanently shift the layout, corrupt labels, or leave unrelated marks in an incorrect state.",
+                  "children": null
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "benchmark_task_id": "iC2C-C018-T01",
+      "legacy_task_id": "seed_0018_d01",
+      "difficulty": {
+        "version": "intrinsic_v1",
+        "label": "medium",
+        "score": 50,
+        "interaction_specification": 25,
+        "target_grounding": 15,
+        "visual_specification": 2,
+        "data_transformation": 8,
+        "signals": {
+          "semantic_action_count": 3,
+          "distinct_effect_count": 6,
+          "distinct_target_count": 2,
+          "data_rubric_leaf_count": 6,
+          "static_rubric_leaf_count": 7,
+          "interaction_rubric_leaf_count": 11,
+          "transformation_aspect_count": 1,
+          "data_file_count": 2
+        }
+      }
+    },
+    "seed_0018_d02": {
+      "task_summary": {
+        "chart_form": "map",
+        "layout": "choropleth_map",
+        "data_family": "regional_metric",
+        "data_semantics": "18 rows using Country, TaxShareGDP",
+        "visual_intent": "map chart for Rail station amenity coverage, 2024, matching the reference screenshot's layout, text hierarchy, and mark styling",
+        "interaction_intent": "1. tooltip: hover map_region. Expected effect: Hovering over a country or region shows its detailed value tooltip and corresponding location on the color scale. 2. highlight: hover color_scale_segment. Expected effect: Hovering over a color-scale segment highlights all map regions that fall within that value range while dimming the rest. 3. highlight: click map_region. Expected effect: Clicking a map region keeps that region highlighted with a stronger border while dimming the other regions until another region is clicked or the clicked region is toggled off."
+      },
+      "canonical_interaction_verification": {
+        "status": "verified",
+        "evidence_path": "benchmark/rubrics/_evidence/seed_0018/interaction_verification.json",
+        "verified_interactions": [
+          {
+            "trigger": "hover_or_highlight",
+            "target": "primary_mark",
+            "series_index": 0,
+            "data_index": 3,
+            "before_screenshot": "benchmark/rubrics/_evidence/seed_0018/seed_0018_d02_interaction_before.png",
+            "after_hover_screenshot": "benchmark/rubrics/_evidence/seed_0018/seed_0018_d02_interaction_after.png",
+            "observed_text": "Rail station amenity coverage, 2024\nCosta Rica\n78.3\n40%\n45%\n50%\n55%\n60%\n65%\n70%\n75%\n80%\n85%\n---\nCosta Rica\n78.3\n---\nCosta Rica\n78.3\n---\nCosta Rica\n78.3\n---\nCosta Rica\n---\n78.3\n---\n40%\n45%\n50%\n55%\n60%\n65%\n70%\n75%\n80%\n85%\n---\n40%\n45%\n50%\n55%\n60%\n65%\n70%\n75%\n80%\n85%",
+            "verified_effects": [
+              "show_tooltip_or_highlight",
+              "highlight_feedback"
+            ]
+          },
+          {
+            "trigger": "click",
+            "target": "map_region",
+            "observed_state": {
+              "firstRegion": "The Bahamas",
+              "before": null,
+              "after": "The Bahamas",
+              "clickedItemStyle": {
+                "opacity": 1,
+                "borderColor": "#334155",
+                "borderWidth": 1.1
+              }
+            },
+            "verified_effects": [
+              "click_region_persistent_highlight"
+            ]
+          }
+        ]
+      },
+      "rubric_tree": {
+        "executability_gate": {
+          "description": "Whether the submitted HTML can be opened and rendered as an executable chart page.",
+          "children": [
+            {
+              "id": "exec_html_loads",
+              "item": "html_file",
+              "aspect": "loadability",
+              "expected": "The HTML file opens in a browser without fatal runtime errors.",
+              "children": null
+            },
+            {
+              "id": "exec_chart_renders",
+              "item": "chart",
+              "aspect": "rendering",
+              "expected": "The page renders a visible map chart with the expected marks and text.",
+              "children": null
+            },
+            {
+              "id": "exec_offline_runtime",
+              "item": "runtime",
+              "aspect": "offline_execution",
+              "expected": "The chart renders without depending on unavailable remote resources.",
+              "children": null
+            },
+            {
+              "id": "exec_container_fit",
+              "item": "container",
+              "aspect": "viewport_fit",
+              "expected": "The chart fits within the specified viewport and chart container.",
+              "children": null
+            }
+          ]
+        },
+        "data_fidelity": {
+          "description": "Whether the rendered chart faithfully represents the provided data file.",
+          "children": [
+            {
+              "description": "Schema, records, and domain.",
+              "children": [
+                {
+                  "id": "data_schema_columns",
+                  "item": "data_file",
+                  "aspect": "exact_match",
+                  "expected": "The chart is based on the provided data file columns exactly: Country, TaxShareGDP.",
+                  "children": null
+                },
+                {
+                  "id": "data_record_count",
+                  "item": "data_file",
+                  "aspect": "record_count",
+                  "expected": "The visualization accounts for all 18 non-empty data rows rather than dropping or fabricating rows.",
+                  "children": null
+                },
+                {
+                  "id": "data_first_last_records",
+                  "item": "data_file",
+                  "aspect": "range_match",
+                  "expected": "The displayed data domain is consistent with the first record ['BHS', '55.7'] and last record ['USA', '48.1'].",
+                  "children": null
+                },
+                {
+                  "id": "data_map_region_mapping",
+                  "item": "map_region",
+                  "aspect": "region_value_mapping",
+                  "expected": "Each region or country row maps to a map region, and the numeric metric column controls the choropleth color or scale location.",
+                  "children": null
+                },
+                {
+                  "id": "data_no_fabrication",
+                  "item": "data_file",
+                  "aspect": "no_fabrication",
+                  "expected": "For this map (choropleth_map) task based on 18 rows using Country, TaxShareGDP, the rendered chart should only present visible data records, categories/groups, series, regions, nodes, links, intervals, dates, and numeric values that come from the official data files or from derivations explicitly requested by the task. It must not add extra visible records, categories, series, regions, nodes, links, intervals, dates, or numeric values as if they were data. Axis ticks, gridline labels, rounded scale endpoints, continuous visual-map tick labels, legend labels, units, titles, subtitles, annotations, and control labels are acceptable presentation aids and should not be counted as fabricated data records unless they are presented as actual data marks or data labels.",
+                  "children": null
+                }
+              ]
+            },
+            {
+              "description": "Visual encodings.",
+              "children": [
+                {
+                  "id": "data_visual_mapping",
+                  "item": "mark",
+                  "aspect": "mapping_match",
+                  "expected": "For this map (choropleth_map) task based on 18 rows using Country, TaxShareGDP, visible marks must encode the official data rather than arbitrary styling. Each visible region must join to an official region identifier or permitted alias, and region color/intensity must correspond directionally to the official metric value. Do not fail this item solely for static styling, label clipping, overlap, or layout issues unless those issues prevent verifying the required data marks or values.",
+                  "children": null
+                }
+              ]
+            }
+          ]
+        },
+        "static_visual_correctness": {
+          "description": "Whether the default visual state matches the intended chart design and reference visual characteristics.",
+          "children": [
+            {
+              "description": "Choropleth map composition.",
+              "children": [
+                {
+                  "id": "static_single_map_panel",
+                  "item": "chart_container",
+                  "aspect": "layout",
+                  "expected": "The default view contains one country/region choropleth with a quantitative color scale, not disconnected arbitrary shapes or hand-drawn borders.",
+                  "children": null
+                },
+                {
+                  "id": "static_title_text",
+                  "item": "title",
+                  "aspect": "presence",
+                  "expected": "The title 'Rail station amenity coverage, 2024' is shown in the canonical header position with dark bold text and enough spacing from the map.",
+                  "children": null
+                },
+                {
+                  "id": "static_map_position_size",
+                  "item": "map_region",
+                  "aspect": "position",
+                  "expected": "The map uses the canonical layout center ['50%', '52%'] and layout size 104% so the geography is prominent, centered as in the default screenshot, and not clipped.",
+                  "children": null
+                }
+              ]
+            },
+            {
+              "description": "Map regions and value scale.",
+              "children": [
+                {
+                  "id": "static_region_count_and_boundaries",
+                  "item": "map_region",
+                  "aspect": "presence",
+                  "expected": "The map renders the geographic regions from the canonical geojson/value map, covering about 18 valued regions with visible internal borders.",
+                  "children": null
+                },
+                {
+                  "id": "static_choropleth_color_mapping",
+                  "item": "map_region",
+                  "aspect": "color_mapping",
+                  "expected": "Region fill color maps values in the canonical visual domain 39.2 to 85.1 through the palette #F4EFD8, #EEF1C8, #E1E8B0, #CBDE99, #A9D284, #80C06F, #5AA45B, #337B46, #1F5E38.",
+                  "children": null
+                },
+                {
+                  "id": "static_visual_map_presence",
+                  "item": "visual_scale",
+                  "aspect": "presence",
+                  "expected": "The chart shows a quantitative color-scale rail positioned in the same side or bottom region as the canonical default screenshot.",
+                  "children": null
+                },
+                {
+                  "id": "static_visual_map_ticks",
+                  "item": "visual_scale",
+                  "aspect": "labeling",
+                  "expected": "The color scale shows readable tick labels or bin labels such as 40%, 45%, 50%, 55%, 60%, 65%, 70%, 75%, 80%, and 85% without colliding with the map.",
+                  "children": null
+                }
+              ]
+            }
+          ]
+        },
+        "interaction_correctness": {
+          "description": "Whether the task-specified interactions produce the required feedback.",
+          "children": [
+            {
+              "description": "Task interactions.",
+              "children": [
+                {
+                  "id": "interaction_01_tooltip_trigger",
+                  "trigger": "hover",
+                  "target": "map_region",
+                  "effect": "event_response",
+                  "expected": "The chart responds when the evaluator performs hover on map_region.",
+                  "children": null
+                },
+                {
+                  "id": "interaction_01_tooltip_expected_effect",
+                  "trigger": "hover",
+                  "target": "map_region",
+                  "effect": "tooltip",
+                  "expected": "Hovering over a country or region shows its detailed value tooltip and corresponding location on the color scale.",
+                  "children": null
+                },
+                {
+                  "id": "interaction_01_tooltip_tooltip_content",
+                  "trigger": "hover",
+                  "target": "map_region",
+                  "effect": "show_tooltip_content",
+                  "expected": "The tooltip includes the relevant category/time/entity context and the corresponding numeric value from the data file.",
+                  "children": null
+                },
+                {
+                  "id": "interaction_02_highlight_trigger",
+                  "trigger": "hover",
+                  "target": "color_scale_segment",
+                  "effect": "event_response",
+                  "expected": "The chart responds when the evaluator performs hover on color_scale_segment.",
+                  "children": null
+                },
+                {
+                  "id": "interaction_02_highlight_expected_effect",
+                  "trigger": "hover",
+                  "target": "color_scale_segment",
+                  "effect": "highlight",
+                  "expected": "Hovering over a color-scale segment highlights all map regions that fall within that value range while dimming the rest.",
+                  "children": null
+                },
+                {
+                  "id": "interaction_02_highlight_hover_highlight_feedback",
+                  "trigger": "hover",
+                  "target": "color_scale_segment",
+                  "effect": "highlight",
+                  "expected": "The target mark receives visible emphasis when the evaluator performs hover on color_scale_segment, while unrelated marks remain visually subordinate.",
+                  "children": null
+                },
+                {
+                  "id": "interaction_03_highlight_trigger",
+                  "trigger": "click",
+                  "target": "map_region",
+                  "effect": "event_response",
+                  "expected": "The chart responds when the evaluator performs click on map_region.",
+                  "children": null
+                },
+                {
+                  "id": "interaction_03_highlight_expected_effect",
+                  "trigger": "click",
+                  "target": "map_region",
+                  "effect": "highlight",
+                  "expected": "Clicking a map region keeps that region highlighted with a stronger border while dimming the other regions until another region is clicked or the clicked region is toggled off.",
+                  "children": null
+                },
+                {
+                  "id": "interaction_03_highlight_toggle_visibility",
+                  "trigger": "click",
+                  "target": "map_region",
+                  "effect": "toggle_visibility",
+                  "expected": "The interaction changes only the selected group, mark, or series state rather than modifying unrelated items by mistake.",
+                  "children": null
+                },
+                {
+                  "id": "interaction_03_highlight_click_highlight_feedback",
+                  "trigger": "click",
+                  "target": "map_region",
+                  "effect": "highlight",
+                  "expected": "The target mark receives visible emphasis when the evaluator performs click on map_region, while unrelated marks remain visually subordinate.",
+                  "children": null
+                },
+                {
+                  "id": "interaction_no_layout_shift",
+                  "trigger": "interaction",
+                  "target": "map",
+                  "effect": "stability",
+                  "expected": "Interactions do not permanently shift the layout, corrupt labels, or leave unrelated marks in an incorrect state.",
+                  "children": null
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "benchmark_task_id": "iC2C-C018-T02",
+      "legacy_task_id": "seed_0018_d02",
+      "difficulty": {
+        "version": "intrinsic_v1",
+        "label": "medium",
+        "score": 48,
+        "interaction_specification": 23,
+        "target_grounding": 15,
+        "visual_specification": 2,
+        "data_transformation": 8,
+        "signals": {
+          "semantic_action_count": 3,
+          "distinct_effect_count": 5,
+          "distinct_target_count": 2,
+          "data_rubric_leaf_count": 6,
+          "static_rubric_leaf_count": 7,
+          "interaction_rubric_leaf_count": 11,
+          "transformation_aspect_count": 1,
+          "data_file_count": 2
+        }
+      }
+    },
+    "seed_0018_d03": {
+      "task_summary": {
+        "chart_form": "map",
+        "layout": "choropleth_map",
+        "data_family": "regional_metric",
+        "data_semantics": "12 rows using Country, TaxShareGDP",
+        "visual_intent": "map chart for Regional park support coverage, 2024, matching the current canonical default screenshot's layout, text hierarchy, and mark styling",
+        "interaction_intent": "1. tooltip: hover map_region. Expected effect: Hovering over a country or region shows a detailed tooltip and indicates its aligned value on the scale. 2. value_indicator: hover color_scale_segment. Expected effect: Hovering over the value scale shows an indicator for the hovered value while preserving the map layout. 3. highlight: click map_region. Expected effect: Clicking a map region keeps that region highlighted with a stronger border while dimming the other regions until another region is clicked or the clicked region is toggled off."
+      },
+      "canonical_interaction_verification": {
+        "status": "verified",
+        "evidence_path": "benchmark/rubrics/_evidence/seed_0018/interaction_verification.json",
+        "verified_interactions": [
+          {
+            "trigger": "hover_or_highlight",
+            "target": "primary_mark",
+            "series_index": 0,
+            "data_index": 3,
+            "before_screenshot": "benchmark/rubrics/_evidence/seed_0018/seed_0018_d03_interaction_before.png",
+            "after_hover_screenshot": "benchmark/rubrics/_evidence/seed_0018/seed_0018_d03_interaction_after.png",
+            "observed_text": "Regional park support coverage, 2024\nChile\n30.8\n---\nRegional park support coverage, 2024\nChile\n30.8\n---\nChile\n30.8\n---\nChile\n30.8\n---\nChile\n30.8\n---\nChile\n---\n30.8",
+            "verified_effects": [
+              "show_tooltip_or_highlight",
+              "highlight_feedback"
+            ]
+          },
+          {
+            "trigger": "click",
+            "target": "map_region",
+            "observed_state": {
+              "firstRegion": "Argentina",
+              "before": null,
+              "after": "Argentina",
+              "clickedItemStyle": {
+                "opacity": 1,
+                "borderColor": "#334155",
+                "borderWidth": 1.1
+              }
+            },
+            "verified_effects": [
+              "click_region_persistent_highlight"
+            ]
+          }
+        ]
+      },
+      "rubric_tree": {
+        "executability_gate": {
+          "description": "Whether the submitted HTML can be opened and rendered as an executable chart page.",
+          "children": [
+            {
+              "id": "exec_html_loads",
+              "item": "html_file",
+              "aspect": "loadability",
+              "expected": "The HTML file opens in a browser without fatal runtime errors.",
+              "children": null
+            },
+            {
+              "id": "exec_chart_renders",
+              "item": "chart",
+              "aspect": "rendering",
+              "expected": "The page renders a visible map chart with the expected marks and text.",
+              "children": null
+            },
+            {
+              "id": "exec_offline_runtime",
+              "item": "runtime",
+              "aspect": "offline_execution",
+              "expected": "The chart renders without depending on unavailable remote resources.",
+              "children": null
+            },
+            {
+              "id": "exec_container_fit",
+              "item": "container",
+              "aspect": "viewport_fit",
+              "expected": "The chart fits within the specified viewport and chart container.",
+              "children": null
+            }
+          ]
+        },
+        "data_fidelity": {
+          "description": "Whether the rendered chart faithfully represents the provided data file.",
+          "children": [
+            {
+              "description": "Schema, records, and domain.",
+              "children": [
+                {
+                  "id": "data_schema_columns",
+                  "item": "data_file",
+                  "aspect": "exact_match",
+                  "expected": "The chart is based on the provided data file columns exactly: Country, TaxShareGDP.",
+                  "children": null
+                },
+                {
+                  "id": "data_record_count",
+                  "item": "data_file",
+                  "aspect": "record_count",
+                  "expected": "The visualization accounts for all 12 non-empty data rows rather than dropping or fabricating rows.",
+                  "children": null
+                },
+                {
+                  "id": "data_first_last_records",
+                  "item": "data_file",
+                  "aspect": "range_match",
+                  "expected": "The displayed data domain is consistent with the first record ['ARG', '33.6'] and last record ['VEN', '63.1'].",
+                  "children": null
+                },
+                {
+                  "id": "data_map_region_mapping",
+                  "item": "map_region",
+                  "aspect": "region_value_mapping",
+                  "expected": "Each region or country row maps to a map region, and the numeric metric column controls the choropleth color or scale location.",
+                  "children": null
+                },
+                {
+                  "id": "data_no_fabrication",
+                  "item": "data_file",
+                  "aspect": "no_fabrication",
+                  "expected": "For this map (choropleth_map) task based on 12 rows using Country, TaxShareGDP, the rendered chart should only present visible data records, categories/groups, series, regions, nodes, links, intervals, dates, and numeric values that come from the official data files or from derivations explicitly requested by the task. It must not add extra visible records, categories, series, regions, nodes, links, intervals, dates, or numeric values as if they were data. Axis ticks, gridline labels, rounded scale endpoints, continuous visual-map tick labels, legend labels, units, titles, subtitles, annotations, and control labels are acceptable presentation aids and should not be counted as fabricated data records unless they are presented as actual data marks or data labels.",
+                  "children": null
+                }
+              ]
+            },
+            {
+              "description": "Visual encodings.",
+              "children": [
+                {
+                  "id": "data_visual_mapping",
+                  "item": "mark",
+                  "aspect": "mapping_match",
+                  "expected": "For this map (choropleth_map) task based on 12 rows using Country, TaxShareGDP, visible marks must encode the official data rather than arbitrary styling. Each visible region must join to an official region identifier or permitted alias, and region color/intensity must correspond directionally to the official metric value. Do not fail this item solely for static styling, label clipping, overlap, or layout issues unless those issues prevent verifying the required data marks or values.",
+                  "children": null
+                }
+              ]
+            }
+          ]
+        },
+        "static_visual_correctness": {
+          "description": "Whether the default visual state matches the intended chart design and reference visual characteristics.",
+          "children": [
+            {
+              "description": "Choropleth map composition.",
+              "children": [
+                {
+                  "id": "static_single_map_panel",
+                  "item": "chart_container",
+                  "aspect": "layout",
+                  "expected": "The default view contains one country/region choropleth with a quantitative color scale, not disconnected arbitrary shapes or hand-drawn borders.",
+                  "children": null
+                },
+                {
+                  "id": "static_title_text",
+                  "item": "title",
+                  "aspect": "presence",
+                  "expected": "The title 'Regional park support coverage, 2024' is shown in the canonical header position with dark bold text and enough spacing from the map.",
+                  "children": null
+                },
+                {
+                  "id": "static_map_position_size",
+                  "item": "map_region",
+                  "aspect": "position",
+                  "expected": "The map uses the canonical layout placement and scale so the South American geography is prominent, centered as in the default screenshot, and not clipped.",
+                  "children": null
+                }
+              ]
+            },
+            {
+              "description": "Map regions and value scale.",
+              "children": [
+                {
+                  "id": "static_region_count_and_boundaries",
+                  "item": "map_region",
+                  "aspect": "presence",
+                  "expected": "The map renders the geographic regions from the canonical geojson/value map, covering about 12 valued regions with visible internal borders.",
+                  "children": null
+                },
+                {
+                  "id": "static_choropleth_color_mapping",
+                  "item": "map_region",
+                  "aspect": "color_mapping",
+                  "expected": "Region fill color maps values in the canonical visual domain 15.9 to 63.1 through the palette #EFF6E8, #D8E9CC, #BCD7A8, #95BE7C, #6F9D59, #4F7D45, #355B33.",
+                  "children": null
+                },
+                {
+                  "id": "static_visual_map_presence",
+                  "item": "visual_scale",
+                  "aspect": "presence",
+                  "expected": "The chart shows a quantitative color-scale rail positioned in the same side or bottom region as the canonical default screenshot.",
+                  "children": null
+                },
+                {
+                  "id": "static_visual_map_ticks",
+                  "item": "visual_scale",
+                  "aspect": "labeling",
+                  "expected": "The color scale shows readable endpoint or bin labels for the 15.9 to 63.1 value range without colliding with the map.",
+                  "children": null
+                }
+              ]
+            }
+          ]
+        },
+        "interaction_correctness": {
+          "description": "Whether the task-specified interactions produce the required feedback.",
+          "children": [
+            {
+              "description": "Task interactions.",
+              "children": [
+                {
+                  "id": "interaction_01_tooltip_trigger",
+                  "trigger": "hover",
+                  "target": "map_region",
+                  "effect": "event_response",
+                  "expected": "The chart responds when the evaluator performs hover on map_region.",
+                  "children": null
+                },
+                {
+                  "id": "interaction_01_tooltip_expected_effect",
+                  "trigger": "hover",
+                  "target": "map_region",
+                  "effect": "tooltip",
+                  "expected": "Hovering over a country or region shows a detailed tooltip and indicates its aligned value on the scale.",
+                  "children": null
+                },
+                {
+                  "id": "interaction_01_tooltip_tooltip_content",
+                  "trigger": "hover",
+                  "target": "map_region",
+                  "effect": "show_tooltip_content",
+                  "expected": "The tooltip includes the relevant category/time/entity context and the corresponding numeric value from the data file.",
+                  "children": null
+                },
+                {
+                  "id": "interaction_02_highlight_trigger",
+                  "trigger": "hover",
+                  "target": "color_scale_segment",
+                  "effect": "event_response",
+                  "expected": "The chart responds when the evaluator performs hover on color_scale_segment.",
+                  "children": null
+                },
+                {
+                  "id": "interaction_02_highlight_expected_effect",
+                  "trigger": "hover",
+                  "target": "color_scale_segment",
+                  "effect": "value_indicator",
+                  "expected": "Hovering over the value scale shows an indicator for the hovered value while preserving the map layout.",
+                  "children": null
+                },
+                {
+                  "id": "interaction_02_highlight_hover_highlight_feedback",
+                  "trigger": "hover",
+                  "target": "color_scale_segment",
+                  "effect": "value_indicator",
+                  "expected": "The hovered scale location receives a visible value indicator without corrupting the map or scale.",
+                  "children": null
+                },
+                {
+                  "id": "interaction_03_highlight_trigger",
+                  "trigger": "click",
+                  "target": "map_region",
+                  "effect": "event_response",
+                  "expected": "The chart responds when the evaluator performs click on map_region.",
+                  "children": null
+                },
+                {
+                  "id": "interaction_03_highlight_expected_effect",
+                  "trigger": "click",
+                  "target": "map_region",
+                  "effect": "highlight",
+                  "expected": "Clicking a map region keeps that region highlighted with a stronger border while dimming the other regions until another region is clicked or the clicked region is toggled off.",
+                  "children": null
+                },
+                {
+                  "id": "interaction_03_highlight_toggle_visibility",
+                  "trigger": "click",
+                  "target": "map_region",
+                  "effect": "toggle_visibility",
+                  "expected": "The interaction changes only the selected group, mark, or series state rather than modifying unrelated items by mistake.",
+                  "children": null
+                },
+                {
+                  "id": "interaction_03_highlight_click_highlight_feedback",
+                  "trigger": "click",
+                  "target": "map_region",
+                  "effect": "highlight",
+                  "expected": "The target mark receives visible emphasis when the evaluator performs click on map_region, while unrelated marks remain visually subordinate.",
+                  "children": null
+                },
+                {
+                  "id": "interaction_no_layout_shift",
+                  "trigger": "interaction",
+                  "target": "map",
+                  "effect": "stability",
+                  "expected": "Interactions do not permanently shift the layout, corrupt labels, or leave unrelated marks in an incorrect state.",
+                  "children": null
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "benchmark_task_id": "iC2C-C018-T03",
+      "legacy_task_id": "seed_0018_d03",
+      "difficulty": {
+        "version": "intrinsic_v1",
+        "label": "medium",
+        "score": 50,
+        "interaction_specification": 25,
+        "target_grounding": 15,
+        "visual_specification": 2,
+        "data_transformation": 8,
+        "signals": {
+          "semantic_action_count": 3,
+          "distinct_effect_count": 6,
+          "distinct_target_count": 2,
+          "data_rubric_leaf_count": 6,
+          "static_rubric_leaf_count": 7,
+          "interaction_rubric_leaf_count": 11,
+          "transformation_aspect_count": 1,
+          "data_file_count": 2
+        }
+      }
+    },
+    "seed_0018_d05": {
+      "task_summary": {
+        "chart_form": "map",
+        "layout": "choropleth_map",
+        "data_family": "regional_metric",
+        "data_semantics": "118 rows using region, metric_value",
+        "visual_intent": "map chart for Resident satisfaction score, 2024, matching the reference screenshot's layout, text hierarchy, and mark styling",
+        "interaction_intent": "1. tooltip: hover map_region. Expected effect: Hovering over a country or region shows a detailed tooltip and aligned value-scale indication. 2. highlight: hover color_scale_segment. Expected effect: Hovering over a value segment highlights all regions in that value bin while dimming others. 3. highlight: click map_region. Expected effect: Clicking a map region keeps that region highlighted with a stronger border while dimming the other regions until another region is clicked or the clicked region is toggled off."
+      },
+      "canonical_interaction_verification": {
+        "status": "verified",
+        "evidence_path": "benchmark/rubrics/_evidence/seed_0018/interaction_verification.json",
+        "verified_interactions": [
+          {
+            "trigger": "hover_or_highlight",
+            "target": "primary_mark",
+            "series_index": 0,
+            "data_index": 3,
+            "before_screenshot": "benchmark/rubrics/_evidence/seed_0018/seed_0018_d05_interaction_before.png",
+            "after_hover_screenshot": "benchmark/rubrics/_evidence/seed_0018/seed_0018_d05_interaction_after.png",
+            "observed_text": "Resident satisfaction score, 2024\nArgentina\n57.1\n75\n79\n83\n87\n91\n---\nArgentina\n57.1\n---\nArgentina\n57.1\n---\nArgentina\n57.1\n---\nArgentina\n---\n57.1\n---\n75\n79\n83\n87\n91\n---\n75\n79\n83\n87\n91",
+            "verified_effects": [
+              "show_tooltip_or_highlight",
+              "highlight_feedback"
+            ]
+          },
+          {
+            "trigger": "click",
+            "target": "map_region",
+            "observed_state": {
+              "firstRegion": "Somaliland",
+              "before": null,
+              "after": "Somaliland",
+              "clickedItemStyle": {
+                "opacity": 1,
+                "borderColor": "#334155",
+                "borderWidth": 1.1
+              }
+            },
+            "verified_effects": [
+              "click_region_persistent_highlight"
+            ]
+          }
+        ]
+      },
+      "rubric_tree": {
+        "executability_gate": {
+          "description": "Whether the submitted HTML can be opened and rendered as an executable chart page.",
+          "children": [
+            {
+              "id": "exec_html_loads",
+              "item": "html_file",
+              "aspect": "loadability",
+              "expected": "The HTML file opens in a browser without fatal runtime errors.",
+              "children": null
+            },
+            {
+              "id": "exec_chart_renders",
+              "item": "chart",
+              "aspect": "rendering",
+              "expected": "The page renders a visible map chart with the expected marks and text.",
+              "children": null
+            },
+            {
+              "id": "exec_offline_runtime",
+              "item": "runtime",
+              "aspect": "offline_execution",
+              "expected": "The chart renders without depending on unavailable remote resources.",
+              "children": null
+            },
+            {
+              "id": "exec_container_fit",
+              "item": "container",
+              "aspect": "viewport_fit",
+              "expected": "The chart fits within the specified viewport and chart container.",
+              "children": null
+            }
+          ]
+        },
+        "data_fidelity": {
+          "description": "Whether the rendered chart faithfully represents the provided data file.",
+          "children": [
+            {
+              "description": "Schema, records, and domain.",
+              "children": [
+                {
+                  "id": "data_schema_columns",
+                  "item": "data_file",
+                  "aspect": "exact_match",
+                  "expected": "The chart is based on the provided data file columns exactly: region, metric_value.",
+                  "children": null
+                },
+                {
+                  "id": "data_record_count",
+                  "item": "data_file",
+                  "aspect": "record_count",
+                  "expected": "The visualization accounts for all 118 non-empty data rows rather than dropping or fabricating rows.",
+                  "children": null
+                },
+                {
+                  "id": "data_first_last_records",
+                  "item": "data_file",
+                  "aspect": "range_match",
+                  "expected": "The displayed data domain is consistent with the first record ['ABV', '77.3'] and last record ['ZWE', '74.2'].",
+                  "children": null
+                },
+                {
+                  "id": "data_map_region_mapping",
+                  "item": "map_region",
+                  "aspect": "region_value_mapping",
+                  "expected": "Each region or country row maps to a map region, and the numeric metric column controls the choropleth color or scale location.",
+                  "children": null
+                },
+                {
+                  "id": "data_no_fabrication",
+                  "item": "data_file",
+                  "aspect": "no_fabrication",
+                  "expected": "For this map (choropleth_map) task based on 118 rows using region, metric_value, the rendered chart should only present visible data records, categories/groups, series, regions, nodes, links, intervals, dates, and numeric values that come from the official data files or from derivations explicitly requested by the task. It must not add extra visible records, categories, series, regions, nodes, links, intervals, dates, or numeric values as if they were data. Axis ticks, gridline labels, rounded scale endpoints, continuous visual-map tick labels, legend labels, units, titles, subtitles, annotations, and control labels are acceptable presentation aids and should not be counted as fabricated data records unless they are presented as actual data marks or data labels.",
+                  "children": null
+                }
+              ]
+            },
+            {
+              "description": "Visual encodings.",
+              "children": [
+                {
+                  "id": "data_visual_mapping",
+                  "item": "mark",
+                  "aspect": "mapping_match",
+                  "expected": "For this map (choropleth_map) task based on 118 rows using region, metric_value, visible marks must encode the official data rather than arbitrary styling. Each visible region must join to an official region identifier or permitted alias, and region color/intensity must correspond directionally to the official metric value. Do not fail this item solely for static styling, label clipping, overlap, or layout issues unless those issues prevent verifying the required data marks or values.",
+                  "children": null
+                }
+              ]
+            }
+          ]
+        },
+        "static_visual_correctness": {
+          "description": "Whether the default visual state matches the intended chart design and reference visual characteristics.",
+          "children": [
+            {
+              "description": "Choropleth map composition.",
+              "children": [
+                {
+                  "id": "static_single_map_panel",
+                  "item": "chart_container",
+                  "aspect": "layout",
+                  "expected": "The default view contains one country/region choropleth with a quantitative color scale, not disconnected arbitrary shapes or hand-drawn borders.",
+                  "children": null
+                },
+                {
+                  "id": "static_title_text",
+                  "item": "title",
+                  "aspect": "presence",
+                  "expected": "The title 'Resident satisfaction score, 2024' is shown in the canonical header position with dark bold text and enough spacing from the map.",
+                  "children": null
+                },
+                {
+                  "id": "static_map_position_size",
+                  "item": "map_region",
+                  "aspect": "position",
+                  "expected": "The map uses the canonical layout placement and scale so the recent-focus geography is prominent, centered as in the default screenshot, and not clipped.",
+                  "children": null
+                }
+              ]
+            },
+            {
+              "description": "Map regions and value scale.",
+              "children": [
+                {
+                  "id": "static_region_count_and_boundaries",
+                  "item": "map_region",
+                  "aspect": "presence",
+                  "expected": "The map renders the geographic regions from the canonical geojson/value map, covering about 118 valued regions with visible internal borders.",
+                  "children": null
+                },
+                {
+                  "id": "static_choropleth_color_mapping",
+                  "item": "map_region",
+                  "aspect": "color_mapping",
+                  "expected": "Region fill color maps values in the canonical visual domain 75 to 91 through the palette #FFF7ED, #FED7AA, #FDBA74, #FB923C, #F97316, #EA580C, #C2410C, #9A3412.",
+                  "children": null
+                },
+                {
+                  "id": "static_visual_map_presence",
+                  "item": "visual_scale",
+                  "aspect": "presence",
+                  "expected": "The chart shows a quantitative color-scale rail positioned in the same side or bottom region as the canonical default screenshot.",
+                  "children": null
+                },
+                {
+                  "id": "static_visual_map_ticks",
+                  "item": "visual_scale",
+                  "aspect": "labeling",
+                  "expected": "The color scale shows readable tick labels or bin labels such as 75, 79, 83, 87, and 91 without colliding with the map.",
+                  "children": null
+                },
+                {
+                  "id": "static_d05_limited_color_domain",
+                  "item": "visual_scale",
+                  "aspect": "domain",
+                  "expected": "For d5, the visible color scale and choropleth encoding are limited to the 75-91 satisfaction-score interval; values below 75 should not expand the colored scale domain.",
+                  "children": null
+                }
+              ]
+            }
+          ]
+        },
+        "interaction_correctness": {
+          "description": "Whether the task-specified interactions produce the required feedback.",
+          "children": [
+            {
+              "description": "Task interactions.",
+              "children": [
+                {
+                  "id": "interaction_01_tooltip_trigger",
+                  "trigger": "hover",
+                  "target": "map_region",
+                  "effect": "event_response",
+                  "expected": "The chart responds when the evaluator performs hover on map_region.",
+                  "children": null
+                },
+                {
+                  "id": "interaction_01_tooltip_expected_effect",
+                  "trigger": "hover",
+                  "target": "map_region",
+                  "effect": "tooltip",
+                  "expected": "Hovering over a country or region shows a detailed tooltip and aligned value-scale indication.",
+                  "children": null
+                },
+                {
+                  "id": "interaction_01_tooltip_tooltip_content",
+                  "trigger": "hover",
+                  "target": "map_region",
+                  "effect": "show_tooltip_content",
+                  "expected": "The tooltip includes the relevant category/time/entity context and the corresponding numeric value from the data file.",
+                  "children": null
+                },
+                {
+                  "id": "interaction_02_highlight_trigger",
+                  "trigger": "hover",
+                  "target": "color_scale_segment",
+                  "effect": "event_response",
+                  "expected": "The chart responds when the evaluator performs hover on color_scale_segment.",
+                  "children": null
+                },
+                {
+                  "id": "interaction_02_highlight_expected_effect",
+                  "trigger": "hover",
+                  "target": "color_scale_segment",
+                  "effect": "highlight",
+                  "expected": "Hovering over a value segment highlights all regions in that value bin while dimming others.",
+                  "children": null
+                },
+                {
+                  "id": "interaction_02_highlight_hover_highlight_feedback",
+                  "trigger": "hover",
+                  "target": "color_scale_segment",
+                  "effect": "highlight",
+                  "expected": "The target mark receives visible emphasis when the evaluator performs hover on color_scale_segment, while unrelated marks remain visually subordinate.",
+                  "children": null
+                },
+                {
+                  "id": "interaction_03_highlight_trigger",
+                  "trigger": "click",
+                  "target": "map_region",
+                  "effect": "event_response",
+                  "expected": "The chart responds when the evaluator performs click on map_region.",
+                  "children": null
+                },
+                {
+                  "id": "interaction_03_highlight_expected_effect",
+                  "trigger": "click",
+                  "target": "map_region",
+                  "effect": "highlight",
+                  "expected": "Clicking a map region keeps that region highlighted with a stronger border while dimming the other regions until another region is clicked or the clicked region is toggled off.",
+                  "children": null
+                },
+                {
+                  "id": "interaction_03_highlight_toggle_visibility",
+                  "trigger": "click",
+                  "target": "map_region",
+                  "effect": "toggle_visibility",
+                  "expected": "The interaction changes only the selected group, mark, or series state rather than modifying unrelated items by mistake.",
+                  "children": null
+                },
+                {
+                  "id": "interaction_03_highlight_click_highlight_feedback",
+                  "trigger": "click",
+                  "target": "map_region",
+                  "effect": "highlight",
+                  "expected": "The target mark receives visible emphasis when the evaluator performs click on map_region, while unrelated marks remain visually subordinate.",
+                  "children": null
+                },
+                {
+                  "id": "interaction_no_layout_shift",
+                  "trigger": "interaction",
+                  "target": "map",
+                  "effect": "stability",
+                  "expected": "Interactions do not permanently shift the layout, corrupt labels, or leave unrelated marks in an incorrect state.",
+                  "children": null
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "benchmark_task_id": "iC2C-C018-T05",
+      "legacy_task_id": "seed_0018_d05",
+      "difficulty": {
+        "version": "intrinsic_v1",
+        "label": "medium",
+        "score": 49,
+        "interaction_specification": 23,
+        "target_grounding": 15,
+        "visual_specification": 3,
+        "data_transformation": 8,
+        "signals": {
+          "semantic_action_count": 3,
+          "distinct_effect_count": 5,
+          "distinct_target_count": 2,
+          "data_rubric_leaf_count": 6,
+          "static_rubric_leaf_count": 8,
+          "interaction_rubric_leaf_count": 11,
+          "transformation_aspect_count": 1,
+          "data_file_count": 2
+        }
+      }
+    },
+    "seed_0018_d06": {
+      "task_summary": {
+        "chart_form": "map",
+        "layout": "choropleth_map",
+        "data_family": "regional_metric",
+        "data_semantics": "34 rows using province, average_temperature_2024_celsius",
+        "visual_intent": "map chart for Provincial average temperature, 2024, matching the current canonical default screenshot's layout, text hierarchy, and mark styling",
+        "interaction_intent": "1. tooltip: hover map_region. Expected effect: Hovering over a region shows detailed tooltip values and aligned reference on the vertical scale. 2. value_indicator: hover color_scale_segment. Expected effect: Hovering over the vertical scale shows an indicator for the hovered value while preserving the map layout. 3. highlight: click map_region. Expected effect: Clicking a map region keeps that region highlighted with a stronger border while dimming the other regions until another region is clicked or the clicked region is toggled off."
+      },
+      "canonical_interaction_verification": {
+        "status": "verified",
+        "evidence_path": "benchmark/rubrics/_evidence/seed_0018/interaction_verification.json",
+        "verified_interactions": [
+          {
+            "trigger": "hover_or_highlight",
+            "target": "primary_mark",
+            "series_index": 0,
+            "data_index": 3,
+            "before_screenshot": "benchmark/rubrics/_evidence/seed_0018/seed_0018_d06_interaction_before.png",
+            "after_hover_screenshot": "benchmark/rubrics/_evidence/seed_0018/seed_0018_d06_interaction_after.png",
+            "observed_text": "Provincial average temperature, 2024\n重庆\n19.4\n---\nProvincial average temperature, 2024\n重庆\n19.4\n---\n重庆\n19.4\n---\n重庆\n19.4\n---\n重庆\n19.4\n---\n重庆\n---\n19.4",
+            "verified_effects": [
+              "show_tooltip_or_highlight",
+              "highlight_feedback"
+            ]
+          },
+          {
+            "trigger": "click",
+            "target": "map_region",
+            "observed_state": {
+              "firstRegion": "北京",
+              "before": null,
+              "after": "北京",
+              "clickedItemStyle": {
+                "opacity": 1,
+                "borderColor": "#334155",
+                "borderWidth": 1.1
+              }
+            },
+            "verified_effects": [
+              "click_region_persistent_highlight"
+            ]
+          }
+        ]
+      },
+      "rubric_tree": {
+        "executability_gate": {
+          "description": "Whether the submitted HTML can be opened and rendered as an executable chart page.",
+          "children": [
+            {
+              "id": "exec_html_loads",
+              "item": "html_file",
+              "aspect": "loadability",
+              "expected": "The HTML file opens in a browser without fatal runtime errors.",
+              "children": null
+            },
+            {
+              "id": "exec_chart_renders",
+              "item": "chart",
+              "aspect": "rendering",
+              "expected": "The page renders a visible map chart with the expected marks and text.",
+              "children": null
+            },
+            {
+              "id": "exec_offline_runtime",
+              "item": "runtime",
+              "aspect": "offline_execution",
+              "expected": "The chart renders without depending on unavailable remote resources.",
+              "children": null
+            },
+            {
+              "id": "exec_container_fit",
+              "item": "container",
+              "aspect": "viewport_fit",
+              "expected": "The chart fits within the specified viewport and chart container.",
+              "children": null
+            }
+          ]
+        },
+        "data_fidelity": {
+          "description": "Whether the rendered chart faithfully represents the provided data file.",
+          "children": [
+            {
+              "description": "Schema, records, and domain.",
+              "children": [
+                {
+                  "id": "data_schema_columns",
+                  "item": "data_file",
+                  "aspect": "exact_match",
+                  "expected": "The chart is based on the provided data file columns exactly: province, average_temperature_2024_celsius.",
+                  "children": null
+                },
+                {
+                  "id": "data_record_count",
+                  "item": "data_file",
+                  "aspect": "record_count",
+                  "expected": "The visualization accounts for all 34 non-empty data rows rather than dropping or fabricating rows.",
+                  "children": null
+                },
+                {
+                  "id": "data_first_last_records",
+                  "item": "data_file",
+                  "aspect": "range_match",
+                  "expected": "The displayed data domain is consistent with the first record ['北京', '13.2'] and last record ['澳门', '23.4'].",
+                  "children": null
+                },
+                {
+                  "id": "data_map_region_mapping",
+                  "item": "map_region",
+                  "aspect": "region_value_mapping",
+                  "expected": "Each region or country row maps to a map region, and the numeric metric column controls the choropleth color or scale location.",
+                  "children": null
+                },
+                {
+                  "id": "data_no_fabrication",
+                  "item": "data_file",
+                  "aspect": "no_fabrication",
+                  "expected": "For this map (choropleth_map) task based on 34 rows using province, average_temperature_2024_celsius, the rendered chart should only present visible data records, categories/groups, series, regions, nodes, links, intervals, dates, and numeric values that come from the official data files or from derivations explicitly requested by the task. It must not add extra visible records, categories, series, regions, nodes, links, intervals, dates, or numeric values as if they were data. Axis ticks, gridline labels, rounded scale endpoints, continuous visual-map tick labels, legend labels, units, titles, subtitles, annotations, and control labels are acceptable presentation aids and should not be counted as fabricated data records unless they are presented as actual data marks or data labels.",
+                  "children": null
+                }
+              ]
+            },
+            {
+              "description": "Visual encodings.",
+              "children": [
+                {
+                  "id": "data_visual_mapping",
+                  "item": "mark",
+                  "aspect": "mapping_match",
+                  "expected": "For this map (choropleth_map) task based on 34 rows using province, average_temperature_2024_celsius, visible marks must encode the official data rather than arbitrary styling. Each visible region must join to an official region identifier or permitted alias, and region color/intensity must correspond directionally to the official metric value. Do not fail this item solely for static styling, label clipping, overlap, or layout issues unless those issues prevent verifying the required data marks or values.",
+                  "children": null
+                }
+              ]
+            }
+          ]
+        },
+        "static_visual_correctness": {
+          "description": "Whether the default visual state matches the intended chart design and reference visual characteristics.",
+          "children": [
+            {
+              "description": "Choropleth map composition.",
+              "children": [
+                {
+                  "id": "static_single_map_panel",
+                  "item": "chart_container",
+                  "aspect": "layout",
+                  "expected": "The default view contains one country/region choropleth with a quantitative color scale, not disconnected arbitrary shapes or hand-drawn borders.",
+                  "children": null
+                },
+                {
+                  "id": "static_title_text",
+                  "item": "title",
+                  "aspect": "presence",
+                  "expected": "The title 'Provincial average temperature, 2024' is shown in the canonical header position with dark bold text and enough spacing from the map.",
+                  "children": null
+                },
+                {
+                  "id": "static_map_position_size",
+                  "item": "map_region",
+                  "aspect": "position",
+                  "expected": "The map uses the canonical layout center ['61%', '56%'] and layout size 95% so the Chinese provincial geography is prominent, centered as in the default screenshot, and not clipped.",
+                  "children": null
+                }
+              ]
+            },
+            {
+              "description": "Map regions and value scale.",
+              "children": [
+                {
+                  "id": "static_region_count_and_boundaries",
+                  "item": "map_region",
+                  "aspect": "presence",
+                  "expected": "The map renders the geographic regions from the canonical geojson/value map, covering about 34 valued regions with visible internal borders.",
+                  "children": null
+                },
+                {
+                  "id": "static_choropleth_color_mapping",
+                  "item": "map_region",
+                  "aspect": "color_mapping",
+                  "expected": "Region fill color maps values in the canonical visual domain 2.9 to 24.4 through the palette #f5f8de, #e8efbf, #d8e59a, #c1d97c, #a1cc64, #79bb56, #4da94b, #2f8f42, #116c37.",
+                  "children": null
+                },
+                {
+                  "id": "static_visual_map_presence",
+                  "item": "visual_scale",
+                  "aspect": "presence",
+                  "expected": "The chart shows a quantitative color-scale rail positioned in the same side or bottom region as the canonical default screenshot.",
+                  "children": null
+                },
+                {
+                  "id": "static_visual_map_ticks",
+                  "item": "visual_scale",
+                  "aspect": "labeling",
+                  "expected": "The color scale shows readable endpoint or bin labels for the 2.9 to 24.4 value range without colliding with the map.",
+                  "children": null
+                }
+              ]
+            }
+          ]
+        },
+        "interaction_correctness": {
+          "description": "Whether the task-specified interactions produce the required feedback.",
+          "children": [
+            {
+              "description": "Task interactions.",
+              "children": [
+                {
+                  "id": "interaction_01_tooltip_trigger",
+                  "trigger": "hover",
+                  "target": "map_region",
+                  "effect": "event_response",
+                  "expected": "The chart responds when the evaluator performs hover on map_region.",
+                  "children": null
+                },
+                {
+                  "id": "interaction_01_tooltip_expected_effect",
+                  "trigger": "hover",
+                  "target": "map_region",
+                  "effect": "tooltip",
+                  "expected": "Hovering over a region shows detailed tooltip values and aligned reference on the vertical scale.",
+                  "children": null
+                },
+                {
+                  "id": "interaction_01_tooltip_tooltip_content",
+                  "trigger": "hover",
+                  "target": "map_region",
+                  "effect": "show_tooltip_content",
+                  "expected": "The tooltip includes the relevant category/time/entity context and the corresponding numeric value from the data file.",
+                  "children": null
+                },
+                {
+                  "id": "interaction_02_highlight_trigger",
+                  "trigger": "hover",
+                  "target": "color_scale_segment",
+                  "effect": "event_response",
+                  "expected": "The chart responds when the evaluator performs hover on color_scale_segment.",
+                  "children": null
+                },
+                {
+                  "id": "interaction_02_highlight_expected_effect",
+                  "trigger": "hover",
+                  "target": "color_scale_segment",
+                  "effect": "value_indicator",
+                  "expected": "Hovering over the vertical scale shows an indicator for the hovered value while preserving the map layout.",
+                  "children": null
+                },
+                {
+                  "id": "interaction_02_highlight_hover_highlight_feedback",
+                  "trigger": "hover",
+                  "target": "color_scale_segment",
+                  "effect": "value_indicator",
+                  "expected": "The hovered scale location receives a visible value indicator without corrupting the map or scale.",
+                  "children": null
+                },
+                {
+                  "id": "interaction_03_highlight_trigger",
+                  "trigger": "click",
+                  "target": "map_region",
+                  "effect": "event_response",
+                  "expected": "The chart responds when the evaluator performs click on map_region.",
+                  "children": null
+                },
+                {
+                  "id": "interaction_03_highlight_expected_effect",
+                  "trigger": "click",
+                  "target": "map_region",
+                  "effect": "highlight",
+                  "expected": "Clicking a map region keeps that region highlighted with a stronger border while dimming the other regions until another region is clicked or the clicked region is toggled off.",
+                  "children": null
+                },
+                {
+                  "id": "interaction_03_highlight_toggle_visibility",
+                  "trigger": "click",
+                  "target": "map_region",
+                  "effect": "toggle_visibility",
+                  "expected": "The interaction changes only the selected group, mark, or series state rather than modifying unrelated items by mistake.",
+                  "children": null
+                },
+                {
+                  "id": "interaction_03_highlight_click_highlight_feedback",
+                  "trigger": "click",
+                  "target": "map_region",
+                  "effect": "highlight",
+                  "expected": "The target mark receives visible emphasis when the evaluator performs click on map_region, while unrelated marks remain visually subordinate.",
+                  "children": null
+                },
+                {
+                  "id": "interaction_no_layout_shift",
+                  "trigger": "interaction",
+                  "target": "map",
+                  "effect": "stability",
+                  "expected": "Interactions do not permanently shift the layout, corrupt labels, or leave unrelated marks in an incorrect state.",
+                  "children": null
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "benchmark_task_id": "iC2C-C018-T06",
+      "legacy_task_id": "seed_0018_d06",
+      "difficulty": {
+        "version": "intrinsic_v1",
+        "label": "medium",
+        "score": 50,
+        "interaction_specification": 25,
+        "target_grounding": 15,
+        "visual_specification": 2,
+        "data_transformation": 8,
+        "signals": {
+          "semantic_action_count": 3,
+          "distinct_effect_count": 6,
+          "distinct_target_count": 2,
+          "data_rubric_leaf_count": 6,
+          "static_rubric_leaf_count": 7,
+          "interaction_rubric_leaf_count": 11,
+          "transformation_aspect_count": 1,
+          "data_file_count": 2
+        }
+      }
+    }
+  }
+}

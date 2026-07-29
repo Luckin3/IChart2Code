@@ -1,0 +1,13 @@
+{
+  "api_key": "<YOUR_API_KEY>",
+  "base_url": "<OPENAI_COMPATIBLE_BASE_URL>",
+  "model": "vision-capable-interaction-judge-model",
+  "max_tokens": 4096,
+  "temperature": 0.0,
+  "top_p": 1.0,
+  "n": 1,
+  "stop": [],
+  "timeout_s": 120,
+  "request_path": "/chat/completions",
+  "system_prompt": "You are an interaction correctness judge for InteractiveChartBench. Return exactly one valid JSON object with no markdown fences and no extra explanation."
+}

@@ -1,0 +1,57 @@
+{
+  "seed_id": "TODO",
+  "source_type": "TODO",
+  "source_ref": "TODO",
+  "review_status": "draft",
+  "confidence": "TODO",
+  "evidence_bundle": {
+    "observed_reference_image": "TODO",
+    "data_files": [
+      "TODO"
+    ],
+    "visible_text": {
+      "title": "TODO",
+      "legend_labels": []
+    },
+    "interaction_observations": [
+      "TODO"
+    ]
+  },
+  "normalized_spec": {
+    "data_spec": {
+      "data_family": "TODO",
+      "table_count": "TODO",
+      "scale_tag": "TODO"
+    },
+    "visual_spec": {
+      "chart_form": "TODO",
+      "layout": "single_view"
+    },
+    "interaction_spec": {
+      "interactions": [
+        {
+          "interaction_id": "int_01",
+          "type": "TODO",
+          "trigger": "TODO",
+          "target": "TODO",
+          "expected_effect": "TODO",
+          "importance": "required"
+        }
+      ]
+    },
+    "quality_spec": {
+      "difficulty": "TODO"
+    }
+  },
+  "task_derivation_spec": {
+    "rebuild_template": {
+      "enabled": true
+    },
+    "edit_template": {
+      "enabled": true,
+      "allowed_edits": [
+        "data_replace"
+      ]
+    }
+  }
+}

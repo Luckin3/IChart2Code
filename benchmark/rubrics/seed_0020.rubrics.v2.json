@@ -1,0 +1,770 @@
+{
+  "seed_id": "seed_0020",
+  "rubric_version": "v2_item_aspect_effect",
+  "design_guideline": "docs/benchmark/rubric-design-guidelines.md",
+  "score_reporting": {
+    "executability_gate": "hard_gate",
+    "reported_scores": [
+      "data_score",
+      "static_score",
+      "interaction_score"
+    ],
+    "aggregation": "Report the three scored dimensions separately; do not force a final combined score."
+  },
+  "task_count": 2,
+  "tasks": {
+    "seed_0020_d02": {
+      "task_summary": {
+        "chart_form": "mixed_line",
+        "layout": "single_view_with_legend",
+        "data_family": "time_series",
+        "data_semantics": "19 rows using Year, North line, Central line",
+        "visual_intent": "mixed line chart for Transit reliability index, matching the reference screenshot's layout, text hierarchy, and mark styling",
+        "interaction_intent": "1. tooltip: hover series_line. Expected effect: Hovering near a year position shows a tooltip containing the year and the corresponding visible series values. 2. legend_toggle: click legend_item. Expected effect: Clicking a legend item hides or restores the corresponding line and its markers. 3. highlight: hover legend_item. Expected effect: Hovering over a legend item highlights the corresponding line or gap-bar series with stronger emphasis while keeping the other series visually subordinate."
+      },
+      "canonical_interaction_verification": {
+        "status": "verified",
+        "evidence_path": "benchmark/rubrics/_evidence/seed_0020/interaction_verification.json",
+        "verified_interactions": [
+          {
+            "trigger": "hover_or_highlight",
+            "target": "primary_mark",
+            "series_index": 0,
+            "data_index": 3,
+            "before_screenshot": "benchmark/rubrics/_evidence/seed_0020/seed_0020_d02_interaction_before.png",
+            "after_hover_screenshot": "benchmark/rubrics/_evidence/seed_0020/seed_0020_d02_interaction_after.png",
+            "observed_text": "2,006.00\nNorth line\n74.8\nCentral line\n67.2\n---\n2,006.00\nNorth line\n74.8\nCentral line\n67.2\n---\n2,006.00\n---\nNorth line\n74.8\nCentral line\n67.2\n---\nNorth line\n74.8\n---\nNorth line\n74.8\n---\nCentral line\n67.2\n---\nCentral line\n67.2",
+            "verified_effects": [
+              "show_tooltip_or_highlight",
+              "highlight_feedback"
+            ]
+          },
+          {
+            "trigger": "hover",
+            "target": "legend_item",
+            "before_screenshot": "benchmark/rubrics/_evidence/seed_0020/seed_0020_d02_legend_hover_before.png",
+            "after_hover_screenshot": "benchmark/rubrics/_evidence/seed_0020/seed_0020_d02_legend_hover_after.png",
+            "observed_state": {
+              "highlightedName": "North line",
+              "seriesNames": [
+                "North line",
+                "Central line"
+              ]
+            },
+            "verified_effects": [
+              "legend_series_highlighted"
+            ]
+          },
+          {
+            "trigger": "click",
+            "target": "legend_item",
+            "observed_state": {
+              "firstName": "North line",
+              "before": {
+                "North line": true,
+                "Central line": true
+              },
+              "after": {
+                "North line": false,
+                "Central line": true
+              }
+            },
+            "verified_effects": [
+              "legend_selection_changed"
+            ]
+          }
+        ],
+        "data_checks": {
+          "status": "passed",
+          "checks": [
+            {
+              "name": "line_series_include_data_columns",
+              "passed": true,
+              "detail": "chart=['North line', 'Central line'] file=['North line', 'Central line']"
+            },
+            {
+              "name": "line_series_lengths_match_rows",
+              "passed": true,
+              "detail": "line_lengths=[19, 19] rows=19"
+            }
+          ],
+          "warnings": []
+        },
+        "console_errors": []
+      },
+      "rubric_tree": {
+        "executability_gate": {
+          "description": "Whether the submitted HTML can be opened and rendered as an executable chart page.",
+          "children": [
+            {
+              "id": "exec_html_loads",
+              "item": "html_file",
+              "aspect": "loadability",
+              "expected": "The HTML file opens in a browser without fatal runtime errors.",
+              "children": null
+            },
+            {
+              "id": "exec_chart_renders",
+              "item": "chart",
+              "aspect": "rendering",
+              "expected": "The page renders a visible mixed line chart with the expected marks and text.",
+              "children": null
+            },
+            {
+              "id": "exec_offline_runtime",
+              "item": "runtime",
+              "aspect": "offline_execution",
+              "expected": "The chart renders without depending on unavailable remote resources.",
+              "children": null
+            },
+            {
+              "id": "exec_container_fit",
+              "item": "container",
+              "aspect": "viewport_fit",
+              "expected": "The chart fits within the specified viewport and chart container.",
+              "children": null
+            }
+          ]
+        },
+        "data_fidelity": {
+          "description": "Whether the rendered chart faithfully represents the provided data file.",
+          "children": [
+            {
+              "description": "Schema, records, and domain.",
+              "children": [
+                {
+                  "id": "data_schema_columns",
+                  "item": "data_file",
+                  "aspect": "exact_match",
+                  "expected": "The chart is based on the provided data file columns exactly: Year, North line, Central line.",
+                  "children": null
+                },
+                {
+                  "id": "data_record_count",
+                  "item": "data_file",
+                  "aspect": "record_count",
+                  "expected": "The visualization accounts for all 19 non-empty data rows rather than dropping or fabricating rows.",
+                  "children": null
+                },
+                {
+                  "id": "data_first_last_records",
+                  "item": "data_file",
+                  "aspect": "range_match",
+                  "expected": "The displayed data domain is consistent with the first record ['2003', '71.4', '66.1'] and last record ['2021', '94.6', '83.0'].",
+                  "children": null
+                },
+                {
+                  "id": "data_time_range",
+                  "item": "x_axis",
+                  "aspect": "time_range",
+                  "expected": "The x-axis uses the Year column as the temporal domain and preserves chronological ordering.",
+                  "children": null
+                },
+                {
+                  "id": "data_no_fabrication",
+                  "item": "data_file",
+                  "aspect": "no_fabrication",
+                  "expected": "For this mixed_line (single_view_with_legend) task based on 19 rows using Year, North line, Central line, the rendered chart should only present visible data records, categories/groups, series, regions, nodes, links, intervals, dates, and numeric values that come from the official data files or from derivations explicitly requested by the task. It must not add extra visible records, categories, series, regions, nodes, links, intervals, dates, or numeric values as if they were data. Axis ticks, gridline labels, rounded scale endpoints, continuous visual-map tick labels, legend labels, units, titles, subtitles, annotations, and control labels are acceptable presentation aids and should not be counted as fabricated data records unless they are presented as actual data marks or data labels.",
+                  "children": null
+                }
+              ]
+            },
+            {
+              "description": "Visual encodings.",
+              "children": [
+                {
+                  "id": "data_visual_mapping",
+                  "item": "mark",
+                  "aspect": "mapping_match",
+                  "expected": "For this mixed_line (single_view_with_legend) task based on 19 rows using Year, North line, Central line, visible marks must encode the official data rather than arbitrary styling. The x-domain must follow the official date/year/order column, and each line series must encode its corresponding official numeric values without swapping series. Do not fail this item solely for static styling, label clipping, overlap, or layout issues unless those issues prevent verifying the required data marks or values.",
+                  "children": null
+                }
+              ]
+            }
+          ]
+        },
+        "static_visual_correctness": {
+          "description": "Whether the default visual state matches the intended chart design and reference visual characteristics.",
+          "children": [
+            {
+              "description": "Line comparison composition.",
+              "children": [
+                {
+                  "id": "static_single_line_panel",
+                  "item": "chart_container",
+                  "aspect": "layout",
+                  "expected": "The default view contains one multi-series time chart with a shared year axis, readable grid, and bottom legend.",
+                  "children": null
+                },
+                {
+                  "id": "static_title_text",
+                  "item": "title",
+                  "aspect": "presence",
+                  "expected": "The title 'Transit reliability index' is visible in the canonical header position with enough whitespace above the plotting area.",
+                  "children": null
+                },
+                {
+                  "id": "static_no_synthetic_source_note",
+                  "item": "source_note",
+                  "aspect": "absence",
+                  "expected": "The default chart does not show a synthetic benchmark source note such as 'Source: Synthetic service operations benchmark' or 'Source: Synthetic transit operations benchmark'.",
+                  "children": null
+                },
+                {
+                  "id": "static_white_canvas_background",
+                  "item": "chart_background",
+                  "aspect": "color",
+                  "expected": "The default view uses a clean white canvas with light blue-gray gridlines and no colored background panel.",
+                  "children": null
+                }
+              ]
+            },
+            {
+              "description": "Axes, labels, and legend.",
+              "children": [
+                {
+                  "id": "static_year_axis_range",
+                  "item": "axis_x",
+                  "aspect": "range_match",
+                  "expected": "The x-axis covers the data years from 2003 to 2021.",
+                  "children": null
+                },
+                {
+                  "id": "static_fixed_y_domain",
+                  "item": "axis_y",
+                  "aspect": "scale_domain",
+                  "expected": "The y-axis uses the fixed canonical domain [62, 99] so legend toggles do not rescale the plot.",
+                  "children": null
+                },
+                {
+                  "id": "static_legend_line_labels",
+                  "item": "legend",
+                  "aspect": "text_presence",
+                  "expected": "The bottom legend identifies the visible series: North line, Central line.",
+                  "children": null
+                }
+              ]
+            },
+            {
+              "description": "Line marks and comparisons.",
+              "children": [
+                {
+                  "id": "static_line_series_form",
+                  "item": "line_mark",
+                  "aspect": "form",
+                  "expected": "The chart renders 2 colored line series with circular markers over the shared year axis.",
+                  "children": null
+                },
+                {
+                  "id": "static_line_color_mapping",
+                  "item": "color_palette",
+                  "aspect": "mapping_consistency",
+                  "expected": "Line colors match the canonical series-color mapping: North line=#2B6399, Central line=#2993C4.",
+                  "children": null
+                },
+                {
+                  "id": "static_straight_line_shape",
+                  "item": "line_mark",
+                  "aspect": "curve_style",
+                  "expected": "The two transit reliability lines are straight connected segments with hollow circular markers, not smoothed curves or bars.",
+                  "children": null
+                }
+              ]
+            }
+          ]
+        },
+        "interaction_correctness": {
+          "description": "Whether the task-specified interactions produce the required feedback.",
+          "children": [
+            {
+              "description": "Task interactions.",
+              "children": [
+                {
+                  "id": "interaction_01_tooltip_trigger",
+                  "trigger": "hover",
+                  "target": "series_line",
+                  "effect": "event_response",
+                  "expected": "The chart responds when the evaluator performs hover on series_line.",
+                  "children": null
+                },
+                {
+                  "id": "interaction_01_tooltip_expected_effect",
+                  "trigger": "hover",
+                  "target": "series_line",
+                  "effect": "tooltip",
+                  "expected": "Hovering near a year position shows a tooltip containing the year and the corresponding visible series values.",
+                  "children": null
+                },
+                {
+                  "id": "interaction_01_tooltip_tooltip_content",
+                  "trigger": "hover",
+                  "target": "series_line",
+                  "effect": "show_tooltip_content",
+                  "expected": "The tooltip includes the relevant category/time/entity context and the corresponding numeric value from the data file.",
+                  "children": null
+                },
+                {
+                  "id": "interaction_02_legend_toggle_trigger",
+                  "trigger": "click",
+                  "target": "legend_item",
+                  "effect": "event_response",
+                  "expected": "The chart responds when the evaluator performs click on legend_item.",
+                  "children": null
+                },
+                {
+                  "id": "interaction_02_legend_toggle_expected_effect",
+                  "trigger": "click",
+                  "target": "legend_item",
+                  "effect": "legend_toggle",
+                  "expected": "Clicking a legend item hides or restores the corresponding line and its markers.",
+                  "children": null
+                },
+                {
+                  "id": "interaction_03_highlight_trigger",
+                  "trigger": "hover",
+                  "target": "legend_item",
+                  "effect": "event_response",
+                  "expected": "The chart responds when the evaluator performs hover on legend_item.",
+                  "children": null
+                },
+                {
+                  "id": "interaction_03_highlight_expected_effect",
+                  "trigger": "hover",
+                  "target": "legend_item",
+                  "effect": "highlight",
+                  "expected": "Hovering over a legend item highlights the corresponding line or gap-bar series with stronger emphasis while keeping the other series visually subordinate.",
+                  "children": null
+                },
+                {
+                  "id": "interaction_03_highlight_highlight_feedback",
+                  "trigger": "hover",
+                  "target": "legend_item",
+                  "effect": "highlight",
+                  "expected": "The target mark receives visible emphasis while unrelated marks remain visually subordinate.",
+                  "children": null
+                },
+                {
+                  "id": "interaction_no_layout_shift",
+                  "trigger": "interaction",
+                  "target": "mixed_line",
+                  "effect": "stability",
+                  "expected": "Interactions do not permanently shift the layout, corrupt labels, or leave unrelated marks in an incorrect state.",
+                  "children": null
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "benchmark_task_id": "iC2C-C020-T02",
+      "legacy_task_id": "seed_0020_d02",
+      "difficulty": {
+        "version": "intrinsic_v1",
+        "label": "medium",
+        "score": 46,
+        "interaction_specification": 23,
+        "target_grounding": 11,
+        "visual_specification": 10,
+        "data_transformation": 2,
+        "signals": {
+          "semantic_action_count": 3,
+          "distinct_effect_count": 5,
+          "distinct_target_count": 2,
+          "data_rubric_leaf_count": 6,
+          "static_rubric_leaf_count": 10,
+          "interaction_rubric_leaf_count": 9,
+          "transformation_aspect_count": 0,
+          "data_file_count": 1
+        }
+      }
+    },
+    "seed_0020_d05": {
+      "task_summary": {
+        "chart_form": "mixed_line",
+        "layout": "single_view_with_legend",
+        "data_family": "time_series",
+        "data_semantics": "19 rows using Year, Water abstraction, Water leakage (3 year average)",
+        "visual_intent": "mixed line chart for Scottish water balance profile, matching the reference screenshot's layout, text hierarchy, and mark styling",
+        "interaction_intent": "1. tooltip: hover series_line. Expected effect: Hovering near a year position shows a tooltip containing the year and the corresponding visible series values. 2. legend_toggle: click legend_item. Expected effect: Clicking a legend item hides or restores the corresponding line and its markers. 3. highlight: hover legend_item. Expected effect: Hovering over a legend item highlights the corresponding line or gap-bar series with stronger emphasis while keeping the other series visually subordinate."
+      },
+      "canonical_interaction_verification": {
+        "status": "verified",
+        "evidence_path": "benchmark/rubrics/_evidence/seed_0020/interaction_verification.json",
+        "verified_interactions": [
+          {
+            "trigger": "hover_or_highlight",
+            "target": "primary_mark",
+            "series_index": 0,
+            "data_index": 3,
+            "before_screenshot": "benchmark/rubrics/_evidence/seed_0020/seed_0020_d05_interaction_before.png",
+            "after_hover_screenshot": "benchmark/rubrics/_evidence/seed_0020/seed_0020_d05_interaction_after.png",
+            "observed_text": "2,006.00\n---\nResource balance gap\n467.97\nWater abstraction\n880.67\nWater leakage (3 year average)\n412.7\n---\nResource balance gap\n467.97\n---\nResource balance gap\n467.97\n---\nWater abstraction\n880.67\n---\nWater abstraction\n880.67\n---\nWater leakage (3 year average)\n412.7\n---\nWater leakage (3 year average)\n412.7",
+            "verified_effects": [
+              "show_tooltip_or_highlight",
+              "highlight_feedback"
+            ]
+          },
+          {
+            "trigger": "hover",
+            "target": "legend_item",
+            "before_screenshot": "benchmark/rubrics/_evidence/seed_0020/seed_0020_d05_legend_hover_before.png",
+            "after_hover_screenshot": "benchmark/rubrics/_evidence/seed_0020/seed_0020_d05_legend_hover_after.png",
+            "observed_state": {
+              "highlightedName": "Resource balance gap",
+              "seriesNames": [
+                "Resource balance gap",
+                "Water abstraction",
+                "Water leakage (3 year average)"
+              ]
+            },
+            "verified_effects": [
+              "legend_series_highlighted"
+            ]
+          },
+          {
+            "trigger": "click",
+            "target": "legend_item",
+            "observed_state": {
+              "firstName": "Resource balance gap",
+              "before": {
+                "Water abstraction": true,
+                "Water leakage (3 year average)": true
+              },
+              "after": {
+                "Water abstraction": true,
+                "Water leakage (3 year average)": true,
+                "Resource balance gap": false
+              }
+            },
+            "verified_effects": [
+              "legend_selection_changed"
+            ]
+          }
+        ],
+        "data_checks": {
+          "status": "passed",
+          "checks": [
+            {
+              "name": "line_series_include_data_columns",
+              "passed": true,
+              "detail": "chart=['Water abstraction', 'Water leakage (3 year average)'] file=['Water abstraction', 'Water leakage (3 year average)']"
+            },
+            {
+              "name": "line_series_lengths_match_rows",
+              "passed": true,
+              "detail": "line_lengths=[19, 19] rows=19"
+            }
+          ],
+          "warnings": []
+        },
+        "console_errors": []
+      },
+      "rubric_tree": {
+        "executability_gate": {
+          "description": "Whether the submitted HTML can be opened and rendered as an executable chart page.",
+          "children": [
+            {
+              "id": "exec_html_loads",
+              "item": "html_file",
+              "aspect": "loadability",
+              "expected": "The HTML file opens in a browser without fatal runtime errors.",
+              "children": null
+            },
+            {
+              "id": "exec_chart_renders",
+              "item": "chart",
+              "aspect": "rendering",
+              "expected": "The page renders a visible mixed line chart with the expected marks and text.",
+              "children": null
+            },
+            {
+              "id": "exec_offline_runtime",
+              "item": "runtime",
+              "aspect": "offline_execution",
+              "expected": "The chart renders without depending on unavailable remote resources.",
+              "children": null
+            },
+            {
+              "id": "exec_container_fit",
+              "item": "container",
+              "aspect": "viewport_fit",
+              "expected": "The chart fits within the specified viewport and chart container.",
+              "children": null
+            }
+          ]
+        },
+        "data_fidelity": {
+          "description": "Whether the rendered chart faithfully represents the provided data file.",
+          "children": [
+            {
+              "description": "Schema, records, and domain.",
+              "children": [
+                {
+                  "id": "data_schema_columns",
+                  "item": "data_file",
+                  "aspect": "exact_match",
+                  "expected": "The chart is based on the provided data file columns exactly: Year, Water abstraction, Water leakage (3 year average).",
+                  "children": null
+                },
+                {
+                  "id": "data_record_count",
+                  "item": "data_file",
+                  "aspect": "record_count",
+                  "expected": "The visualization accounts for all 19 non-empty data rows rather than dropping or fabricating rows.",
+                  "children": null
+                },
+                {
+                  "id": "data_first_last_records",
+                  "item": "data_file",
+                  "aspect": "range_match",
+                  "expected": "The displayed data domain is consistent with the first record ['2003', '915.42', '413.21'] and last record ['2021', '716.86', '164.4'].",
+                  "children": null
+                },
+                {
+                  "id": "data_time_range",
+                  "item": "x_axis",
+                  "aspect": "time_range",
+                  "expected": "The x-axis uses the Year column as the temporal domain and preserves chronological ordering.",
+                  "children": null
+                },
+                {
+                  "id": "data_no_fabrication",
+                  "item": "data_file",
+                  "aspect": "no_fabrication",
+                  "expected": "For this mixed_line (single_view_with_legend) task based on 19 rows using Year, Water abstraction, Water leakage (3 year average), the rendered chart should only present visible data records, categories/groups, series, regions, nodes, links, intervals, dates, and numeric values that come from the official data files or from derivations explicitly requested by the task. It must not add extra visible records, categories, series, regions, nodes, links, intervals, dates, or numeric values as if they were data. Axis ticks, gridline labels, rounded scale endpoints, continuous visual-map tick labels, legend labels, units, titles, subtitles, annotations, and control labels are acceptable presentation aids and should not be counted as fabricated data records unless they are presented as actual data marks or data labels.",
+                  "children": null
+                }
+              ]
+            },
+            {
+              "description": "Visual encodings.",
+              "children": [
+                {
+                  "id": "data_visual_mapping",
+                  "item": "mark",
+                  "aspect": "mapping_match",
+                  "expected": "For this mixed_line (single_view_with_legend) task based on 19 rows using Year, Water abstraction, Water leakage (3 year average), visible marks must encode the official data rather than arbitrary styling. The x-domain must follow the official date/year/order column, and each line series must encode its corresponding official numeric values without swapping series. Do not fail this item solely for static styling, label clipping, overlap, or layout issues unless those issues prevent verifying the required data marks or values.",
+                  "children": null
+                }
+              ]
+            }
+          ]
+        },
+        "static_visual_correctness": {
+          "description": "Whether the default visual state matches the intended chart design and reference visual characteristics.",
+          "children": [
+            {
+              "description": "Line comparison composition.",
+              "children": [
+                {
+                  "id": "static_single_line_panel",
+                  "item": "chart_container",
+                  "aspect": "layout",
+                  "expected": "The default view contains one multi-series time chart with a shared year axis, readable grid, and bottom legend.",
+                  "children": null
+                },
+                {
+                  "id": "static_title_text",
+                  "item": "title",
+                  "aspect": "presence",
+                  "expected": "The title 'Scottish water balance profile' is visible in the canonical header position with enough whitespace above the plotting area.",
+                  "children": null
+                },
+                {
+                  "id": "static_source_text",
+                  "item": "source_note",
+                  "aspect": "presence",
+                  "expected": "The source note 'Source: Scottish Water' is visible in the lower-left area without colliding with the legend.",
+                  "children": null
+                },
+                {
+                  "id": "static_warm_canvas_background",
+                  "item": "chart_background",
+                  "aspect": "color",
+                  "expected": "The whole chart uses the warm beige canonical background color #F7F1E6 rather than a plain white canvas.",
+                  "children": null
+                },
+                {
+                  "id": "static_left_context_panel",
+                  "item": "background_panel",
+                  "aspect": "presence",
+                  "expected": "A subtle rounded translucent teal panel appears behind the left-side plotting area, matching the canonical default screenshot.",
+                  "children": null
+                }
+              ]
+            },
+            {
+              "description": "Axes, labels, and legend.",
+              "children": [
+                {
+                  "id": "static_year_axis_range",
+                  "item": "axis_x",
+                  "aspect": "range_match",
+                  "expected": "The x-axis covers the data years from 2003 to 2021.",
+                  "children": null
+                },
+                {
+                  "id": "static_fixed_y_domain",
+                  "item": "axis_y",
+                  "aspect": "scale_domain",
+                  "expected": "The y-axis uses the fixed canonical domain [0, 1000] so legend toggles do not rescale the plot.",
+                  "children": null
+                },
+                {
+                  "id": "static_legend_line_labels",
+                  "item": "legend",
+                  "aspect": "text_presence",
+                  "expected": "The bottom legend identifies the visible series: Resource balance gap, Water abstraction, Water leakage (3 year average).",
+                  "children": null
+                }
+              ]
+            },
+            {
+              "description": "Line marks and comparisons.",
+              "children": [
+                {
+                  "id": "static_line_series_form",
+                  "item": "line_mark",
+                  "aspect": "form",
+                  "expected": "The chart renders 2 colored line series with circular markers over the shared year axis.",
+                  "children": null
+                },
+                {
+                  "id": "static_line_color_mapping",
+                  "item": "color_palette",
+                  "aspect": "mapping_consistency",
+                  "expected": "Line colors match the canonical series-color mapping: Water abstraction=#0F766E, Water leakage (3 year average)=#D97706.",
+                  "children": null
+                },
+                {
+                  "id": "static_gap_bar_series",
+                  "item": "bar_mark",
+                  "aspect": "presence",
+                  "expected": "The default view includes a translucent rounded bar series labeled 'Resource balance gap' representing the year-by-year gap values behind/below the two lines.",
+                  "children": null
+                },
+                {
+                  "id": "static_gap_bar_color_gradient",
+                  "item": "bar_mark",
+                  "aspect": "color",
+                  "expected": "The gap bars use the canonical soft brown-to-orange translucent vertical gradient, from rgba(124,45,18,0.34) at the top to rgba(217,119,6,0.08) at the bottom, with rounded tops.",
+                  "children": null
+                },
+                {
+                  "id": "static_smooth_line_shape",
+                  "item": "line_mark",
+                  "aspect": "curve_style",
+                  "expected": "The abstraction and leakage lines are smooth curves with small circular markers, and the right-edge end labels read 'Abstraction' and 'Leakage'.",
+                  "children": null
+                }
+              ]
+            }
+          ]
+        },
+        "interaction_correctness": {
+          "description": "Whether the task-specified interactions produce the required feedback.",
+          "children": [
+            {
+              "description": "Task interactions.",
+              "children": [
+                {
+                  "id": "interaction_01_tooltip_trigger",
+                  "trigger": "hover",
+                  "target": "series_line",
+                  "effect": "event_response",
+                  "expected": "The chart responds when the evaluator performs hover on series_line.",
+                  "children": null
+                },
+                {
+                  "id": "interaction_01_tooltip_expected_effect",
+                  "trigger": "hover",
+                  "target": "series_line",
+                  "effect": "tooltip",
+                  "expected": "Hovering near a year position shows a tooltip containing the year and the corresponding visible series values.",
+                  "children": null
+                },
+                {
+                  "id": "interaction_01_tooltip_tooltip_content",
+                  "trigger": "hover",
+                  "target": "series_line",
+                  "effect": "show_tooltip_content",
+                  "expected": "The tooltip includes the relevant category/time/entity context and the corresponding numeric value from the data file.",
+                  "children": null
+                },
+                {
+                  "id": "interaction_02_legend_toggle_trigger",
+                  "trigger": "click",
+                  "target": "legend_item",
+                  "effect": "event_response",
+                  "expected": "The chart responds when the evaluator performs click on legend_item.",
+                  "children": null
+                },
+                {
+                  "id": "interaction_02_legend_toggle_expected_effect",
+                  "trigger": "click",
+                  "target": "legend_item",
+                  "effect": "legend_toggle",
+                  "expected": "Clicking a legend item hides or restores the corresponding line and its markers.",
+                  "children": null
+                },
+                {
+                  "id": "interaction_03_highlight_trigger",
+                  "trigger": "hover",
+                  "target": "legend_item",
+                  "effect": "event_response",
+                  "expected": "The chart responds when the evaluator performs hover on legend_item.",
+                  "children": null
+                },
+                {
+                  "id": "interaction_03_highlight_expected_effect",
+                  "trigger": "hover",
+                  "target": "legend_item",
+                  "effect": "highlight",
+                  "expected": "Hovering over a legend item highlights the corresponding line or gap-bar series with stronger emphasis while keeping the other series visually subordinate.",
+                  "children": null
+                },
+                {
+                  "id": "interaction_03_highlight_highlight_feedback",
+                  "trigger": "hover",
+                  "target": "legend_item",
+                  "effect": "highlight",
+                  "expected": "The target mark receives visible emphasis while unrelated marks remain visually subordinate.",
+                  "children": null
+                },
+                {
+                  "id": "interaction_no_layout_shift",
+                  "trigger": "interaction",
+                  "target": "mixed_line",
+                  "effect": "stability",
+                  "expected": "Interactions do not permanently shift the layout, corrupt labels, or leave unrelated marks in an incorrect state.",
+                  "children": null
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "benchmark_task_id": "iC2C-C020-T05",
+      "legacy_task_id": "seed_0020_d05",
+      "difficulty": {
+        "version": "intrinsic_v1",
+        "label": "medium",
+        "score": 50,
+        "interaction_specification": 23,
+        "target_grounding": 11,
+        "visual_specification": 14,
+        "data_transformation": 2,
+        "signals": {
+          "semantic_action_count": 3,
+          "distinct_effect_count": 5,
+          "distinct_target_count": 2,
+          "data_rubric_leaf_count": 6,
+          "static_rubric_leaf_count": 13,
+          "interaction_rubric_leaf_count": 9,
+          "transformation_aspect_count": 0,
+          "data_file_count": 1
+        }
+      }
+    }
+  }
+}

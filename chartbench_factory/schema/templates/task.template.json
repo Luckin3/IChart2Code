@@ -1,0 +1,27 @@
+{
+  "task_id": "chart_0001",
+  "task_type": "rebuild",
+  "difficulty": "easy",
+  "input": {
+    "reference_image": "reference.png",
+    "data_files": [
+      {
+        "file_path": "tables/table_01.xlsx",
+        "file_type": "xlsx",
+        "sheet_names": [
+          "Sheet1"
+        ]
+      }
+    ],
+    "instruction": "Please reproduce the chart as closely as possible using the provided data and reference image. Match the chart type, visual style, and layout. In addition, implement tooltip interaction on hover and series visibility toggling through the legend."
+  },
+  "output_spec": {
+    "target_library": "echarts",
+    "expected_artifact": "html"
+  },
+  "meta": {
+    "data_family": "multi_series",
+    "chart_form": "bar",
+    "language": "en"
+  }
+}

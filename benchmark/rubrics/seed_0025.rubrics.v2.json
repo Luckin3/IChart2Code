@@ -1,0 +1,2181 @@
+{
+  "seed_id": "seed_0025",
+  "rubric_version": "v2_item_aspect_effect",
+  "design_guideline": "docs/benchmark/rubric-design-guidelines.md",
+  "score_reporting": {
+    "executability_gate": "hard_gate",
+    "reported_scores": [
+      "data_score",
+      "static_score",
+      "interaction_score"
+    ],
+    "aggregation": "Report the three scored dimensions separately; do not force a final combined score."
+  },
+  "task_count": 5,
+  "tasks": {
+    "seed_0025_d01": {
+      "task_summary": {
+        "chart_form": "line",
+        "layout": "multi_series_with_legend_and_zoom",
+        "data_family": "dense_time_series_multi_entity",
+        "data_semantics": "672 rows using observation_date, Inbound, Pick, Dispatch",
+        "visual_intent": "line chart for Warehouse throughput index, matching the reference screenshot's layout, text hierarchy, and mark styling",
+        "interaction_intent": "1. tooltip: hover line. Expected effect: Hovering over any series displays tooltip values for the corresponding timestamp. 2. highlight: hover legend_item. Expected effect: Hovering over a legend item highlights the corresponding series and relatively de-emphasizes others. 3. zoom: wheel chart_area. Expected effect: Wheeling over the chart area zooms the visible x-range while preserving the line styles and y-axis domain."
+      },
+      "canonical_interaction_verification": {
+        "status": "verified",
+        "evidence_path": "benchmark/rubrics/_evidence/seed_0025/interaction_verification.json",
+        "verified_interactions": [
+          {
+            "trigger": "hover_or_highlight",
+            "target": "primary_mark",
+            "series_index": 0,
+            "data_index": 3,
+            "before_screenshot": "benchmark/rubrics/_evidence/seed_0025/seed_0025_d01_interaction_before.png",
+            "after_hover_screenshot": "benchmark/rubrics/_evidence/seed_0025/seed_0025_d01_interaction_after.png",
+            "observed_text": "1970-04-01\n---\nInbound\n93.988\nPick\n112.685\nDispatch\n128.605\n---\nInbound\n93.988\n---\nInbound\n93.988\n---\nPick\n112.685\n---\nPick\n112.685\n---\nDispatch\n128.605\n---\nDispatch\n128.605",
+            "verified_effects": [
+              "show_tooltip_or_highlight",
+              "highlight_feedback"
+            ]
+          },
+          {
+            "trigger": "drag",
+            "target": "chart_area",
+            "observed_state": {
+              "before": [
+                {
+                  "start": 0,
+                  "end": 100,
+                  "startValue": -28800000,
+                  "endValue": 1764518400000
+                },
+                {
+                  "start": 0,
+                  "end": 100,
+                  "startValue": -28800000,
+                  "endValue": 1764518400000
+                }
+              ],
+              "after": [
+                {
+                  "start": 35,
+                  "end": 70,
+                  "startValue": 617562720000,
+                  "endValue": 1235154240000
+                },
+                {
+                  "start": 35,
+                  "end": 70,
+                  "startValue": 617562720000,
+                  "endValue": 1235154240000
+                }
+              ],
+              "dataZoomCount": 2
+            },
+            "verified_effects": [
+              "x_range_zoom_changed"
+            ]
+          },
+          {
+            "trigger": "hover",
+            "target": "legend_item",
+            "before_screenshot": "benchmark/rubrics/_evidence/seed_0025/seed_0025_d01_legend_hover_before.png",
+            "after_hover_screenshot": "benchmark/rubrics/_evidence/seed_0025/seed_0025_d01_legend_hover_after.png",
+            "observed_state": {
+              "highlightedName": "Inbound",
+              "seriesNames": [
+                "Inbound",
+                "Pick",
+                "Dispatch"
+              ]
+            },
+            "verified_effects": [
+              "legend_series_highlighted"
+            ]
+          }
+        ],
+        "data_checks": {
+          "status": "passed",
+          "checks": [
+            {
+              "name": "line_series_present",
+              "passed": true,
+              "detail": "series_types=['line', 'line', 'line']"
+            },
+            {
+              "name": "line_series_have_data_points",
+              "passed": true,
+              "detail": "line_lengths=[672, 672, 672]"
+            }
+          ],
+          "warnings": []
+        },
+        "console_errors": []
+      },
+      "rubric_tree": {
+        "executability_gate": {
+          "description": "Whether the submitted HTML can be opened and rendered as an executable chart page.",
+          "children": [
+            {
+              "id": "exec_html_loads",
+              "item": "html_file",
+              "aspect": "loadability",
+              "expected": "The HTML file opens in a browser without fatal runtime errors.",
+              "children": null
+            },
+            {
+              "id": "exec_chart_renders",
+              "item": "chart",
+              "aspect": "rendering",
+              "expected": "The page renders a visible line chart with the expected marks and text.",
+              "children": null
+            },
+            {
+              "id": "exec_offline_runtime",
+              "item": "runtime",
+              "aspect": "offline_execution",
+              "expected": "The chart renders without depending on unavailable remote resources.",
+              "children": null
+            },
+            {
+              "id": "exec_container_fit",
+              "item": "container",
+              "aspect": "viewport_fit",
+              "expected": "The chart fits within the specified viewport and chart container.",
+              "children": null
+            }
+          ]
+        },
+        "data_fidelity": {
+          "description": "Whether the rendered chart faithfully represents the provided data file.",
+          "children": [
+            {
+              "description": "Schema, records, and domain.",
+              "children": [
+                {
+                  "id": "data_schema_columns",
+                  "item": "data_file",
+                  "aspect": "exact_match",
+                  "expected": "The chart is based on the provided data file columns exactly: observation_date, Inbound, Pick, Dispatch.",
+                  "children": null
+                },
+                {
+                  "id": "data_record_count",
+                  "item": "data_file",
+                  "aspect": "record_count",
+                  "expected": "The visualization accounts for all 672 non-empty data rows rather than dropping or fabricating rows.",
+                  "children": null
+                },
+                {
+                  "id": "data_first_last_records",
+                  "item": "data_file",
+                  "aspect": "range_match",
+                  "expected": "The displayed data domain is consistent with the first record ['1970-01-01', 91.516, 111.555, 127.208] and last record ['2025-12-01', 287.598, 323.087, 356.102].",
+                  "children": null
+                },
+                {
+                  "id": "data_no_fabrication",
+                  "item": "data_file",
+                  "aspect": "no_fabrication",
+                  "expected": "For this line (multi_series_with_legend_and_zoom) task based on 672 rows using observation_date, Inbound, Pick, Dispatch, the rendered chart should only present visible data records, categories/groups, series, regions, nodes, links, intervals, dates, and numeric values that come from the official data files or from derivations explicitly requested by the task. It must not add extra visible records, categories, series, regions, nodes, links, intervals, dates, or numeric values as if they were data. Axis ticks, gridline labels, rounded scale endpoints, continuous visual-map tick labels, legend labels, units, titles, subtitles, annotations, and control labels are acceptable presentation aids and should not be counted as fabricated data records unless they are presented as actual data marks or data labels.",
+                  "children": null
+                }
+              ]
+            },
+            {
+              "description": "Visual encodings.",
+              "children": [
+                {
+                  "id": "data_visual_mapping",
+                  "item": "mark",
+                  "aspect": "mapping_match",
+                  "expected": "For this line (multi_series_with_legend_and_zoom) task based on 672 rows using observation_date, Inbound, Pick, Dispatch, visible marks must encode the official data rather than arbitrary styling. The x-domain must follow the official date/year/order column, y-positions must encode the corresponding official numeric values, and each line or point must remain tied to its correct series/entity. Do not fail this item solely for static styling, label clipping, overlap, or layout issues unless those issues prevent verifying the required data marks or values.",
+                  "children": null
+                }
+              ]
+            }
+          ]
+        },
+        "static_visual_correctness": {
+          "description": "Whether the default visual state matches the intended chart design and reference visual characteristics.",
+          "children": [
+            {
+              "description": "Overall line-chart composition.",
+              "children": [
+                {
+                  "id": "static_single_time_series_panel",
+                  "item": "chart_container",
+                  "aspect": "layout",
+                  "expected": "The default view contains one time-series line chart with title, axes, contextual annotations, and optional range control in the same card.",
+                  "children": null
+                },
+                {
+                  "id": "static_plot_spacing",
+                  "item": "spacing",
+                  "aspect": "readability",
+                  "expected": "The title/subtitle, line plot, annotations, and bottom/right lanes are spaced so labels and marks are not severely clipped.",
+                  "children": null
+                }
+              ]
+            },
+            {
+              "description": "Title, legend, and axes.",
+              "children": [
+                {
+                  "id": "static_title_text",
+                  "item": "title",
+                  "aspect": "presence",
+                  "expected": "The default view shows the exact line-chart title 'Warehouse throughput index'.",
+                  "children": null
+                },
+                {
+                  "id": "static_subtitle_text",
+                  "item": "subtitle",
+                  "aspect": "presence",
+                  "expected": "The subtitle 'Warehouse throughput compares inbound, picking, and dispatch flows through one operations pipeline.' is visible below the title and does not collide with the plot.",
+                  "children": null
+                },
+                {
+                  "id": "static_x_axis_time_range",
+                  "item": "axis_x",
+                  "aspect": "range_match",
+                  "expected": "The time axis uses the canonical labels from 1970-01-01 to 2025-12-01 with readable ticks.",
+                  "children": null
+                },
+                {
+                  "id": "static_y_axis_domain",
+                  "item": "axis_y",
+                  "aspect": "scale_domain",
+                  "expected": "The y-axis uses the canonical fixed domain [59, 388] so interaction states do not unexpectedly rescale the series.",
+                  "children": null
+                },
+                {
+                  "id": "static_background_color",
+                  "item": "chart_background",
+                  "aspect": "color",
+                  "expected": "The chart background uses the canonical #0F172A color, with text, gridlines, and plot marks remaining readable against that background.",
+                  "children": null
+                },
+                {
+                  "id": "static_legend_series_labels",
+                  "item": "legend",
+                  "aspect": "text_presence",
+                  "expected": "The legend is visible, identifies the line series Inbound, Pick, Dispatch, and uses the canonical placement (orient=horizontal, top=108, left=center, right=None, bottom=None).",
+                  "children": null
+                },
+                {
+                  "id": "static_legend_default_selection",
+                  "item": "legend",
+                  "aspect": "default_state",
+                  "expected": "The default legend selection follows the canonical selected map {'Inbound': True, 'Pick': True, 'Dispatch': True}; no configured series is hidden initially.",
+                  "children": null
+                }
+              ]
+            },
+            {
+              "description": "Line marks, annotations, and controls.",
+              "children": [
+                {
+                  "id": "static_line_series_form",
+                  "item": "line_mark",
+                  "aspect": "form",
+                  "expected": "The chart renders 3 primary time-series line(s), with markers or symbols following the canonical series configuration.",
+                  "children": null
+                },
+                {
+                  "id": "static_line_color_mapping",
+                  "item": "color_palette",
+                  "aspect": "mapping_consistency",
+                  "expected": "Line colors match the canonical series-color mapping: Inbound=#38BDF8, Pick=#F97316, Dispatch=#A78BFA.",
+                  "children": null
+                },
+                {
+                  "id": "static_grid_and_axis_readability",
+                  "item": "gridline",
+                  "aspect": "readability",
+                  "expected": "Gridlines and axis labels remain light enough to support reading the line values without dominating the marks.",
+                  "children": null
+                },
+                {
+                  "id": "static_line_marker_style",
+                  "item": "line_mark",
+                  "aspect": "series_style",
+                  "expected": "Each series uses its canonical color, line type, and marker symbol: Inbound=#38BDF8/solid/circle, Pick=#F97316/solid/diamond, Dispatch=#A78BFA/solid/triangle.",
+                  "children": null
+                },
+                {
+                  "id": "static_endpoint_labels",
+                  "item": "direct_label",
+                  "aspect": "presence",
+                  "expected": "Right-edge endpoint labels are visible for the configured line series, use the corresponding series colors, and are not severely clipped by the chart frame.",
+                  "children": null
+                },
+                {
+                  "id": "static_zoom_or_slider_control",
+                  "item": "range_control",
+                  "aspect": "presence",
+                  "expected": "The default view includes the canonical x-range slider or brush-enabled plot area for changing the visible time window.",
+                  "children": null
+                }
+              ]
+            }
+          ]
+        },
+        "interaction_correctness": {
+          "description": "Whether the task-specified interactions produce the required feedback.",
+          "children": [
+            {
+              "description": "Task interactions.",
+              "children": [
+                {
+                  "id": "interaction_01_tooltip_trigger",
+                  "trigger": "hover",
+                  "target": "line",
+                  "effect": "event_response",
+                  "expected": "The chart responds when the evaluator performs hover on line.",
+                  "children": null
+                },
+                {
+                  "id": "interaction_01_tooltip_expected_effect",
+                  "trigger": "hover",
+                  "target": "line",
+                  "effect": "tooltip",
+                  "expected": "Hovering over any series displays tooltip values for the corresponding timestamp.",
+                  "children": null
+                },
+                {
+                  "id": "interaction_01_tooltip_tooltip_content",
+                  "trigger": "hover",
+                  "target": "line",
+                  "effect": "show_tooltip_content",
+                  "expected": "The tooltip includes the relevant category/time/entity context and the corresponding numeric value from the data file.",
+                  "children": null
+                },
+                {
+                  "id": "interaction_02_highlight_trigger",
+                  "trigger": "hover",
+                  "target": "legend_item",
+                  "effect": "event_response",
+                  "expected": "The chart responds when the evaluator performs hover on legend_item.",
+                  "children": null
+                },
+                {
+                  "id": "interaction_02_highlight_expected_effect",
+                  "trigger": "hover",
+                  "target": "legend_item",
+                  "effect": "highlight",
+                  "expected": "Hovering over a legend item highlights the corresponding series and relatively de-emphasizes others.",
+                  "children": null
+                },
+                {
+                  "id": "interaction_02_highlight_highlight_feedback",
+                  "trigger": "hover",
+                  "target": "legend_item",
+                  "effect": "highlight",
+                  "expected": "The target mark receives visible emphasis while unrelated marks remain visually subordinate.",
+                  "children": null
+                },
+                {
+                  "id": "interaction_03_zoom_trigger",
+                  "trigger": "wheel",
+                  "target": "chart_area",
+                  "effect": "event_response",
+                  "expected": "The chart responds when the evaluator performs wheel on chart_area.",
+                  "children": null
+                },
+                {
+                  "id": "interaction_03_zoom_expected_effect",
+                  "trigger": "wheel",
+                  "target": "chart_area",
+                  "effect": "zoom",
+                  "expected": "Wheeling over the chart area zooms the visible x-range while preserving the line styles and y-axis domain.",
+                  "children": null
+                },
+                {
+                  "id": "interaction_03_zoom_range_resize_detail",
+                  "trigger": "drag_or_mousewheel",
+                  "target": "time_window",
+                  "effect": "range_resize",
+                  "expected": "As the detailed range-resize behavior for zoom, dragging either end handle of the bottom time-window slider or using mouse-wheel zoom changes the visible x-range size while preserving the chart's line styles and y-axis domain.",
+                  "children": null
+                },
+                {
+                  "id": "interaction_03_zoom_range_pan_detail",
+                  "trigger": "drag",
+                  "target": "time_window_body",
+                  "effect": "range_pan",
+                  "expected": "As the detailed range-pan behavior for zoom, dragging the selected body of the bottom time-window slider pans the visible x-range left or right without changing the selected window size.",
+                  "children": null
+                },
+                {
+                  "id": "interaction_no_layout_shift",
+                  "trigger": "interaction",
+                  "target": "line",
+                  "effect": "stability",
+                  "expected": "Interactions do not permanently shift the layout, corrupt labels, or leave unrelated marks in an incorrect state.",
+                  "children": null
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "benchmark_task_id": "iC2C-C025-T01",
+      "legacy_task_id": "seed_0025_d01",
+      "difficulty": {
+        "version": "intrinsic_v1",
+        "label": "hard",
+        "score": 70,
+        "interaction_specification": 38,
+        "target_grounding": 16,
+        "visual_specification": 16,
+        "data_transformation": 0,
+        "signals": {
+          "semantic_action_count": 5,
+          "distinct_effect_count": 7,
+          "distinct_target_count": 5,
+          "data_rubric_leaf_count": 5,
+          "static_rubric_leaf_count": 15,
+          "interaction_rubric_leaf_count": 11,
+          "transformation_aspect_count": 0,
+          "data_file_count": 1
+        }
+      }
+    },
+    "seed_0025_d02": {
+      "task_summary": {
+        "chart_form": "line",
+        "layout": "multi_series_with_legend_and_zoom",
+        "data_family": "dense_time_series_multi_entity",
+        "data_semantics": "672 rows using observation_date, Core, Growth, Income, Reference",
+        "visual_intent": "line chart for Portfolio performance index, matching the reference screenshot's layout, text hierarchy, and mark styling",
+        "interaction_intent": "1. tooltip: hover line. Expected effect: Hovering over any line shows tooltip values for all visible series at that timestamp. 2. highlight: hover legend_item. Expected effect: Hovering over a legend item highlights the corresponding line and dims the others. 3. zoom: wheel chart_area. Expected effect: Wheeling over the chart area zooms the visible x-axis window."
+      },
+      "canonical_interaction_verification": {
+        "status": "verified",
+        "evidence_path": "benchmark/rubrics/_evidence/seed_0025/interaction_verification.json",
+        "verified_interactions": [
+          {
+            "trigger": "hover_or_highlight",
+            "target": "primary_mark",
+            "series_index": 0,
+            "data_index": 3,
+            "before_screenshot": "benchmark/rubrics/_evidence/seed_0025/seed_0025_d02_interaction_before.png",
+            "after_hover_screenshot": "benchmark/rubrics/_evidence/seed_0025/seed_0025_d02_interaction_after.png",
+            "observed_text": "Core\n101.821\n---\nCore\n101.821\n---\nGrowth\n109.323\n---\nGrowth\n109.323\n---\nIncome\n113.965\n---\nIncome\n113.965\n---\nReference\n117.934\n---\nReference\n117.934",
+            "verified_effects": [
+              "show_tooltip_or_highlight",
+              "highlight_feedback"
+            ]
+          },
+          {
+            "trigger": "drag",
+            "target": "chart_area",
+            "observed_state": {
+              "before": [
+                {
+                  "start": 0,
+                  "end": 100,
+                  "startValue": -28800000,
+                  "endValue": 1764518400000
+                },
+                {
+                  "start": 0,
+                  "end": 100,
+                  "startValue": -28800000,
+                  "endValue": 1764518400000
+                }
+              ],
+              "after": [
+                {
+                  "start": 35,
+                  "end": 70,
+                  "startValue": 617562720000,
+                  "endValue": 1235154240000
+                },
+                {
+                  "start": 35,
+                  "end": 70,
+                  "startValue": 617562720000,
+                  "endValue": 1235154240000
+                }
+              ],
+              "dataZoomCount": 2
+            },
+            "verified_effects": [
+              "x_range_zoom_changed"
+            ]
+          },
+          {
+            "trigger": "hover",
+            "target": "legend_item",
+            "before_screenshot": "benchmark/rubrics/_evidence/seed_0025/seed_0025_d02_legend_hover_before.png",
+            "after_hover_screenshot": "benchmark/rubrics/_evidence/seed_0025/seed_0025_d02_legend_hover_after.png",
+            "observed_state": {
+              "highlightedName": "Core",
+              "seriesNames": [
+                "Core",
+                "Growth",
+                "Income",
+                "Reference"
+              ]
+            },
+            "verified_effects": [
+              "legend_series_highlighted"
+            ]
+          }
+        ],
+        "data_checks": {
+          "status": "passed",
+          "checks": [
+            {
+              "name": "line_series_present",
+              "passed": true,
+              "detail": "series_types=['line', 'line', 'line', 'line']"
+            },
+            {
+              "name": "line_series_have_data_points",
+              "passed": true,
+              "detail": "line_lengths=[672, 672, 672, 672]"
+            }
+          ],
+          "warnings": []
+        },
+        "console_errors": []
+      },
+      "rubric_tree": {
+        "executability_gate": {
+          "description": "Whether the submitted HTML can be opened and rendered as an executable chart page.",
+          "children": [
+            {
+              "id": "exec_html_loads",
+              "item": "html_file",
+              "aspect": "loadability",
+              "expected": "The HTML file opens in a browser without fatal runtime errors.",
+              "children": null
+            },
+            {
+              "id": "exec_chart_renders",
+              "item": "chart",
+              "aspect": "rendering",
+              "expected": "The page renders a visible line chart with the expected marks and text.",
+              "children": null
+            },
+            {
+              "id": "exec_offline_runtime",
+              "item": "runtime",
+              "aspect": "offline_execution",
+              "expected": "The chart renders without depending on unavailable remote resources.",
+              "children": null
+            },
+            {
+              "id": "exec_container_fit",
+              "item": "container",
+              "aspect": "viewport_fit",
+              "expected": "The chart fits within the specified viewport and chart container.",
+              "children": null
+            }
+          ]
+        },
+        "data_fidelity": {
+          "description": "Whether the rendered chart faithfully represents the provided data file.",
+          "children": [
+            {
+              "description": "Schema, records, and domain.",
+              "children": [
+                {
+                  "id": "data_schema_columns",
+                  "item": "data_file",
+                  "aspect": "exact_match",
+                  "expected": "The chart is based on the provided data file columns exactly: observation_date, Core, Growth, Income, Reference.",
+                  "children": null
+                },
+                {
+                  "id": "data_record_count",
+                  "item": "data_file",
+                  "aspect": "record_count",
+                  "expected": "The visualization accounts for all 672 non-empty data rows rather than dropping or fabricating rows.",
+                  "children": null
+                },
+                {
+                  "id": "data_first_last_records",
+                  "item": "data_file",
+                  "aspect": "range_match",
+                  "expected": "The displayed data domain is consistent with the first record ['1970-01-01', 100.245, 106.443, 113.116, 116.835] and last record ['2025-12-01', 304.526, 408.315, 346.799, 442.473].",
+                  "children": null
+                },
+                {
+                  "id": "data_no_fabrication",
+                  "item": "data_file",
+                  "aspect": "no_fabrication",
+                  "expected": "For this line (multi_series_with_legend_and_zoom) task based on 672 rows using observation_date, Core, Growth, Income, Reference, the rendered chart should only present visible data records, categories/groups, series, regions, nodes, links, intervals, dates, and numeric values that come from the official data files or from derivations explicitly requested by the task. It must not add extra visible records, categories, series, regions, nodes, links, intervals, dates, or numeric values as if they were data. Axis ticks, gridline labels, rounded scale endpoints, continuous visual-map tick labels, legend labels, units, titles, subtitles, annotations, and control labels are acceptable presentation aids and should not be counted as fabricated data records unless they are presented as actual data marks or data labels.",
+                  "children": null
+                }
+              ]
+            },
+            {
+              "description": "Visual encodings.",
+              "children": [
+                {
+                  "id": "data_visual_mapping",
+                  "item": "mark",
+                  "aspect": "mapping_match",
+                  "expected": "For this line (multi_series_with_legend_and_zoom) task based on 672 rows using observation_date, Core, Growth, Income, Reference, visible marks must encode the official data rather than arbitrary styling. The x-domain must follow the official date/year/order column, y-positions must encode the corresponding official numeric values, and each line or point must remain tied to its correct series/entity. Do not fail this item solely for static styling, label clipping, overlap, or layout issues unless those issues prevent verifying the required data marks or values.",
+                  "children": null
+                }
+              ]
+            }
+          ]
+        },
+        "static_visual_correctness": {
+          "description": "Whether the default visual state matches the intended chart design and reference visual characteristics.",
+          "children": [
+            {
+              "description": "Overall line-chart composition.",
+              "children": [
+                {
+                  "id": "static_single_time_series_panel",
+                  "item": "chart_container",
+                  "aspect": "layout",
+                  "expected": "The default view contains one time-series line chart with title, axes, contextual annotations, and optional range control in the same card.",
+                  "children": null
+                },
+                {
+                  "id": "static_plot_spacing",
+                  "item": "spacing",
+                  "aspect": "readability",
+                  "expected": "The title/subtitle, line plot, annotations, and bottom/right lanes are spaced so labels and marks are not severely clipped.",
+                  "children": null
+                }
+              ]
+            },
+            {
+              "description": "Title, legend, and axes.",
+              "children": [
+                {
+                  "id": "static_title_text",
+                  "item": "title",
+                  "aspect": "presence",
+                  "expected": "The default view shows the exact line-chart title 'Portfolio performance index'.",
+                  "children": null
+                },
+                {
+                  "id": "static_subtitle_text",
+                  "item": "subtitle",
+                  "aspect": "presence",
+                  "expected": "The subtitle 'Portfolio indexes show uneven long-run gains with selected drawdown windows highlighted.' is visible below the title and does not collide with the plot.",
+                  "children": null
+                },
+                {
+                  "id": "static_x_axis_time_range",
+                  "item": "axis_x",
+                  "aspect": "range_match",
+                  "expected": "The time axis uses the canonical labels from 1970-01-01 to 2025-12-01 with readable ticks.",
+                  "children": null
+                },
+                {
+                  "id": "static_y_axis_domain",
+                  "item": "axis_y",
+                  "aspect": "scale_domain",
+                  "expected": "The y-axis uses the canonical fixed domain [59, 484] so interaction states do not unexpectedly rescale the series.",
+                  "children": null
+                },
+                {
+                  "id": "static_background_color",
+                  "item": "chart_background",
+                  "aspect": "color",
+                  "expected": "The chart background uses the canonical #ffffff color, with text, gridlines, and plot marks remaining readable against that background.",
+                  "children": null
+                },
+                {
+                  "id": "static_legend_series_labels",
+                  "item": "legend",
+                  "aspect": "text_presence",
+                  "expected": "The legend is visible, identifies the line series Core, Growth, Income, Reference, and uses the canonical placement (orient=horizontal, top=108, left=center, right=None, bottom=None).",
+                  "children": null
+                },
+                {
+                  "id": "static_legend_default_selection",
+                  "item": "legend",
+                  "aspect": "default_state",
+                  "expected": "The default legend selection follows the canonical selected map {'Core': True, 'Growth': True, 'Income': True, 'Reference': True}; no configured series is hidden initially.",
+                  "children": null
+                }
+              ]
+            },
+            {
+              "description": "Line marks, annotations, and controls.",
+              "children": [
+                {
+                  "id": "static_line_series_form",
+                  "item": "line_mark",
+                  "aspect": "form",
+                  "expected": "The chart renders 4 primary time-series line(s), with markers or symbols following the canonical series configuration.",
+                  "children": null
+                },
+                {
+                  "id": "static_line_color_mapping",
+                  "item": "color_palette",
+                  "aspect": "mapping_consistency",
+                  "expected": "Line colors match the canonical series-color mapping: Core=#4C78A8, Growth=#C04B4B, Income=#88A84B, Reference=#7C5D95.",
+                  "children": null
+                },
+                {
+                  "id": "static_grid_and_axis_readability",
+                  "item": "gridline",
+                  "aspect": "readability",
+                  "expected": "Gridlines and axis labels remain light enough to support reading the line values without dominating the marks.",
+                  "children": null
+                },
+                {
+                  "id": "static_line_marker_style",
+                  "item": "line_mark",
+                  "aspect": "series_style",
+                  "expected": "Each series uses its canonical color, line type, and marker symbol: Core=#4C78A8/solid/circle, Growth=#C04B4B/solid/circle, Income=#88A84B/solid/circle, Reference=#7C5D95/solid/circle.",
+                  "children": null
+                },
+                {
+                  "id": "static_context_bands",
+                  "item": "annotation_band",
+                  "aspect": "presence_and_geometry",
+                  "expected": "The default view includes exactly the configured contextual bands or event windows (3 total): drawdown: 2000-03-01 to 2002-10-01 in rgba(239, 68, 68, 0.10), drawdown: 2007-10-01 to 2009-06-01 in rgba(239, 68, 68, 0.13), drawdown: 2020-02-01 to 2020-05-01 in rgba(239, 68, 68, 0.10). These translucent highlighted regions sit behind or around the line and do not obscure it.",
+                  "children": null
+                },
+                {
+                  "id": "static_threshold_lines",
+                  "item": "annotation_line",
+                  "aspect": "presence_and_style",
+                  "expected": "The default view shows the configured threshold/reference line annotations (1 total): starting index at y=100 using dotted #64748B.",
+                  "children": null
+                },
+                {
+                  "id": "static_zoom_or_slider_control",
+                  "item": "range_control",
+                  "aspect": "presence",
+                  "expected": "The default view includes the canonical x-range slider or brush-enabled plot area for changing the visible time window.",
+                  "children": null
+                }
+              ]
+            }
+          ]
+        },
+        "interaction_correctness": {
+          "description": "Whether the task-specified interactions produce the required feedback.",
+          "children": [
+            {
+              "description": "Task interactions.",
+              "children": [
+                {
+                  "id": "interaction_01_tooltip_trigger",
+                  "trigger": "hover",
+                  "target": "line",
+                  "effect": "event_response",
+                  "expected": "The chart responds when the evaluator performs hover on line.",
+                  "children": null
+                },
+                {
+                  "id": "interaction_01_tooltip_expected_effect",
+                  "trigger": "hover",
+                  "target": "line",
+                  "effect": "tooltip",
+                  "expected": "Hovering over any line shows tooltip values for all visible series at that timestamp.",
+                  "children": null
+                },
+                {
+                  "id": "interaction_01_tooltip_tooltip_content",
+                  "trigger": "hover",
+                  "target": "line",
+                  "effect": "show_tooltip_content",
+                  "expected": "The tooltip includes the relevant category/time/entity context and the corresponding numeric value from the data file.",
+                  "children": null
+                },
+                {
+                  "id": "interaction_02_highlight_trigger",
+                  "trigger": "hover",
+                  "target": "legend_item",
+                  "effect": "event_response",
+                  "expected": "The chart responds when the evaluator performs hover on legend_item.",
+                  "children": null
+                },
+                {
+                  "id": "interaction_02_highlight_expected_effect",
+                  "trigger": "hover",
+                  "target": "legend_item",
+                  "effect": "highlight",
+                  "expected": "Hovering over a legend item highlights the corresponding line and dims the others.",
+                  "children": null
+                },
+                {
+                  "id": "interaction_02_highlight_highlight_feedback",
+                  "trigger": "hover",
+                  "target": "legend_item",
+                  "effect": "highlight",
+                  "expected": "The target mark receives visible emphasis while unrelated marks remain visually subordinate.",
+                  "children": null
+                },
+                {
+                  "id": "interaction_03_zoom_trigger",
+                  "trigger": "wheel",
+                  "target": "chart_area",
+                  "effect": "event_response",
+                  "expected": "The chart responds when the evaluator performs wheel on chart_area.",
+                  "children": null
+                },
+                {
+                  "id": "interaction_03_zoom_expected_effect",
+                  "trigger": "wheel",
+                  "target": "chart_area",
+                  "effect": "zoom",
+                  "expected": "Wheeling over the chart area zooms the visible x-axis window.",
+                  "children": null
+                },
+                {
+                  "id": "interaction_03_zoom_range_resize_detail",
+                  "trigger": "drag_or_mousewheel",
+                  "target": "time_window",
+                  "effect": "range_resize",
+                  "expected": "As the detailed range-resize behavior for zoom, dragging either end handle of the bottom time-window slider or using mouse-wheel zoom changes the visible x-range size while preserving the chart's line styles and y-axis domain.",
+                  "children": null
+                },
+                {
+                  "id": "interaction_03_zoom_range_pan_detail",
+                  "trigger": "drag",
+                  "target": "time_window_body",
+                  "effect": "range_pan",
+                  "expected": "As the detailed range-pan behavior for zoom, dragging the selected body of the bottom time-window slider pans the visible x-range left or right without changing the selected window size.",
+                  "children": null
+                },
+                {
+                  "id": "interaction_no_layout_shift",
+                  "trigger": "interaction",
+                  "target": "line",
+                  "effect": "stability",
+                  "expected": "Interactions do not permanently shift the layout, corrupt labels, or leave unrelated marks in an incorrect state.",
+                  "children": null
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "benchmark_task_id": "iC2C-C025-T02",
+      "legacy_task_id": "seed_0025_d02",
+      "difficulty": {
+        "version": "intrinsic_v1",
+        "label": "hard",
+        "score": 70,
+        "interaction_specification": 38,
+        "target_grounding": 16,
+        "visual_specification": 16,
+        "data_transformation": 0,
+        "signals": {
+          "semantic_action_count": 5,
+          "distinct_effect_count": 7,
+          "distinct_target_count": 5,
+          "data_rubric_leaf_count": 5,
+          "static_rubric_leaf_count": 16,
+          "interaction_rubric_leaf_count": 11,
+          "transformation_aspect_count": 0,
+          "data_file_count": 1
+        }
+      }
+    },
+    "seed_0025_d03": {
+      "task_summary": {
+        "chart_form": "line",
+        "layout": "multi_series_with_legend_and_zoom",
+        "data_family": "dense_time_series_multi_entity",
+        "data_semantics": "672 rows using observation_date, Self-serve, Assisted",
+        "visual_intent": "line chart for Customer recovery rate, matching the reference screenshot's layout, text hierarchy, and mark styling",
+        "interaction_intent": "1. tooltip: hover line. Expected effect: Hovering over the chart reveals tooltip values for visible series at the hovered timestamp. 2. highlight: hover legend_item. Expected effect: Hovering a legend item highlights the corresponding line while dimming the others. 3. zoom: wheel chart_area. Expected effect: Wheeling over the plot zooms the visible x-axis range."
+      },
+      "canonical_interaction_verification": {
+        "status": "verified",
+        "evidence_path": "benchmark/rubrics/_evidence/seed_0025/interaction_verification.json",
+        "verified_interactions": [
+          {
+            "trigger": "hover_or_highlight",
+            "target": "primary_mark",
+            "series_index": 0,
+            "data_index": 3,
+            "before_screenshot": "benchmark/rubrics/_evidence/seed_0025/seed_0025_d03_interaction_before.png",
+            "after_hover_screenshot": "benchmark/rubrics/_evidence/seed_0025/seed_0025_d03_interaction_after.png",
+            "observed_text": "1970-04-01\nSelf-serve\n100.883\nAssisted\n114.188\n---\n1970-04-01\nSelf-serve\n100.883\nAssisted\n114.188\n---\n1970-04-01\n---\nSelf-serve\n100.883\nAssisted\n114.188\n---\nSelf-serve\n100.883\n---\nSelf-serve\n100.883\n---\nAssisted\n114.188\n---\nAssisted\n114.188",
+            "verified_effects": [
+              "show_tooltip_or_highlight",
+              "highlight_feedback"
+            ]
+          },
+          {
+            "trigger": "drag",
+            "target": "chart_area",
+            "observed_state": {
+              "before": [
+                {
+                  "start": 0,
+                  "end": 100,
+                  "startValue": -28800000,
+                  "endValue": 1764518400000
+                },
+                {
+                  "start": 0,
+                  "end": 100,
+                  "startValue": -28800000,
+                  "endValue": 1764518400000
+                }
+              ],
+              "after": [
+                {
+                  "start": 35,
+                  "end": 70,
+                  "startValue": 617562720000,
+                  "endValue": 1235154240000
+                },
+                {
+                  "start": 35,
+                  "end": 70,
+                  "startValue": 617562720000,
+                  "endValue": 1235154240000
+                }
+              ],
+              "dataZoomCount": 2
+            },
+            "verified_effects": [
+              "x_range_zoom_changed"
+            ]
+          },
+          {
+            "trigger": "hover",
+            "target": "legend_item",
+            "before_screenshot": "benchmark/rubrics/_evidence/seed_0025/seed_0025_d03_legend_hover_before.png",
+            "after_hover_screenshot": "benchmark/rubrics/_evidence/seed_0025/seed_0025_d03_legend_hover_after.png",
+            "observed_state": {
+              "highlightedName": "Self-serve",
+              "seriesNames": [
+                "Self-serve",
+                "Assisted"
+              ]
+            },
+            "verified_effects": [
+              "legend_series_highlighted"
+            ]
+          }
+        ],
+        "data_checks": {
+          "status": "passed",
+          "checks": [
+            {
+              "name": "line_series_present",
+              "passed": true,
+              "detail": "series_types=['line', 'line']"
+            },
+            {
+              "name": "line_series_have_data_points",
+              "passed": true,
+              "detail": "line_lengths=[672, 672]"
+            }
+          ],
+          "warnings": []
+        },
+        "console_errors": []
+      },
+      "rubric_tree": {
+        "executability_gate": {
+          "description": "Whether the submitted HTML can be opened and rendered as an executable chart page.",
+          "children": [
+            {
+              "id": "exec_html_loads",
+              "item": "html_file",
+              "aspect": "loadability",
+              "expected": "The HTML file opens in a browser without fatal runtime errors.",
+              "children": null
+            },
+            {
+              "id": "exec_chart_renders",
+              "item": "chart",
+              "aspect": "rendering",
+              "expected": "The page renders a visible line chart with the expected marks and text.",
+              "children": null
+            },
+            {
+              "id": "exec_offline_runtime",
+              "item": "runtime",
+              "aspect": "offline_execution",
+              "expected": "The chart renders without depending on unavailable remote resources.",
+              "children": null
+            },
+            {
+              "id": "exec_container_fit",
+              "item": "container",
+              "aspect": "viewport_fit",
+              "expected": "The chart fits within the specified viewport and chart container.",
+              "children": null
+            }
+          ]
+        },
+        "data_fidelity": {
+          "description": "Whether the rendered chart faithfully represents the provided data file.",
+          "children": [
+            {
+              "description": "Schema, records, and domain.",
+              "children": [
+                {
+                  "id": "data_schema_columns",
+                  "item": "data_file",
+                  "aspect": "exact_match",
+                  "expected": "The chart is based on the provided data file columns exactly: observation_date, Self-serve, Assisted.",
+                  "children": null
+                },
+                {
+                  "id": "data_record_count",
+                  "item": "data_file",
+                  "aspect": "record_count",
+                  "expected": "The visualization accounts for all 672 non-empty data rows rather than dropping or fabricating rows.",
+                  "children": null
+                },
+                {
+                  "id": "data_first_last_records",
+                  "item": "data_file",
+                  "aspect": "range_match",
+                  "expected": "The displayed data domain is consistent with the first record ['1970-01-01', 99.457, 114.962] and last record ['2025-12-01', 248.643, 299.768].",
+                  "children": null
+                },
+                {
+                  "id": "data_no_fabrication",
+                  "item": "data_file",
+                  "aspect": "no_fabrication",
+                  "expected": "For this line (multi_series_with_legend_and_zoom) task based on 672 rows using observation_date, Self-serve, Assisted, the rendered chart should only present visible data records, categories/groups, series, regions, nodes, links, intervals, dates, and numeric values that come from the official data files or from derivations explicitly requested by the task. It must not add extra visible records, categories, series, regions, nodes, links, intervals, dates, or numeric values as if they were data. Axis ticks, gridline labels, rounded scale endpoints, continuous visual-map tick labels, legend labels, units, titles, subtitles, annotations, and control labels are acceptable presentation aids and should not be counted as fabricated data records unless they are presented as actual data marks or data labels.",
+                  "children": null
+                }
+              ]
+            },
+            {
+              "description": "Visual encodings.",
+              "children": [
+                {
+                  "id": "data_visual_mapping",
+                  "item": "mark",
+                  "aspect": "mapping_match",
+                  "expected": "For this line (multi_series_with_legend_and_zoom) task based on 672 rows using observation_date, Self-serve, Assisted, visible marks must encode the official data rather than arbitrary styling. The x-domain must follow the official date/year/order column, y-positions must encode the corresponding official numeric values, and each line or point must remain tied to its correct series/entity. Do not fail this item solely for static styling, label clipping, overlap, or layout issues unless those issues prevent verifying the required data marks or values.",
+                  "children": null
+                }
+              ]
+            }
+          ]
+        },
+        "static_visual_correctness": {
+          "description": "Whether the default visual state matches the intended chart design and reference visual characteristics.",
+          "children": [
+            {
+              "description": "Overall line-chart composition.",
+              "children": [
+                {
+                  "id": "static_single_time_series_panel",
+                  "item": "chart_container",
+                  "aspect": "layout",
+                  "expected": "The default view contains one time-series line chart with title, axes, contextual annotations, and optional range control in the same card.",
+                  "children": null
+                },
+                {
+                  "id": "static_plot_spacing",
+                  "item": "spacing",
+                  "aspect": "readability",
+                  "expected": "The title/subtitle, line plot, annotations, and bottom/right lanes are spaced so labels and marks are not severely clipped.",
+                  "children": null
+                }
+              ]
+            },
+            {
+              "description": "Title, legend, and axes.",
+              "children": [
+                {
+                  "id": "static_title_text",
+                  "item": "title",
+                  "aspect": "presence",
+                  "expected": "The default view shows the exact line-chart title 'Customer recovery rate'.",
+                  "children": null
+                },
+                {
+                  "id": "static_subtitle_text",
+                  "item": "subtitle",
+                  "aspect": "presence",
+                  "expected": "The subtitle 'Self-serve and assisted recovery curves compare adoption pace through an assisted-ramp interval.' is visible below the title and does not collide with the plot.",
+                  "children": null
+                },
+                {
+                  "id": "static_x_axis_time_range",
+                  "item": "axis_x",
+                  "aspect": "range_match",
+                  "expected": "The time axis uses the canonical labels from 1970-01-01 to 2025-12-01 with readable ticks.",
+                  "children": null
+                },
+                {
+                  "id": "static_y_axis_domain",
+                  "item": "axis_y",
+                  "aspect": "scale_domain",
+                  "expected": "The y-axis uses the canonical fixed domain [74, 324] so interaction states do not unexpectedly rescale the series.",
+                  "children": null
+                },
+                {
+                  "id": "static_background_color",
+                  "item": "chart_background",
+                  "aspect": "color",
+                  "expected": "The chart background uses the canonical #F7FAFC color, with text, gridlines, and plot marks remaining readable against that background.",
+                  "children": null
+                },
+                {
+                  "id": "static_legend_series_labels",
+                  "item": "legend",
+                  "aspect": "text_presence",
+                  "expected": "The legend is visible, identifies the line series Self-serve, Assisted, and uses the canonical placement (orient=horizontal, top=108, left=left, right=None, bottom=None).",
+                  "children": null
+                },
+                {
+                  "id": "static_legend_default_selection",
+                  "item": "legend",
+                  "aspect": "default_state",
+                  "expected": "The default legend selection follows the canonical selected map {'Self-serve': True, 'Assisted': True}; no configured series is hidden initially.",
+                  "children": null
+                }
+              ]
+            },
+            {
+              "description": "Line marks, annotations, and controls.",
+              "children": [
+                {
+                  "id": "static_line_series_form",
+                  "item": "line_mark",
+                  "aspect": "form",
+                  "expected": "The chart renders 2 primary time-series line(s), with markers or symbols following the canonical series configuration.",
+                  "children": null
+                },
+                {
+                  "id": "static_line_color_mapping",
+                  "item": "color_palette",
+                  "aspect": "mapping_consistency",
+                  "expected": "Line colors match the canonical series-color mapping: Self-serve=#7FB3D5, Assisted=#A3E4D7.",
+                  "children": null
+                },
+                {
+                  "id": "static_grid_and_axis_readability",
+                  "item": "gridline",
+                  "aspect": "readability",
+                  "expected": "Gridlines and axis labels remain light enough to support reading the line values without dominating the marks.",
+                  "children": null
+                },
+                {
+                  "id": "static_line_marker_style",
+                  "item": "line_mark",
+                  "aspect": "series_style",
+                  "expected": "Each series uses its canonical color, line type, and marker symbol: Self-serve=#7FB3D5/solid/circle, Assisted=#A3E4D7/solid/circle.",
+                  "children": null
+                },
+                {
+                  "id": "static_context_bands",
+                  "item": "annotation_band",
+                  "aspect": "presence_and_geometry",
+                  "expected": "The default view includes exactly the configured contextual bands or event windows (1 total): assisted ramp: 1998-01-01 to 2006-12-01 in rgba(45, 212, 191, 0.10). These translucent highlighted regions sit behind or around the line and do not obscure it.",
+                  "children": null
+                },
+                {
+                  "id": "static_zoom_or_slider_control",
+                  "item": "range_control",
+                  "aspect": "presence",
+                  "expected": "The default view includes the canonical x-range slider or brush-enabled plot area for changing the visible time window.",
+                  "children": null
+                }
+              ]
+            }
+          ]
+        },
+        "interaction_correctness": {
+          "description": "Whether the task-specified interactions produce the required feedback.",
+          "children": [
+            {
+              "description": "Task interactions.",
+              "children": [
+                {
+                  "id": "interaction_01_tooltip_trigger",
+                  "trigger": "hover",
+                  "target": "line",
+                  "effect": "event_response",
+                  "expected": "The chart responds when the evaluator performs hover on line.",
+                  "children": null
+                },
+                {
+                  "id": "interaction_01_tooltip_expected_effect",
+                  "trigger": "hover",
+                  "target": "line",
+                  "effect": "tooltip",
+                  "expected": "Hovering over the chart reveals tooltip values for visible series at the hovered timestamp.",
+                  "children": null
+                },
+                {
+                  "id": "interaction_01_tooltip_tooltip_content",
+                  "trigger": "hover",
+                  "target": "line",
+                  "effect": "show_tooltip_content",
+                  "expected": "The tooltip includes the relevant category/time/entity context and the corresponding numeric value from the data file.",
+                  "children": null
+                },
+                {
+                  "id": "interaction_02_highlight_trigger",
+                  "trigger": "hover",
+                  "target": "legend_item",
+                  "effect": "event_response",
+                  "expected": "The chart responds when the evaluator performs hover on legend_item.",
+                  "children": null
+                },
+                {
+                  "id": "interaction_02_highlight_expected_effect",
+                  "trigger": "hover",
+                  "target": "legend_item",
+                  "effect": "highlight",
+                  "expected": "Hovering a legend item highlights the corresponding line while dimming the others.",
+                  "children": null
+                },
+                {
+                  "id": "interaction_02_highlight_highlight_feedback",
+                  "trigger": "hover",
+                  "target": "legend_item",
+                  "effect": "highlight",
+                  "expected": "The target mark receives visible emphasis while unrelated marks remain visually subordinate.",
+                  "children": null
+                },
+                {
+                  "id": "interaction_03_zoom_trigger",
+                  "trigger": "wheel",
+                  "target": "chart_area",
+                  "effect": "event_response",
+                  "expected": "The chart responds when the evaluator performs wheel on chart_area.",
+                  "children": null
+                },
+                {
+                  "id": "interaction_03_zoom_expected_effect",
+                  "trigger": "wheel",
+                  "target": "chart_area",
+                  "effect": "zoom",
+                  "expected": "Wheeling over the plot zooms the visible x-axis range.",
+                  "children": null
+                },
+                {
+                  "id": "interaction_03_zoom_range_resize_detail",
+                  "trigger": "drag_or_mousewheel",
+                  "target": "time_window",
+                  "effect": "range_resize",
+                  "expected": "As the detailed range-resize behavior for zoom, dragging either end handle of the bottom time-window slider or using mouse-wheel zoom changes the visible x-range size while preserving the chart's line styles and y-axis domain.",
+                  "children": null
+                },
+                {
+                  "id": "interaction_03_zoom_range_pan_detail",
+                  "trigger": "drag",
+                  "target": "time_window_body",
+                  "effect": "range_pan",
+                  "expected": "As the detailed range-pan behavior for zoom, dragging the selected body of the bottom time-window slider pans the visible x-range left or right without changing the selected window size.",
+                  "children": null
+                },
+                {
+                  "id": "interaction_no_layout_shift",
+                  "trigger": "interaction",
+                  "target": "line",
+                  "effect": "stability",
+                  "expected": "Interactions do not permanently shift the layout, corrupt labels, or leave unrelated marks in an incorrect state.",
+                  "children": null
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "benchmark_task_id": "iC2C-C025-T03",
+      "legacy_task_id": "seed_0025_d03",
+      "difficulty": {
+        "version": "intrinsic_v1",
+        "label": "hard",
+        "score": 70,
+        "interaction_specification": 38,
+        "target_grounding": 16,
+        "visual_specification": 16,
+        "data_transformation": 0,
+        "signals": {
+          "semantic_action_count": 5,
+          "distinct_effect_count": 7,
+          "distinct_target_count": 5,
+          "data_rubric_leaf_count": 5,
+          "static_rubric_leaf_count": 15,
+          "interaction_rubric_leaf_count": 11,
+          "transformation_aspect_count": 0,
+          "data_file_count": 1
+        }
+      }
+    },
+    "seed_0025_d05": {
+      "task_summary": {
+        "chart_form": "line",
+        "layout": "multi_series_with_legend_and_zoom",
+        "data_family": "dense_time_series_multi_entity",
+        "data_semantics": "672 rows using observation_date, North line, Central line, Harbor line",
+        "visual_intent": "line chart for Transit reliability index, matching the reference screenshot's layout, text hierarchy, and mark styling",
+        "interaction_intent": "1. tooltip: hover line. Expected effect: Hovering over any series shows tooltip values for the corresponding timestamp. 2. highlight: hover legend_item. Expected effect: Hovering over a legend item highlights the corresponding line and de-emphasizes the others. 3. zoom: wheel chart_area. Expected effect: Wheeling over the chart area zooms further into the visible time window."
+      },
+      "canonical_interaction_verification": {
+        "status": "verified",
+        "evidence_path": "benchmark/rubrics/_evidence/seed_0025/interaction_verification.json",
+        "verified_interactions": [
+          {
+            "trigger": "hover_or_highlight",
+            "target": "primary_mark",
+            "series_index": 0,
+            "data_index": 3,
+            "before_screenshot": "benchmark/rubrics/_evidence/seed_0025/seed_0025_d05_interaction_before.png",
+            "after_hover_screenshot": "benchmark/rubrics/_evidence/seed_0025/seed_0025_d05_interaction_after.png",
+            "observed_text": "1970-04-01\n---\nNorth line\n79.933\nCentral line\n85.078\nHarbor line\n89.66\n---\nNorth line\n79.933\n---\nNorth line\n79.933\n---\nCentral line\n85.078\n---\nCentral line\n85.078\n---\nHarbor line\n89.66\n---\nHarbor line\n89.66",
+            "verified_effects": [
+              "show_tooltip_or_highlight",
+              "highlight_feedback"
+            ]
+          },
+          {
+            "trigger": "drag",
+            "target": "chart_area",
+            "observed_state": {
+              "before": [
+                {
+                  "start": 0,
+                  "end": 100,
+                  "startValue": -28800000,
+                  "endValue": 1764518400000
+                },
+                {
+                  "start": 0,
+                  "end": 100,
+                  "startValue": -28800000,
+                  "endValue": 1764518400000
+                }
+              ],
+              "after": [
+                {
+                  "start": 35,
+                  "end": 70,
+                  "startValue": 617562720000,
+                  "endValue": 1235154240000
+                },
+                {
+                  "start": 35,
+                  "end": 70,
+                  "startValue": 617562720000,
+                  "endValue": 1235154240000
+                }
+              ],
+              "dataZoomCount": 2
+            },
+            "verified_effects": [
+              "x_range_zoom_changed"
+            ]
+          },
+          {
+            "trigger": "hover",
+            "target": "legend_item",
+            "before_screenshot": "benchmark/rubrics/_evidence/seed_0025/seed_0025_d05_legend_hover_before.png",
+            "after_hover_screenshot": "benchmark/rubrics/_evidence/seed_0025/seed_0025_d05_legend_hover_after.png",
+            "observed_state": {
+              "highlightedName": "North line",
+              "seriesNames": [
+                "North line",
+                "Central line",
+                "Harbor line"
+              ]
+            },
+            "verified_effects": [
+              "legend_series_highlighted"
+            ]
+          }
+        ],
+        "data_checks": {
+          "status": "passed",
+          "checks": [
+            {
+              "name": "line_series_present",
+              "passed": true,
+              "detail": "series_types=['line', 'line', 'line']"
+            },
+            {
+              "name": "line_series_have_data_points",
+              "passed": true,
+              "detail": "line_lengths=[672, 672, 672]"
+            }
+          ],
+          "warnings": []
+        },
+        "console_errors": []
+      },
+      "rubric_tree": {
+        "executability_gate": {
+          "description": "Whether the submitted HTML can be opened and rendered as an executable chart page.",
+          "children": [
+            {
+              "id": "exec_html_loads",
+              "item": "html_file",
+              "aspect": "loadability",
+              "expected": "The HTML file opens in a browser without fatal runtime errors.",
+              "children": null
+            },
+            {
+              "id": "exec_chart_renders",
+              "item": "chart",
+              "aspect": "rendering",
+              "expected": "The page renders a visible line chart with the expected marks and text.",
+              "children": null
+            },
+            {
+              "id": "exec_offline_runtime",
+              "item": "runtime",
+              "aspect": "offline_execution",
+              "expected": "The chart renders without depending on unavailable remote resources.",
+              "children": null
+            },
+            {
+              "id": "exec_container_fit",
+              "item": "container",
+              "aspect": "viewport_fit",
+              "expected": "The chart fits within the specified viewport and chart container.",
+              "children": null
+            }
+          ]
+        },
+        "data_fidelity": {
+          "description": "Whether the rendered chart faithfully represents the provided data file.",
+          "children": [
+            {
+              "description": "Schema, records, and domain.",
+              "children": [
+                {
+                  "id": "data_schema_columns",
+                  "item": "data_file",
+                  "aspect": "exact_match",
+                  "expected": "The chart is based on the provided data file columns exactly: observation_date, North line, Central line, Harbor line.",
+                  "children": null
+                },
+                {
+                  "id": "data_record_count",
+                  "item": "data_file",
+                  "aspect": "record_count",
+                  "expected": "The visualization accounts for all 672 non-empty data rows rather than dropping or fabricating rows.",
+                  "children": null
+                },
+                {
+                  "id": "data_first_last_records",
+                  "item": "data_file",
+                  "aspect": "range_match",
+                  "expected": "The displayed data domain is consistent with the first record ['1970-01-01', 78.033, 82.513, 87.115] and last record ['2025-12-01', 296.839, 325.843, 361.037].",
+                  "children": null
+                },
+                {
+                  "id": "data_no_fabrication",
+                  "item": "data_file",
+                  "aspect": "no_fabrication",
+                  "expected": "For this line (multi_series_with_legend_and_zoom) task based on 672 rows using observation_date, North line, Central line, Harbor line, the rendered chart should only present visible data records, categories/groups, series, regions, nodes, links, intervals, dates, and numeric values that come from the official data files or from derivations explicitly requested by the task. It must not add extra visible records, categories, series, regions, nodes, links, intervals, dates, or numeric values as if they were data. Axis ticks, gridline labels, rounded scale endpoints, continuous visual-map tick labels, legend labels, units, titles, subtitles, annotations, and control labels are acceptable presentation aids and should not be counted as fabricated data records unless they are presented as actual data marks or data labels.",
+                  "children": null
+                }
+              ]
+            },
+            {
+              "description": "Visual encodings.",
+              "children": [
+                {
+                  "id": "data_visual_mapping",
+                  "item": "mark",
+                  "aspect": "mapping_match",
+                  "expected": "For this line (multi_series_with_legend_and_zoom) task based on 672 rows using observation_date, North line, Central line, Harbor line, visible marks must encode the official data rather than arbitrary styling. The x-domain must follow the official date/year/order column, y-positions must encode the corresponding official numeric values, and each line or point must remain tied to its correct series/entity. Do not fail this item solely for static styling, label clipping, overlap, or layout issues unless those issues prevent verifying the required data marks or values.",
+                  "children": null
+                }
+              ]
+            }
+          ]
+        },
+        "static_visual_correctness": {
+          "description": "Whether the default visual state matches the intended chart design and reference visual characteristics.",
+          "children": [
+            {
+              "description": "Overall line-chart composition.",
+              "children": [
+                {
+                  "id": "static_single_time_series_panel",
+                  "item": "chart_container",
+                  "aspect": "layout",
+                  "expected": "The default view contains one time-series line chart with title, axes, contextual annotations, and optional range control in the same card.",
+                  "children": null
+                },
+                {
+                  "id": "static_plot_spacing",
+                  "item": "spacing",
+                  "aspect": "readability",
+                  "expected": "The title/subtitle, line plot, annotations, and bottom/right lanes are spaced so labels and marks are not severely clipped.",
+                  "children": null
+                }
+              ]
+            },
+            {
+              "description": "Title, legend, and axes.",
+              "children": [
+                {
+                  "id": "static_title_text",
+                  "item": "title",
+                  "aspect": "presence",
+                  "expected": "The default view shows the exact line-chart title 'Transit reliability index'.",
+                  "children": null
+                },
+                {
+                  "id": "static_subtitle_text",
+                  "item": "subtitle",
+                  "aspect": "presence",
+                  "expected": "The subtitle 'Transit reliability compares route indexes across maintenance and reset periods.' is visible below the title and does not collide with the plot.",
+                  "children": null
+                },
+                {
+                  "id": "static_x_axis_time_range",
+                  "item": "axis_x",
+                  "aspect": "range_match",
+                  "expected": "The time axis uses the canonical labels from 1970-01-01 to 2025-12-01 with readable ticks.",
+                  "children": null
+                },
+                {
+                  "id": "static_y_axis_domain",
+                  "item": "axis_y",
+                  "aspect": "scale_domain",
+                  "expected": "The y-axis uses the canonical fixed domain [44, 395] so interaction states do not unexpectedly rescale the series.",
+                  "children": null
+                },
+                {
+                  "id": "static_background_color",
+                  "item": "chart_background",
+                  "aspect": "color",
+                  "expected": "The chart background uses the canonical #ffffff color, with text, gridlines, and plot marks remaining readable against that background.",
+                  "children": null
+                },
+                {
+                  "id": "static_legend_series_labels",
+                  "item": "legend",
+                  "aspect": "text_presence",
+                  "expected": "The legend is visible, identifies the line series North line, Central line, Harbor line, and uses the canonical placement (orient=horizontal, top=108, left=left, right=None, bottom=None).",
+                  "children": null
+                },
+                {
+                  "id": "static_legend_default_selection",
+                  "item": "legend",
+                  "aspect": "default_state",
+                  "expected": "The default legend selection follows the canonical selected map {'North line': True, 'Central line': True, 'Harbor line': True}; no configured series is hidden initially.",
+                  "children": null
+                }
+              ]
+            },
+            {
+              "description": "Line marks, annotations, and controls.",
+              "children": [
+                {
+                  "id": "static_line_series_form",
+                  "item": "line_mark",
+                  "aspect": "form",
+                  "expected": "The chart renders 3 primary time-series line(s), with markers or symbols following the canonical series configuration.",
+                  "children": null
+                },
+                {
+                  "id": "static_line_color_mapping",
+                  "item": "color_palette",
+                  "aspect": "mapping_consistency",
+                  "expected": "Line colors match the canonical series-color mapping: North line=#A16207, Central line=#CA8A04, Harbor line=#854D0E.",
+                  "children": null
+                },
+                {
+                  "id": "static_grid_and_axis_readability",
+                  "item": "gridline",
+                  "aspect": "readability",
+                  "expected": "Gridlines and axis labels remain light enough to support reading the line values without dominating the marks.",
+                  "children": null
+                },
+                {
+                  "id": "static_line_marker_style",
+                  "item": "line_mark",
+                  "aspect": "series_style",
+                  "expected": "Each series uses its canonical color, line type, and marker symbol: North line=#A16207/solid/circle, Central line=#CA8A04/solid/diamond, Harbor line=#854D0E/solid/triangle.",
+                  "children": null
+                },
+                {
+                  "id": "static_endpoint_labels",
+                  "item": "direct_label",
+                  "aspect": "presence",
+                  "expected": "Right-edge endpoint labels are visible for the configured line series, use the corresponding series colors, and are not severely clipped by the chart frame.",
+                  "children": null
+                },
+                {
+                  "id": "static_context_bands",
+                  "item": "annotation_band",
+                  "aspect": "presence_and_geometry",
+                  "expected": "The default view includes exactly the configured contextual bands or event windows (2 total): maintenance disruption: 1981-01-01 to 1983-12-01 in rgba(251, 146, 60, 0.12), service reset: 2008-01-01 to 2009-12-01 in rgba(251, 146, 60, 0.14). These translucent highlighted regions sit behind or around the line and do not obscure it.",
+                  "children": null
+                },
+                {
+                  "id": "static_zoom_or_slider_control",
+                  "item": "range_control",
+                  "aspect": "presence",
+                  "expected": "The default view includes the canonical x-range slider or brush-enabled plot area for changing the visible time window.",
+                  "children": null
+                }
+              ]
+            }
+          ]
+        },
+        "interaction_correctness": {
+          "description": "Whether the task-specified interactions produce the required feedback.",
+          "children": [
+            {
+              "description": "Task interactions.",
+              "children": [
+                {
+                  "id": "interaction_01_tooltip_trigger",
+                  "trigger": "hover",
+                  "target": "line",
+                  "effect": "event_response",
+                  "expected": "The chart responds when the evaluator performs hover on line.",
+                  "children": null
+                },
+                {
+                  "id": "interaction_01_tooltip_expected_effect",
+                  "trigger": "hover",
+                  "target": "line",
+                  "effect": "tooltip",
+                  "expected": "Hovering over any series shows tooltip values for the corresponding timestamp.",
+                  "children": null
+                },
+                {
+                  "id": "interaction_01_tooltip_tooltip_content",
+                  "trigger": "hover",
+                  "target": "line",
+                  "effect": "show_tooltip_content",
+                  "expected": "The tooltip includes the relevant category/time/entity context and the corresponding numeric value from the data file.",
+                  "children": null
+                },
+                {
+                  "id": "interaction_02_highlight_trigger",
+                  "trigger": "hover",
+                  "target": "legend_item",
+                  "effect": "event_response",
+                  "expected": "The chart responds when the evaluator performs hover on legend_item.",
+                  "children": null
+                },
+                {
+                  "id": "interaction_02_highlight_expected_effect",
+                  "trigger": "hover",
+                  "target": "legend_item",
+                  "effect": "highlight",
+                  "expected": "Hovering over a legend item highlights the corresponding line and de-emphasizes the others.",
+                  "children": null
+                },
+                {
+                  "id": "interaction_02_highlight_highlight_feedback",
+                  "trigger": "hover",
+                  "target": "legend_item",
+                  "effect": "highlight",
+                  "expected": "The target mark receives visible emphasis while unrelated marks remain visually subordinate.",
+                  "children": null
+                },
+                {
+                  "id": "interaction_03_zoom_trigger",
+                  "trigger": "wheel",
+                  "target": "chart_area",
+                  "effect": "event_response",
+                  "expected": "The chart responds when the evaluator performs wheel on chart_area.",
+                  "children": null
+                },
+                {
+                  "id": "interaction_03_zoom_expected_effect",
+                  "trigger": "wheel",
+                  "target": "chart_area",
+                  "effect": "zoom",
+                  "expected": "Wheeling over the chart area zooms further into the visible time window.",
+                  "children": null
+                },
+                {
+                  "id": "interaction_03_zoom_range_resize_detail",
+                  "trigger": "drag_or_mousewheel",
+                  "target": "time_window",
+                  "effect": "range_resize",
+                  "expected": "As the detailed range-resize behavior for zoom, dragging either end handle of the bottom time-window slider or using mouse-wheel zoom changes the visible x-range size while preserving the chart's line styles and y-axis domain.",
+                  "children": null
+                },
+                {
+                  "id": "interaction_03_zoom_range_pan_detail",
+                  "trigger": "drag",
+                  "target": "time_window_body",
+                  "effect": "range_pan",
+                  "expected": "As the detailed range-pan behavior for zoom, dragging the selected body of the bottom time-window slider pans the visible x-range left or right without changing the selected window size.",
+                  "children": null
+                },
+                {
+                  "id": "interaction_no_layout_shift",
+                  "trigger": "interaction",
+                  "target": "line",
+                  "effect": "stability",
+                  "expected": "Interactions do not permanently shift the layout, corrupt labels, or leave unrelated marks in an incorrect state.",
+                  "children": null
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "benchmark_task_id": "iC2C-C025-T05",
+      "legacy_task_id": "seed_0025_d05",
+      "difficulty": {
+        "version": "intrinsic_v1",
+        "label": "hard",
+        "score": 70,
+        "interaction_specification": 38,
+        "target_grounding": 16,
+        "visual_specification": 16,
+        "data_transformation": 0,
+        "signals": {
+          "semantic_action_count": 5,
+          "distinct_effect_count": 7,
+          "distinct_target_count": 5,
+          "data_rubric_leaf_count": 5,
+          "static_rubric_leaf_count": 16,
+          "interaction_rubric_leaf_count": 11,
+          "transformation_aspect_count": 0,
+          "data_file_count": 1
+        }
+      }
+    },
+    "seed_0025_d06": {
+      "task_summary": {
+        "chart_form": "line",
+        "layout": "multi_series_with_legend_and_zoom",
+        "data_family": "dense_time_series_multi_entity",
+        "data_semantics": "674 rows using observation_date, GS10, FEDFUNDS, CPIAUCSL_PC1",
+        "visual_intent": "line chart for 10-Year Treasury Yield, Federal Funds Rate, and CPI, matching the reference screenshot's layout, text hierarchy, and mark styling",
+        "interaction_intent": "1. tooltip: hover line. Expected effect: Hovering over any series displays tooltip values for the hovered timestamp. 2. highlight: hover legend_item. Expected effect: Hovering over a legend item highlights the corresponding line and de-emphasizes the others. 3. zoom: wheel chart_area. Expected effect: Wheeling over the chart area zooms into the visible time window."
+      },
+      "canonical_interaction_verification": {
+        "status": "verified",
+        "evidence_path": "benchmark/rubrics/_evidence/seed_0025/interaction_verification.json",
+        "verified_interactions": [
+          {
+            "trigger": "hover_or_highlight",
+            "target": "primary_mark",
+            "series_index": 0,
+            "data_index": 3,
+            "before_screenshot": "benchmark/rubrics/_evidence/seed_0025/seed_0025_d06_interaction_before.png",
+            "after_hover_screenshot": "benchmark/rubrics/_evidence/seed_0025/seed_0025_d06_interaction_after.png",
+            "observed_text": "1970-04-01\n---\nGS10\n7.39\nFEDFUNDS\n8.1\nCPIAUCSL_PC1\n6.06061\n---\nGS10\n7.39\n---\nGS10\n7.39\n---\nFEDFUNDS\n8.1\n---\nFEDFUNDS\n8.1\n---\nCPIAUCSL_PC1\n6.06061\n---\nCPIAUCSL_PC1\n6.06061",
+            "verified_effects": [
+              "show_tooltip_or_highlight",
+              "highlight_feedback"
+            ]
+          },
+          {
+            "trigger": "drag",
+            "target": "chart_area",
+            "observed_state": {
+              "before": [
+                {
+                  "start": 0,
+                  "end": 100,
+                  "startValue": -28800000,
+                  "endValue": 1769875200000
+                },
+                {
+                  "start": 0,
+                  "end": 100,
+                  "startValue": -28800000,
+                  "endValue": 1769875200000
+                }
+              ],
+              "after": [
+                {
+                  "start": 35,
+                  "end": 70,
+                  "startValue": 619437600000,
+                  "endValue": 1238904000000
+                },
+                {
+                  "start": 35,
+                  "end": 70,
+                  "startValue": 619437600000,
+                  "endValue": 1238904000000
+                }
+              ],
+              "dataZoomCount": 2
+            },
+            "verified_effects": [
+              "x_range_zoom_changed"
+            ]
+          },
+          {
+            "trigger": "hover",
+            "target": "legend_item",
+            "before_screenshot": "benchmark/rubrics/_evidence/seed_0025/seed_0025_d06_legend_hover_before.png",
+            "after_hover_screenshot": "benchmark/rubrics/_evidence/seed_0025/seed_0025_d06_legend_hover_after.png",
+            "observed_state": {
+              "highlightedName": "GS10",
+              "seriesNames": [
+                "GS10",
+                "FEDFUNDS",
+                "CPIAUCSL_PC1"
+              ]
+            },
+            "verified_effects": [
+              "legend_series_highlighted"
+            ]
+          }
+        ],
+        "data_checks": {
+          "status": "passed",
+          "checks": [
+            {
+              "name": "line_series_present",
+              "passed": true,
+              "detail": "series_types=['line', 'line', 'line']"
+            },
+            {
+              "name": "line_series_have_data_points",
+              "passed": true,
+              "detail": "line_lengths=[674, 674, 674]"
+            }
+          ],
+          "warnings": []
+        },
+        "console_errors": []
+      },
+      "rubric_tree": {
+        "executability_gate": {
+          "description": "Whether the submitted HTML can be opened and rendered as an executable chart page.",
+          "children": [
+            {
+              "id": "exec_html_loads",
+              "item": "html_file",
+              "aspect": "loadability",
+              "expected": "The HTML file opens in a browser without fatal runtime errors.",
+              "children": null
+            },
+            {
+              "id": "exec_chart_renders",
+              "item": "chart",
+              "aspect": "rendering",
+              "expected": "The page renders a visible line chart with the expected marks and text.",
+              "children": null
+            },
+            {
+              "id": "exec_offline_runtime",
+              "item": "runtime",
+              "aspect": "offline_execution",
+              "expected": "The chart renders without depending on unavailable remote resources.",
+              "children": null
+            },
+            {
+              "id": "exec_container_fit",
+              "item": "container",
+              "aspect": "viewport_fit",
+              "expected": "The chart fits within the specified viewport and chart container.",
+              "children": null
+            }
+          ]
+        },
+        "data_fidelity": {
+          "description": "Whether the rendered chart faithfully represents the provided data file.",
+          "children": [
+            {
+              "description": "Schema, records, and domain.",
+              "children": [
+                {
+                  "id": "data_schema_columns",
+                  "item": "data_file",
+                  "aspect": "exact_match",
+                  "expected": "The chart is based on the provided data file columns exactly: observation_date, GS10, FEDFUNDS, CPIAUCSL_PC1.",
+                  "children": null
+                },
+                {
+                  "id": "data_record_count",
+                  "item": "data_file",
+                  "aspect": "record_count",
+                  "expected": "The visualization accounts for all 674 non-empty data rows rather than dropping or fabricating rows.",
+                  "children": null
+                },
+                {
+                  "id": "data_first_last_records",
+                  "item": "data_file",
+                  "aspect": "range_match",
+                  "expected": "The displayed data domain is consistent with the first record [datetime.datetime(1970, 1, 1, 0, 0), 7.79, 8.98, 6.16246] and last record [datetime.datetime(2026, 2, 1, 0, 0), 4.13, 3.64, 2.434].",
+                  "children": null
+                },
+                {
+                  "id": "data_no_fabrication",
+                  "item": "data_file",
+                  "aspect": "no_fabrication",
+                  "expected": "For this line (multi_series_with_legend_and_zoom) task based on 674 rows using observation_date, GS10, FEDFUNDS, CPIAUCSL_PC1, the rendered chart should only present visible data records, categories/groups, series, regions, nodes, links, intervals, dates, and numeric values that come from the official data files or from derivations explicitly requested by the task. It must not add extra visible records, categories, series, regions, nodes, links, intervals, dates, or numeric values as if they were data. Axis ticks, gridline labels, rounded scale endpoints, continuous visual-map tick labels, legend labels, units, titles, subtitles, annotations, and control labels are acceptable presentation aids and should not be counted as fabricated data records unless they are presented as actual data marks or data labels.",
+                  "children": null
+                }
+              ]
+            },
+            {
+              "description": "Visual encodings.",
+              "children": [
+                {
+                  "id": "data_visual_mapping",
+                  "item": "mark",
+                  "aspect": "mapping_match",
+                  "expected": "For this line (multi_series_with_legend_and_zoom) task based on 674 rows using observation_date, GS10, FEDFUNDS, CPIAUCSL_PC1, visible marks must encode the official data rather than arbitrary styling. The x-domain must follow the official date/year/order column, y-positions must encode the corresponding official numeric values, and each line or point must remain tied to its correct series/entity. Do not fail this item solely for static styling, label clipping, overlap, or layout issues unless those issues prevent verifying the required data marks or values.",
+                  "children": null
+                }
+              ]
+            }
+          ]
+        },
+        "static_visual_correctness": {
+          "description": "Whether the default visual state matches the intended chart design and reference visual characteristics.",
+          "children": [
+            {
+              "description": "Overall line-chart composition.",
+              "children": [
+                {
+                  "id": "static_single_time_series_panel",
+                  "item": "chart_container",
+                  "aspect": "layout",
+                  "expected": "The default view contains one time-series line chart with title, axes, contextual annotations, and optional range control in the same card.",
+                  "children": null
+                },
+                {
+                  "id": "static_plot_spacing",
+                  "item": "spacing",
+                  "aspect": "readability",
+                  "expected": "The title/subtitle, line plot, annotations, and bottom/right lanes are spaced so labels and marks are not severely clipped.",
+                  "children": null
+                }
+              ]
+            },
+            {
+              "description": "Title, legend, and axes.",
+              "children": [
+                {
+                  "id": "static_title_text",
+                  "item": "title",
+                  "aspect": "presence",
+                  "expected": "The default view shows the exact line-chart title '10-Year Treasury Yield, Federal Funds Rate, and CPI'.",
+                  "children": null
+                },
+                {
+                  "id": "static_subtitle_text",
+                  "item": "subtitle",
+                  "aspect": "presence",
+                  "expected": "The subtitle 'Rates and inflation move through different cycles while major recession windows provide context.' is visible below the title and does not collide with the plot.",
+                  "children": null
+                },
+                {
+                  "id": "static_x_axis_time_range",
+                  "item": "axis_x",
+                  "aspect": "range_match",
+                  "expected": "The time axis uses the canonical labels from 1970-01-01 to 2026-02-01 with readable ticks.",
+                  "children": null
+                },
+                {
+                  "id": "static_y_axis_domain",
+                  "item": "axis_y",
+                  "aspect": "scale_domain",
+                  "expected": "The y-axis uses the canonical fixed domain [-6, 24] so interaction states do not unexpectedly rescale the series.",
+                  "children": null
+                },
+                {
+                  "id": "static_background_color",
+                  "item": "chart_background",
+                  "aspect": "color",
+                  "expected": "The chart background uses the canonical #ffffff color, with text, gridlines, and plot marks remaining readable against that background.",
+                  "children": null
+                },
+                {
+                  "id": "static_legend_series_labels",
+                  "item": "legend",
+                  "aspect": "text_presence",
+                  "expected": "The legend is visible, identifies the line series GS10, FEDFUNDS, CPIAUCSL_PC1, and uses the canonical placement (orient=vertical, top=126, left=None, right=112, bottom=None).",
+                  "children": null
+                },
+                {
+                  "id": "static_legend_default_selection",
+                  "item": "legend",
+                  "aspect": "default_state",
+                  "expected": "The default legend selection follows the canonical selected map {'GS10': True, 'FEDFUNDS': True, 'CPIAUCSL_PC1': True}; no configured series is hidden initially.",
+                  "children": null
+                }
+              ]
+            },
+            {
+              "description": "Line marks, annotations, and controls.",
+              "children": [
+                {
+                  "id": "static_line_series_form",
+                  "item": "line_mark",
+                  "aspect": "form",
+                  "expected": "The chart renders 3 primary time-series line(s), with markers or symbols following the canonical series configuration.",
+                  "children": null
+                },
+                {
+                  "id": "static_line_color_mapping",
+                  "item": "color_palette",
+                  "aspect": "mapping_consistency",
+                  "expected": "Line colors match the canonical series-color mapping: GS10=#6D28D9, FEDFUNDS=#BE185D, CPIAUCSL_PC1=#0E7490.",
+                  "children": null
+                },
+                {
+                  "id": "static_grid_and_axis_readability",
+                  "item": "gridline",
+                  "aspect": "readability",
+                  "expected": "Gridlines and axis labels remain light enough to support reading the line values without dominating the marks.",
+                  "children": null
+                },
+                {
+                  "id": "static_line_marker_style",
+                  "item": "line_mark",
+                  "aspect": "series_style",
+                  "expected": "Each series uses its canonical color, line type, and marker symbol: GS10=#6D28D9/solid/circle, FEDFUNDS=#BE185D/solid/circle, CPIAUCSL_PC1=#0E7490/solid/circle.",
+                  "children": null
+                },
+                {
+                  "id": "static_context_bands",
+                  "item": "annotation_band",
+                  "aspect": "presence_and_geometry",
+                  "expected": "The default view includes exactly the configured contextual bands or event windows (7 total): 1973-75 recession: 1973-11-01 to 1975-03-01 in rgba(100,116,139,0.13), unlabeled: 1980-01-01 to 1980-07-01 in rgba(100,116,139,0.10), unlabeled: 1981-07-01 to 1982-11-01 in rgba(100,116,139,0.13), unlabeled: 1990-07-01 to 1991-03-01 in rgba(100,116,139,0.10), unlabeled: 2001-03-01 to 2001-11-01 in rgba(100,116,139,0.10), 2008-09 recession: 2007-12-01 to 2009-06-01 in rgba(100,116,139,0.13), 2020: 2020-02-01 to 2020-04-01 in rgba(100,116,139,0.11). These translucent highlighted regions sit behind or around the line and do not obscure it.",
+                  "children": null
+                },
+                {
+                  "id": "static_zoom_or_slider_control",
+                  "item": "range_control",
+                  "aspect": "presence",
+                  "expected": "The default view includes the canonical x-range slider or brush-enabled plot area for changing the visible time window.",
+                  "children": null
+                }
+              ]
+            }
+          ]
+        },
+        "interaction_correctness": {
+          "description": "Whether the task-specified interactions produce the required feedback.",
+          "children": [
+            {
+              "description": "Task interactions.",
+              "children": [
+                {
+                  "id": "interaction_01_tooltip_trigger",
+                  "trigger": "hover",
+                  "target": "line",
+                  "effect": "event_response",
+                  "expected": "The chart responds when the evaluator performs hover on line.",
+                  "children": null
+                },
+                {
+                  "id": "interaction_01_tooltip_expected_effect",
+                  "trigger": "hover",
+                  "target": "line",
+                  "effect": "tooltip",
+                  "expected": "Hovering over any series displays tooltip values for the hovered timestamp.",
+                  "children": null
+                },
+                {
+                  "id": "interaction_01_tooltip_tooltip_content",
+                  "trigger": "hover",
+                  "target": "line",
+                  "effect": "show_tooltip_content",
+                  "expected": "The tooltip includes the relevant category/time/entity context and the corresponding numeric value from the data file.",
+                  "children": null
+                },
+                {
+                  "id": "interaction_02_highlight_trigger",
+                  "trigger": "hover",
+                  "target": "legend_item",
+                  "effect": "event_response",
+                  "expected": "The chart responds when the evaluator performs hover on legend_item.",
+                  "children": null
+                },
+                {
+                  "id": "interaction_02_highlight_expected_effect",
+                  "trigger": "hover",
+                  "target": "legend_item",
+                  "effect": "highlight",
+                  "expected": "Hovering over a legend item highlights the corresponding line and de-emphasizes the others.",
+                  "children": null
+                },
+                {
+                  "id": "interaction_02_highlight_highlight_feedback",
+                  "trigger": "hover",
+                  "target": "legend_item",
+                  "effect": "highlight",
+                  "expected": "The target mark receives visible emphasis while unrelated marks remain visually subordinate.",
+                  "children": null
+                },
+                {
+                  "id": "interaction_03_zoom_trigger",
+                  "trigger": "wheel",
+                  "target": "chart_area",
+                  "effect": "event_response",
+                  "expected": "The chart responds when the evaluator performs wheel on chart_area.",
+                  "children": null
+                },
+                {
+                  "id": "interaction_03_zoom_expected_effect",
+                  "trigger": "wheel",
+                  "target": "chart_area",
+                  "effect": "zoom",
+                  "expected": "Wheeling over the chart area zooms into the visible time window.",
+                  "children": null
+                },
+                {
+                  "id": "interaction_03_zoom_range_resize_detail",
+                  "trigger": "drag_or_mousewheel",
+                  "target": "time_window",
+                  "effect": "range_resize",
+                  "expected": "As the detailed range-resize behavior for zoom, dragging either end handle of the bottom time-window slider or using mouse-wheel zoom changes the visible x-range size while preserving the chart's line styles and y-axis domain.",
+                  "children": null
+                },
+                {
+                  "id": "interaction_03_zoom_range_pan_detail",
+                  "trigger": "drag",
+                  "target": "time_window_body",
+                  "effect": "range_pan",
+                  "expected": "As the detailed range-pan behavior for zoom, dragging the selected body of the bottom time-window slider pans the visible x-range left or right without changing the selected window size.",
+                  "children": null
+                },
+                {
+                  "id": "interaction_no_layout_shift",
+                  "trigger": "interaction",
+                  "target": "line",
+                  "effect": "stability",
+                  "expected": "Interactions do not permanently shift the layout, corrupt labels, or leave unrelated marks in an incorrect state.",
+                  "children": null
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "benchmark_task_id": "iC2C-C025-T06",
+      "legacy_task_id": "seed_0025_d06",
+      "difficulty": {
+        "version": "intrinsic_v1",
+        "label": "hard",
+        "score": 70,
+        "interaction_specification": 38,
+        "target_grounding": 16,
+        "visual_specification": 16,
+        "data_transformation": 0,
+        "signals": {
+          "semantic_action_count": 5,
+          "distinct_effect_count": 7,
+          "distinct_target_count": 5,
+          "data_rubric_leaf_count": 5,
+          "static_rubric_leaf_count": 15,
+          "interaction_rubric_leaf_count": 11,
+          "transformation_aspect_count": 0,
+          "data_file_count": 1
+        }
+      }
+    }
+  }
+}

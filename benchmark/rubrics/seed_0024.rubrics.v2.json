@@ -1,0 +1,2264 @@
+{
+  "seed_id": "seed_0024",
+  "rubric_version": "v2_item_aspect_effect",
+  "design_guideline": "docs/benchmark/rubric-design-guidelines.md",
+  "score_reporting": {
+    "executability_gate": "hard_gate",
+    "reported_scores": [
+      "data_score",
+      "static_score",
+      "interaction_score"
+    ],
+    "aggregation": "Report the three scored dimensions separately; do not force a final combined score."
+  },
+  "task_count": 5,
+  "tasks": {
+    "seed_0024_d01": {
+      "task_summary": {
+        "chart_form": "line",
+        "layout": "single_view_with_brush_zoom",
+        "data_family": "dense_time_series",
+        "data_semantics": "3079 rows using Time, Flow, Rainfall",
+        "visual_intent": "line chart for Rainfall and Flow Relationship, matching the reference screenshot's layout, text hierarchy, and mark styling",
+        "interaction_intent": "1. tooltip: hover series_line. Expected effect: Hovering near a line point shows hourly time, flow, and rainfall values in tooltip. 2. legend_toggle: click legend_item. Expected effect: Clicking a legend item toggles visibility for the corresponding Flow or Rainfall series. 3. range_resize: drag_or_mousewheel time_window. Expected effect: Dragging either end handle of the bottom time-window slider or using the mouse wheel over the chart changes the visible hourly time range size while preserving the chart's line styles and y-axis domain. 4. range_pan: drag time_window_body. Expected effect: Dragging the selected body of the bottom time-window slider pans the visible hourly time window left or right without changing the selected window size."
+      },
+      "canonical_interaction_verification": {
+        "status": "verified",
+        "evidence_path": "benchmark/rubrics/_evidence/seed_0024/interaction_verification.json",
+        "verified_interactions": [
+          {
+            "trigger": "hover_or_highlight",
+            "target": "primary_mark",
+            "series_index": 0,
+            "data_index": 3,
+            "before_screenshot": "benchmark/rubrics/_evidence/seed_0024/seed_0024_d01_interaction_before.png",
+            "after_hover_screenshot": "benchmark/rubrics/_evidence/seed_0024/seed_0024_d01_interaction_after.png",
+            "observed_text": "2009/6/12 5:00\nFlow\n0.34\nRainfall\n0\n---\n2009/6/12 5:00\nFlow\n0.34\nRainfall\n0\n---\n2009/6/12 5:00\n---\nFlow\n0.34\nRainfall\n0\n---\nFlow\n0.34\n---\nFlow\n0.34\n---\nRainfall\n0\n---\nRainfall\n0",
+            "verified_effects": [
+              "show_tooltip_or_highlight"
+            ]
+          },
+          {
+            "trigger": "drag_or_mousewheel",
+            "target": "time_window",
+            "observed_state": {
+              "before": [
+                {
+                  "start": 0,
+                  "end": 100,
+                  "startValue": 0,
+                  "endValue": 3078
+                },
+                {
+                  "start": 0,
+                  "end": 100,
+                  "startValue": 0,
+                  "endValue": 3078
+                }
+              ],
+              "after": [
+                {
+                  "start": 15,
+                  "end": 82,
+                  "startValue": 462,
+                  "endValue": 2524
+                },
+                {
+                  "start": 15,
+                  "end": 82,
+                  "startValue": 462,
+                  "endValue": 2524
+                }
+              ],
+              "beforeWidth": 100,
+              "afterWidth": 67,
+              "dataZoomCount": 2
+            },
+            "verified_effects": [
+              "time_window_size_changed"
+            ]
+          },
+          {
+            "trigger": "drag",
+            "target": "time_window_body",
+            "observed_state": {
+              "before": [
+                {
+                  "start": 15,
+                  "end": 82,
+                  "startValue": 462,
+                  "endValue": 2524
+                },
+                {
+                  "start": 15,
+                  "end": 82,
+                  "startValue": 462,
+                  "endValue": 2524
+                }
+              ],
+              "after": [
+                {
+                  "start": 24,
+                  "end": 91,
+                  "startValue": 739,
+                  "endValue": 2801
+                },
+                {
+                  "start": 24,
+                  "end": 91,
+                  "startValue": 739,
+                  "endValue": 2801
+                }
+              ],
+              "beforeWidth": 67,
+              "afterWidth": 67,
+              "dataZoomCount": 2
+            },
+            "verified_effects": [
+              "time_window_position_changed",
+              "time_window_size_preserved"
+            ]
+          },
+          {
+            "trigger": "click",
+            "target": "legend_item",
+            "observed_state": {
+              "firstName": "Flow",
+              "before": {
+                "Flow": true,
+                "Rainfall": true
+              },
+              "after": {
+                "Flow": false,
+                "Rainfall": true
+              }
+            },
+            "verified_effects": [
+              "legend_selection_changed"
+            ]
+          }
+        ],
+        "data_checks": {
+          "status": "passed",
+          "checks": [
+            {
+              "name": "line_series_present",
+              "passed": true,
+              "detail": "series_types=['line', 'line']"
+            },
+            {
+              "name": "line_series_have_data_points",
+              "passed": true,
+              "detail": "line_lengths=[3079, 3079]"
+            }
+          ],
+          "warnings": []
+        },
+        "console_errors": []
+      },
+      "rubric_tree": {
+        "executability_gate": {
+          "description": "Whether the submitted HTML can be opened and rendered as an executable chart page.",
+          "children": [
+            {
+              "id": "exec_html_loads",
+              "item": "html_file",
+              "aspect": "loadability",
+              "expected": "The HTML file opens in a browser without fatal runtime errors.",
+              "children": null
+            },
+            {
+              "id": "exec_chart_renders",
+              "item": "chart",
+              "aspect": "rendering",
+              "expected": "The page renders a visible line chart with the expected marks and text.",
+              "children": null
+            },
+            {
+              "id": "exec_offline_runtime",
+              "item": "runtime",
+              "aspect": "offline_execution",
+              "expected": "The chart renders without depending on unavailable remote resources.",
+              "children": null
+            },
+            {
+              "id": "exec_container_fit",
+              "item": "container",
+              "aspect": "viewport_fit",
+              "expected": "The chart fits within the specified viewport and chart container.",
+              "children": null
+            }
+          ]
+        },
+        "data_fidelity": {
+          "description": "Whether the rendered chart faithfully represents the provided data file.",
+          "children": [
+            {
+              "description": "Schema, records, and domain.",
+              "children": [
+                {
+                  "id": "data_schema_columns",
+                  "item": "data_file",
+                  "aspect": "exact_match",
+                  "expected": "The chart is based on the provided data file columns exactly: Time, Flow, Rainfall.",
+                  "children": null
+                },
+                {
+                  "id": "data_record_count",
+                  "item": "data_file",
+                  "aspect": "record_count",
+                  "expected": "The visualization accounts for all 3079 non-empty data rows rather than dropping or fabricating rows.",
+                  "children": null
+                },
+                {
+                  "id": "data_first_last_records",
+                  "item": "data_file",
+                  "aspect": "range_match",
+                  "expected": "The displayed data domain is consistent with the first record ['2009/6/12 2:00', '0.319', '0.0'] and last record ['2009/10/18 8:00', '11.935', '0.0'].",
+                  "children": null
+                },
+                {
+                  "id": "data_no_fabrication",
+                  "item": "data_file",
+                  "aspect": "no_fabrication",
+                  "expected": "For this line (single_view_with_brush_zoom) task based on 3079 rows using Time, Flow, Rainfall, the rendered chart should only present visible data records, categories/groups, series, regions, nodes, links, intervals, dates, and numeric values that come from the official data files or from derivations explicitly requested by the task. It must not add extra visible records, categories, series, regions, nodes, links, intervals, dates, or numeric values as if they were data. Axis ticks, gridline labels, rounded scale endpoints, continuous visual-map tick labels, legend labels, units, titles, subtitles, annotations, and control labels are acceptable presentation aids and should not be counted as fabricated data records unless they are presented as actual data marks or data labels.",
+                  "children": null
+                }
+              ]
+            },
+            {
+              "description": "Visual encodings.",
+              "children": [
+                {
+                  "id": "data_visual_mapping",
+                  "item": "mark",
+                  "aspect": "mapping_match",
+                  "expected": "For this line (single_view_with_brush_zoom) task based on 3079 rows using Time, Flow, Rainfall, visible marks must encode the official data rather than arbitrary styling. The x-domain must follow the official date/year/order column, y-positions must encode the corresponding official numeric values, and each line or point must remain tied to its correct series/entity. Do not fail this item solely for static styling, label clipping, overlap, or layout issues unless those issues prevent verifying the required data marks or values.",
+                  "children": null
+                }
+              ]
+            }
+          ]
+        },
+        "static_visual_correctness": {
+          "description": "Whether the default visual state matches the intended chart design and reference visual characteristics.",
+          "children": [
+            {
+              "description": "Rainfall-flow dual-axis composition.",
+              "children": [
+                {
+                  "id": "static_single_line_panel",
+                  "item": "chart_container",
+                  "aspect": "layout",
+                  "expected": "The default view contains one centered rainfall-flow line chart in the 900x600 frame, with a centered title, short subtitle, plot, bottom time-window slider, and lower-left source note kept in one coherent chart.",
+                  "children": null
+                },
+                {
+                  "id": "static_title_text",
+                  "item": "title",
+                  "aspect": "presence",
+                  "expected": "The title 'Rainfall and Flow Relationship' is centered near the top in large bold dark text.",
+                  "children": null
+                },
+                {
+                  "id": "static_subtitle_text",
+                  "item": "subtitle",
+                  "aspect": "presence",
+                  "expected": "The subtitle 'Flow response is plotted against rainfall intensity over the same hourly time window.' appears below the centered title and does not collide with the legend or plot.",
+                  "children": null
+                },
+                {
+                  "id": "static_source_note",
+                  "item": "source_note",
+                  "aspect": "presence",
+                  "expected": "The lower-left note reads 'Hourly observations; rainfall axis is inverted so rain pulses descend from the top.' below the slider in muted small text.",
+                  "children": null
+                },
+                {
+                  "id": "static_background_color",
+                  "item": "chart_background",
+                  "aspect": "color",
+                  "expected": "The background remains #ffffff with light horizontal flow-gridlines and no decorative cards or side panels.",
+                  "children": null
+                }
+              ]
+            },
+            {
+              "description": "Axes, legend, and time-window slider.",
+              "children": [
+                {
+                  "id": "static_top_legend_labels",
+                  "item": "legend",
+                  "aspect": "text_presence",
+                  "expected": "A compact horizontal legend near the upper-left of the plot lists exactly Flow and Rainfall.",
+                  "children": null
+                },
+                {
+                  "id": "static_legend_default_selection",
+                  "item": "legend",
+                  "aspect": "default_state",
+                  "expected": "Both legend items are selected by default according to the canonical selected map {'Flow': True, 'Rainfall': True}.",
+                  "children": null
+                },
+                {
+                  "id": "static_x_axis_hourly_range",
+                  "item": "axis_x",
+                  "aspect": "range_match",
+                  "expected": "The x-axis uses hourly time labels from 2009/6/12 2:00 to 2009/10/18 8:00, with the full range selected in the default state.",
+                  "children": null
+                },
+                {
+                  "id": "static_dual_y_axes",
+                  "item": "axis_y",
+                  "aspect": "scale_domain",
+                  "expected": "The left y-axis is named Flow(m3/s) with canonical domain [0, 250.86]; the right y-axis is named Rainfall(mm), uses the canonical rainfall domain [0, 11.5], is inverted so rainfall pulses descend from the top, and both y-axis tick labels are formatted as integers.",
+                  "children": null
+                },
+                {
+                  "id": "static_bottom_time_window_slider",
+                  "item": "range_control",
+                  "aspect": "presence_and_style",
+                  "expected": "The bottom time-window slider is styled as a single thin horizontal line with circular handles at both ends, no large filled mini-chart band, and an initial selected range covering 0% to 100% of the data.",
+                  "children": null
+                }
+              ]
+            },
+            {
+              "description": "Line styling and storm-window annotations.",
+              "children": [
+                {
+                  "id": "static_line_series_count",
+                  "item": "line_mark",
+                  "aspect": "presence",
+                  "expected": "The chart renders exactly two line series over the shared hourly x-axis: Flow and Rainfall.",
+                  "children": null
+                },
+                {
+                  "id": "static_line_color_style_mapping",
+                  "item": "color_palette",
+                  "aspect": "mapping_consistency",
+                  "expected": "Series styles follow the canonical mapping: Flow=#5470C6, Rainfall=#91CC75.",
+                  "children": null
+                },
+                {
+                  "id": "static_flow_area_style",
+                  "item": "line_mark",
+                  "aspect": "curve_and_fill",
+                  "expected": "The Flow series is a thin unsmoothed blue line with a deep blue area fill close to the line color under the curve on the left axis.",
+                  "children": null
+                },
+                {
+                  "id": "static_rainfall_area_style",
+                  "item": "line_mark",
+                  "aspect": "curve_and_fill",
+                  "expected": "The Rainfall series is a thin unsmoothed green line with a deep green area fill close to the line color on the inverted right axis, visually descending during rain events.",
+                  "children": null
+                },
+                {
+                  "id": "static_mark_area_windows",
+                  "item": "annotation_band",
+                  "aspect": "presence",
+                  "expected": "Subtle translucent storm-window markArea bands appear behind the flow and rainfall series without obscuring either line.",
+                  "children": null
+                }
+              ]
+            }
+          ]
+        },
+        "interaction_correctness": {
+          "description": "Whether the task-specified interactions produce the required feedback.",
+          "children": [
+            {
+              "description": "Task interactions.",
+              "children": [
+                {
+                  "id": "interaction_01_tooltip_trigger",
+                  "trigger": "hover",
+                  "target": "series_line",
+                  "effect": "event_response",
+                  "expected": "The chart responds when the evaluator performs hover on series_line.",
+                  "children": null
+                },
+                {
+                  "id": "interaction_01_tooltip_expected_effect",
+                  "trigger": "hover",
+                  "target": "series_line",
+                  "effect": "tooltip",
+                  "expected": "Hovering near a line point shows hourly time, flow, and rainfall values in tooltip.",
+                  "children": null
+                },
+                {
+                  "id": "interaction_01_tooltip_tooltip_content",
+                  "trigger": "hover",
+                  "target": "series_line",
+                  "effect": "show_tooltip_content",
+                  "expected": "The tooltip includes the relevant category/time/entity context and the corresponding numeric value from the data file.",
+                  "children": null
+                },
+                {
+                  "id": "interaction_02_legend_toggle_trigger",
+                  "trigger": "click",
+                  "target": "legend_item",
+                  "effect": "event_response",
+                  "expected": "The chart responds when the evaluator performs click on legend_item.",
+                  "children": null
+                },
+                {
+                  "id": "interaction_02_legend_toggle_expected_effect",
+                  "trigger": "click",
+                  "target": "legend_item",
+                  "effect": "legend_toggle",
+                  "expected": "Clicking a legend item toggles visibility for the corresponding Flow or Rainfall series.",
+                  "children": null
+                },
+                {
+                  "id": "interaction_02_legend_toggle_toggle_visibility",
+                  "trigger": "click",
+                  "target": "legend_item",
+                  "effect": "toggle_visibility",
+                  "expected": "The interaction changes only the selected group or series visibility state rather than hiding unrelated groups by mistake.",
+                  "children": null
+                },
+                {
+                  "id": "interaction_03_range_resize_trigger",
+                  "trigger": "drag_or_mousewheel",
+                  "target": "time_window",
+                  "effect": "event_response",
+                  "expected": "The chart responds when the evaluator performs drag_or_mousewheel on time_window.",
+                  "children": null
+                },
+                {
+                  "id": "interaction_03_range_resize_expected_effect",
+                  "trigger": "drag_or_mousewheel",
+                  "target": "time_window",
+                  "effect": "range_resize",
+                  "expected": "Dragging either end handle of the bottom time-window slider or using the mouse wheel over the chart changes the visible hourly time range size while preserving the chart's line styles and y-axis domain.",
+                  "children": null
+                },
+                {
+                  "id": "interaction_03_range_resize_window_size_changes",
+                  "trigger": "drag_or_mousewheel",
+                  "target": "time_window",
+                  "effect": "time_window_size_change",
+                  "expected": "The selected time-window width changes after dragging a slider handle or using mouse-wheel zoom; the start and/or end of the visible x-range updates while the chart keeps the same y-axis domain and line styling.",
+                  "children": null
+                },
+                {
+                  "id": "interaction_03_range_resize_preserve_axes_or_layout",
+                  "trigger": "drag_or_mousewheel",
+                  "target": "time_window",
+                  "effect": "preserve_layout",
+                  "expected": "The interaction preserves the chart's axis/grid layout and does not rescale or shift the main plotting region unexpectedly.",
+                  "children": null
+                },
+                {
+                  "id": "interaction_04_range_pan_trigger",
+                  "trigger": "drag",
+                  "target": "time_window_body",
+                  "effect": "event_response",
+                  "expected": "The chart responds when the evaluator performs drag on time_window_body.",
+                  "children": null
+                },
+                {
+                  "id": "interaction_04_range_pan_expected_effect",
+                  "trigger": "drag",
+                  "target": "time_window_body",
+                  "effect": "range_pan",
+                  "expected": "Dragging the selected body of the bottom time-window slider pans the visible hourly time window left or right without changing the selected window size.",
+                  "children": null
+                },
+                {
+                  "id": "interaction_04_range_pan_window_position_changes",
+                  "trigger": "drag",
+                  "target": "time_window_body",
+                  "effect": "time_window_position_change",
+                  "expected": "The selected time-window body moves left or right after dragging; the visible x-range start and end both shift while the approximate window size remains stable.",
+                  "children": null
+                },
+                {
+                  "id": "interaction_no_layout_shift",
+                  "trigger": "interaction",
+                  "target": "line",
+                  "effect": "stability",
+                  "expected": "Interactions do not permanently shift the layout, corrupt labels, or leave unrelated marks in an incorrect state.",
+                  "children": null
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "benchmark_task_id": "iC2C-C024-T01",
+      "legacy_task_id": "seed_0024_d01",
+      "difficulty": {
+        "version": "intrinsic_v1",
+        "label": "medium",
+        "score": 57,
+        "interaction_specification": 29,
+        "target_grounding": 16,
+        "visual_specification": 12,
+        "data_transformation": 0,
+        "signals": {
+          "semantic_action_count": 4,
+          "distinct_effect_count": 10,
+          "distinct_target_count": 4,
+          "data_rubric_leaf_count": 5,
+          "static_rubric_leaf_count": 15,
+          "interaction_rubric_leaf_count": 14,
+          "transformation_aspect_count": 0,
+          "data_file_count": 1
+        }
+      }
+    },
+    "seed_0024_d02": {
+      "task_summary": {
+        "chart_form": "line",
+        "layout": "single_view_with_brush_zoom",
+        "data_family": "dense_time_series",
+        "data_semantics": "648 rows using observation_date, Member activity score",
+        "visual_intent": "line chart for Member activity score, matching the reference screenshot's layout, text hierarchy, and mark styling",
+        "interaction_intent": "1. tooltip: hover line. Expected effect: Hovering over the line shows a tooltip with the corresponding date and replacement series value. 2. range_resize: drag_or_mousewheel time_window. Expected effect: Dragging either end handle of the bottom time-window slider or using the mouse wheel over the chart changes the visible time range size while preserving the chart's line styles and y-axis domain. 3. range_pan: drag time_window_body. Expected effect: Dragging the selected body of the bottom time-window slider pans the visible time range left or right without changing the selected window size."
+      },
+      "canonical_interaction_verification": {
+        "status": "verified",
+        "evidence_path": "benchmark/rubrics/_evidence/seed_0024/interaction_verification.json",
+        "verified_interactions": [
+          {
+            "trigger": "hover_or_highlight",
+            "target": "primary_mark",
+            "series_index": 0,
+            "data_index": 3,
+            "before_screenshot": "benchmark/rubrics/_evidence/seed_0024/seed_0024_d02_interaction_before.png",
+            "after_hover_screenshot": "benchmark/rubrics/_evidence/seed_0024/seed_0024_d02_interaction_after.png",
+            "observed_text": "1972-04-01\nMember activity score\n61.267\n---\n1972-04-01\nMember activity score\n61.267\n---\n1972-04-01\nMember activity score\n61.267\n---\n1972-04-01\nMember activity score\n61.267\n---\n1972-04-01\n---\nMember activity score\n61.267\n---\nMember activity score\n61.267\n---\nMember activity score\n61.267",
+            "verified_effects": [
+              "show_tooltip_or_highlight"
+            ]
+          },
+          {
+            "trigger": "drag_or_mousewheel",
+            "target": "time_window",
+            "observed_state": {
+              "before": [
+                {
+                  "start": 0,
+                  "end": 100,
+                  "startValue": 63043200000,
+                  "endValue": 1764518400000
+                },
+                {
+                  "start": 0,
+                  "end": 100,
+                  "startValue": 63043200000,
+                  "endValue": 1764518400000
+                }
+              ],
+              "after": [
+                {
+                  "start": 15,
+                  "end": 82,
+                  "startValue": 318264480000,
+                  "endValue": 1458252864000
+                },
+                {
+                  "start": 15,
+                  "end": 82,
+                  "startValue": 318264480000,
+                  "endValue": 1458252864000
+                }
+              ],
+              "beforeWidth": 100,
+              "afterWidth": 67,
+              "dataZoomCount": 2
+            },
+            "verified_effects": [
+              "time_window_size_changed"
+            ]
+          },
+          {
+            "trigger": "drag",
+            "target": "time_window_body",
+            "observed_state": {
+              "before": [
+                {
+                  "start": 15,
+                  "end": 82,
+                  "startValue": 318264480000,
+                  "endValue": 1458252864000
+                },
+                {
+                  "start": 15,
+                  "end": 82,
+                  "startValue": 318264480000,
+                  "endValue": 1458252864000
+                }
+              ],
+              "after": [
+                {
+                  "start": 24,
+                  "end": 91,
+                  "startValue": 471397248000,
+                  "endValue": 1611385632000
+                },
+                {
+                  "start": 24,
+                  "end": 91,
+                  "startValue": 471397248000,
+                  "endValue": 1611385632000
+                }
+              ],
+              "beforeWidth": 67,
+              "afterWidth": 67,
+              "dataZoomCount": 2
+            },
+            "verified_effects": [
+              "time_window_position_changed",
+              "time_window_size_preserved"
+            ]
+          }
+        ],
+        "data_checks": {
+          "status": "passed",
+          "checks": [
+            {
+              "name": "line_series_present",
+              "passed": true,
+              "detail": "series_types=['line', 'line']"
+            },
+            {
+              "name": "line_series_have_data_points",
+              "passed": true,
+              "detail": "line_lengths=[648, 648]"
+            }
+          ],
+          "warnings": []
+        },
+        "console_errors": []
+      },
+      "rubric_tree": {
+        "executability_gate": {
+          "description": "Whether the submitted HTML can be opened and rendered as an executable chart page.",
+          "children": [
+            {
+              "id": "exec_html_loads",
+              "item": "html_file",
+              "aspect": "loadability",
+              "expected": "The HTML file opens in a browser without fatal runtime errors.",
+              "children": null
+            },
+            {
+              "id": "exec_chart_renders",
+              "item": "chart",
+              "aspect": "rendering",
+              "expected": "The page renders a visible line chart with the expected marks and text.",
+              "children": null
+            },
+            {
+              "id": "exec_offline_runtime",
+              "item": "runtime",
+              "aspect": "offline_execution",
+              "expected": "The chart renders without depending on unavailable remote resources.",
+              "children": null
+            },
+            {
+              "id": "exec_container_fit",
+              "item": "container",
+              "aspect": "viewport_fit",
+              "expected": "The chart fits within the specified viewport and chart container.",
+              "children": null
+            }
+          ]
+        },
+        "data_fidelity": {
+          "description": "Whether the rendered chart faithfully represents the provided data file.",
+          "children": [
+            {
+              "description": "Schema, records, and domain.",
+              "children": [
+                {
+                  "id": "data_schema_columns",
+                  "item": "data_file",
+                  "aspect": "exact_match",
+                  "expected": "The chart is based on the provided data file columns exactly: observation_date, Member activity score.",
+                  "children": null
+                },
+                {
+                  "id": "data_record_count",
+                  "item": "data_file",
+                  "aspect": "record_count",
+                  "expected": "The visualization accounts for all 648 non-empty data rows rather than dropping or fabricating rows.",
+                  "children": null
+                },
+                {
+                  "id": "data_first_last_records",
+                  "item": "data_file",
+                  "aspect": "range_match",
+                  "expected": "The displayed data domain is consistent with the first record ['1972/01/01', '61.052'] and last record ['2025/12/01', '74.072'].",
+                  "children": null
+                },
+                {
+                  "id": "data_no_fabrication",
+                  "item": "data_file",
+                  "aspect": "no_fabrication",
+                  "expected": "For this line (single_view_with_brush_zoom) task based on 648 rows using observation_date, Member activity score, the rendered chart should only present visible data records, categories/groups, series, regions, nodes, links, intervals, dates, and numeric values that come from the official data files or from derivations explicitly requested by the task. It must not add extra visible records, categories, series, regions, nodes, links, intervals, dates, or numeric values as if they were data. Axis ticks, gridline labels, rounded scale endpoints, continuous visual-map tick labels, legend labels, units, titles, subtitles, annotations, and control labels are acceptable presentation aids and should not be counted as fabricated data records unless they are presented as actual data marks or data labels.",
+                  "children": null
+                }
+              ]
+            },
+            {
+              "description": "Visual encodings.",
+              "children": [
+                {
+                  "id": "data_visual_mapping",
+                  "item": "mark",
+                  "aspect": "mapping_match",
+                  "expected": "For this line (single_view_with_brush_zoom) task based on 648 rows using observation_date, Member activity score, visible marks must encode the official data rather than arbitrary styling. The x-domain must follow the official date/year/order column, y-positions must encode the corresponding official numeric values, and each line or point must remain tied to its correct series/entity. Do not fail this item solely for static styling, label clipping, overlap, or layout issues unless those issues prevent verifying the required data marks or values.",
+                  "children": null
+                }
+              ]
+            }
+          ]
+        },
+        "static_visual_correctness": {
+          "description": "Whether the default visual state matches the intended chart design and reference visual characteristics.",
+          "children": [
+            {
+              "description": "Overall line-chart composition.",
+              "children": [
+                {
+                  "id": "static_single_time_series_panel",
+                  "item": "chart_container",
+                  "aspect": "layout",
+                  "expected": "The default view contains one time-series line chart with title, axes, contextual annotations, and optional range control in the same card.",
+                  "children": null
+                },
+                {
+                  "id": "static_plot_spacing",
+                  "item": "spacing",
+                  "aspect": "readability",
+                  "expected": "The title/subtitle, line plot, annotations, and bottom/right lanes are spaced so labels and marks are not severely clipped.",
+                  "children": null
+                }
+              ]
+            },
+            {
+              "description": "Title, legend, and axes.",
+              "children": [
+                {
+                  "id": "static_title_text",
+                  "item": "title",
+                  "aspect": "presence",
+                  "expected": "The default view shows the exact line-chart title 'Member activity score'.",
+                  "children": null
+                },
+                {
+                  "id": "static_subtitle_text",
+                  "item": "subtitle",
+                  "aspect": "presence",
+                  "expected": "The subtitle 'Member activity moves through stepped participation plateaus around a visible threshold.' is visible below the title and does not collide with the plot.",
+                  "children": null
+                },
+                {
+                  "id": "static_x_axis_time_range",
+                  "item": "axis_x",
+                  "aspect": "range_match",
+                  "expected": "The time axis uses the canonical labels from 1972/01/01 to 2025/12/01 with readable ticks.",
+                  "children": null
+                },
+                {
+                  "id": "static_y_axis_domain",
+                  "item": "axis_y",
+                  "aspect": "scale_domain",
+                  "expected": "The y-axis uses the canonical fixed domain [55, 82] so interaction states do not unexpectedly rescale the series.",
+                  "children": null
+                },
+                {
+                  "id": "static_no_categorical_legend",
+                  "item": "legend",
+                  "aspect": "absence",
+                  "expected": "The default view does not show a categorical legend because the chart is configured as a single-series or directly labeled line view.",
+                  "children": null
+                }
+              ]
+            },
+            {
+              "description": "Line marks, annotations, and controls.",
+              "children": [
+                {
+                  "id": "static_line_series_form",
+                  "item": "line_mark",
+                  "aspect": "form",
+                  "expected": "The chart renders 1 primary time-series line(s), with markers or symbols following the canonical series configuration. The canonical rendering also includes an above-threshold overlay line, so evaluators should judge it as a visual coverage layer rather than an extra data series.",
+                  "children": null
+                },
+                {
+                  "id": "static_line_color_mapping",
+                  "item": "color_palette",
+                  "aspect": "mapping_consistency",
+                  "expected": "Line colors match the canonical series-color mapping: Member activity score=#0F6CDD.",
+                  "children": null
+                },
+                {
+                  "id": "static_grid_and_axis_readability",
+                  "item": "gridline",
+                  "aspect": "readability",
+                  "expected": "Gridlines and axis labels remain light enough to support reading the line values without dominating the marks.",
+                  "children": null
+                },
+                {
+                  "id": "static_threshold_lines",
+                  "item": "annotation_line",
+                  "aspect": "presence",
+                  "expected": "The default view shows the configured threshold/reference line annotations (1 total) in the plot area.",
+                  "children": null
+                },
+                {
+                  "id": "static_above_threshold_overlay",
+                  "item": "line_mark",
+                  "aspect": "threshold_overlay_geometry",
+                  "expected": "The above-threshold overlay uses the canonical #DC2626 red color and follows the same middle-stepped geometry as the blue base line, strictly covering the blue segments where values exceed 76 rather than smoothing across them.",
+                  "children": null
+                },
+                {
+                  "id": "static_zoom_or_slider_control",
+                  "item": "range_control",
+                  "aspect": "presence",
+                  "expected": "The default view includes the canonical x-range slider or brush-enabled plot area for changing the visible time window.",
+                  "children": null
+                }
+              ]
+            }
+          ]
+        },
+        "interaction_correctness": {
+          "description": "Whether the task-specified interactions produce the required feedback.",
+          "children": [
+            {
+              "description": "Task interactions.",
+              "children": [
+                {
+                  "id": "interaction_01_tooltip_trigger",
+                  "trigger": "hover",
+                  "target": "line",
+                  "effect": "event_response",
+                  "expected": "The chart responds when the evaluator performs hover on line.",
+                  "children": null
+                },
+                {
+                  "id": "interaction_01_tooltip_expected_effect",
+                  "trigger": "hover",
+                  "target": "line",
+                  "effect": "tooltip",
+                  "expected": "Hovering over the line shows a tooltip with the corresponding date and replacement series value.",
+                  "children": null
+                },
+                {
+                  "id": "interaction_01_tooltip_tooltip_content",
+                  "trigger": "hover",
+                  "target": "line",
+                  "effect": "show_tooltip_content",
+                  "expected": "The tooltip includes the relevant category/time/entity context and the corresponding numeric value from the data file.",
+                  "children": null
+                },
+                {
+                  "id": "interaction_02_range_resize_trigger",
+                  "trigger": "drag_or_mousewheel",
+                  "target": "time_window",
+                  "effect": "event_response",
+                  "expected": "The chart responds when the evaluator performs drag_or_mousewheel on time_window.",
+                  "children": null
+                },
+                {
+                  "id": "interaction_02_range_resize_expected_effect",
+                  "trigger": "drag_or_mousewheel",
+                  "target": "time_window",
+                  "effect": "range_resize",
+                  "expected": "Dragging either end handle of the bottom time-window slider or using the mouse wheel over the chart changes the visible time range size while preserving the chart's line styles and y-axis domain.",
+                  "children": null
+                },
+                {
+                  "id": "interaction_02_range_resize_window_size_changes",
+                  "trigger": "drag_or_mousewheel",
+                  "target": "time_window",
+                  "effect": "time_window_size_change",
+                  "expected": "The selected time-window width changes after dragging a slider handle or using mouse-wheel zoom; the start and/or end of the visible x-range updates while the chart keeps the same y-axis domain and line styling.",
+                  "children": null
+                },
+                {
+                  "id": "interaction_02_range_resize_preserve_axes_or_layout",
+                  "trigger": "drag_or_mousewheel",
+                  "target": "time_window",
+                  "effect": "preserve_layout",
+                  "expected": "The interaction preserves the chart's axis/grid layout and does not rescale or shift the main plotting region unexpectedly.",
+                  "children": null
+                },
+                {
+                  "id": "interaction_03_range_pan_trigger",
+                  "trigger": "drag",
+                  "target": "time_window_body",
+                  "effect": "event_response",
+                  "expected": "The chart responds when the evaluator performs drag on time_window_body.",
+                  "children": null
+                },
+                {
+                  "id": "interaction_03_range_pan_expected_effect",
+                  "trigger": "drag",
+                  "target": "time_window_body",
+                  "effect": "range_pan",
+                  "expected": "Dragging the selected body of the bottom time-window slider pans the visible time range left or right without changing the selected window size.",
+                  "children": null
+                },
+                {
+                  "id": "interaction_03_range_pan_window_position_changes",
+                  "trigger": "drag",
+                  "target": "time_window_body",
+                  "effect": "time_window_position_change",
+                  "expected": "The selected time-window body moves left or right after dragging; the visible x-range start and end both shift while the approximate window size remains stable.",
+                  "children": null
+                },
+                {
+                  "id": "interaction_no_layout_shift",
+                  "trigger": "interaction",
+                  "target": "line",
+                  "effect": "stability",
+                  "expected": "Interactions do not permanently shift the layout, corrupt labels, or leave unrelated marks in an incorrect state.",
+                  "children": null
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "benchmark_task_id": "iC2C-C024-T02",
+      "legacy_task_id": "seed_0024_d02",
+      "difficulty": {
+        "version": "intrinsic_v1",
+        "label": "medium",
+        "score": 49,
+        "interaction_specification": 25,
+        "target_grounding": 14,
+        "visual_specification": 10,
+        "data_transformation": 0,
+        "signals": {
+          "semantic_action_count": 3,
+          "distinct_effect_count": 8,
+          "distinct_target_count": 3,
+          "data_rubric_leaf_count": 5,
+          "static_rubric_leaf_count": 13,
+          "interaction_rubric_leaf_count": 11,
+          "transformation_aspect_count": 0,
+          "data_file_count": 1
+        }
+      }
+    },
+    "seed_0024_d03": {
+      "task_summary": {
+        "chart_form": "line",
+        "layout": "single_view_with_brush_zoom",
+        "data_family": "dense_time_series",
+        "data_semantics": "648 rows using observation_date, Routing friction rate",
+        "visual_intent": "line chart for Routing friction rate, matching the reference screenshot's layout, text hierarchy, and mark styling",
+        "interaction_intent": "1. tooltip: hover line. Expected effect: Hovering over the line shows a tooltip with date and short-term benchmark rate value. 2. range_resize: drag_or_mousewheel time_window. Expected effect: Dragging either end handle of the bottom time-window slider or using the mouse wheel over the chart changes the visible time range size while preserving the chart's line styles and y-axis domain. 3. range_pan: drag time_window_body. Expected effect: Dragging the selected body of the bottom time-window slider pans the visible time range left or right without changing the selected window size."
+      },
+      "canonical_interaction_verification": {
+        "status": "verified",
+        "evidence_path": "benchmark/rubrics/_evidence/seed_0024/interaction_verification.json",
+        "verified_interactions": [
+          {
+            "trigger": "hover_or_highlight",
+            "target": "primary_mark",
+            "series_index": 0,
+            "data_index": 3,
+            "before_screenshot": "benchmark/rubrics/_evidence/seed_0024/seed_0024_d03_interaction_before.png",
+            "after_hover_screenshot": "benchmark/rubrics/_evidence/seed_0024/seed_0024_d03_interaction_after.png",
+            "observed_text": "1972-04-01\nRouting friction rate\n71.302\n---\n1972-04-01\nRouting friction rate\n71.302\n---\n1972-04-01\nRouting friction rate\n71.302\n---\n1972-04-01\nRouting friction rate\n71.302\n---\n1972-04-01\n---\nRouting friction rate\n71.302\n---\nRouting friction rate\n71.302\n---\nRouting friction rate\n71.302",
+            "verified_effects": [
+              "show_tooltip_or_highlight"
+            ]
+          },
+          {
+            "trigger": "drag_or_mousewheel",
+            "target": "time_window",
+            "observed_state": {
+              "before": [
+                {
+                  "start": 0,
+                  "end": 100,
+                  "startValue": 63043200000,
+                  "endValue": 1764518400000
+                },
+                {
+                  "start": 0,
+                  "end": 100,
+                  "startValue": 63043200000,
+                  "endValue": 1764518400000
+                }
+              ],
+              "after": [
+                {
+                  "start": 15,
+                  "end": 82,
+                  "startValue": 318264480000,
+                  "endValue": 1458252864000
+                },
+                {
+                  "start": 15,
+                  "end": 82,
+                  "startValue": 318264480000,
+                  "endValue": 1458252864000
+                }
+              ],
+              "beforeWidth": 100,
+              "afterWidth": 67,
+              "dataZoomCount": 2
+            },
+            "verified_effects": [
+              "time_window_size_changed"
+            ]
+          },
+          {
+            "trigger": "drag",
+            "target": "time_window_body",
+            "observed_state": {
+              "before": [
+                {
+                  "start": 15,
+                  "end": 82,
+                  "startValue": 318264480000,
+                  "endValue": 1458252864000
+                },
+                {
+                  "start": 15,
+                  "end": 82,
+                  "startValue": 318264480000,
+                  "endValue": 1458252864000
+                }
+              ],
+              "after": [
+                {
+                  "start": 24,
+                  "end": 91,
+                  "startValue": 471397248000,
+                  "endValue": 1611385632000
+                },
+                {
+                  "start": 24,
+                  "end": 91,
+                  "startValue": 471397248000,
+                  "endValue": 1611385632000
+                }
+              ],
+              "beforeWidth": 67,
+              "afterWidth": 67,
+              "dataZoomCount": 2
+            },
+            "verified_effects": [
+              "time_window_position_changed",
+              "time_window_size_preserved"
+            ]
+          }
+        ],
+        "data_checks": {
+          "status": "passed",
+          "checks": [
+            {
+              "name": "line_series_present",
+              "passed": true,
+              "detail": "series_types=['line']"
+            },
+            {
+              "name": "line_series_have_data_points",
+              "passed": true,
+              "detail": "line_lengths=[648]"
+            }
+          ],
+          "warnings": []
+        },
+        "console_errors": []
+      },
+      "rubric_tree": {
+        "executability_gate": {
+          "description": "Whether the submitted HTML can be opened and rendered as an executable chart page.",
+          "children": [
+            {
+              "id": "exec_html_loads",
+              "item": "html_file",
+              "aspect": "loadability",
+              "expected": "The HTML file opens in a browser without fatal runtime errors.",
+              "children": null
+            },
+            {
+              "id": "exec_chart_renders",
+              "item": "chart",
+              "aspect": "rendering",
+              "expected": "The page renders a visible line chart with the expected marks and text.",
+              "children": null
+            },
+            {
+              "id": "exec_offline_runtime",
+              "item": "runtime",
+              "aspect": "offline_execution",
+              "expected": "The chart renders without depending on unavailable remote resources.",
+              "children": null
+            },
+            {
+              "id": "exec_container_fit",
+              "item": "container",
+              "aspect": "viewport_fit",
+              "expected": "The chart fits within the specified viewport and chart container.",
+              "children": null
+            }
+          ]
+        },
+        "data_fidelity": {
+          "description": "Whether the rendered chart faithfully represents the provided data file.",
+          "children": [
+            {
+              "description": "Schema, records, and domain.",
+              "children": [
+                {
+                  "id": "data_schema_columns",
+                  "item": "data_file",
+                  "aspect": "exact_match",
+                  "expected": "The chart is based on the provided data file columns exactly: observation_date, Routing friction rate.",
+                  "children": null
+                },
+                {
+                  "id": "data_record_count",
+                  "item": "data_file",
+                  "aspect": "record_count",
+                  "expected": "The visualization accounts for all 648 non-empty data rows rather than dropping or fabricating rows.",
+                  "children": null
+                },
+                {
+                  "id": "data_first_last_records",
+                  "item": "data_file",
+                  "aspect": "range_match",
+                  "expected": "The displayed data domain is consistent with the first record ['1972/01/01', '70.162'] and last record ['2025/12/01', '76.056'].",
+                  "children": null
+                },
+                {
+                  "id": "data_no_fabrication",
+                  "item": "data_file",
+                  "aspect": "no_fabrication",
+                  "expected": "For this line (single_view_with_brush_zoom) task based on 648 rows using observation_date, Routing friction rate, the rendered chart should only present visible data records, categories/groups, series, regions, nodes, links, intervals, dates, and numeric values that come from the official data files or from derivations explicitly requested by the task. It must not add extra visible records, categories, series, regions, nodes, links, intervals, dates, or numeric values as if they were data. Axis ticks, gridline labels, rounded scale endpoints, continuous visual-map tick labels, legend labels, units, titles, subtitles, annotations, and control labels are acceptable presentation aids and should not be counted as fabricated data records unless they are presented as actual data marks or data labels.",
+                  "children": null
+                }
+              ]
+            },
+            {
+              "description": "Visual encodings.",
+              "children": [
+                {
+                  "id": "data_visual_mapping",
+                  "item": "mark",
+                  "aspect": "mapping_match",
+                  "expected": "For this line (single_view_with_brush_zoom) task based on 648 rows using observation_date, Routing friction rate, visible marks must encode the official data rather than arbitrary styling. The x-domain must follow the official date/year/order column, y-positions must encode the corresponding official numeric values, and each line or point must remain tied to its correct series/entity. Do not fail this item solely for static styling, label clipping, overlap, or layout issues unless those issues prevent verifying the required data marks or values.",
+                  "children": null
+                }
+              ]
+            }
+          ]
+        },
+        "static_visual_correctness": {
+          "description": "Whether the default visual state matches the intended chart design and reference visual characteristics.",
+          "children": [
+            {
+              "description": "Overall line-chart composition.",
+              "children": [
+                {
+                  "id": "static_single_time_series_panel",
+                  "item": "chart_container",
+                  "aspect": "layout",
+                  "expected": "The default view contains one time-series line chart with title, axes, contextual annotations, and optional range control in the same card.",
+                  "children": null
+                },
+                {
+                  "id": "static_plot_spacing",
+                  "item": "spacing",
+                  "aspect": "readability",
+                  "expected": "The title/subtitle, line plot, annotations, and bottom/right lanes are spaced so labels and marks are not severely clipped.",
+                  "children": null
+                }
+              ]
+            },
+            {
+              "description": "Title, legend, and axes.",
+              "children": [
+                {
+                  "id": "static_title_text",
+                  "item": "title",
+                  "aspect": "presence",
+                  "expected": "The default view shows the exact line-chart title 'Routing friction rate'.",
+                  "children": null
+                },
+                {
+                  "id": "static_subtitle_text",
+                  "item": "subtitle",
+                  "aspect": "presence",
+                  "expected": "The subtitle 'Routing friction oscillates through two labelled regimes with a sharp mid-series shock.' is visible below the title and does not collide with the plot.",
+                  "children": null
+                },
+                {
+                  "id": "static_x_axis_time_range",
+                  "item": "axis_x",
+                  "aspect": "range_match",
+                  "expected": "The time axis uses the canonical labels from 1972/01/01 to 2025/12/01 with readable ticks.",
+                  "children": null
+                },
+                {
+                  "id": "static_y_axis_domain",
+                  "item": "axis_y",
+                  "aspect": "scale_domain",
+                  "expected": "The y-axis uses the canonical fixed domain [59, 87] so interaction states do not unexpectedly rescale the series.",
+                  "children": null
+                },
+                {
+                  "id": "static_no_categorical_legend",
+                  "item": "legend",
+                  "aspect": "absence",
+                  "expected": "The default view does not show a categorical legend because the chart is configured as a single-series or directly labeled line view.",
+                  "children": null
+                }
+              ]
+            },
+            {
+              "description": "Line marks, annotations, and controls.",
+              "children": [
+                {
+                  "id": "static_line_series_form",
+                  "item": "line_mark",
+                  "aspect": "form",
+                  "expected": "The chart renders 1 primary time-series line(s), with markers or symbols following the canonical series configuration.",
+                  "children": null
+                },
+                {
+                  "id": "static_line_color_mapping",
+                  "item": "color_palette",
+                  "aspect": "mapping_consistency",
+                  "expected": "Line colors match the canonical series-color mapping: Routing friction rate=#1D4ED8.",
+                  "children": null
+                },
+                {
+                  "id": "static_grid_and_axis_readability",
+                  "item": "gridline",
+                  "aspect": "readability",
+                  "expected": "Gridlines and axis labels remain light enough to support reading the line values without dominating the marks.",
+                  "children": null
+                },
+                {
+                  "id": "static_context_bands",
+                  "item": "annotation_band",
+                  "aspect": "presence_and_geometry",
+                  "expected": "The default view includes exactly the configured contextual bands or event windows (2 total): low-friction regime: 1995-01-01 to 2001-12-01 in rgba(20, 184, 166, 0.10), high-friction regime: 2011-01-01 to 2017-12-01 in rgba(59, 130, 246, 0.10). These translucent highlighted regions sit behind or around the line and do not obscure it.",
+                  "children": null
+                },
+                {
+                  "id": "static_zoom_or_slider_control",
+                  "item": "range_control",
+                  "aspect": "presence",
+                  "expected": "The default view includes the canonical x-range slider or brush-enabled plot area for changing the visible time window.",
+                  "children": null
+                }
+              ]
+            }
+          ]
+        },
+        "interaction_correctness": {
+          "description": "Whether the task-specified interactions produce the required feedback.",
+          "children": [
+            {
+              "description": "Task interactions.",
+              "children": [
+                {
+                  "id": "interaction_01_tooltip_trigger",
+                  "trigger": "hover",
+                  "target": "line",
+                  "effect": "event_response",
+                  "expected": "The chart responds when the evaluator performs hover on line.",
+                  "children": null
+                },
+                {
+                  "id": "interaction_01_tooltip_expected_effect",
+                  "trigger": "hover",
+                  "target": "line",
+                  "effect": "tooltip",
+                  "expected": "Hovering over the line shows a tooltip with date and short-term benchmark rate value.",
+                  "children": null
+                },
+                {
+                  "id": "interaction_01_tooltip_tooltip_content",
+                  "trigger": "hover",
+                  "target": "line",
+                  "effect": "show_tooltip_content",
+                  "expected": "The tooltip includes the relevant category/time/entity context and the corresponding numeric value from the data file.",
+                  "children": null
+                },
+                {
+                  "id": "interaction_02_range_resize_trigger",
+                  "trigger": "drag_or_mousewheel",
+                  "target": "time_window",
+                  "effect": "event_response",
+                  "expected": "The chart responds when the evaluator performs drag_or_mousewheel on time_window.",
+                  "children": null
+                },
+                {
+                  "id": "interaction_02_range_resize_expected_effect",
+                  "trigger": "drag_or_mousewheel",
+                  "target": "time_window",
+                  "effect": "range_resize",
+                  "expected": "Dragging either end handle of the bottom time-window slider or using the mouse wheel over the chart changes the visible time range size while preserving the chart's line styles and y-axis domain.",
+                  "children": null
+                },
+                {
+                  "id": "interaction_02_range_resize_window_size_changes",
+                  "trigger": "drag_or_mousewheel",
+                  "target": "time_window",
+                  "effect": "time_window_size_change",
+                  "expected": "The selected time-window width changes after dragging a slider handle or using mouse-wheel zoom; the start and/or end of the visible x-range updates while the chart keeps the same y-axis domain and line styling.",
+                  "children": null
+                },
+                {
+                  "id": "interaction_02_range_resize_preserve_axes_or_layout",
+                  "trigger": "drag_or_mousewheel",
+                  "target": "time_window",
+                  "effect": "preserve_layout",
+                  "expected": "The interaction preserves the chart's axis/grid layout and does not rescale or shift the main plotting region unexpectedly.",
+                  "children": null
+                },
+                {
+                  "id": "interaction_03_range_pan_trigger",
+                  "trigger": "drag",
+                  "target": "time_window_body",
+                  "effect": "event_response",
+                  "expected": "The chart responds when the evaluator performs drag on time_window_body.",
+                  "children": null
+                },
+                {
+                  "id": "interaction_03_range_pan_expected_effect",
+                  "trigger": "drag",
+                  "target": "time_window_body",
+                  "effect": "range_pan",
+                  "expected": "Dragging the selected body of the bottom time-window slider pans the visible time range left or right without changing the selected window size.",
+                  "children": null
+                },
+                {
+                  "id": "interaction_03_range_pan_window_position_changes",
+                  "trigger": "drag",
+                  "target": "time_window_body",
+                  "effect": "time_window_position_change",
+                  "expected": "The selected time-window body moves left or right after dragging; the visible x-range start and end both shift while the approximate window size remains stable.",
+                  "children": null
+                },
+                {
+                  "id": "interaction_no_layout_shift",
+                  "trigger": "interaction",
+                  "target": "line",
+                  "effect": "stability",
+                  "expected": "Interactions do not permanently shift the layout, corrupt labels, or leave unrelated marks in an incorrect state.",
+                  "children": null
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "benchmark_task_id": "iC2C-C024-T03",
+      "legacy_task_id": "seed_0024_d03",
+      "difficulty": {
+        "version": "intrinsic_v1",
+        "label": "medium",
+        "score": 48,
+        "interaction_specification": 25,
+        "target_grounding": 14,
+        "visual_specification": 9,
+        "data_transformation": 0,
+        "signals": {
+          "semantic_action_count": 3,
+          "distinct_effect_count": 8,
+          "distinct_target_count": 3,
+          "data_rubric_leaf_count": 5,
+          "static_rubric_leaf_count": 12,
+          "interaction_rubric_leaf_count": 11,
+          "transformation_aspect_count": 0,
+          "data_file_count": 1
+        }
+      }
+    },
+    "seed_0024_d05": {
+      "task_summary": {
+        "chart_form": "line",
+        "layout": "single_view_with_brush_zoom",
+        "data_family": "dense_time_series",
+        "data_semantics": "648 rows using observation_date, Quality review completion",
+        "visual_intent": "line chart for Quality review completion, matching the reference screenshot's layout, text hierarchy, and mark styling",
+        "interaction_intent": "1. tooltip: hover line. Expected effect: Hovering over the line shows a tooltip with date and rate details within the current visible window. 2. range_resize: drag_or_mousewheel time_window. Expected effect: Dragging either end handle of the bottom time-window slider or using the mouse wheel over the chart changes the visible time range size while preserving the chart's line styles and y-axis domain. 3. range_pan: drag time_window_body. Expected effect: Dragging the selected body of the bottom time-window slider pans the visible time range left or right without changing the selected window size."
+      },
+      "canonical_interaction_verification": {
+        "status": "verified",
+        "evidence_path": "benchmark/rubrics/_evidence/seed_0024/interaction_verification.json",
+        "verified_interactions": [
+          {
+            "trigger": "hover_or_highlight",
+            "target": "primary_mark",
+            "series_index": 0,
+            "data_index": 3,
+            "before_screenshot": "benchmark/rubrics/_evidence/seed_0024/seed_0024_d05_interaction_before.png",
+            "after_hover_screenshot": "benchmark/rubrics/_evidence/seed_0024/seed_0024_d05_interaction_after.png",
+            "observed_text": "1972-04-01\nQuality review completion\n74.479\n---\n1972-04-01\nQuality review completion\n74.479\n---\n1972-04-01\nQuality review completion\n74.479\n---\n1972-04-01\nQuality review completion\n74.479\n---\n1972-04-01\n---\nQuality review completion\n74.479\n---\nQuality review completion\n74.479\n---\nQuality review completion\n74.479",
+            "verified_effects": [
+              "show_tooltip_or_highlight"
+            ]
+          },
+          {
+            "trigger": "drag_or_mousewheel",
+            "target": "time_window",
+            "observed_state": {
+              "before": [
+                {
+                  "start": 0,
+                  "end": 100,
+                  "startValue": 63043200000,
+                  "endValue": 1764518400000
+                },
+                {
+                  "start": 0,
+                  "end": 100,
+                  "startValue": 63043200000,
+                  "endValue": 1764518400000
+                }
+              ],
+              "after": [
+                {
+                  "start": 15,
+                  "end": 82,
+                  "startValue": 318264480000,
+                  "endValue": 1458252864000
+                },
+                {
+                  "start": 15,
+                  "end": 82,
+                  "startValue": 318264480000,
+                  "endValue": 1458252864000
+                }
+              ],
+              "beforeWidth": 100,
+              "afterWidth": 67,
+              "dataZoomCount": 2
+            },
+            "verified_effects": [
+              "time_window_size_changed"
+            ]
+          },
+          {
+            "trigger": "drag",
+            "target": "time_window_body",
+            "observed_state": {
+              "before": [
+                {
+                  "start": 15,
+                  "end": 82,
+                  "startValue": 318264480000,
+                  "endValue": 1458252864000
+                },
+                {
+                  "start": 15,
+                  "end": 82,
+                  "startValue": 318264480000,
+                  "endValue": 1458252864000
+                }
+              ],
+              "after": [
+                {
+                  "start": 24,
+                  "end": 91,
+                  "startValue": 471397248000,
+                  "endValue": 1611385632000
+                },
+                {
+                  "start": 24,
+                  "end": 91,
+                  "startValue": 471397248000,
+                  "endValue": 1611385632000
+                }
+              ],
+              "beforeWidth": 67,
+              "afterWidth": 67,
+              "dataZoomCount": 2
+            },
+            "verified_effects": [
+              "time_window_position_changed",
+              "time_window_size_preserved"
+            ]
+          }
+        ],
+        "data_checks": {
+          "status": "passed",
+          "checks": [
+            {
+              "name": "line_series_present",
+              "passed": true,
+              "detail": "series_types=['line']"
+            },
+            {
+              "name": "line_series_have_data_points",
+              "passed": true,
+              "detail": "line_lengths=[648]"
+            }
+          ],
+          "warnings": []
+        },
+        "console_errors": []
+      },
+      "rubric_tree": {
+        "executability_gate": {
+          "description": "Whether the submitted HTML can be opened and rendered as an executable chart page.",
+          "children": [
+            {
+              "id": "exec_html_loads",
+              "item": "html_file",
+              "aspect": "loadability",
+              "expected": "The HTML file opens in a browser without fatal runtime errors.",
+              "children": null
+            },
+            {
+              "id": "exec_chart_renders",
+              "item": "chart",
+              "aspect": "rendering",
+              "expected": "The page renders a visible line chart with the expected marks and text.",
+              "children": null
+            },
+            {
+              "id": "exec_offline_runtime",
+              "item": "runtime",
+              "aspect": "offline_execution",
+              "expected": "The chart renders without depending on unavailable remote resources.",
+              "children": null
+            },
+            {
+              "id": "exec_container_fit",
+              "item": "container",
+              "aspect": "viewport_fit",
+              "expected": "The chart fits within the specified viewport and chart container.",
+              "children": null
+            }
+          ]
+        },
+        "data_fidelity": {
+          "description": "Whether the rendered chart faithfully represents the provided data file.",
+          "children": [
+            {
+              "description": "Schema, records, and domain.",
+              "children": [
+                {
+                  "id": "data_schema_columns",
+                  "item": "data_file",
+                  "aspect": "exact_match",
+                  "expected": "The chart is based on the provided data file columns exactly: observation_date, Quality review completion.",
+                  "children": null
+                },
+                {
+                  "id": "data_record_count",
+                  "item": "data_file",
+                  "aspect": "record_count",
+                  "expected": "The visualization accounts for all 648 non-empty data rows rather than dropping or fabricating rows.",
+                  "children": null
+                },
+                {
+                  "id": "data_first_last_records",
+                  "item": "data_file",
+                  "aspect": "range_match",
+                  "expected": "The displayed data domain is consistent with the first record ['1972/01/01', '73.334'] and last record ['2025/12/01', '85.445'].",
+                  "children": null
+                },
+                {
+                  "id": "data_no_fabrication",
+                  "item": "data_file",
+                  "aspect": "no_fabrication",
+                  "expected": "For this line (single_view_with_brush_zoom) task based on 648 rows using observation_date, Quality review completion, the rendered chart should only present visible data records, categories/groups, series, regions, nodes, links, intervals, dates, and numeric values that come from the official data files or from derivations explicitly requested by the task. It must not add extra visible records, categories, series, regions, nodes, links, intervals, dates, or numeric values as if they were data. Axis ticks, gridline labels, rounded scale endpoints, continuous visual-map tick labels, legend labels, units, titles, subtitles, annotations, and control labels are acceptable presentation aids and should not be counted as fabricated data records unless they are presented as actual data marks or data labels.",
+                  "children": null
+                }
+              ]
+            },
+            {
+              "description": "Visual encodings.",
+              "children": [
+                {
+                  "id": "data_visual_mapping",
+                  "item": "mark",
+                  "aspect": "mapping_match",
+                  "expected": "For this line (single_view_with_brush_zoom) task based on 648 rows using observation_date, Quality review completion, visible marks must encode the official data rather than arbitrary styling. The x-domain must follow the official date/year/order column, y-positions must encode the corresponding official numeric values, and each line or point must remain tied to its correct series/entity. Do not fail this item solely for static styling, label clipping, overlap, or layout issues unless those issues prevent verifying the required data marks or values.",
+                  "children": null
+                }
+              ]
+            }
+          ]
+        },
+        "static_visual_correctness": {
+          "description": "Whether the default visual state matches the intended chart design and reference visual characteristics.",
+          "children": [
+            {
+              "description": "Overall line-chart composition.",
+              "children": [
+                {
+                  "id": "static_single_time_series_panel",
+                  "item": "chart_container",
+                  "aspect": "layout",
+                  "expected": "The default view contains one time-series line chart with title, axes, contextual annotations, and optional range control in the same card.",
+                  "children": null
+                },
+                {
+                  "id": "static_plot_spacing",
+                  "item": "spacing",
+                  "aspect": "readability",
+                  "expected": "The title/subtitle, line plot, annotations, and bottom/right lanes are spaced so labels and marks are not severely clipped.",
+                  "children": null
+                }
+              ]
+            },
+            {
+              "description": "Title, legend, and axes.",
+              "children": [
+                {
+                  "id": "static_title_text",
+                  "item": "title",
+                  "aspect": "presence",
+                  "expected": "The default view shows the exact line-chart title 'Quality review completion'.",
+                  "children": null
+                },
+                {
+                  "id": "static_subtitle_text",
+                  "item": "subtitle",
+                  "aspect": "presence",
+                  "expected": "The subtitle 'Quality review completion rises with backlog pressure and recovery peaks after the review window.' is visible below the title and does not collide with the plot.",
+                  "children": null
+                },
+                {
+                  "id": "static_x_axis_time_range",
+                  "item": "axis_x",
+                  "aspect": "range_match",
+                  "expected": "The time axis uses the canonical labels from 1972/01/01 to 2025/12/01 with readable ticks.",
+                  "children": null
+                },
+                {
+                  "id": "static_y_axis_domain",
+                  "item": "axis_y",
+                  "aspect": "scale_domain",
+                  "expected": "The y-axis uses the canonical fixed domain [61, 93] so interaction states do not unexpectedly rescale the series.",
+                  "children": null
+                },
+                {
+                  "id": "static_no_categorical_legend",
+                  "item": "legend",
+                  "aspect": "absence",
+                  "expected": "The default view does not show a categorical legend because the chart is configured as a single-series or directly labeled line view.",
+                  "children": null
+                }
+              ]
+            },
+            {
+              "description": "Line marks, annotations, and controls.",
+              "children": [
+                {
+                  "id": "static_line_series_form",
+                  "item": "line_mark",
+                  "aspect": "form",
+                  "expected": "The chart renders 1 primary time-series line(s), with markers or symbols following the canonical series configuration.",
+                  "children": null
+                },
+                {
+                  "id": "static_line_color_mapping",
+                  "item": "color_palette",
+                  "aspect": "mapping_consistency",
+                  "expected": "Line colors match the canonical series-color mapping: Quality review completion=#A16207.",
+                  "children": null
+                },
+                {
+                  "id": "static_grid_and_axis_readability",
+                  "item": "gridline",
+                  "aspect": "readability",
+                  "expected": "Gridlines and axis labels remain light enough to support reading the line values without dominating the marks.",
+                  "children": null
+                },
+                {
+                  "id": "static_context_bands",
+                  "item": "annotation_band",
+                  "aspect": "presence_and_geometry",
+                  "expected": "The default view includes exactly the configured contextual bands or event windows (1 total): review backlog: 2005-01-01 to 2009-12-01 in rgba(107, 114, 128, 0.13). These translucent highlighted regions sit behind or around the line and do not obscure it.",
+                  "children": null
+                },
+                {
+                  "id": "static_max_min_markpoints",
+                  "item": "data_annotation",
+                  "aspect": "max_min_markers",
+                  "expected": "The default view includes the canonical maximum and minimum markPoint annotations on the Quality review completion line, with white-filled circular callouts, series-colored borders/text, and numeric labels matching the extrema.",
+                  "children": null
+                },
+                {
+                  "id": "static_zoom_or_slider_control",
+                  "item": "range_control",
+                  "aspect": "presence",
+                  "expected": "The default view includes the canonical x-range slider or brush-enabled plot area for changing the visible time window.",
+                  "children": null
+                }
+              ]
+            }
+          ]
+        },
+        "interaction_correctness": {
+          "description": "Whether the task-specified interactions produce the required feedback.",
+          "children": [
+            {
+              "description": "Task interactions.",
+              "children": [
+                {
+                  "id": "interaction_01_tooltip_trigger",
+                  "trigger": "hover",
+                  "target": "line",
+                  "effect": "event_response",
+                  "expected": "The chart responds when the evaluator performs hover on line.",
+                  "children": null
+                },
+                {
+                  "id": "interaction_01_tooltip_expected_effect",
+                  "trigger": "hover",
+                  "target": "line",
+                  "effect": "tooltip",
+                  "expected": "Hovering over the line shows a tooltip with date and rate details within the current visible window.",
+                  "children": null
+                },
+                {
+                  "id": "interaction_01_tooltip_tooltip_content",
+                  "trigger": "hover",
+                  "target": "line",
+                  "effect": "show_tooltip_content",
+                  "expected": "The tooltip includes the relevant category/time/entity context and the corresponding numeric value from the data file.",
+                  "children": null
+                },
+                {
+                  "id": "interaction_02_range_resize_trigger",
+                  "trigger": "drag_or_mousewheel",
+                  "target": "time_window",
+                  "effect": "event_response",
+                  "expected": "The chart responds when the evaluator performs drag_or_mousewheel on time_window.",
+                  "children": null
+                },
+                {
+                  "id": "interaction_02_range_resize_expected_effect",
+                  "trigger": "drag_or_mousewheel",
+                  "target": "time_window",
+                  "effect": "range_resize",
+                  "expected": "Dragging either end handle of the bottom time-window slider or using the mouse wheel over the chart changes the visible time range size while preserving the chart's line styles and y-axis domain.",
+                  "children": null
+                },
+                {
+                  "id": "interaction_02_range_resize_window_size_changes",
+                  "trigger": "drag_or_mousewheel",
+                  "target": "time_window",
+                  "effect": "time_window_size_change",
+                  "expected": "The selected time-window width changes after dragging a slider handle or using mouse-wheel zoom; the start and/or end of the visible x-range updates while the chart keeps the same y-axis domain and line styling.",
+                  "children": null
+                },
+                {
+                  "id": "interaction_02_range_resize_preserve_axes_or_layout",
+                  "trigger": "drag_or_mousewheel",
+                  "target": "time_window",
+                  "effect": "preserve_layout",
+                  "expected": "The interaction preserves the chart's axis/grid layout and does not rescale or shift the main plotting region unexpectedly.",
+                  "children": null
+                },
+                {
+                  "id": "interaction_03_range_pan_trigger",
+                  "trigger": "drag",
+                  "target": "time_window_body",
+                  "effect": "event_response",
+                  "expected": "The chart responds when the evaluator performs drag on time_window_body.",
+                  "children": null
+                },
+                {
+                  "id": "interaction_03_range_pan_expected_effect",
+                  "trigger": "drag",
+                  "target": "time_window_body",
+                  "effect": "range_pan",
+                  "expected": "Dragging the selected body of the bottom time-window slider pans the visible time range left or right without changing the selected window size.",
+                  "children": null
+                },
+                {
+                  "id": "interaction_03_range_pan_window_position_changes",
+                  "trigger": "drag",
+                  "target": "time_window_body",
+                  "effect": "time_window_position_change",
+                  "expected": "The selected time-window body moves left or right after dragging; the visible x-range start and end both shift while the approximate window size remains stable.",
+                  "children": null
+                },
+                {
+                  "id": "interaction_no_layout_shift",
+                  "trigger": "interaction",
+                  "target": "line",
+                  "effect": "stability",
+                  "expected": "Interactions do not permanently shift the layout, corrupt labels, or leave unrelated marks in an incorrect state.",
+                  "children": null
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "benchmark_task_id": "iC2C-C024-T05",
+      "legacy_task_id": "seed_0024_d05",
+      "difficulty": {
+        "version": "intrinsic_v1",
+        "label": "medium",
+        "score": 49,
+        "interaction_specification": 25,
+        "target_grounding": 14,
+        "visual_specification": 10,
+        "data_transformation": 0,
+        "signals": {
+          "semantic_action_count": 3,
+          "distinct_effect_count": 8,
+          "distinct_target_count": 3,
+          "data_rubric_leaf_count": 5,
+          "static_rubric_leaf_count": 13,
+          "interaction_rubric_leaf_count": 11,
+          "transformation_aspect_count": 0,
+          "data_file_count": 1
+        }
+      }
+    },
+    "seed_0024_d06": {
+      "task_summary": {
+        "chart_form": "line",
+        "layout": "single_view_with_brush_zoom",
+        "data_family": "dense_time_series",
+        "data_semantics": "601 rows using observation_date, FEDFUNDS",
+        "visual_intent": "line chart for Federal Funds Effective Rate, matching the reference screenshot's layout, text hierarchy, and mark styling",
+        "interaction_intent": "1. tooltip: hover line. Expected effect: Hovering over the line shows tooltip details for date and rate. 2. range_resize: drag_or_mousewheel time_window. Expected effect: Dragging either end handle of the bottom time-window slider or using the mouse wheel over the chart changes the visible time range size while preserving the chart's line styles and y-axis domain. 3. range_pan: drag time_window_body. Expected effect: Dragging the selected body of the bottom time-window slider pans the visible time range left or right without changing the selected window size."
+      },
+      "canonical_interaction_verification": {
+        "status": "verified",
+        "evidence_path": "benchmark/rubrics/_evidence/seed_0024/interaction_verification.json",
+        "verified_interactions": [
+          {
+            "trigger": "hover_or_highlight",
+            "target": "primary_mark",
+            "series_index": 0,
+            "data_index": 3,
+            "before_screenshot": "benchmark/rubrics/_evidence/seed_0024/seed_0024_d06_interaction_before.png",
+            "after_hover_screenshot": "benchmark/rubrics/_evidence/seed_0024/seed_0024_d06_interaction_after.png",
+            "observed_text": "1971-03-01\nFEDFUNDS\n3.71\n---\n1971-03-01\nFEDFUNDS\n3.71\n---\n1971-03-01\nFEDFUNDS\n3.71\n---\n1971-03-01\nFEDFUNDS\n3.71\n---\n1971-03-01\n---\nFEDFUNDS\n3.71\n---\nFEDFUNDS\n3.71\n---\nFEDFUNDS\n3.71",
+            "verified_effects": [
+              "show_tooltip_or_highlight"
+            ]
+          },
+          {
+            "trigger": "drag_or_mousewheel",
+            "target": "time_window",
+            "observed_state": {
+              "before": [
+                {
+                  "start": 0,
+                  "end": 100,
+                  "startValue": 28828800000,
+                  "endValue": 1606752000000
+                },
+                {
+                  "start": 0,
+                  "end": 100,
+                  "startValue": 28828800000,
+                  "endValue": 1606752000000
+                }
+              ],
+              "after": [
+                {
+                  "start": 15,
+                  "end": 82,
+                  "startValue": 265517280000,
+                  "endValue": 1322725824000
+                },
+                {
+                  "start": 15,
+                  "end": 82,
+                  "startValue": 265517280000,
+                  "endValue": 1322725824000
+                }
+              ],
+              "beforeWidth": 100,
+              "afterWidth": 67,
+              "dataZoomCount": 2
+            },
+            "verified_effects": [
+              "time_window_size_changed"
+            ]
+          },
+          {
+            "trigger": "drag",
+            "target": "time_window_body",
+            "observed_state": {
+              "before": [
+                {
+                  "start": 15,
+                  "end": 82,
+                  "startValue": 265517280000,
+                  "endValue": 1322725824000
+                },
+                {
+                  "start": 15,
+                  "end": 82,
+                  "startValue": 265517280000,
+                  "endValue": 1322725824000
+                }
+              ],
+              "after": [
+                {
+                  "start": 24,
+                  "end": 91,
+                  "startValue": 407530368000,
+                  "endValue": 1464738912000
+                },
+                {
+                  "start": 24,
+                  "end": 91,
+                  "startValue": 407530368000,
+                  "endValue": 1464738912000
+                }
+              ],
+              "beforeWidth": 67,
+              "afterWidth": 67,
+              "dataZoomCount": 2
+            },
+            "verified_effects": [
+              "time_window_position_changed",
+              "time_window_size_preserved"
+            ]
+          }
+        ],
+        "data_checks": {
+          "status": "passed",
+          "checks": [
+            {
+              "name": "line_series_present",
+              "passed": true,
+              "detail": "series_types=['line']"
+            },
+            {
+              "name": "line_series_have_data_points",
+              "passed": true,
+              "detail": "line_lengths=[601]"
+            }
+          ],
+          "warnings": []
+        },
+        "console_errors": []
+      },
+      "rubric_tree": {
+        "executability_gate": {
+          "description": "Whether the submitted HTML can be opened and rendered as an executable chart page.",
+          "children": [
+            {
+              "id": "exec_html_loads",
+              "item": "html_file",
+              "aspect": "loadability",
+              "expected": "The HTML file opens in a browser without fatal runtime errors.",
+              "children": null
+            },
+            {
+              "id": "exec_chart_renders",
+              "item": "chart",
+              "aspect": "rendering",
+              "expected": "The page renders a visible line chart with the expected marks and text.",
+              "children": null
+            },
+            {
+              "id": "exec_offline_runtime",
+              "item": "runtime",
+              "aspect": "offline_execution",
+              "expected": "The chart renders without depending on unavailable remote resources.",
+              "children": null
+            },
+            {
+              "id": "exec_container_fit",
+              "item": "container",
+              "aspect": "viewport_fit",
+              "expected": "The chart fits within the specified viewport and chart container.",
+              "children": null
+            }
+          ]
+        },
+        "data_fidelity": {
+          "description": "Whether the rendered chart faithfully represents the provided data file.",
+          "children": [
+            {
+              "description": "Schema, records, and domain.",
+              "children": [
+                {
+                  "id": "data_schema_columns",
+                  "item": "data_file",
+                  "aspect": "exact_match",
+                  "expected": "The chart is based on the provided data file columns exactly: observation_date, FEDFUNDS.",
+                  "children": null
+                },
+                {
+                  "id": "data_record_count",
+                  "item": "data_file",
+                  "aspect": "record_count",
+                  "expected": "The visualization accounts for all 601 non-empty data rows rather than dropping or fabricating rows.",
+                  "children": null
+                },
+                {
+                  "id": "data_first_last_records",
+                  "item": "data_file",
+                  "aspect": "range_match",
+                  "expected": "The displayed data domain is consistent with the first record ['1970/12/1', '4.9'] and last record ['2020/12/1', '0.09'].",
+                  "children": null
+                },
+                {
+                  "id": "data_no_fabrication",
+                  "item": "data_file",
+                  "aspect": "no_fabrication",
+                  "expected": "For this line (single_view_with_brush_zoom) task based on 601 rows using observation_date, FEDFUNDS, the rendered chart should only present visible data records, categories/groups, series, regions, nodes, links, intervals, dates, and numeric values that come from the official data files or from derivations explicitly requested by the task. It must not add extra visible records, categories, series, regions, nodes, links, intervals, dates, or numeric values as if they were data. Axis ticks, gridline labels, rounded scale endpoints, continuous visual-map tick labels, legend labels, units, titles, subtitles, annotations, and control labels are acceptable presentation aids and should not be counted as fabricated data records unless they are presented as actual data marks or data labels.",
+                  "children": null
+                }
+              ]
+            },
+            {
+              "description": "Visual encodings.",
+              "children": [
+                {
+                  "id": "data_visual_mapping",
+                  "item": "mark",
+                  "aspect": "mapping_match",
+                  "expected": "For this line (single_view_with_brush_zoom) task based on 601 rows using observation_date, FEDFUNDS, visible marks must encode the official data rather than arbitrary styling. The x-domain must follow the official date/year/order column, y-positions must encode the corresponding official numeric values, and each line or point must remain tied to its correct series/entity. Do not fail this item solely for static styling, label clipping, overlap, or layout issues unless those issues prevent verifying the required data marks or values.",
+                  "children": null
+                }
+              ]
+            }
+          ]
+        },
+        "static_visual_correctness": {
+          "description": "Whether the default visual state matches the intended chart design and reference visual characteristics.",
+          "children": [
+            {
+              "description": "Overall line-chart composition.",
+              "children": [
+                {
+                  "id": "static_single_time_series_panel",
+                  "item": "chart_container",
+                  "aspect": "layout",
+                  "expected": "The default view contains one time-series line chart with title, axes, contextual annotations, and optional range control in the same card.",
+                  "children": null
+                },
+                {
+                  "id": "static_plot_spacing",
+                  "item": "spacing",
+                  "aspect": "readability",
+                  "expected": "The title/subtitle, line plot, annotations, and bottom/right lanes are spaced so labels and marks are not severely clipped.",
+                  "children": null
+                }
+              ]
+            },
+            {
+              "description": "Title, legend, and axes.",
+              "children": [
+                {
+                  "id": "static_title_text",
+                  "item": "title",
+                  "aspect": "presence",
+                  "expected": "The default view shows the exact line-chart title 'Federal Funds Effective Rate'.",
+                  "children": null
+                },
+                {
+                  "id": "static_subtitle_text",
+                  "item": "subtitle",
+                  "aspect": "presence",
+                  "expected": "The subtitle 'Federal funds rate cycles are shown with selected recession windows for macro context.' is visible below the title and does not collide with the plot.",
+                  "children": null
+                },
+                {
+                  "id": "static_x_axis_time_range",
+                  "item": "axis_x",
+                  "aspect": "range_match",
+                  "expected": "The time axis uses the canonical labels from 1970/12/1 to 2020/12/1 with readable ticks.",
+                  "children": null
+                },
+                {
+                  "id": "static_y_axis_domain",
+                  "item": "axis_y",
+                  "aspect": "scale_domain",
+                  "expected": "The y-axis uses the canonical fixed domain [-4, 24] so interaction states do not unexpectedly rescale the series.",
+                  "children": null
+                },
+                {
+                  "id": "static_no_categorical_legend",
+                  "item": "legend",
+                  "aspect": "absence",
+                  "expected": "The default view does not show a categorical legend because the chart is configured as a single-series or directly labeled line view.",
+                  "children": null
+                }
+              ]
+            },
+            {
+              "description": "Line marks, annotations, and controls.",
+              "children": [
+                {
+                  "id": "static_line_series_form",
+                  "item": "line_mark",
+                  "aspect": "form",
+                  "expected": "The chart renders 1 primary time-series line(s), with markers or symbols following the canonical series configuration.",
+                  "children": null
+                },
+                {
+                  "id": "static_line_color_mapping",
+                  "item": "color_palette",
+                  "aspect": "mapping_consistency",
+                  "expected": "Line colors match the canonical series-color mapping: FEDFUNDS=#BE123C.",
+                  "children": null
+                },
+                {
+                  "id": "static_grid_and_axis_readability",
+                  "item": "gridline",
+                  "aspect": "readability",
+                  "expected": "Gridlines and axis labels remain light enough to support reading the line values without dominating the marks.",
+                  "children": null
+                },
+                {
+                  "id": "static_context_bands",
+                  "item": "annotation_band",
+                  "aspect": "presence_and_geometry",
+                  "expected": "The default view includes exactly the configured contextual bands or event windows (7 total): 1973-75 recession: 1973-11-01 to 1975-03-01 in rgba(100,116,139,0.13), unlabeled: 1980-01-01 to 1980-07-01 in rgba(100,116,139,0.10), unlabeled: 1981-07-01 to 1982-11-01 in rgba(100,116,139,0.13), unlabeled: 1990-07-01 to 1991-03-01 in rgba(100,116,139,0.10), unlabeled: 2001-03-01 to 2001-11-01 in rgba(100,116,139,0.10), 2008-09 recession: 2007-12-01 to 2009-06-01 in rgba(100,116,139,0.13), 2020: 2020-02-01 to 2020-04-01 in rgba(100,116,139,0.11). These translucent highlighted regions sit behind or around the line and do not obscure it.",
+                  "children": null
+                },
+                {
+                  "id": "static_zoom_or_slider_control",
+                  "item": "range_control",
+                  "aspect": "presence",
+                  "expected": "The default view includes the canonical x-range slider or brush-enabled plot area for changing the visible time window.",
+                  "children": null
+                }
+              ]
+            }
+          ]
+        },
+        "interaction_correctness": {
+          "description": "Whether the task-specified interactions produce the required feedback.",
+          "children": [
+            {
+              "description": "Task interactions.",
+              "children": [
+                {
+                  "id": "interaction_01_tooltip_trigger",
+                  "trigger": "hover",
+                  "target": "line",
+                  "effect": "event_response",
+                  "expected": "The chart responds when the evaluator performs hover on line.",
+                  "children": null
+                },
+                {
+                  "id": "interaction_01_tooltip_expected_effect",
+                  "trigger": "hover",
+                  "target": "line",
+                  "effect": "tooltip",
+                  "expected": "Hovering over the line shows tooltip details for date and rate.",
+                  "children": null
+                },
+                {
+                  "id": "interaction_01_tooltip_tooltip_content",
+                  "trigger": "hover",
+                  "target": "line",
+                  "effect": "show_tooltip_content",
+                  "expected": "The tooltip includes the relevant category/time/entity context and the corresponding numeric value from the data file.",
+                  "children": null
+                },
+                {
+                  "id": "interaction_02_range_resize_trigger",
+                  "trigger": "drag_or_mousewheel",
+                  "target": "time_window",
+                  "effect": "event_response",
+                  "expected": "The chart responds when the evaluator performs drag_or_mousewheel on time_window.",
+                  "children": null
+                },
+                {
+                  "id": "interaction_02_range_resize_expected_effect",
+                  "trigger": "drag_or_mousewheel",
+                  "target": "time_window",
+                  "effect": "range_resize",
+                  "expected": "Dragging either end handle of the bottom time-window slider or using the mouse wheel over the chart changes the visible time range size while preserving the chart's line styles and y-axis domain.",
+                  "children": null
+                },
+                {
+                  "id": "interaction_02_range_resize_window_size_changes",
+                  "trigger": "drag_or_mousewheel",
+                  "target": "time_window",
+                  "effect": "time_window_size_change",
+                  "expected": "The selected time-window width changes after dragging a slider handle or using mouse-wheel zoom; the start and/or end of the visible x-range updates while the chart keeps the same y-axis domain and line styling.",
+                  "children": null
+                },
+                {
+                  "id": "interaction_02_range_resize_preserve_axes_or_layout",
+                  "trigger": "drag_or_mousewheel",
+                  "target": "time_window",
+                  "effect": "preserve_layout",
+                  "expected": "The interaction preserves the chart's axis/grid layout and does not rescale or shift the main plotting region unexpectedly.",
+                  "children": null
+                },
+                {
+                  "id": "interaction_03_range_pan_trigger",
+                  "trigger": "drag",
+                  "target": "time_window_body",
+                  "effect": "event_response",
+                  "expected": "The chart responds when the evaluator performs drag on time_window_body.",
+                  "children": null
+                },
+                {
+                  "id": "interaction_03_range_pan_expected_effect",
+                  "trigger": "drag",
+                  "target": "time_window_body",
+                  "effect": "range_pan",
+                  "expected": "Dragging the selected body of the bottom time-window slider pans the visible time range left or right without changing the selected window size.",
+                  "children": null
+                },
+                {
+                  "id": "interaction_03_range_pan_window_position_changes",
+                  "trigger": "drag",
+                  "target": "time_window_body",
+                  "effect": "time_window_position_change",
+                  "expected": "The selected time-window body moves left or right after dragging; the visible x-range start and end both shift while the approximate window size remains stable.",
+                  "children": null
+                },
+                {
+                  "id": "interaction_no_layout_shift",
+                  "trigger": "interaction",
+                  "target": "line",
+                  "effect": "stability",
+                  "expected": "Interactions do not permanently shift the layout, corrupt labels, or leave unrelated marks in an incorrect state.",
+                  "children": null
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "benchmark_task_id": "iC2C-C024-T06",
+      "legacy_task_id": "seed_0024_d06",
+      "difficulty": {
+        "version": "intrinsic_v1",
+        "label": "medium",
+        "score": 48,
+        "interaction_specification": 25,
+        "target_grounding": 14,
+        "visual_specification": 9,
+        "data_transformation": 0,
+        "signals": {
+          "semantic_action_count": 3,
+          "distinct_effect_count": 8,
+          "distinct_target_count": 3,
+          "data_rubric_leaf_count": 5,
+          "static_rubric_leaf_count": 12,
+          "interaction_rubric_leaf_count": 11,
+          "transformation_aspect_count": 0,
+          "data_file_count": 1
+        }
+      }
+    }
+  }
+}

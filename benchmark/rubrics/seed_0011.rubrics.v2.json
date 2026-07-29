@@ -1,0 +1,1972 @@
+{
+  "seed_id": "seed_0011",
+  "rubric_version": "v2_item_aspect_effect",
+  "design_guideline": "docs/benchmark/rubric-design-guidelines.md",
+  "score_reporting": {
+    "executability_gate": "hard_gate",
+    "reported_scores": [
+      "data_score",
+      "static_score",
+      "interaction_score"
+    ],
+    "aggregation": "Report the three scored dimensions separately; do not force a final combined score."
+  },
+  "task_count": 5,
+  "tasks": {
+    "seed_0011_d01": {
+      "task_summary": {
+        "chart_form": "stacked_area",
+        "layout": "single_view_with_legend",
+        "data_family": "time_series_composition",
+        "data_semantics": "96 rows using Iso3, Location, Scenario, Year, Lecture, Workshop, and 6 more",
+        "visual_intent": "stacked area chart for Learning activity mix over time, matching the reference screenshot's layout, text hierarchy, and mark styling",
+        "interaction_intent": "1. tooltip: hover area_segments. Expected effect: Hovering shows a tooltip for the current x-position and a corresponding dashed guide line. 2. legend_toggle: click legend_item. Expected effect: Clicking a legend item focuses that area series and fades non-selected series."
+      },
+      "canonical_interaction_verification": {
+        "status": "verified",
+        "evidence_path": "benchmark/rubrics/_evidence/seed_0011/interaction_verification.json",
+        "verified_interactions": [
+          {
+            "trigger": "hover_or_highlight",
+            "target": "primary_mark",
+            "series_index": 0,
+            "data_index": 3,
+            "before_screenshot": "benchmark/rubrics/_evidence/seed_0011/seed_0011_d01_interaction_before.png",
+            "after_hover_screenshot": "benchmark/rubrics/_evidence/seed_0011/seed_0011_d01_interaction_after.png",
+            "observed_text": "Lecture\n9.6%\n---\nWorkshop\n9.4%\n---\nLab\n12.7%\n---\nPractice\n13.3%\n---\nReview\n14.3%\n---\nClinic\n12.2%\n---\nGroup study\n14.6%\n---\nOther\n13.8%",
+            "verified_effects": [
+              "show_tooltip_or_highlight"
+            ]
+          },
+          {
+            "trigger": "click",
+            "target": "legend_item",
+            "observed_state": {
+              "firstName": "Lecture",
+              "before": {
+                "Lecture": true,
+                "Workshop": true,
+                "Lab": true,
+                "Practice": true,
+                "Review": true,
+                "Clinic": true,
+                "Group study": true,
+                "Other": true
+              },
+              "after": {
+                "Lecture": false,
+                "Workshop": true,
+                "Lab": true,
+                "Practice": true,
+                "Review": true,
+                "Clinic": true,
+                "Group study": true,
+                "Other": true
+              }
+            },
+            "verified_effects": [
+              "legend_selection_changed"
+            ]
+          }
+        ],
+        "data_checks": {
+          "status": "passed",
+          "checks": [
+            {
+              "name": "series_names_match_value_columns",
+              "passed": true,
+              "detail": "chart=['Lecture', 'Workshop', 'Lab', 'Practice', 'Review', 'Clinic', 'Group study', 'Other'] file=['Lecture', 'Workshop', 'Lab', 'Practice', 'Review', 'Clinic', 'Group study', 'Other']"
+            },
+            {
+              "name": "each_series_has_one_value_per_visible_year",
+              "passed": true,
+              "detail": "series_lengths=[96, 96, 96, 96, 96, 96, 96, 96] rows=96"
+            }
+          ],
+          "warnings": []
+        },
+        "console_errors": []
+      },
+      "rubric_tree": {
+        "executability_gate": {
+          "description": "Whether the submitted HTML can be opened and rendered as an executable chart page.",
+          "children": [
+            {
+              "id": "exec_html_loads",
+              "item": "html_file",
+              "aspect": "loadability",
+              "expected": "The HTML file opens in a browser without fatal runtime errors.",
+              "children": null
+            },
+            {
+              "id": "exec_chart_renders",
+              "item": "chart",
+              "aspect": "rendering",
+              "expected": "The page renders a visible stacked area chart with the expected marks and text.",
+              "children": null
+            },
+            {
+              "id": "exec_offline_runtime",
+              "item": "runtime",
+              "aspect": "offline_execution",
+              "expected": "The chart renders without depending on unavailable remote resources.",
+              "children": null
+            },
+            {
+              "id": "exec_container_fit",
+              "item": "container",
+              "aspect": "viewport_fit",
+              "expected": "The chart fits within the specified viewport and chart container.",
+              "children": null
+            }
+          ]
+        },
+        "data_fidelity": {
+          "description": "Whether the rendered chart faithfully represents the provided data file.",
+          "children": [
+            {
+              "description": "Schema, records, and domain.",
+              "children": [
+                {
+                  "id": "data_schema_columns",
+                  "item": "data_file",
+                  "aspect": "exact_match",
+                  "expected": "The chart is based on the provided data file columns exactly: Iso3, Location, Scenario, Year, Lecture, Workshop, Lab, Practice, Review, Clinic, Group study, Other.",
+                  "children": null
+                },
+                {
+                  "id": "data_record_count",
+                  "item": "data_file",
+                  "aspect": "record_count",
+                  "expected": "The visualization accounts for all 96 non-empty data rows rather than dropping or fabricating rows.",
+                  "children": null
+                },
+                {
+                  "id": "data_first_last_records",
+                  "item": "data_file",
+                  "aspect": "range_match",
+                  "expected": "The displayed data domain is consistent with the first record ['WLD', 'World', 'Derived transition baseline', '2005', '9.514', '9.175', '12.781', '13.182', '14.268', '11.871', '14.976', '14.232'] and last record ['WLD', 'World', 'Derived transition baseline', '2100', '12.813', '8.334', '12.776', '11.972', '13.989', '12.909', '14.215', '12.991'].",
+                  "children": null
+                },
+                {
+                  "id": "data_time_range",
+                  "item": "x_axis",
+                  "aspect": "time_range",
+                  "expected": "The x-axis uses the Year column as the temporal domain and preserves chronological ordering.",
+                  "children": null
+                },
+                {
+                  "id": "data_series_names",
+                  "item": "series",
+                  "aspect": "presence",
+                  "expected": "The stack series correspond to the data columns: Lecture, Workshop, Lab, Practice, Review, Clinic, Group study, Other.",
+                  "children": null
+                },
+                {
+                  "id": "data_no_fabrication",
+                  "item": "data_file",
+                  "aspect": "no_fabrication",
+                  "expected": "For this stacked_area (single_view_with_legend) task based on 96 rows using Iso3, Location, Scenario, Year, Lecture, Workshop, and 6 more, the rendered chart should only present visible data records, categories/groups, series, regions, nodes, links, intervals, dates, and numeric values that come from the official data files or from derivations explicitly requested by the task. It must not add extra visible records, categories, series, regions, nodes, links, intervals, dates, or numeric values as if they were data. Axis ticks, gridline labels, rounded scale endpoints, continuous visual-map tick labels, legend labels, units, titles, subtitles, annotations, and control labels are acceptable presentation aids and should not be counted as fabricated data records unless they are presented as actual data marks or data labels.",
+                  "children": null
+                }
+              ]
+            },
+            {
+              "description": "Visual encodings.",
+              "children": [
+                {
+                  "id": "data_visual_mapping",
+                  "item": "mark",
+                  "aspect": "mapping_match",
+                  "expected": "For this stacked_area (single_view_with_legend) task based on 96 rows using Iso3, Location, Scenario, Year, Lecture, Workshop, and 6 more, visible marks must encode the official data rather than arbitrary styling. The x-domain must follow the official date/year/order column, stack layers must correspond to official series columns, and layer thickness must encode the official values. Do not fail this item solely for static styling, label clipping, overlap, or layout issues unless those issues prevent verifying the required data marks or values.",
+                  "children": null
+                }
+              ]
+            }
+          ]
+        },
+        "static_visual_correctness": {
+          "description": "Whether the default visual state matches the intended chart design and reference visual characteristics.",
+          "children": [
+            {
+              "description": "Page frame and chart composition.",
+              "children": [
+                {
+                  "id": "static_page_background",
+                  "item": "page_background",
+                  "aspect": "color",
+                  "expected": "The page and chart background use the canonical background color #F7FAFC; no dark or unrelated background is introduced.",
+                  "children": null
+                },
+                {
+                  "id": "static_single_stacked_area_panel",
+                  "item": "chart_container",
+                  "aspect": "layout",
+                  "expected": "The default view contains exactly one normalized stacked-area chart in a single frame, with no extra panels, side charts, or unrelated controls.",
+                  "children": null
+                },
+                {
+                  "id": "static_plot_area_reservation",
+                  "item": "plot_area",
+                  "aspect": "spacing",
+                  "expected": "the plot begins below the top legend band and fills the central frame without touching the title; title, legend, axes, and area bands do not overlap.",
+                  "children": null
+                },
+                {
+                  "id": "static_legend_backplate",
+                  "item": "decorative_panel",
+                  "aspect": "presence",
+                  "expected": "A translucent rounded rectangle appears behind the top legend band. It remains behind the legend and does not cover the plotted area.",
+                  "children": null
+                }
+              ]
+            },
+            {
+              "description": "Title, legend, and axes.",
+              "children": [
+                {
+                  "id": "static_title_text_and_style",
+                  "item": "title",
+                  "aspect": "text_style",
+                  "expected": "The default view shows the exact title 'Learning activity mix over time' as a large 34px, semi-bold heading near the top of the frame, using the canonical title color and without colliding with the legend.",
+                  "children": null
+                },
+                {
+                  "id": "static_legend_series_labels",
+                  "item": "legend",
+                  "aspect": "text_presence",
+                  "expected": "The legend lists every stacked series label exactly once and in the canonical order: Lecture, Workshop, Lab, Practice, Review, Clinic, Group study, Other.",
+                  "children": null
+                },
+                {
+                  "id": "static_legend_position",
+                  "item": "legend",
+                  "aspect": "position",
+                  "expected": "The legend is rendered as a horizontal legend inside a rounded white pill near the top of the plotting frame, below the title; it is not moved into the data area and its items remain readable.",
+                  "children": null
+                },
+                {
+                  "id": "static_x_axis_year_range",
+                  "item": "axis_x",
+                  "aspect": "range_match",
+                  "expected": "The x-axis uses the canonical chronological year domain from 2005 to 2100, preserving all 96 provided year positions without reordering.",
+                  "children": null
+                },
+                {
+                  "id": "static_y_axis_percent_scale",
+                  "item": "axis_y",
+                  "aspect": "scale_domain",
+                  "expected": "The y-axis is fixed to a normalized 0%-100% percentage scale, with percent-formatted tick labels and no negative or raw-count scale.",
+                  "children": null
+                },
+                {
+                  "id": "static_axis_grid_style",
+                  "item": "axis_and_grid",
+                  "aspect": "styling",
+                  "expected": "Axis tick labels and gridlines use muted supporting colors; the horizontal percent grid is visible enough for reading but subordinate to the filled area bands.",
+                  "children": null
+                }
+              ]
+            },
+            {
+              "description": "Stacked areas and color mapping.",
+              "children": [
+                {
+                  "id": "static_stacked_area_form",
+                  "item": "area_mark",
+                  "aspect": "form",
+                  "expected": "The chart renders 8 filled stacked area bands that accumulate vertically over time, rather than separate bars, unstacked lines, or a streamgraph.",
+                  "children": null
+                },
+                {
+                  "id": "static_area_color_mapping",
+                  "item": "color_palette",
+                  "aspect": "mapping_consistency",
+                  "expected": "Area colors and legend swatches match the canonical series-color mapping: Lecture=#7FB3D5, Workshop=#A3E4D7, Lab=#F9E79F, Practice=#F5B7B1, Review=#D7BDE2, Clinic=#AED6F1, Group study=#FAD7A0, Other=#A9DFBF.",
+                  "children": null
+                },
+                {
+                  "id": "static_area_stack_total",
+                  "item": "area_mark",
+                  "aspect": "scale_domain",
+                  "expected": "At each year, the visible stacked bands fill the vertical extent to 100%, so the chart reads as a composition of shares rather than absolute totals.",
+                  "children": null
+                },
+                {
+                  "id": "static_area_opacity_and_separators",
+                  "item": "area_mark",
+                  "aspect": "opacity_and_stroke",
+                  "expected": "Filled bands are opaque enough to preserve distinct category colors, with thin boundary lines or separators that keep adjacent layers distinguishable.",
+                  "children": null
+                },
+                {
+                  "id": "static_area_boundary_shape",
+                  "item": "area_mark",
+                  "aspect": "shape",
+                  "expected": "Area boundaries are gently smoothed so temporal changes read as continuous stacked trends.",
+                  "children": null
+                },
+                {
+                  "id": "static_area_symbols",
+                  "item": "point_symbol",
+                  "aspect": "presence",
+                  "expected": "The default area chart does not show point markers; it relies on filled bands and boundary lines.",
+                  "children": null
+                },
+                {
+                  "id": "static_no_internal_value_labels",
+                  "item": "data_label",
+                  "aspect": "absence",
+                  "expected": "The default stacked areas do not place dense internal numeric labels on the bands; values are reserved for tooltip interaction.",
+                  "children": null
+                }
+              ]
+            }
+          ]
+        },
+        "interaction_correctness": {
+          "description": "Whether the task-specified interactions produce the required feedback.",
+          "children": [
+            {
+              "description": "Task interactions.",
+              "children": [
+                {
+                  "id": "interaction_01_tooltip_trigger",
+                  "trigger": "hover",
+                  "target": "area_segments",
+                  "effect": "event_response",
+                  "expected": "The chart responds when the evaluator performs hover on area_segments.",
+                  "children": null
+                },
+                {
+                  "id": "interaction_01_tooltip_expected_effect",
+                  "trigger": "hover",
+                  "target": "area_segments",
+                  "effect": "tooltip",
+                  "expected": "Hovering shows a tooltip for the current x-position and a corresponding dashed guide line.",
+                  "children": null
+                },
+                {
+                  "id": "interaction_01_tooltip_tooltip_content",
+                  "trigger": "hover",
+                  "target": "area_segments",
+                  "effect": "show_tooltip_content",
+                  "expected": "The tooltip includes the relevant category/time/entity context and the corresponding numeric value from the data file.",
+                  "children": null
+                },
+                {
+                  "id": "interaction_02_legend_toggle_trigger",
+                  "trigger": "click",
+                  "target": "legend_item",
+                  "effect": "event_response",
+                  "expected": "The chart responds when the evaluator performs click on legend_item.",
+                  "children": null
+                },
+                {
+                  "id": "interaction_02_legend_toggle_expected_effect",
+                  "trigger": "click",
+                  "target": "legend_item",
+                  "effect": "legend_toggle",
+                  "expected": "Clicking a legend item toggles the visibility of that area series while leaving unrelated series visibility states unchanged.",
+                  "children": null
+                },
+                {
+                  "id": "interaction_no_layout_shift",
+                  "trigger": "interaction",
+                  "target": "stacked_area",
+                  "effect": "stability",
+                  "expected": "Interactions do not permanently shift the layout, corrupt labels, or leave unrelated marks in an incorrect state.",
+                  "children": null
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "benchmark_task_id": "iC2C-C011-T01",
+      "legacy_task_id": "seed_0011_d01",
+      "difficulty": {
+        "version": "intrinsic_v1",
+        "label": "medium",
+        "score": 52,
+        "interaction_specification": 17,
+        "target_grounding": 15,
+        "visual_specification": 16,
+        "data_transformation": 4,
+        "signals": {
+          "semantic_action_count": 2,
+          "distinct_effect_count": 4,
+          "distinct_target_count": 2,
+          "data_rubric_leaf_count": 7,
+          "static_rubric_leaf_count": 17,
+          "interaction_rubric_leaf_count": 6,
+          "transformation_aspect_count": 0,
+          "data_file_count": 1
+        }
+      }
+    },
+    "seed_0011_d02": {
+      "task_summary": {
+        "chart_form": "stacked_area",
+        "layout": "single_view_with_legend",
+        "data_family": "time_series_composition",
+        "data_semantics": "7 rows using Year, Inbound, Pick, Pack, Dispatch, Returns, and 2 more",
+        "visual_intent": "stacked area chart for Inventory flow mix over time, matching the reference screenshot's layout, text hierarchy, and mark styling",
+        "interaction_intent": "1. tooltip: hover area_segments. Expected effect: Hovering shows a tooltip for the current x-position and a corresponding dashed guide line. 2. legend_toggle: click legend_item. Expected effect: Clicking a legend item focuses that area series and fades non-selected series."
+      },
+      "canonical_interaction_verification": {
+        "status": "verified",
+        "evidence_path": "benchmark/rubrics/_evidence/seed_0011/interaction_verification.json",
+        "verified_interactions": [
+          {
+            "trigger": "hover_or_highlight",
+            "target": "primary_mark",
+            "series_index": 0,
+            "data_index": 3,
+            "before_screenshot": "benchmark/rubrics/_evidence/seed_0011/seed_0011_d02_interaction_before.png",
+            "after_hover_screenshot": "benchmark/rubrics/_evidence/seed_0011/seed_0011_d02_interaction_after.png",
+            "observed_text": "2035\n---\nInbound\n13.5%\n---\nPick\n13.5%\n---\nPack\n15.2%\n---\nDispatch\n14.7%\n---\nReturns\n15.8%\n---\nRepair\n11.6%\n---\nHold\n15.7%",
+            "verified_effects": [
+              "show_tooltip_or_highlight"
+            ]
+          },
+          {
+            "trigger": "click",
+            "target": "legend_item",
+            "observed_state": {
+              "firstName": "Inbound",
+              "before": {
+                "Inbound": true,
+                "Pick": true,
+                "Pack": true,
+                "Dispatch": true,
+                "Returns": true,
+                "Repair": true,
+                "Hold": true
+              },
+              "after": {
+                "Inbound": false,
+                "Pick": true,
+                "Pack": true,
+                "Dispatch": true,
+                "Returns": true,
+                "Repair": true,
+                "Hold": true
+              }
+            },
+            "verified_effects": [
+              "legend_selection_changed"
+            ]
+          }
+        ],
+        "data_checks": {
+          "status": "passed",
+          "checks": [
+            {
+              "name": "series_names_match_value_columns",
+              "passed": true,
+              "detail": "chart=['Inbound', 'Pick', 'Pack', 'Dispatch', 'Returns', 'Repair', 'Hold'] file=['Inbound', 'Pick', 'Pack', 'Dispatch', 'Returns', 'Repair', 'Hold']"
+            },
+            {
+              "name": "each_series_has_one_value_per_visible_year",
+              "passed": true,
+              "detail": "series_lengths=[7, 7, 7, 7, 7, 7, 7] rows=7"
+            }
+          ],
+          "warnings": []
+        },
+        "console_errors": []
+      },
+      "rubric_tree": {
+        "executability_gate": {
+          "description": "Whether the submitted HTML can be opened and rendered as an executable chart page.",
+          "children": [
+            {
+              "id": "exec_html_loads",
+              "item": "html_file",
+              "aspect": "loadability",
+              "expected": "The HTML file opens in a browser without fatal runtime errors.",
+              "children": null
+            },
+            {
+              "id": "exec_chart_renders",
+              "item": "chart",
+              "aspect": "rendering",
+              "expected": "The page renders a visible stacked area chart with the expected marks and text.",
+              "children": null
+            },
+            {
+              "id": "exec_offline_runtime",
+              "item": "runtime",
+              "aspect": "offline_execution",
+              "expected": "The chart renders without depending on unavailable remote resources.",
+              "children": null
+            },
+            {
+              "id": "exec_container_fit",
+              "item": "container",
+              "aspect": "viewport_fit",
+              "expected": "The chart fits within the specified viewport and chart container.",
+              "children": null
+            }
+          ]
+        },
+        "data_fidelity": {
+          "description": "Whether the rendered chart faithfully represents the provided data file.",
+          "children": [
+            {
+              "description": "Schema, records, and domain.",
+              "children": [
+                {
+                  "id": "data_schema_columns",
+                  "item": "data_file",
+                  "aspect": "exact_match",
+                  "expected": "The chart is based on the provided data file columns exactly: Year, Inbound, Pick, Pack, Dispatch, Returns, Repair, Hold.",
+                  "children": null
+                },
+                {
+                  "id": "data_record_count",
+                  "item": "data_file",
+                  "aspect": "record_count",
+                  "expected": "The visualization accounts for all 7 non-empty data rows rather than dropping or fabricating rows.",
+                  "children": null
+                },
+                {
+                  "id": "data_first_last_records",
+                  "item": "data_file",
+                  "aspect": "range_match",
+                  "expected": "The displayed data domain is consistent with the first record ['2020', '11.204', '15.253', '14.356', '13.818', '14.893', '16.285', '14.191'] and last record ['2050', '9.287', '16.933', '13.816', '17.119', '13.347', '15.894', '13.604'].",
+                  "children": null
+                },
+                {
+                  "id": "data_time_range",
+                  "item": "x_axis",
+                  "aspect": "time_range",
+                  "expected": "The x-axis uses the Year column as the temporal domain and preserves chronological ordering.",
+                  "children": null
+                },
+                {
+                  "id": "data_series_names",
+                  "item": "series",
+                  "aspect": "presence",
+                  "expected": "The stack series correspond to the data columns: Inbound, Pick, Pack, Dispatch, Returns, Repair, Hold.",
+                  "children": null
+                },
+                {
+                  "id": "data_no_fabrication",
+                  "item": "data_file",
+                  "aspect": "no_fabrication",
+                  "expected": "For this stacked_area (single_view_with_legend) task based on 7 rows using Year, Inbound, Pick, Pack, Dispatch, Returns, and 2 more, the rendered chart should only present visible data records, categories/groups, series, regions, nodes, links, intervals, dates, and numeric values that come from the official data files or from derivations explicitly requested by the task. It must not add extra visible records, categories, series, regions, nodes, links, intervals, dates, or numeric values as if they were data. Axis ticks, gridline labels, rounded scale endpoints, continuous visual-map tick labels, legend labels, units, titles, subtitles, annotations, and control labels are acceptable presentation aids and should not be counted as fabricated data records unless they are presented as actual data marks or data labels.",
+                  "children": null
+                }
+              ]
+            },
+            {
+              "description": "Visual encodings.",
+              "children": [
+                {
+                  "id": "data_visual_mapping",
+                  "item": "mark",
+                  "aspect": "mapping_match",
+                  "expected": "For this stacked_area (single_view_with_legend) task based on 7 rows using Year, Inbound, Pick, Pack, Dispatch, Returns, and 2 more, visible marks must encode the official data rather than arbitrary styling. The x-domain must follow the official date/year/order column, stack layers must correspond to official series columns, and layer thickness must encode the official values. Do not fail this item solely for static styling, label clipping, overlap, or layout issues unless those issues prevent verifying the required data marks or values.",
+                  "children": null
+                }
+              ]
+            }
+          ]
+        },
+        "static_visual_correctness": {
+          "description": "Whether the default visual state matches the intended chart design and reference visual characteristics.",
+          "children": [
+            {
+              "description": "Page frame and chart composition.",
+              "children": [
+                {
+                  "id": "static_page_background",
+                  "item": "page_background",
+                  "aspect": "color",
+                  "expected": "The page and chart background use the canonical background color #ffffff; no dark or unrelated background is introduced.",
+                  "children": null
+                },
+                {
+                  "id": "static_single_stacked_area_panel",
+                  "item": "chart_container",
+                  "aspect": "layout",
+                  "expected": "The default view contains exactly one normalized stacked-area chart in a single frame, with no extra panels, side charts, or unrelated controls.",
+                  "children": null
+                },
+                {
+                  "id": "static_plot_area_reservation",
+                  "item": "plot_area",
+                  "aspect": "spacing",
+                  "expected": "the plot uses a compact top margin under the scroll legend and keeps the x-axis labels at the bottom; title, legend, axes, and area bands do not overlap.",
+                  "children": null
+                }
+              ]
+            },
+            {
+              "description": "Title, legend, and axes.",
+              "children": [
+                {
+                  "id": "static_title_text_and_style",
+                  "item": "title",
+                  "aspect": "text_style",
+                  "expected": "The default view shows the exact title 'Inventory flow mix over time' as a large 34px, semi-bold heading near the top of the frame, using the canonical title color and without colliding with the legend.",
+                  "children": null
+                },
+                {
+                  "id": "static_legend_series_labels",
+                  "item": "legend",
+                  "aspect": "text_presence",
+                  "expected": "The legend lists every stacked series label exactly once and in the canonical order: Inbound, Pick, Pack, Dispatch, Returns, Repair, Hold.",
+                  "children": null
+                },
+                {
+                  "id": "static_legend_position",
+                  "item": "legend",
+                  "aspect": "position",
+                  "expected": "The legend is rendered as a horizontal scroll legend near the upper-left/top edge of the plotting frame; it is not moved into the data area and its items remain readable.",
+                  "children": null
+                },
+                {
+                  "id": "static_x_axis_year_range",
+                  "item": "axis_x",
+                  "aspect": "range_match",
+                  "expected": "The x-axis uses the canonical chronological year domain from 2020 to 2050, preserving all 7 provided year positions without reordering.",
+                  "children": null
+                },
+                {
+                  "id": "static_y_axis_percent_scale",
+                  "item": "axis_y",
+                  "aspect": "scale_domain",
+                  "expected": "The y-axis is fixed to a normalized 0%-100% percentage scale, with percent-formatted tick labels and no negative or raw-count scale.",
+                  "children": null
+                },
+                {
+                  "id": "static_axis_grid_style",
+                  "item": "axis_and_grid",
+                  "aspect": "styling",
+                  "expected": "Axis tick labels and gridlines use muted supporting colors; the horizontal percent grid is visible enough for reading but subordinate to the filled area bands.",
+                  "children": null
+                }
+              ]
+            },
+            {
+              "description": "Stacked areas and color mapping.",
+              "children": [
+                {
+                  "id": "static_stacked_area_form",
+                  "item": "area_mark",
+                  "aspect": "form",
+                  "expected": "The chart renders 7 filled stacked area bands that accumulate vertically over time, rather than separate bars, unstacked lines, or a streamgraph.",
+                  "children": null
+                },
+                {
+                  "id": "static_area_color_mapping",
+                  "item": "color_palette",
+                  "aspect": "mapping_consistency",
+                  "expected": "Area colors and legend swatches match the canonical series-color mapping: Inbound=#B79C76, Pick=#D8A74B, Pack=#C9B089, Dispatch=#D8D2C4, Returns=#B4D8A3, Repair=#91D479, Hold=#4FAE4D.",
+                  "children": null
+                },
+                {
+                  "id": "static_area_stack_total",
+                  "item": "area_mark",
+                  "aspect": "scale_domain",
+                  "expected": "At each year, the visible stacked bands fill the vertical extent to 100%, so the chart reads as a composition of shares rather than absolute totals.",
+                  "children": null
+                },
+                {
+                  "id": "static_area_opacity_and_separators",
+                  "item": "area_mark",
+                  "aspect": "opacity_and_stroke",
+                  "expected": "Filled bands are opaque enough to preserve distinct category colors, with thin boundary lines or separators that keep adjacent layers distinguishable.",
+                  "children": null
+                },
+                {
+                  "id": "static_area_boundary_shape",
+                  "item": "area_mark",
+                  "aspect": "shape",
+                  "expected": "The d02 and d06 variants use straight area boundaries, matching their angular inventory/energy-style trend shapes.",
+                  "children": null
+                },
+                {
+                  "id": "static_area_symbols",
+                  "item": "point_symbol",
+                  "aspect": "presence",
+                  "expected": "The default area chart does not show point markers; it relies on filled bands and boundary lines.",
+                  "children": null
+                },
+                {
+                  "id": "static_no_internal_value_labels",
+                  "item": "data_label",
+                  "aspect": "absence",
+                  "expected": "The default stacked areas do not place dense internal numeric labels on the bands; values are reserved for tooltip interaction.",
+                  "children": null
+                }
+              ]
+            }
+          ]
+        },
+        "interaction_correctness": {
+          "description": "Whether the task-specified interactions produce the required feedback.",
+          "children": [
+            {
+              "description": "Task interactions.",
+              "children": [
+                {
+                  "id": "interaction_01_tooltip_trigger",
+                  "trigger": "hover",
+                  "target": "area_segments",
+                  "effect": "event_response",
+                  "expected": "The chart responds when the evaluator performs hover on area_segments.",
+                  "children": null
+                },
+                {
+                  "id": "interaction_01_tooltip_expected_effect",
+                  "trigger": "hover",
+                  "target": "area_segments",
+                  "effect": "tooltip",
+                  "expected": "Hovering shows a tooltip for the current x-position and a corresponding dashed guide line.",
+                  "children": null
+                },
+                {
+                  "id": "interaction_01_tooltip_tooltip_content",
+                  "trigger": "hover",
+                  "target": "area_segments",
+                  "effect": "show_tooltip_content",
+                  "expected": "The tooltip includes the relevant category/time/entity context and the corresponding numeric value from the data file.",
+                  "children": null
+                },
+                {
+                  "id": "interaction_02_legend_toggle_trigger",
+                  "trigger": "click",
+                  "target": "legend_item",
+                  "effect": "event_response",
+                  "expected": "The chart responds when the evaluator performs click on legend_item.",
+                  "children": null
+                },
+                {
+                  "id": "interaction_02_legend_toggle_expected_effect",
+                  "trigger": "click",
+                  "target": "legend_item",
+                  "effect": "legend_toggle",
+                  "expected": "Clicking a legend item toggles the visibility of that area series while leaving unrelated series visibility states unchanged.",
+                  "children": null
+                },
+                {
+                  "id": "interaction_no_layout_shift",
+                  "trigger": "interaction",
+                  "target": "stacked_area",
+                  "effect": "stability",
+                  "expected": "Interactions do not permanently shift the layout, corrupt labels, or leave unrelated marks in an incorrect state.",
+                  "children": null
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "benchmark_task_id": "iC2C-C011-T02",
+      "legacy_task_id": "seed_0011_d02",
+      "difficulty": {
+        "version": "intrinsic_v1",
+        "label": "medium",
+        "score": 52,
+        "interaction_specification": 17,
+        "target_grounding": 15,
+        "visual_specification": 16,
+        "data_transformation": 4,
+        "signals": {
+          "semantic_action_count": 2,
+          "distinct_effect_count": 4,
+          "distinct_target_count": 2,
+          "data_rubric_leaf_count": 7,
+          "static_rubric_leaf_count": 16,
+          "interaction_rubric_leaf_count": 6,
+          "transformation_aspect_count": 0,
+          "data_file_count": 1
+        }
+      }
+    },
+    "seed_0011_d03": {
+      "task_summary": {
+        "chart_form": "stacked_area",
+        "layout": "single_view_with_legend",
+        "data_family": "time_series_composition",
+        "data_semantics": "7 rows using Iso3, Location, Scenario, Year, Rail, Metro, and 6 more",
+        "visual_intent": "stacked area chart for Mobility mode mix over time, matching the reference screenshot's layout, text hierarchy, and mark styling",
+        "interaction_intent": "1. tooltip: hover area_segments. Expected effect: Hovering shows a tooltip for the current x-position and a corresponding dashed guide line. 2. legend_toggle: click legend_item. Expected effect: Clicking a legend item focuses that area series and fades non-selected series."
+      },
+      "canonical_interaction_verification": {
+        "status": "verified",
+        "evidence_path": "benchmark/rubrics/_evidence/seed_0011/interaction_verification.json",
+        "verified_interactions": [
+          {
+            "trigger": "hover_or_highlight",
+            "target": "primary_mark",
+            "series_index": 0,
+            "data_index": 3,
+            "before_screenshot": "benchmark/rubrics/_evidence/seed_0011/seed_0011_d03_interaction_before.png",
+            "after_hover_screenshot": "benchmark/rubrics/_evidence/seed_0011/seed_0011_d03_interaction_after.png",
+            "observed_text": "Rail\n11.4%\n---\nMetro\n14.6%\n---\nBus\n11.0%\n---\nBike\n15.2%\n---\nWalk\n10.1%\n---\nRide-hail\n11.1%\n---\nShuttle\n14.6%\n---\nOther\n11.9%",
+            "verified_effects": [
+              "show_tooltip_or_highlight"
+            ]
+          },
+          {
+            "trigger": "click",
+            "target": "legend_item",
+            "observed_state": {
+              "firstName": "Rail",
+              "before": {
+                "Rail": true,
+                "Metro": true,
+                "Bus": true,
+                "Bike": true,
+                "Walk": true,
+                "Ride-hail": true,
+                "Shuttle": true,
+                "Other": true
+              },
+              "after": {
+                "Rail": false,
+                "Metro": true,
+                "Bus": true,
+                "Bike": true,
+                "Walk": true,
+                "Ride-hail": true,
+                "Shuttle": true,
+                "Other": true
+              }
+            },
+            "verified_effects": [
+              "legend_selection_changed"
+            ]
+          }
+        ],
+        "data_checks": {
+          "status": "passed",
+          "checks": [
+            {
+              "name": "series_names_match_value_columns",
+              "passed": true,
+              "detail": "chart=['Rail', 'Metro', 'Bus', 'Bike', 'Walk', 'Ride-hail', 'Shuttle', 'Other'] file=['Rail', 'Metro', 'Bus', 'Bike', 'Walk', 'Ride-hail', 'Shuttle', 'Other']"
+            },
+            {
+              "name": "each_series_has_one_value_per_visible_year",
+              "passed": true,
+              "detail": "series_lengths=[7, 7, 7, 7, 7, 7, 7, 7] rows=7"
+            }
+          ],
+          "warnings": []
+        },
+        "console_errors": []
+      },
+      "rubric_tree": {
+        "executability_gate": {
+          "description": "Whether the submitted HTML can be opened and rendered as an executable chart page.",
+          "children": [
+            {
+              "id": "exec_html_loads",
+              "item": "html_file",
+              "aspect": "loadability",
+              "expected": "The HTML file opens in a browser without fatal runtime errors.",
+              "children": null
+            },
+            {
+              "id": "exec_chart_renders",
+              "item": "chart",
+              "aspect": "rendering",
+              "expected": "The page renders a visible stacked area chart with the expected marks and text.",
+              "children": null
+            },
+            {
+              "id": "exec_offline_runtime",
+              "item": "runtime",
+              "aspect": "offline_execution",
+              "expected": "The chart renders without depending on unavailable remote resources.",
+              "children": null
+            },
+            {
+              "id": "exec_container_fit",
+              "item": "container",
+              "aspect": "viewport_fit",
+              "expected": "The chart fits within the specified viewport and chart container.",
+              "children": null
+            }
+          ]
+        },
+        "data_fidelity": {
+          "description": "Whether the rendered chart faithfully represents the provided data file.",
+          "children": [
+            {
+              "description": "Schema, records, and domain.",
+              "children": [
+                {
+                  "id": "data_schema_columns",
+                  "item": "data_file",
+                  "aspect": "exact_match",
+                  "expected": "The chart is based on the provided data file columns exactly: Iso3, Location, Scenario, Year, Rail, Metro, Bus, Bike, Walk, Ride-hail, Shuttle, Other.",
+                  "children": null
+                },
+                {
+                  "id": "data_record_count",
+                  "item": "data_file",
+                  "aspect": "record_count",
+                  "expected": "The visualization accounts for all 7 non-empty data rows rather than dropping or fabricating rows.",
+                  "children": null
+                },
+                {
+                  "id": "data_first_last_records",
+                  "item": "data_file",
+                  "aspect": "range_match",
+                  "expected": "The displayed data domain is consistent with the first record ['WLD', 'World', 'Derived transition baseline', '2020', '14.357', '12.2', '10.135', '16.334', '13.781', '9.346', '13.564', '10.284'] and last record ['WLD', 'World', 'Derived transition baseline', '2050', '10.318', '9.703', '13.625', '13.517', '12.883', '12.56', '14.916', '12.479'].",
+                  "children": null
+                },
+                {
+                  "id": "data_time_range",
+                  "item": "x_axis",
+                  "aspect": "time_range",
+                  "expected": "The x-axis uses the Year column as the temporal domain and preserves chronological ordering.",
+                  "children": null
+                },
+                {
+                  "id": "data_series_names",
+                  "item": "series",
+                  "aspect": "presence",
+                  "expected": "The stack series correspond to the data columns: Rail, Metro, Bus, Bike, Walk, Ride-hail, Shuttle, Other.",
+                  "children": null
+                },
+                {
+                  "id": "data_no_fabrication",
+                  "item": "data_file",
+                  "aspect": "no_fabrication",
+                  "expected": "For this stacked_area (single_view_with_legend) task based on 7 rows using Iso3, Location, Scenario, Year, Rail, Metro, and 6 more, the rendered chart should only present visible data records, categories/groups, series, regions, nodes, links, intervals, dates, and numeric values that come from the official data files or from derivations explicitly requested by the task. It must not add extra visible records, categories, series, regions, nodes, links, intervals, dates, or numeric values as if they were data. Axis ticks, gridline labels, rounded scale endpoints, continuous visual-map tick labels, legend labels, units, titles, subtitles, annotations, and control labels are acceptable presentation aids and should not be counted as fabricated data records unless they are presented as actual data marks or data labels.",
+                  "children": null
+                }
+              ]
+            },
+            {
+              "description": "Visual encodings.",
+              "children": [
+                {
+                  "id": "data_visual_mapping",
+                  "item": "mark",
+                  "aspect": "mapping_match",
+                  "expected": "For this stacked_area (single_view_with_legend) task based on 7 rows using Iso3, Location, Scenario, Year, Rail, Metro, and 6 more, visible marks must encode the official data rather than arbitrary styling. The x-domain must follow the official date/year/order column, stack layers must correspond to official series columns, and layer thickness must encode the official values. Do not fail this item solely for static styling, label clipping, overlap, or layout issues unless those issues prevent verifying the required data marks or values.",
+                  "children": null
+                }
+              ]
+            }
+          ]
+        },
+        "static_visual_correctness": {
+          "description": "Whether the default visual state matches the intended chart design and reference visual characteristics.",
+          "children": [
+            {
+              "description": "Page frame and chart composition.",
+              "children": [
+                {
+                  "id": "static_page_background",
+                  "item": "page_background",
+                  "aspect": "color",
+                  "expected": "The page and chart background use the canonical background color #F4F8FC; no dark or unrelated background is introduced.",
+                  "children": null
+                },
+                {
+                  "id": "static_single_stacked_area_panel",
+                  "item": "chart_container",
+                  "aspect": "layout",
+                  "expected": "The default view contains exactly one normalized stacked-area chart in a single frame, with no extra panels, side charts, or unrelated controls.",
+                  "children": null
+                },
+                {
+                  "id": "static_plot_area_reservation",
+                  "item": "plot_area",
+                  "aspect": "spacing",
+                  "expected": "the plot sits above the bottom legend pill and leaves enough bottom padding for the legend text; title, legend, axes, and area bands do not overlap.",
+                  "children": null
+                },
+                {
+                  "id": "static_legend_backplate",
+                  "item": "decorative_panel",
+                  "aspect": "presence",
+                  "expected": "A translucent rounded rectangle appears behind the bottom legend band. It remains behind the legend and does not cover the plotted area.",
+                  "children": null
+                }
+              ]
+            },
+            {
+              "description": "Title, legend, and axes.",
+              "children": [
+                {
+                  "id": "static_title_text_and_style",
+                  "item": "title",
+                  "aspect": "text_style",
+                  "expected": "The default view shows the exact title 'Mobility mode mix over time' as a large 34px, semi-bold heading near the top of the frame, using the canonical title color and without colliding with the legend.",
+                  "children": null
+                },
+                {
+                  "id": "static_legend_series_labels",
+                  "item": "legend",
+                  "aspect": "text_presence",
+                  "expected": "The legend lists every stacked series label exactly once and in the canonical order: Rail, Metro, Bus, Bike, Walk, Ride-hail, Shuttle, Other.",
+                  "children": null
+                },
+                {
+                  "id": "static_legend_position",
+                  "item": "legend",
+                  "aspect": "position",
+                  "expected": "The legend is rendered as a centered horizontal legend inside a rounded white pill beneath the plot; it is not moved into the data area and its items remain readable.",
+                  "children": null
+                },
+                {
+                  "id": "static_x_axis_year_range",
+                  "item": "axis_x",
+                  "aspect": "range_match",
+                  "expected": "The x-axis uses the canonical chronological year domain from 2020 to 2050, preserving all 7 provided year positions without reordering.",
+                  "children": null
+                },
+                {
+                  "id": "static_y_axis_percent_scale",
+                  "item": "axis_y",
+                  "aspect": "scale_domain",
+                  "expected": "The y-axis is fixed to a normalized 0%-100% percentage scale, with percent-formatted tick labels and no negative or raw-count scale.",
+                  "children": null
+                },
+                {
+                  "id": "static_axis_grid_style",
+                  "item": "axis_and_grid",
+                  "aspect": "styling",
+                  "expected": "Axis tick labels and gridlines use muted supporting colors; the horizontal percent grid is visible enough for reading but subordinate to the filled area bands.",
+                  "children": null
+                }
+              ]
+            },
+            {
+              "description": "Stacked areas and color mapping.",
+              "children": [
+                {
+                  "id": "static_stacked_area_form",
+                  "item": "area_mark",
+                  "aspect": "form",
+                  "expected": "The chart renders 8 filled stacked area bands that accumulate vertically over time, rather than separate bars, unstacked lines, or a streamgraph.",
+                  "children": null
+                },
+                {
+                  "id": "static_area_color_mapping",
+                  "item": "color_palette",
+                  "aspect": "mapping_consistency",
+                  "expected": "Area colors and legend swatches match the canonical series-color mapping: Rail=#B79C76, Metro=#D8A74B, Bus=#C9B089, Bike=#D8D2C4, Walk=#B4D8A3, Ride-hail=#91D479, Shuttle=#4FAE4D, Other=#A3C28F.",
+                  "children": null
+                },
+                {
+                  "id": "static_area_stack_total",
+                  "item": "area_mark",
+                  "aspect": "scale_domain",
+                  "expected": "At each year, the visible stacked bands fill the vertical extent to 100%, so the chart reads as a composition of shares rather than absolute totals.",
+                  "children": null
+                },
+                {
+                  "id": "static_area_opacity_and_separators",
+                  "item": "area_mark",
+                  "aspect": "opacity_and_stroke",
+                  "expected": "Filled bands are opaque enough to preserve distinct category colors, with thin boundary lines or separators that keep adjacent layers distinguishable.",
+                  "children": null
+                },
+                {
+                  "id": "static_area_boundary_shape",
+                  "item": "area_mark",
+                  "aspect": "shape",
+                  "expected": "Area boundaries are gently smoothed so temporal changes read as continuous stacked trends.",
+                  "children": null
+                },
+                {
+                  "id": "static_area_symbols",
+                  "item": "point_symbol",
+                  "aspect": "presence",
+                  "expected": "The d03 variant shows small white circular point symbols with colored outlines along the area boundaries.",
+                  "children": null
+                },
+                {
+                  "id": "static_no_internal_value_labels",
+                  "item": "data_label",
+                  "aspect": "absence",
+                  "expected": "The default stacked areas do not place dense internal numeric labels on the bands; values are reserved for tooltip interaction.",
+                  "children": null
+                }
+              ]
+            }
+          ]
+        },
+        "interaction_correctness": {
+          "description": "Whether the task-specified interactions produce the required feedback.",
+          "children": [
+            {
+              "description": "Task interactions.",
+              "children": [
+                {
+                  "id": "interaction_01_tooltip_trigger",
+                  "trigger": "hover",
+                  "target": "area_segments",
+                  "effect": "event_response",
+                  "expected": "The chart responds when the evaluator performs hover on area_segments.",
+                  "children": null
+                },
+                {
+                  "id": "interaction_01_tooltip_expected_effect",
+                  "trigger": "hover",
+                  "target": "area_segments",
+                  "effect": "tooltip",
+                  "expected": "Hovering shows a tooltip for the current x-position and a corresponding dashed guide line.",
+                  "children": null
+                },
+                {
+                  "id": "interaction_01_tooltip_tooltip_content",
+                  "trigger": "hover",
+                  "target": "area_segments",
+                  "effect": "show_tooltip_content",
+                  "expected": "The tooltip includes the relevant category/time/entity context and the corresponding numeric value from the data file.",
+                  "children": null
+                },
+                {
+                  "id": "interaction_02_legend_toggle_trigger",
+                  "trigger": "click",
+                  "target": "legend_item",
+                  "effect": "event_response",
+                  "expected": "The chart responds when the evaluator performs click on legend_item.",
+                  "children": null
+                },
+                {
+                  "id": "interaction_02_legend_toggle_expected_effect",
+                  "trigger": "click",
+                  "target": "legend_item",
+                  "effect": "legend_toggle",
+                  "expected": "Clicking a legend item toggles the visibility of that area series while leaving unrelated series visibility states unchanged.",
+                  "children": null
+                },
+                {
+                  "id": "interaction_no_layout_shift",
+                  "trigger": "interaction",
+                  "target": "stacked_area",
+                  "effect": "stability",
+                  "expected": "Interactions do not permanently shift the layout, corrupt labels, or leave unrelated marks in an incorrect state.",
+                  "children": null
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "benchmark_task_id": "iC2C-C011-T03",
+      "legacy_task_id": "seed_0011_d03",
+      "difficulty": {
+        "version": "intrinsic_v1",
+        "label": "medium",
+        "score": 52,
+        "interaction_specification": 17,
+        "target_grounding": 15,
+        "visual_specification": 16,
+        "data_transformation": 4,
+        "signals": {
+          "semantic_action_count": 2,
+          "distinct_effect_count": 4,
+          "distinct_target_count": 2,
+          "data_rubric_leaf_count": 7,
+          "static_rubric_leaf_count": 17,
+          "interaction_rubric_leaf_count": 6,
+          "transformation_aspect_count": 0,
+          "data_file_count": 1
+        }
+      }
+    },
+    "seed_0011_d05": {
+      "task_summary": {
+        "chart_form": "stacked_area",
+        "layout": "single_view_with_legend",
+        "data_family": "time_series_composition",
+        "data_semantics": "9 rows using Year, Search, Social, Email, Direct, Partner, and 1 more",
+        "visual_intent": "stacked area chart for Audience acquisition mix over time, matching the reference screenshot's layout, text hierarchy, and mark styling",
+        "interaction_intent": "1. tooltip: hover area_segments. Expected effect: Hovering shows a tooltip for the current x-position and a corresponding dashed guide line. 2. legend_toggle: click legend_item. Expected effect: Clicking legend items still toggles focus and allows returning to full-series visibility."
+      },
+      "canonical_interaction_verification": {
+        "status": "verified",
+        "evidence_path": "benchmark/rubrics/_evidence/seed_0011/interaction_verification.json",
+        "verified_interactions": [
+          {
+            "trigger": "hover_or_highlight",
+            "target": "primary_mark",
+            "series_index": 0,
+            "data_index": 3,
+            "before_screenshot": "benchmark/rubrics/_evidence/seed_0011/seed_0011_d05_interaction_before.png",
+            "after_hover_screenshot": "benchmark/rubrics/_evidence/seed_0011/seed_0011_d05_interaction_after.png",
+            "observed_text": "2025\nSearch\n17.5%\nSocial\n18.5%\nEmail\n15.5%\nDirect\n18.1%\nPartner\n13.2%\nEvent\n17.2%\n---\n2025\n---\nSearch\n17.5%\n---\nSocial\n18.5%\n---\nEmail\n15.5%\n---\nDirect\n18.1%\n---\nPartner\n13.2%\n---\nEvent\n17.2%",
+            "verified_effects": [
+              "show_tooltip_or_highlight"
+            ]
+          },
+          {
+            "trigger": "click",
+            "target": "legend_item",
+            "observed_state": {
+              "firstName": "Search",
+              "before": {
+                "Search": true,
+                "Social": true,
+                "Email": true,
+                "Direct": true,
+                "Partner": true,
+                "Event": true
+              },
+              "after": {
+                "Search": false,
+                "Social": true,
+                "Email": true,
+                "Direct": true,
+                "Partner": true,
+                "Event": true
+              }
+            },
+            "verified_effects": [
+              "legend_selection_changed"
+            ]
+          }
+        ],
+        "data_checks": {
+          "status": "passed",
+          "checks": [
+            {
+              "name": "series_names_match_value_columns",
+              "passed": true,
+              "detail": "chart=['Search', 'Social', 'Email', 'Direct', 'Partner', 'Event'] file=['Search', 'Social', 'Email', 'Direct', 'Partner', 'Event']"
+            },
+            {
+              "name": "each_series_has_one_value_per_visible_year",
+              "passed": true,
+              "detail": "series_lengths=[9, 9, 9, 9, 9, 9] rows=9"
+            }
+          ],
+          "warnings": []
+        },
+        "console_errors": []
+      },
+      "rubric_tree": {
+        "executability_gate": {
+          "description": "Whether the submitted HTML can be opened and rendered as an executable chart page.",
+          "children": [
+            {
+              "id": "exec_html_loads",
+              "item": "html_file",
+              "aspect": "loadability",
+              "expected": "The HTML file opens in a browser without fatal runtime errors.",
+              "children": null
+            },
+            {
+              "id": "exec_chart_renders",
+              "item": "chart",
+              "aspect": "rendering",
+              "expected": "The page renders a visible stacked area chart with the expected marks and text.",
+              "children": null
+            },
+            {
+              "id": "exec_offline_runtime",
+              "item": "runtime",
+              "aspect": "offline_execution",
+              "expected": "The chart renders without depending on unavailable remote resources.",
+              "children": null
+            },
+            {
+              "id": "exec_container_fit",
+              "item": "container",
+              "aspect": "viewport_fit",
+              "expected": "The chart fits within the specified viewport and chart container.",
+              "children": null
+            }
+          ]
+        },
+        "data_fidelity": {
+          "description": "Whether the rendered chart faithfully represents the provided data file.",
+          "children": [
+            {
+              "description": "Schema, records, and domain.",
+              "children": [
+                {
+                  "id": "data_schema_columns",
+                  "item": "data_file",
+                  "aspect": "exact_match",
+                  "expected": "The chart is based on the provided data file columns exactly: Year, Search, Social, Email, Direct, Partner, Event.",
+                  "children": null
+                },
+                {
+                  "id": "data_record_count",
+                  "item": "data_file",
+                  "aspect": "record_count",
+                  "expected": "The visualization accounts for all 9 non-empty data rows rather than dropping or fabricating rows.",
+                  "children": null
+                },
+                {
+                  "id": "data_first_last_records",
+                  "item": "data_file",
+                  "aspect": "range_match",
+                  "expected": "The displayed data domain is consistent with the first record ['2010', '15.732', '18.48', '16.531', '16.963', '12.743', '19.55'] and last record ['2050', '12.434', '22.176', '17.93', '14.43', '13.307', '19.723'].",
+                  "children": null
+                },
+                {
+                  "id": "data_time_range",
+                  "item": "x_axis",
+                  "aspect": "time_range",
+                  "expected": "The x-axis uses the Year column as the temporal domain and preserves chronological ordering.",
+                  "children": null
+                },
+                {
+                  "id": "data_series_names",
+                  "item": "series",
+                  "aspect": "presence",
+                  "expected": "The stack series correspond to the data columns: Search, Social, Email, Direct, Partner, Event.",
+                  "children": null
+                },
+                {
+                  "id": "data_no_fabrication",
+                  "item": "data_file",
+                  "aspect": "no_fabrication",
+                  "expected": "For this stacked_area (single_view_with_legend) task based on 9 rows using Year, Search, Social, Email, Direct, Partner, and 1 more, the rendered chart should only present visible data records, categories/groups, series, regions, nodes, links, intervals, dates, and numeric values that come from the official data files or from derivations explicitly requested by the task. It must not add extra visible records, categories, series, regions, nodes, links, intervals, dates, or numeric values as if they were data. Axis ticks, gridline labels, rounded scale endpoints, continuous visual-map tick labels, legend labels, units, titles, subtitles, annotations, and control labels are acceptable presentation aids and should not be counted as fabricated data records unless they are presented as actual data marks or data labels.",
+                  "children": null
+                }
+              ]
+            },
+            {
+              "description": "Visual encodings.",
+              "children": [
+                {
+                  "id": "data_visual_mapping",
+                  "item": "mark",
+                  "aspect": "mapping_match",
+                  "expected": "For this stacked_area (single_view_with_legend) task based on 9 rows using Year, Search, Social, Email, Direct, Partner, and 1 more, visible marks must encode the official data rather than arbitrary styling. The x-domain must follow the official date/year/order column, stack layers must correspond to official series columns, and layer thickness must encode the official values. Do not fail this item solely for static styling, label clipping, overlap, or layout issues unless those issues prevent verifying the required data marks or values.",
+                  "children": null
+                }
+              ]
+            }
+          ]
+        },
+        "static_visual_correctness": {
+          "description": "Whether the default visual state matches the intended chart design and reference visual characteristics.",
+          "children": [
+            {
+              "description": "Page frame and chart composition.",
+              "children": [
+                {
+                  "id": "static_page_background",
+                  "item": "page_background",
+                  "aspect": "color",
+                  "expected": "The page and chart background use the canonical background color #FFF8F2; no dark or unrelated background is introduced.",
+                  "children": null
+                },
+                {
+                  "id": "static_single_stacked_area_panel",
+                  "item": "chart_container",
+                  "aspect": "layout",
+                  "expected": "The default view contains exactly one normalized stacked-area chart in a single frame, with no extra panels, side charts, or unrelated controls.",
+                  "children": null
+                },
+                {
+                  "id": "static_plot_area_reservation",
+                  "item": "plot_area",
+                  "aspect": "spacing",
+                  "expected": "the plotting grid starts to the right of the left legend rail and remains aligned with the shifted title; title, legend, axes, and area bands do not overlap.",
+                  "children": null
+                },
+                {
+                  "id": "static_legend_backplate",
+                  "item": "decorative_panel",
+                  "aspect": "presence",
+                  "expected": "A translucent rounded side panel appears behind the left vertical legend. It remains behind the legend and does not cover the plotted area.",
+                  "children": null
+                }
+              ]
+            },
+            {
+              "description": "Title, legend, and axes.",
+              "children": [
+                {
+                  "id": "static_title_text_and_style",
+                  "item": "title",
+                  "aspect": "text_style",
+                  "expected": "The default view shows the exact title 'Audience acquisition mix over time' as a large 34px, semi-bold heading near the top of the frame, using the canonical title color and without colliding with the legend.",
+                  "children": null
+                },
+                {
+                  "id": "static_legend_series_labels",
+                  "item": "legend",
+                  "aspect": "text_presence",
+                  "expected": "The legend lists every stacked series label exactly once and in the canonical order: Search, Social, Email, Direct, Partner, Event.",
+                  "children": null
+                },
+                {
+                  "id": "static_legend_position",
+                  "item": "legend",
+                  "aspect": "position",
+                  "expected": "The legend is rendered as a vertical legend in the left-side rounded panel, with the plot shifted right to leave room for it; it is not moved into the data area and its items remain readable.",
+                  "children": null
+                },
+                {
+                  "id": "static_x_axis_year_range",
+                  "item": "axis_x",
+                  "aspect": "range_match",
+                  "expected": "The x-axis uses the canonical chronological year domain from 2010 to 2050, preserving all 9 provided year positions without reordering.",
+                  "children": null
+                },
+                {
+                  "id": "static_y_axis_percent_scale",
+                  "item": "axis_y",
+                  "aspect": "scale_domain",
+                  "expected": "The y-axis is fixed to a normalized 0%-100% percentage scale, with percent-formatted tick labels and no negative or raw-count scale.",
+                  "children": null
+                },
+                {
+                  "id": "static_axis_grid_style",
+                  "item": "axis_and_grid",
+                  "aspect": "styling",
+                  "expected": "Axis tick labels and gridlines use muted supporting colors; the horizontal percent grid is visible enough for reading but subordinate to the filled area bands.",
+                  "children": null
+                }
+              ]
+            },
+            {
+              "description": "Stacked areas and color mapping.",
+              "children": [
+                {
+                  "id": "static_stacked_area_form",
+                  "item": "area_mark",
+                  "aspect": "form",
+                  "expected": "The chart renders 6 filled stacked area bands that accumulate vertically over time, rather than separate bars, unstacked lines, or a streamgraph.",
+                  "children": null
+                },
+                {
+                  "id": "static_area_color_mapping",
+                  "item": "color_palette",
+                  "aspect": "mapping_consistency",
+                  "expected": "Area colors and legend swatches match the canonical series-color mapping: Search=#B79C76, Social=#D8A74B, Email=#C9B089, Direct=#D8D2C4, Partner=#B4D8A3, Event=#91D479.",
+                  "children": null
+                },
+                {
+                  "id": "static_area_stack_total",
+                  "item": "area_mark",
+                  "aspect": "scale_domain",
+                  "expected": "At each year, the visible stacked bands fill the vertical extent to 100%, so the chart reads as a composition of shares rather than absolute totals.",
+                  "children": null
+                },
+                {
+                  "id": "static_area_opacity_and_separators",
+                  "item": "area_mark",
+                  "aspect": "opacity_and_stroke",
+                  "expected": "Filled bands are opaque enough to preserve distinct category colors, with thin boundary lines or separators that keep adjacent layers distinguishable.",
+                  "children": null
+                },
+                {
+                  "id": "static_area_boundary_shape",
+                  "item": "area_mark",
+                  "aspect": "shape",
+                  "expected": "Area boundaries are gently smoothed so temporal changes read as continuous stacked trends.",
+                  "children": null
+                },
+                {
+                  "id": "static_area_symbols",
+                  "item": "point_symbol",
+                  "aspect": "presence",
+                  "expected": "The default area chart does not show point markers; it relies on filled bands and boundary lines.",
+                  "children": null
+                },
+                {
+                  "id": "static_no_internal_value_labels",
+                  "item": "data_label",
+                  "aspect": "absence",
+                  "expected": "The default stacked areas do not place dense internal numeric labels on the bands; values are reserved for tooltip interaction.",
+                  "children": null
+                }
+              ]
+            }
+          ]
+        },
+        "interaction_correctness": {
+          "description": "Whether the task-specified interactions produce the required feedback.",
+          "children": [
+            {
+              "description": "Task interactions.",
+              "children": [
+                {
+                  "id": "interaction_01_tooltip_trigger",
+                  "trigger": "hover",
+                  "target": "area_segments",
+                  "effect": "event_response",
+                  "expected": "The chart responds when the evaluator performs hover on area_segments.",
+                  "children": null
+                },
+                {
+                  "id": "interaction_01_tooltip_expected_effect",
+                  "trigger": "hover",
+                  "target": "area_segments",
+                  "effect": "tooltip",
+                  "expected": "Hovering shows a tooltip for the current x-position and a corresponding dashed guide line.",
+                  "children": null
+                },
+                {
+                  "id": "interaction_01_tooltip_tooltip_content",
+                  "trigger": "hover",
+                  "target": "area_segments",
+                  "effect": "show_tooltip_content",
+                  "expected": "The tooltip includes the relevant category/time/entity context and the corresponding numeric value from the data file.",
+                  "children": null
+                },
+                {
+                  "id": "interaction_02_legend_toggle_trigger",
+                  "trigger": "click",
+                  "target": "legend_item",
+                  "effect": "event_response",
+                  "expected": "The chart responds when the evaluator performs click on legend_item.",
+                  "children": null
+                },
+                {
+                  "id": "interaction_02_legend_toggle_expected_effect",
+                  "trigger": "click",
+                  "target": "legend_item",
+                  "effect": "legend_toggle",
+                  "expected": "Clicking a legend item toggles the visibility of that area series while leaving unrelated series visibility states unchanged.",
+                  "children": null
+                },
+                {
+                  "id": "interaction_02_legend_toggle_toggle_visibility",
+                  "trigger": "click",
+                  "target": "legend_item",
+                  "effect": "toggle_visibility",
+                  "expected": "The interaction changes only the selected group or series visibility state rather than hiding unrelated groups by mistake.",
+                  "children": null
+                },
+                {
+                  "id": "interaction_no_layout_shift",
+                  "trigger": "interaction",
+                  "target": "stacked_area",
+                  "effect": "stability",
+                  "expected": "Interactions do not permanently shift the layout, corrupt labels, or leave unrelated marks in an incorrect state.",
+                  "children": null
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "benchmark_task_id": "iC2C-C011-T05",
+      "legacy_task_id": "seed_0011_d05",
+      "difficulty": {
+        "version": "intrinsic_v1",
+        "label": "medium",
+        "score": 54,
+        "interaction_specification": 19,
+        "target_grounding": 15,
+        "visual_specification": 16,
+        "data_transformation": 4,
+        "signals": {
+          "semantic_action_count": 2,
+          "distinct_effect_count": 5,
+          "distinct_target_count": 2,
+          "data_rubric_leaf_count": 7,
+          "static_rubric_leaf_count": 17,
+          "interaction_rubric_leaf_count": 7,
+          "transformation_aspect_count": 0,
+          "data_file_count": 1
+        }
+      }
+    },
+    "seed_0011_d06": {
+      "task_summary": {
+        "chart_form": "stacked_area",
+        "layout": "single_view_with_legend",
+        "data_family": "time_series_composition",
+        "data_semantics": "96 rows using Iso3, Location, Scenario, Year, Coal, Oil, and 6 more",
+        "visual_intent": "stacked area chart for Energy mix, % of primary energy, matching the reference screenshot's layout, text hierarchy, and mark styling",
+        "interaction_intent": "1. tooltip: hover area_segments. Expected effect: Hovering shows a tooltip for the current x-position and a corresponding dashed guide line. 2. legend_toggle: click legend_item. Expected effect: Clicking a legend item focuses that area series and fades non-selected series."
+      },
+      "canonical_interaction_verification": {
+        "status": "verified",
+        "evidence_path": "benchmark/rubrics/_evidence/seed_0011/interaction_verification.json",
+        "verified_interactions": [
+          {
+            "trigger": "hover_or_highlight",
+            "target": "primary_mark",
+            "series_index": 0,
+            "data_index": 3,
+            "before_screenshot": "benchmark/rubrics/_evidence/seed_0011/seed_0011_d06_interaction_before.png",
+            "after_hover_screenshot": "benchmark/rubrics/_evidence/seed_0011/seed_0011_d06_interaction_after.png",
+            "observed_text": "Coal\n28.7%\n---\nOil\n31.5%\n---\nGas\n22.1%\n---\nNuclear\n6.1%\n---\nHydro\n2.3%\n---\nSolar\n0.1%\n---\nWind\n0.1%\n---\nOther renewables\n9.1%",
+            "verified_effects": [
+              "show_tooltip_or_highlight"
+            ]
+          },
+          {
+            "trigger": "click",
+            "target": "legend_item",
+            "observed_state": {
+              "firstName": "Coal",
+              "before": {
+                "Coal": true,
+                "Oil": true,
+                "Gas": true,
+                "Nuclear": true,
+                "Hydro": true,
+                "Solar": true,
+                "Wind": true,
+                "Other renewables": true
+              },
+              "after": {
+                "Coal": false,
+                "Oil": true,
+                "Gas": true,
+                "Nuclear": true,
+                "Hydro": true,
+                "Solar": true,
+                "Wind": true,
+                "Other renewables": true
+              }
+            },
+            "verified_effects": [
+              "legend_selection_changed"
+            ]
+          }
+        ],
+        "data_checks": {
+          "status": "passed",
+          "checks": [
+            {
+              "name": "series_names_match_value_columns",
+              "passed": true,
+              "detail": "chart=['Coal', 'Oil', 'Gas', 'Nuclear', 'Hydro', 'Solar', 'Wind', 'Other renewables'] file=['Coal', 'Oil', 'Gas', 'Nuclear', 'Hydro', 'Solar', 'Wind', 'Other renewables']"
+            },
+            {
+              "name": "each_series_has_one_value_per_visible_year",
+              "passed": true,
+              "detail": "series_lengths=[96, 96, 96, 96, 96, 96, 96, 96] rows=96"
+            }
+          ],
+          "warnings": []
+        },
+        "console_errors": []
+      },
+      "rubric_tree": {
+        "executability_gate": {
+          "description": "Whether the submitted HTML can be opened and rendered as an executable chart page.",
+          "children": [
+            {
+              "id": "exec_html_loads",
+              "item": "html_file",
+              "aspect": "loadability",
+              "expected": "The HTML file opens in a browser without fatal runtime errors.",
+              "children": null
+            },
+            {
+              "id": "exec_chart_renders",
+              "item": "chart",
+              "aspect": "rendering",
+              "expected": "The page renders a visible stacked area chart with the expected marks and text.",
+              "children": null
+            },
+            {
+              "id": "exec_offline_runtime",
+              "item": "runtime",
+              "aspect": "offline_execution",
+              "expected": "The chart renders without depending on unavailable remote resources.",
+              "children": null
+            },
+            {
+              "id": "exec_container_fit",
+              "item": "container",
+              "aspect": "viewport_fit",
+              "expected": "The chart fits within the specified viewport and chart container.",
+              "children": null
+            }
+          ]
+        },
+        "data_fidelity": {
+          "description": "Whether the rendered chart faithfully represents the provided data file.",
+          "children": [
+            {
+              "description": "Schema, records, and domain.",
+              "children": [
+                {
+                  "id": "data_schema_columns",
+                  "item": "data_file",
+                  "aspect": "exact_match",
+                  "expected": "The chart is based on the provided data file columns exactly: Iso3, Location, Scenario, Year, Coal, Oil, Gas, Nuclear, Hydro, Solar, Wind, Other renewables.",
+                  "children": null
+                },
+                {
+                  "id": "data_record_count",
+                  "item": "data_file",
+                  "aspect": "record_count",
+                  "expected": "The visualization accounts for all 96 non-empty data rows rather than dropping or fabricating rows.",
+                  "children": null
+                },
+                {
+                  "id": "data_first_last_records",
+                  "item": "data_file",
+                  "aspect": "range_match",
+                  "expected": "The displayed data domain is consistent with the first record ['WLD', 'World', 'Business-as-usual energy transition', '2005', '27.029', '33.343', '21.499', '6.556', '2.238', '0.069', '0.039', '9.181'] and last record ['WLD', 'World', 'Business-as-usual energy transition', '2100', '14.192', '22.628', '27.089', '3.786', '2.355', '6.328', '6.302', '17.178'].",
+                  "children": null
+                },
+                {
+                  "id": "data_time_range",
+                  "item": "x_axis",
+                  "aspect": "time_range",
+                  "expected": "The x-axis uses the Year column as the temporal domain and preserves chronological ordering.",
+                  "children": null
+                },
+                {
+                  "id": "data_series_names",
+                  "item": "series",
+                  "aspect": "presence",
+                  "expected": "The stack series correspond to the data columns: Coal, Oil, Gas, Nuclear, Hydro, Solar, Wind, Other renewables.",
+                  "children": null
+                },
+                {
+                  "id": "data_no_fabrication",
+                  "item": "data_file",
+                  "aspect": "no_fabrication",
+                  "expected": "For this stacked_area (single_view_with_legend) task based on 96 rows using Iso3, Location, Scenario, Year, Coal, Oil, and 6 more, the rendered chart should only present visible data records, categories/groups, series, regions, nodes, links, intervals, dates, and numeric values that come from the official data files or from derivations explicitly requested by the task. It must not add extra visible records, categories, series, regions, nodes, links, intervals, dates, or numeric values as if they were data. Axis ticks, gridline labels, rounded scale endpoints, continuous visual-map tick labels, legend labels, units, titles, subtitles, annotations, and control labels are acceptable presentation aids and should not be counted as fabricated data records unless they are presented as actual data marks or data labels.",
+                  "children": null
+                }
+              ]
+            },
+            {
+              "description": "Visual encodings.",
+              "children": [
+                {
+                  "id": "data_visual_mapping",
+                  "item": "mark",
+                  "aspect": "mapping_match",
+                  "expected": "For this stacked_area (single_view_with_legend) task based on 96 rows using Iso3, Location, Scenario, Year, Coal, Oil, and 6 more, visible marks must encode the official data rather than arbitrary styling. The x-domain must follow the official date/year/order column, stack layers must correspond to official series columns, and layer thickness must encode the official values. Do not fail this item solely for static styling, label clipping, overlap, or layout issues unless those issues prevent verifying the required data marks or values.",
+                  "children": null
+                }
+              ]
+            }
+          ]
+        },
+        "static_visual_correctness": {
+          "description": "Whether the default visual state matches the intended chart design and reference visual characteristics.",
+          "children": [
+            {
+              "description": "Page frame and chart composition.",
+              "children": [
+                {
+                  "id": "static_page_background",
+                  "item": "page_background",
+                  "aspect": "color",
+                  "expected": "The page and chart background use the canonical background color #ffffff; no dark or unrelated background is introduced.",
+                  "children": null
+                },
+                {
+                  "id": "static_single_stacked_area_panel",
+                  "item": "chart_container",
+                  "aspect": "layout",
+                  "expected": "The default view contains exactly one normalized stacked-area chart in a single frame, with no extra panels, side charts, or unrelated controls.",
+                  "children": null
+                },
+                {
+                  "id": "static_plot_area_reservation",
+                  "item": "plot_area",
+                  "aspect": "spacing",
+                  "expected": "the plotting grid leaves a reserved right margin for the vertical legend card; title, legend, axes, and area bands do not overlap.",
+                  "children": null
+                },
+                {
+                  "id": "static_legend_backplate",
+                  "item": "decorative_panel",
+                  "aspect": "presence",
+                  "expected": "A pale rounded side panel appears behind the right vertical legend. It remains behind the legend and does not cover the plotted area.",
+                  "children": null
+                }
+              ]
+            },
+            {
+              "description": "Title, legend, and axes.",
+              "children": [
+                {
+                  "id": "static_title_text_and_style",
+                  "item": "title",
+                  "aspect": "text_style",
+                  "expected": "The default view shows the exact title 'Energy mix, % of primary energy' as a large 34px, semi-bold heading near the top of the frame, using the canonical title color and without colliding with the legend.",
+                  "children": null
+                },
+                {
+                  "id": "static_legend_series_labels",
+                  "item": "legend",
+                  "aspect": "text_presence",
+                  "expected": "The legend lists every stacked series label exactly once and in the canonical order: Coal, Oil, Gas, Nuclear, Hydro, Solar, Wind, Other renewables.",
+                  "children": null
+                },
+                {
+                  "id": "static_legend_position",
+                  "item": "legend",
+                  "aspect": "position",
+                  "expected": "The legend is rendered as a vertical legend in the right-side rounded panel, with the plot stopping before that panel; it is not moved into the data area and its items remain readable.",
+                  "children": null
+                },
+                {
+                  "id": "static_x_axis_year_range",
+                  "item": "axis_x",
+                  "aspect": "range_match",
+                  "expected": "The x-axis uses the canonical chronological year domain from 2005 to 2100, preserving all 96 provided year positions without reordering.",
+                  "children": null
+                },
+                {
+                  "id": "static_y_axis_percent_scale",
+                  "item": "axis_y",
+                  "aspect": "scale_domain",
+                  "expected": "The y-axis is fixed to a normalized 0%-100% percentage scale, with percent-formatted tick labels and no negative or raw-count scale.",
+                  "children": null
+                },
+                {
+                  "id": "static_axis_grid_style",
+                  "item": "axis_and_grid",
+                  "aspect": "styling",
+                  "expected": "Axis tick labels and gridlines use muted supporting colors; the horizontal percent grid is visible enough for reading but subordinate to the filled area bands.",
+                  "children": null
+                }
+              ]
+            },
+            {
+              "description": "Stacked areas and color mapping.",
+              "children": [
+                {
+                  "id": "static_stacked_area_form",
+                  "item": "area_mark",
+                  "aspect": "form",
+                  "expected": "The chart renders 8 filled stacked area bands that accumulate vertically over time, rather than separate bars, unstacked lines, or a streamgraph.",
+                  "children": null
+                },
+                {
+                  "id": "static_area_color_mapping",
+                  "item": "color_palette",
+                  "aspect": "mapping_consistency",
+                  "expected": "Area colors and legend swatches match the canonical series-color mapping: Coal=#B79C76, Oil=#D8A74B, Gas=#C9B089, Nuclear=#D8D2C4, Hydro=#B4D8A3, Solar=#91D479, Wind=#4FAE4D, Other renewables=#A3C28F.",
+                  "children": null
+                },
+                {
+                  "id": "static_area_stack_total",
+                  "item": "area_mark",
+                  "aspect": "scale_domain",
+                  "expected": "At each year, the visible stacked bands fill the vertical extent to 100%, so the chart reads as a composition of shares rather than absolute totals.",
+                  "children": null
+                },
+                {
+                  "id": "static_area_opacity_and_separators",
+                  "item": "area_mark",
+                  "aspect": "opacity_and_stroke",
+                  "expected": "Filled bands are opaque enough to preserve distinct category colors, with thin boundary lines or separators that keep adjacent layers distinguishable.",
+                  "children": null
+                },
+                {
+                  "id": "static_area_boundary_shape",
+                  "item": "area_mark",
+                  "aspect": "shape",
+                  "expected": "The d02 and d06 variants use straight area boundaries, matching their angular inventory/energy-style trend shapes.",
+                  "children": null
+                },
+                {
+                  "id": "static_area_symbols",
+                  "item": "point_symbol",
+                  "aspect": "presence",
+                  "expected": "The default area chart does not show point markers; it relies on filled bands and boundary lines.",
+                  "children": null
+                },
+                {
+                  "id": "static_no_internal_value_labels",
+                  "item": "data_label",
+                  "aspect": "absence",
+                  "expected": "The default stacked areas do not place dense internal numeric labels on the bands; values are reserved for tooltip interaction.",
+                  "children": null
+                }
+              ]
+            }
+          ]
+        },
+        "interaction_correctness": {
+          "description": "Whether the task-specified interactions produce the required feedback.",
+          "children": [
+            {
+              "description": "Task interactions.",
+              "children": [
+                {
+                  "id": "interaction_01_tooltip_trigger",
+                  "trigger": "hover",
+                  "target": "area_segments",
+                  "effect": "event_response",
+                  "expected": "The chart responds when the evaluator performs hover on area_segments.",
+                  "children": null
+                },
+                {
+                  "id": "interaction_01_tooltip_expected_effect",
+                  "trigger": "hover",
+                  "target": "area_segments",
+                  "effect": "tooltip",
+                  "expected": "Hovering shows a tooltip for the current x-position and a corresponding dashed guide line.",
+                  "children": null
+                },
+                {
+                  "id": "interaction_01_tooltip_tooltip_content",
+                  "trigger": "hover",
+                  "target": "area_segments",
+                  "effect": "show_tooltip_content",
+                  "expected": "The tooltip includes the relevant category/time/entity context and the corresponding numeric value from the data file.",
+                  "children": null
+                },
+                {
+                  "id": "interaction_02_legend_toggle_trigger",
+                  "trigger": "click",
+                  "target": "legend_item",
+                  "effect": "event_response",
+                  "expected": "The chart responds when the evaluator performs click on legend_item.",
+                  "children": null
+                },
+                {
+                  "id": "interaction_02_legend_toggle_expected_effect",
+                  "trigger": "click",
+                  "target": "legend_item",
+                  "effect": "legend_toggle",
+                  "expected": "Clicking a legend item toggles the visibility of that area series while leaving unrelated series visibility states unchanged.",
+                  "children": null
+                },
+                {
+                  "id": "interaction_no_layout_shift",
+                  "trigger": "interaction",
+                  "target": "stacked_area",
+                  "effect": "stability",
+                  "expected": "Interactions do not permanently shift the layout, corrupt labels, or leave unrelated marks in an incorrect state.",
+                  "children": null
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "benchmark_task_id": "iC2C-C011-T06",
+      "legacy_task_id": "seed_0011_d06",
+      "difficulty": {
+        "version": "intrinsic_v1",
+        "label": "medium",
+        "score": 52,
+        "interaction_specification": 17,
+        "target_grounding": 15,
+        "visual_specification": 16,
+        "data_transformation": 4,
+        "signals": {
+          "semantic_action_count": 2,
+          "distinct_effect_count": 4,
+          "distinct_target_count": 2,
+          "data_rubric_leaf_count": 7,
+          "static_rubric_leaf_count": 17,
+          "interaction_rubric_leaf_count": 6,
+          "transformation_aspect_count": 0,
+          "data_file_count": 1
+        }
+      }
+    }
+  }
+}

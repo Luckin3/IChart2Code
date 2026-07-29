@@ -1,0 +1,5 @@
+﻿domain,primary_failure_mode,applicable_tasks,mean_score,failure_rate,denominator,top_1,top_1_contribution,top_2,top_2_contribution,top_3,top_3_contribution
+execution,Execution / Rendering,1508,0.8090185676392573,0.19098143236074272,all Direct outputs,Runtime or load error,0.10809018567639257,Blank or incomplete rendering,0.08156498673740054,Offline dependency failure,0.001326259946949602
+data,Data Fidelity,1220,0.7418813427010148,0.2581186572989852,executable Direct outputs,Missing or extraneous records,0.13176034348165497,Incorrect data-to-visual mapping,0.09070647931303669,Fabricated or extraneous data,0.02593286494925839
+static,Static Visual Encoding,1220,0.5866285710566087,0.4133714289433913,executable Direct outputs,Text and annotations,0.1352623971844078,Color and styling,0.08342816664477706,Legend,0.06277025081689981
+interaction,Interaction Behavior,1220,0.7221068568197495,0.2778931431802505,executable Direct outputs,Incorrect content or feedback,0.10934152778075658,Missing or non-responsive interaction,0.09735060901853396,Incorrect state transition,0.05942594418064524

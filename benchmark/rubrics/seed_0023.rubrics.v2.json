@@ -1,0 +1,1068 @@
+{
+  "seed_id": "seed_0023",
+  "rubric_version": "v2_item_aspect_effect",
+  "design_guideline": "docs/benchmark/rubric-design-guidelines.md",
+  "score_reporting": {
+    "executability_gate": "hard_gate",
+    "reported_scores": [
+      "data_score",
+      "static_score",
+      "interaction_score"
+    ],
+    "aggregation": "Report the three scored dimensions separately; do not force a final combined score."
+  },
+  "task_count": 2,
+  "tasks": {
+    "seed_0023_d02": {
+      "task_summary": {
+        "chart_form": "line",
+        "layout": "multi_series_with_legend",
+        "data_family": "time_series_multi_entity",
+        "data_semantics": "112 rows using Quarter, Inbound, Pick, Dispatch, Target",
+        "visual_intent": "line chart for Warehouse throughput index, matching the reference screenshot's layout, text hierarchy, and mark styling",
+        "interaction_intent": "1. tooltip: hover series_line. Expected effect: Hovering near a line point shows quarter and replacement-series values in tooltip. 2. legend_toggle: click legend_item. Expected effect: Clicking a legend item toggles visibility for the corresponding replacement series. 3. range_resize: drag_or_mousewheel time_window. Expected effect: Dragging either end handle of the bottom time-window slider or using the mouse wheel over the chart changes the visible quarter range size while preserving the chart's line styles and y-axis domain. 4. range_pan: drag time_window_body. Expected effect: Dragging the selected body of the bottom time-window slider pans the visible quarter range left or right without changing the selected window size."
+      },
+      "canonical_interaction_verification": {
+        "status": "verified",
+        "evidence_path": "benchmark/rubrics/_evidence/seed_0023/interaction_verification.json",
+        "verified_interactions": [
+          {
+            "trigger": "hover_or_highlight",
+            "target": "primary_mark",
+            "series_index": 0,
+            "data_index": 3,
+            "before_screenshot": "benchmark/rubrics/_evidence/seed_0023/seed_0023_d02_interaction_before.png",
+            "after_hover_screenshot": "benchmark/rubrics/_evidence/seed_0023/seed_0023_d02_interaction_after.png",
+            "observed_text": "Inbound\n100.572\n---\nInbound\n100.572\n---\nPick\n105.82\n---\nPick\n105.82\n---\nDispatch\n115.562\n---\nDispatch\n115.562\n---\nTarget\n123.215\n---\nTarget\n123.215",
+            "verified_effects": [
+              "show_tooltip_or_highlight"
+            ]
+          },
+          {
+            "trigger": "drag_or_mousewheel",
+            "target": "time_window",
+            "observed_state": {
+              "before": [
+                {
+                  "start": 0,
+                  "end": 100,
+                  "startValue": 0,
+                  "endValue": 111
+                },
+                {
+                  "start": 0,
+                  "end": 100,
+                  "startValue": 0,
+                  "endValue": 111
+                }
+              ],
+              "after": [
+                {
+                  "start": 15,
+                  "end": 82,
+                  "startValue": 17,
+                  "endValue": 91
+                },
+                {
+                  "start": 15,
+                  "end": 82,
+                  "startValue": 17,
+                  "endValue": 91
+                }
+              ],
+              "beforeWidth": 100,
+              "afterWidth": 67,
+              "dataZoomCount": 2
+            },
+            "verified_effects": [
+              "time_window_size_changed"
+            ]
+          },
+          {
+            "trigger": "drag",
+            "target": "time_window_body",
+            "observed_state": {
+              "before": [
+                {
+                  "start": 15,
+                  "end": 82,
+                  "startValue": 17,
+                  "endValue": 91
+                },
+                {
+                  "start": 15,
+                  "end": 82,
+                  "startValue": 17,
+                  "endValue": 91
+                }
+              ],
+              "after": [
+                {
+                  "start": 24,
+                  "end": 91,
+                  "startValue": 27,
+                  "endValue": 101
+                },
+                {
+                  "start": 24,
+                  "end": 91,
+                  "startValue": 27,
+                  "endValue": 101
+                }
+              ],
+              "beforeWidth": 67,
+              "afterWidth": 67,
+              "dataZoomCount": 2
+            },
+            "verified_effects": [
+              "time_window_position_changed",
+              "time_window_size_preserved"
+            ]
+          },
+          {
+            "trigger": "click",
+            "target": "legend_item",
+            "observed_state": {
+              "firstName": "Inbound",
+              "before": {
+                "Inbound": true,
+                "Pick": true,
+                "Dispatch": true,
+                "Target": true
+              },
+              "after": {
+                "Inbound": false,
+                "Pick": true,
+                "Dispatch": true,
+                "Target": true
+              }
+            },
+            "verified_effects": [
+              "legend_selection_changed"
+            ]
+          }
+        ],
+        "data_checks": {
+          "status": "passed",
+          "checks": [
+            {
+              "name": "line_series_present",
+              "passed": true,
+              "detail": "series_types=['line', 'line', 'line', 'line']"
+            },
+            {
+              "name": "line_series_have_data_points",
+              "passed": true,
+              "detail": "line_lengths=[112, 112, 112, 112]"
+            }
+          ],
+          "warnings": []
+        },
+        "console_errors": []
+      },
+      "rubric_tree": {
+        "executability_gate": {
+          "description": "Whether the submitted HTML can be opened and rendered as an executable chart page.",
+          "children": [
+            {
+              "id": "exec_html_loads",
+              "item": "html_file",
+              "aspect": "loadability",
+              "expected": "The HTML file opens in a browser without fatal runtime errors.",
+              "children": null
+            },
+            {
+              "id": "exec_chart_renders",
+              "item": "chart",
+              "aspect": "rendering",
+              "expected": "The page renders a visible line chart with the expected marks and text.",
+              "children": null
+            },
+            {
+              "id": "exec_offline_runtime",
+              "item": "runtime",
+              "aspect": "offline_execution",
+              "expected": "The chart renders without depending on unavailable remote resources.",
+              "children": null
+            },
+            {
+              "id": "exec_container_fit",
+              "item": "container",
+              "aspect": "viewport_fit",
+              "expected": "The chart fits within the specified viewport and chart container.",
+              "children": null
+            }
+          ]
+        },
+        "data_fidelity": {
+          "description": "Whether the rendered chart faithfully represents the provided data file.",
+          "children": [
+            {
+              "description": "Schema, records, and domain.",
+              "children": [
+                {
+                  "id": "data_schema_columns",
+                  "item": "data_file",
+                  "aspect": "exact_match",
+                  "expected": "The chart is based on the provided data file columns exactly: Quarter, Inbound, Pick, Dispatch, Target.",
+                  "children": null
+                },
+                {
+                  "id": "data_record_count",
+                  "item": "data_file",
+                  "aspect": "record_count",
+                  "expected": "The visualization accounts for all 112 non-empty data rows rather than dropping or fabricating rows.",
+                  "children": null
+                },
+                {
+                  "id": "data_first_last_records",
+                  "item": "data_file",
+                  "aspect": "range_match",
+                  "expected": "The displayed data domain is consistent with the first record ['Q1 1998', '97.33', '102.597', '110.093', '118.636'] and last record ['Q4 2025', '136.603', '149.189', '164.156', '175.071'].",
+                  "children": null
+                },
+                {
+                  "id": "data_no_fabrication",
+                  "item": "data_file",
+                  "aspect": "no_fabrication",
+                  "expected": "For this line (multi_series_with_legend) task based on 112 rows using Quarter, Inbound, Pick, Dispatch, Target, the rendered chart should only present visible data records, categories/groups, series, regions, nodes, links, intervals, dates, and numeric values that come from the official data files or from derivations explicitly requested by the task. It must not add extra visible records, categories, series, regions, nodes, links, intervals, dates, or numeric values as if they were data. Axis ticks, gridline labels, rounded scale endpoints, continuous visual-map tick labels, legend labels, units, titles, subtitles, annotations, and control labels are acceptable presentation aids and should not be counted as fabricated data records unless they are presented as actual data marks or data labels.",
+                  "children": null
+                }
+              ]
+            },
+            {
+              "description": "Visual encodings.",
+              "children": [
+                {
+                  "id": "data_visual_mapping",
+                  "item": "mark",
+                  "aspect": "mapping_match",
+                  "expected": "For this line (multi_series_with_legend) task based on 112 rows using Quarter, Inbound, Pick, Dispatch, Target, visible marks must encode the official data rather than arbitrary styling. The x-domain must follow the official date/year/order column, y-positions must encode the corresponding official numeric values, and each line or point must remain tied to its correct series/entity. Do not fail this item solely for static styling, label clipping, overlap, or layout issues unless those issues prevent verifying the required data marks or values.",
+                  "children": null
+                }
+              ]
+            }
+          ]
+        },
+        "static_visual_correctness": {
+          "description": "Whether the default visual state matches the intended chart design and reference visual characteristics.",
+          "children": [
+            {
+              "description": "Multi-series quarterly line composition.",
+              "children": [
+                {
+                  "id": "static_single_line_panel",
+                  "item": "chart_container",
+                  "aspect": "layout",
+                  "expected": "The default view contains one multi-series quarterly line chart centered in the 900x600 frame, with title, subtitle, top legend, plot, bottom slider, and lower-left note kept in one coherent chart.",
+                  "children": null
+                },
+                {
+                  "id": "static_title_text",
+                  "item": "title",
+                  "aspect": "presence",
+                  "expected": "The title 'Warehouse throughput index' is left-aligned near the upper-left in large bold dark text.",
+                  "children": null
+                },
+                {
+                  "id": "static_subtitle_text",
+                  "item": "subtitle",
+                  "aspect": "presence",
+                  "expected": "The subtitle 'Warehouse throughput compares inbound, pick, dispatch, and target lines across quarters.' appears below the title in small muted text and does not collide with the legend or plot.",
+                  "children": null
+                },
+                {
+                  "id": "static_source_note",
+                  "item": "source_note",
+                  "aspect": "presence",
+                  "expected": "The lower-left note reads 'Index baseline: 1998 Q1 = 100; bottom slider controls visible quarters.' below the slider in muted small text.",
+                  "children": null
+                },
+                {
+                  "id": "static_background_color",
+                  "item": "chart_background",
+                  "aspect": "color",
+                  "expected": "The background remains #ffffff with light horizontal gridlines and no decorative cards or side panels.",
+                  "children": null
+                }
+              ]
+            },
+            {
+              "description": "Axes, legend, and time-window slider.",
+              "children": [
+                {
+                  "id": "static_top_legend_labels",
+                  "item": "legend",
+                  "aspect": "text_presence",
+                  "expected": "A horizontal legend row appears below the subtitle and lists every canonical series: Inbound, Pick, Dispatch, Target.",
+                  "children": null
+                },
+                {
+                  "id": "static_legend_default_selection",
+                  "item": "legend",
+                  "aspect": "default_state",
+                  "expected": "Every legend item is selected in the default state according to the canonical selected map {'Inbound': True, 'Pick': True, 'Dispatch': True, 'Target': True}.",
+                  "children": null
+                },
+                {
+                  "id": "static_x_axis_quarter_range",
+                  "item": "axis_x",
+                  "aspect": "range_match",
+                  "expected": "The x-axis uses quarterly labels from Q1 1998 to Q4 2025, with readable sparse ticks.",
+                  "children": null
+                },
+                {
+                  "id": "static_y_axis_domain",
+                  "item": "axis_y",
+                  "aspect": "scale_domain",
+                  "expected": "The y-axis uses the canonical fixed domain [87, 190] and light horizontal gridlines colored #E5EAF0.",
+                  "children": null
+                },
+                {
+                  "id": "static_bottom_time_window_slider",
+                  "item": "range_control",
+                  "aspect": "presence_and_style",
+                  "expected": "A pale blue bottom dataZoom slider spans the plot width below the x-axis, with blue handles at both ends and a translucent selected window over the full quarterly range.",
+                  "children": null
+                }
+              ]
+            },
+            {
+              "description": "Line styling, labels, and annotations.",
+              "children": [
+                {
+                  "id": "static_line_series_count",
+                  "item": "line_mark",
+                  "aspect": "presence",
+                  "expected": "The chart renders exactly 4 line series over the shared quarterly axis.",
+                  "children": null
+                },
+                {
+                  "id": "static_line_color_style_mapping",
+                  "item": "color_palette",
+                  "aspect": "mapping_consistency",
+                  "expected": "Series styles follow the canonical mapping: Inbound=#2F6DB2/solid/circle, Pick=#30A2DA/solid/circle, Dispatch=#113A5C/solid/circle, Target=#18A999/solid/circle.",
+                  "children": null
+                },
+                {
+                  "id": "static_line_curve_and_fill_style",
+                  "item": "line_mark",
+                  "aspect": "curve_and_fill",
+                  "expected": "All four warehouse series are drawn as solid, unsmoothed quarterly lines with small circular markers; no endpoint labels or area fills are shown.",
+                  "children": null
+                },
+                {
+                  "id": "static_direct_labels_or_annotations",
+                  "item": "direct_label",
+                  "aspect": "presence_or_absence",
+                  "expected": "There are no threshold, event-band, or right-edge direct-label annotations; the top legend and bottom source note carry the text labels.",
+                  "children": null
+                },
+                {
+                  "id": "static_series_1_style",
+                  "item": "line_mark",
+                  "aspect": "series_style",
+                  "expected": "The 'Inbound' series uses solid line styling, circle markers, and the canonical color #2F6DB2.",
+                  "children": null
+                },
+                {
+                  "id": "static_series_2_style",
+                  "item": "line_mark",
+                  "aspect": "series_style",
+                  "expected": "The 'Pick' series uses solid line styling, circle markers, and the canonical color #30A2DA.",
+                  "children": null
+                },
+                {
+                  "id": "static_series_3_style",
+                  "item": "line_mark",
+                  "aspect": "series_style",
+                  "expected": "The 'Dispatch' series uses solid line styling, circle markers, and the canonical color #113A5C.",
+                  "children": null
+                },
+                {
+                  "id": "static_series_4_style",
+                  "item": "line_mark",
+                  "aspect": "series_style",
+                  "expected": "The 'Target' series uses solid line styling, circle markers, and the canonical color #18A999.",
+                  "children": null
+                }
+              ]
+            }
+          ]
+        },
+        "interaction_correctness": {
+          "description": "Whether the task-specified interactions produce the required feedback.",
+          "children": [
+            {
+              "description": "Task interactions.",
+              "children": [
+                {
+                  "id": "interaction_01_tooltip_trigger",
+                  "trigger": "hover",
+                  "target": "series_line",
+                  "effect": "event_response",
+                  "expected": "The chart responds when the evaluator performs hover on series_line.",
+                  "children": null
+                },
+                {
+                  "id": "interaction_01_tooltip_expected_effect",
+                  "trigger": "hover",
+                  "target": "series_line",
+                  "effect": "tooltip",
+                  "expected": "Hovering near a line point shows quarter and replacement-series values in tooltip.",
+                  "children": null
+                },
+                {
+                  "id": "interaction_01_tooltip_tooltip_content",
+                  "trigger": "hover",
+                  "target": "series_line",
+                  "effect": "show_tooltip_content",
+                  "expected": "The tooltip includes the relevant category/time/entity context and the corresponding numeric value from the data file.",
+                  "children": null
+                },
+                {
+                  "id": "interaction_02_legend_toggle_trigger",
+                  "trigger": "click",
+                  "target": "legend_item",
+                  "effect": "event_response",
+                  "expected": "The chart responds when the evaluator performs click on legend_item.",
+                  "children": null
+                },
+                {
+                  "id": "interaction_02_legend_toggle_expected_effect",
+                  "trigger": "click",
+                  "target": "legend_item",
+                  "effect": "legend_toggle",
+                  "expected": "Clicking a legend item toggles visibility for the corresponding replacement series.",
+                  "children": null
+                },
+                {
+                  "id": "interaction_02_legend_toggle_toggle_visibility",
+                  "trigger": "click",
+                  "target": "legend_item",
+                  "effect": "toggle_visibility",
+                  "expected": "The interaction changes only the selected group or series visibility state rather than hiding unrelated groups by mistake.",
+                  "children": null
+                },
+                {
+                  "id": "interaction_03_range_resize_trigger",
+                  "trigger": "drag_or_mousewheel",
+                  "target": "time_window",
+                  "effect": "event_response",
+                  "expected": "The chart responds when the evaluator performs drag_or_mousewheel on time_window.",
+                  "children": null
+                },
+                {
+                  "id": "interaction_03_range_resize_expected_effect",
+                  "trigger": "drag_or_mousewheel",
+                  "target": "time_window",
+                  "effect": "range_resize",
+                  "expected": "Dragging either end handle of the bottom time-window slider or using the mouse wheel over the chart changes the visible quarter range size while preserving the chart's line styles and y-axis domain.",
+                  "children": null
+                },
+                {
+                  "id": "interaction_03_range_resize_window_size_changes",
+                  "trigger": "drag_or_mousewheel",
+                  "target": "time_window",
+                  "effect": "time_window_size_change",
+                  "expected": "The selected time-window width changes after dragging a slider handle or using mouse-wheel zoom; the start and/or end of the visible x-range updates while the chart keeps the same y-axis domain and line styling.",
+                  "children": null
+                },
+                {
+                  "id": "interaction_03_range_resize_preserve_axes_or_layout",
+                  "trigger": "drag_or_mousewheel",
+                  "target": "time_window",
+                  "effect": "preserve_layout",
+                  "expected": "The interaction preserves the chart's axis/grid layout and does not rescale or shift the main plotting region unexpectedly.",
+                  "children": null
+                },
+                {
+                  "id": "interaction_04_range_pan_trigger",
+                  "trigger": "drag",
+                  "target": "time_window_body",
+                  "effect": "event_response",
+                  "expected": "The chart responds when the evaluator performs drag on time_window_body.",
+                  "children": null
+                },
+                {
+                  "id": "interaction_04_range_pan_expected_effect",
+                  "trigger": "drag",
+                  "target": "time_window_body",
+                  "effect": "range_pan",
+                  "expected": "Dragging the selected body of the bottom time-window slider pans the visible quarter range left or right without changing the selected window size.",
+                  "children": null
+                },
+                {
+                  "id": "interaction_04_range_pan_window_position_changes",
+                  "trigger": "drag",
+                  "target": "time_window_body",
+                  "effect": "time_window_position_change",
+                  "expected": "The selected time-window body moves left or right after dragging; the visible x-range start and end both shift while the approximate window size remains stable.",
+                  "children": null
+                },
+                {
+                  "id": "interaction_no_layout_shift",
+                  "trigger": "interaction",
+                  "target": "line",
+                  "effect": "stability",
+                  "expected": "Interactions do not permanently shift the layout, corrupt labels, or leave unrelated marks in an incorrect state.",
+                  "children": null
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "benchmark_task_id": "iC2C-C023-T02",
+      "legacy_task_id": "seed_0023_d02",
+      "difficulty": {
+        "version": "intrinsic_v1",
+        "label": "medium",
+        "score": 61,
+        "interaction_specification": 29,
+        "target_grounding": 16,
+        "visual_specification": 16,
+        "data_transformation": 0,
+        "signals": {
+          "semantic_action_count": 4,
+          "distinct_effect_count": 10,
+          "distinct_target_count": 4,
+          "data_rubric_leaf_count": 5,
+          "static_rubric_leaf_count": 18,
+          "interaction_rubric_leaf_count": 14,
+          "transformation_aspect_count": 0,
+          "data_file_count": 1
+        }
+      }
+    },
+    "seed_0023_d05": {
+      "task_summary": {
+        "chart_form": "line",
+        "layout": "multi_series_with_legend",
+        "data_family": "time_series_multi_entity",
+        "data_semantics": "116 rows using Date, Gross value added, Hours worked, Output per hour worked, Output per hour worked trend",
+        "visual_intent": "line chart for Quarterly productivity indicators, matching the reference screenshot's layout, text hierarchy, and mark styling",
+        "interaction_intent": "1. tooltip: hover series_line. Expected effect: Hovering near a visible line point shows quarter and metric value in the tooltip. 2. legend_toggle: click legend_item. Expected effect: Clicking a legend item toggles the visibility of its corresponding series, including enabling the trend line. 3. range_resize: drag_or_mousewheel time_window. Expected effect: Dragging either end handle of the bottom time-window slider or using the mouse wheel over the chart changes the visible quarter range size while preserving the chart's line styles and y-axis domain. 4. range_pan: drag time_window_body. Expected effect: Dragging the selected body of the bottom time-window slider pans the visible quarter range left or right without changing the selected window size."
+      },
+      "canonical_interaction_verification": {
+        "status": "verified",
+        "evidence_path": "benchmark/rubrics/_evidence/seed_0023/interaction_verification.json",
+        "verified_interactions": [
+          {
+            "trigger": "hover_or_highlight",
+            "target": "primary_mark",
+            "series_index": 0,
+            "data_index": 3,
+            "before_screenshot": "benchmark/rubrics/_evidence/seed_0023/seed_0023_d05_interaction_before.png",
+            "after_hover_screenshot": "benchmark/rubrics/_evidence/seed_0023/seed_0023_d05_interaction_after.png",
+            "observed_text": "Gross value added\n103.1\n---\nGross value added\n103.1\n---\nHours worked\n100.7\n---\nHours worked\n100.7\n---\nOutput per hour worked\n102.4\n---\nOutput per hour worked\n102.4\n---\nOutput per hour worked trend\n102.2\n---\nOutput per hour worked trend\n102.2",
+            "verified_effects": [
+              "show_tooltip_or_highlight"
+            ]
+          },
+          {
+            "trigger": "drag_or_mousewheel",
+            "target": "time_window",
+            "observed_state": {
+              "before": [
+                {
+                  "start": 0,
+                  "end": 100,
+                  "startValue": 0,
+                  "endValue": 115
+                },
+                {
+                  "start": 0,
+                  "end": 100,
+                  "startValue": 0,
+                  "endValue": 115
+                }
+              ],
+              "after": [
+                {
+                  "start": 15,
+                  "end": 82,
+                  "startValue": 17,
+                  "endValue": 94
+                },
+                {
+                  "start": 15,
+                  "end": 82,
+                  "startValue": 17,
+                  "endValue": 94
+                }
+              ],
+              "beforeWidth": 100,
+              "afterWidth": 67,
+              "dataZoomCount": 2
+            },
+            "verified_effects": [
+              "time_window_size_changed"
+            ]
+          },
+          {
+            "trigger": "drag",
+            "target": "time_window_body",
+            "observed_state": {
+              "before": [
+                {
+                  "start": 15,
+                  "end": 82,
+                  "startValue": 17,
+                  "endValue": 94
+                },
+                {
+                  "start": 15,
+                  "end": 82,
+                  "startValue": 17,
+                  "endValue": 94
+                }
+              ],
+              "after": [
+                {
+                  "start": 24,
+                  "end": 91,
+                  "startValue": 28,
+                  "endValue": 105
+                },
+                {
+                  "start": 24,
+                  "end": 91,
+                  "startValue": 28,
+                  "endValue": 105
+                }
+              ],
+              "beforeWidth": 67,
+              "afterWidth": 67,
+              "dataZoomCount": 2
+            },
+            "verified_effects": [
+              "time_window_position_changed",
+              "time_window_size_preserved"
+            ]
+          },
+          {
+            "trigger": "click",
+            "target": "legend_item",
+            "observed_state": {
+              "firstName": "Gross value added",
+              "before": {
+                "Gross value added": true,
+                "Hours worked": true,
+                "Output per hour worked": true,
+                "Output per hour worked trend": true
+              },
+              "after": {
+                "Gross value added": false,
+                "Hours worked": true,
+                "Output per hour worked": true,
+                "Output per hour worked trend": true
+              }
+            },
+            "verified_effects": [
+              "legend_selection_changed"
+            ]
+          }
+        ],
+        "data_checks": {
+          "status": "passed",
+          "checks": [
+            {
+              "name": "line_series_present",
+              "passed": true,
+              "detail": "series_types=['line', 'line', 'line', 'line']"
+            },
+            {
+              "name": "line_series_have_data_points",
+              "passed": true,
+              "detail": "line_lengths=[116, 116, 116, 116]"
+            }
+          ],
+          "warnings": []
+        },
+        "console_errors": []
+      },
+      "rubric_tree": {
+        "executability_gate": {
+          "description": "Whether the submitted HTML can be opened and rendered as an executable chart page.",
+          "children": [
+            {
+              "id": "exec_html_loads",
+              "item": "html_file",
+              "aspect": "loadability",
+              "expected": "The HTML file opens in a browser without fatal runtime errors.",
+              "children": null
+            },
+            {
+              "id": "exec_chart_renders",
+              "item": "chart",
+              "aspect": "rendering",
+              "expected": "The page renders a visible line chart with the expected marks and text.",
+              "children": null
+            },
+            {
+              "id": "exec_offline_runtime",
+              "item": "runtime",
+              "aspect": "offline_execution",
+              "expected": "The chart renders without depending on unavailable remote resources.",
+              "children": null
+            },
+            {
+              "id": "exec_container_fit",
+              "item": "container",
+              "aspect": "viewport_fit",
+              "expected": "The chart fits within the specified viewport and chart container.",
+              "children": null
+            }
+          ]
+        },
+        "data_fidelity": {
+          "description": "Whether the rendered chart faithfully represents the provided data file.",
+          "children": [
+            {
+              "description": "Schema, records, and domain.",
+              "children": [
+                {
+                  "id": "data_schema_columns",
+                  "item": "data_file",
+                  "aspect": "exact_match",
+                  "expected": "The chart is based on the provided data file columns exactly: Date, Gross value added, Hours worked, Output per hour worked, Output per hour worked trend.",
+                  "children": null
+                },
+                {
+                  "id": "data_record_count",
+                  "item": "data_file",
+                  "aspect": "record_count",
+                  "expected": "The visualization accounts for all 116 non-empty data rows rather than dropping or fabricating rows.",
+                  "children": null
+                },
+                {
+                  "id": "data_first_last_records",
+                  "item": "data_file",
+                  "aspect": "range_match",
+                  "expected": "The displayed data domain is consistent with the first record ['Q1 1997', '100', '100', '100', ''] and last record ['Q4 2025', '166.1', '125.1', '132.7', '134.2'].",
+                  "children": null
+                },
+                {
+                  "id": "data_time_range",
+                  "item": "x_axis",
+                  "aspect": "time_range",
+                  "expected": "The x-axis uses the date column as the temporal domain and preserves chronological ordering.",
+                  "children": null
+                },
+                {
+                  "id": "data_no_fabrication",
+                  "item": "data_file",
+                  "aspect": "no_fabrication",
+                  "expected": "For this line (multi_series_with_legend) task based on 116 rows using Date, Gross value added, Hours worked, Output per hour worked, Output per hour worked trend, the rendered chart should only present visible data records, categories/groups, series, regions, nodes, links, intervals, dates, and numeric values that come from the official data files or from derivations explicitly requested by the task. It must not add extra visible records, categories, series, regions, nodes, links, intervals, dates, or numeric values as if they were data. Axis ticks, gridline labels, rounded scale endpoints, continuous visual-map tick labels, legend labels, units, titles, subtitles, annotations, and control labels are acceptable presentation aids and should not be counted as fabricated data records unless they are presented as actual data marks or data labels.",
+                  "children": null
+                }
+              ]
+            },
+            {
+              "description": "Visual encodings.",
+              "children": [
+                {
+                  "id": "data_visual_mapping",
+                  "item": "mark",
+                  "aspect": "mapping_match",
+                  "expected": "For this line (multi_series_with_legend) task based on 116 rows using Date, Gross value added, Hours worked, Output per hour worked, Output per hour worked trend, visible marks must encode the official data rather than arbitrary styling. The x-domain must follow the official date/year/order column, y-positions must encode the corresponding official numeric values, and each line or point must remain tied to its correct series/entity. Do not fail this item solely for static styling, label clipping, overlap, or layout issues unless those issues prevent verifying the required data marks or values.",
+                  "children": null
+                }
+              ]
+            }
+          ]
+        },
+        "static_visual_correctness": {
+          "description": "Whether the default visual state matches the intended chart design and reference visual characteristics.",
+          "children": [
+            {
+              "description": "Multi-series quarterly line composition.",
+              "children": [
+                {
+                  "id": "static_single_line_panel",
+                  "item": "chart_container",
+                  "aspect": "layout",
+                  "expected": "The default view contains one multi-series quarterly line chart centered in the 900x600 frame, with title, subtitle, top legend, plot, bottom slider, and lower-left note kept in one coherent chart.",
+                  "children": null
+                },
+                {
+                  "id": "static_title_text",
+                  "item": "title",
+                  "aspect": "presence",
+                  "expected": "The title 'Quarterly productivity indicators' is left-aligned near the upper-left in large bold dark text.",
+                  "children": null
+                },
+                {
+                  "id": "static_subtitle_text",
+                  "item": "subtitle",
+                  "aspect": "presence",
+                  "expected": "The subtitle 'Indexed output, labor hours, and output-per-hour show how productivity diverges over time.' appears below the title in small muted text and does not collide with the legend or plot.",
+                  "children": null
+                },
+                {
+                  "id": "static_source_note",
+                  "item": "source_note",
+                  "aspect": "presence",
+                  "expected": "The lower-left note reads 'Index baseline: 1997 Q1 = 100; dashed line marks the trend.' below the slider in muted small text.",
+                  "children": null
+                },
+                {
+                  "id": "static_background_color",
+                  "item": "chart_background",
+                  "aspect": "color",
+                  "expected": "The background remains #ffffff with light horizontal gridlines and no decorative cards or side panels.",
+                  "children": null
+                }
+              ]
+            },
+            {
+              "description": "Axes, legend, and time-window slider.",
+              "children": [
+                {
+                  "id": "static_top_legend_labels",
+                  "item": "legend",
+                  "aspect": "text_presence",
+                  "expected": "A horizontal legend row appears below the subtitle and lists every canonical series: Gross value added, Hours worked, Output per hour worked, Output per hour worked trend.",
+                  "children": null
+                },
+                {
+                  "id": "static_legend_default_selection",
+                  "item": "legend",
+                  "aspect": "default_state",
+                  "expected": "Every legend item is selected in the default state according to the canonical selected map {'Gross value added': True, 'Hours worked': True, 'Output per hour worked': True, 'Output per hour worked trend': True}.",
+                  "children": null
+                },
+                {
+                  "id": "static_x_axis_quarter_range",
+                  "item": "axis_x",
+                  "aspect": "range_match",
+                  "expected": "The x-axis uses quarterly labels from Q1 1997 to Q4 2025, with readable sparse ticks.",
+                  "children": null
+                },
+                {
+                  "id": "static_y_axis_domain",
+                  "item": "axis_y",
+                  "aspect": "scale_domain",
+                  "expected": "The y-axis uses the canonical fixed domain [88, 175] and light horizontal gridlines colored #E5EAF0.",
+                  "children": null
+                },
+                {
+                  "id": "static_bottom_time_window_slider",
+                  "item": "range_control",
+                  "aspect": "presence_and_style",
+                  "expected": "A pale blue bottom dataZoom slider sits below the x-axis, aligned to the main plot width and preserving the extra right lane used for endpoint labels.",
+                  "children": null
+                }
+              ]
+            },
+            {
+              "description": "Line styling, labels, and annotations.",
+              "children": [
+                {
+                  "id": "static_line_series_count",
+                  "item": "line_mark",
+                  "aspect": "presence",
+                  "expected": "The chart renders exactly 4 line series over the shared quarterly axis.",
+                  "children": null
+                },
+                {
+                  "id": "static_line_color_style_mapping",
+                  "item": "color_palette",
+                  "aspect": "mapping_consistency",
+                  "expected": "Series styles follow the canonical mapping: Gross value added=#2F6DB2/solid/circle, Hours worked=#30A2DA/solid/circle, Output per hour worked=#113A5C/solid/circle, Output per hour worked trend=#18A999/dashed/circle.",
+                  "children": null
+                },
+                {
+                  "id": "static_line_curve_and_fill_style",
+                  "item": "line_mark",
+                  "aspect": "curve_and_fill",
+                  "expected": "The productivity series are drawn as smooth quarterly lines with larger circular markers; the trend series is dashed while the other visible series are solid.",
+                  "children": null
+                },
+                {
+                  "id": "static_direct_labels_or_annotations",
+                  "item": "direct_label",
+                  "aspect": "presence_or_absence",
+                  "expected": "Right-edge endpoint labels identify the visible series, including 'Gross value added', 'Hours worked', 'Output per hour worked', and the dashed 'Output per hour worked trend', without severe clipping.",
+                  "children": null
+                },
+                {
+                  "id": "static_series_1_style",
+                  "item": "line_mark",
+                  "aspect": "series_style",
+                  "expected": "The 'Gross value added' series uses solid line styling, circle markers, and the canonical color #2F6DB2.",
+                  "children": null
+                },
+                {
+                  "id": "static_series_2_style",
+                  "item": "line_mark",
+                  "aspect": "series_style",
+                  "expected": "The 'Hours worked' series uses solid line styling, circle markers, and the canonical color #30A2DA.",
+                  "children": null
+                },
+                {
+                  "id": "static_series_3_style",
+                  "item": "line_mark",
+                  "aspect": "series_style",
+                  "expected": "The 'Output per hour worked' series uses solid line styling, circle markers, and the canonical color #113A5C.",
+                  "children": null
+                },
+                {
+                  "id": "static_series_4_style",
+                  "item": "line_mark",
+                  "aspect": "series_style",
+                  "expected": "The 'Output per hour worked trend' series uses dashed line styling, circle markers, and the canonical color #18A999.",
+                  "children": null
+                }
+              ]
+            }
+          ]
+        },
+        "interaction_correctness": {
+          "description": "Whether the task-specified interactions produce the required feedback.",
+          "children": [
+            {
+              "description": "Task interactions.",
+              "children": [
+                {
+                  "id": "interaction_01_tooltip_trigger",
+                  "trigger": "hover",
+                  "target": "series_line",
+                  "effect": "event_response",
+                  "expected": "The chart responds when the evaluator performs hover on series_line.",
+                  "children": null
+                },
+                {
+                  "id": "interaction_01_tooltip_expected_effect",
+                  "trigger": "hover",
+                  "target": "series_line",
+                  "effect": "tooltip",
+                  "expected": "Hovering near a visible line point shows quarter and metric value in the tooltip.",
+                  "children": null
+                },
+                {
+                  "id": "interaction_01_tooltip_tooltip_content",
+                  "trigger": "hover",
+                  "target": "series_line",
+                  "effect": "show_tooltip_content",
+                  "expected": "The tooltip includes the relevant category/time/entity context and the corresponding numeric value from the data file.",
+                  "children": null
+                },
+                {
+                  "id": "interaction_02_legend_toggle_trigger",
+                  "trigger": "click",
+                  "target": "legend_item",
+                  "effect": "event_response",
+                  "expected": "The chart responds when the evaluator performs click on legend_item.",
+                  "children": null
+                },
+                {
+                  "id": "interaction_02_legend_toggle_expected_effect",
+                  "trigger": "click",
+                  "target": "legend_item",
+                  "effect": "legend_toggle",
+                  "expected": "Clicking a legend item toggles the visibility of its corresponding series, including enabling the trend line.",
+                  "children": null
+                },
+                {
+                  "id": "interaction_02_legend_toggle_toggle_visibility",
+                  "trigger": "click",
+                  "target": "legend_item",
+                  "effect": "toggle_visibility",
+                  "expected": "The interaction changes only the selected group or series visibility state rather than hiding unrelated groups by mistake.",
+                  "children": null
+                },
+                {
+                  "id": "interaction_03_range_resize_trigger",
+                  "trigger": "drag_or_mousewheel",
+                  "target": "time_window",
+                  "effect": "event_response",
+                  "expected": "The chart responds when the evaluator performs drag_or_mousewheel on time_window.",
+                  "children": null
+                },
+                {
+                  "id": "interaction_03_range_resize_expected_effect",
+                  "trigger": "drag_or_mousewheel",
+                  "target": "time_window",
+                  "effect": "range_resize",
+                  "expected": "Dragging either end handle of the bottom time-window slider or using the mouse wheel over the chart changes the visible quarter range size while preserving the chart's line styles and y-axis domain.",
+                  "children": null
+                },
+                {
+                  "id": "interaction_03_range_resize_window_size_changes",
+                  "trigger": "drag_or_mousewheel",
+                  "target": "time_window",
+                  "effect": "time_window_size_change",
+                  "expected": "The selected time-window width changes after dragging a slider handle or using mouse-wheel zoom; the start and/or end of the visible x-range updates while the chart keeps the same y-axis domain and line styling.",
+                  "children": null
+                },
+                {
+                  "id": "interaction_03_range_resize_preserve_axes_or_layout",
+                  "trigger": "drag_or_mousewheel",
+                  "target": "time_window",
+                  "effect": "preserve_layout",
+                  "expected": "The interaction preserves the chart's axis/grid layout and does not rescale or shift the main plotting region unexpectedly.",
+                  "children": null
+                },
+                {
+                  "id": "interaction_04_range_pan_trigger",
+                  "trigger": "drag",
+                  "target": "time_window_body",
+                  "effect": "event_response",
+                  "expected": "The chart responds when the evaluator performs drag on time_window_body.",
+                  "children": null
+                },
+                {
+                  "id": "interaction_04_range_pan_expected_effect",
+                  "trigger": "drag",
+                  "target": "time_window_body",
+                  "effect": "range_pan",
+                  "expected": "Dragging the selected body of the bottom time-window slider pans the visible quarter range left or right without changing the selected window size.",
+                  "children": null
+                },
+                {
+                  "id": "interaction_04_range_pan_window_position_changes",
+                  "trigger": "drag",
+                  "target": "time_window_body",
+                  "effect": "time_window_position_change",
+                  "expected": "The selected time-window body moves left or right after dragging; the visible x-range start and end both shift while the approximate window size remains stable.",
+                  "children": null
+                },
+                {
+                  "id": "interaction_no_layout_shift",
+                  "trigger": "interaction",
+                  "target": "line",
+                  "effect": "stability",
+                  "expected": "Interactions do not permanently shift the layout, corrupt labels, or leave unrelated marks in an incorrect state.",
+                  "children": null
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "benchmark_task_id": "iC2C-C023-T05",
+      "legacy_task_id": "seed_0023_d05",
+      "difficulty": {
+        "version": "intrinsic_v1",
+        "label": "medium",
+        "score": 63,
+        "interaction_specification": 29,
+        "target_grounding": 16,
+        "visual_specification": 16,
+        "data_transformation": 2,
+        "signals": {
+          "semantic_action_count": 4,
+          "distinct_effect_count": 10,
+          "distinct_target_count": 4,
+          "data_rubric_leaf_count": 6,
+          "static_rubric_leaf_count": 18,
+          "interaction_rubric_leaf_count": 14,
+          "transformation_aspect_count": 0,
+          "data_file_count": 1
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,708 @@
+{
+  "seed_id": "seed_0007",
+  "rubric_version": "v2_item_aspect_effect",
+  "design_guideline": "docs/benchmark/rubric-design-guidelines.md",
+  "score_reporting": {
+    "executability_gate": "hard_gate",
+    "reported_scores": [
+      "data_score",
+      "static_score",
+      "interaction_score"
+    ],
+    "aggregation": "Report the three scored dimensions separately; do not force a final combined score."
+  },
+  "task_count": 2,
+  "tasks": {
+    "seed_0007_d02": {
+      "task_summary": {
+        "chart_form": "heatmap",
+        "layout": "single_view_with_visual_map",
+        "data_family": "matrix",
+        "data_semantics": "5 rows using Weekday, Inbound Dock, Picking, Packing, Labeling, Quality Check, and 5 more",
+        "visual_intent": "heatmap chart for Fulfillment batches completed per station per shift block, matching the reference screenshot's layout, text hierarchy, and mark styling",
+        "interaction_intent": "1. tooltip: hover heatmap_cell. Expected effect: Hovering over a heatmap cell shows the station, shift block, and encoded value. 2. highlight: hover heatmap_cell. Expected effect: Hovering over a heatmap cell applies an emphasis border to that cell while preserving the heatmap and visual-map layout. 3. value_indicator: hover heatmap_cell. Expected effect: Hovering over a heatmap cell shows an indicator on the visual-map scale at the corresponding encoded value, with the value label visible near the scale."
+      },
+      "canonical_interaction_verification": {
+        "status": "verified",
+        "evidence_path": "benchmark/rubrics/_evidence/seed_0007/interaction_verification.json",
+        "verified_interactions": [
+          {
+            "trigger": "hover_or_highlight",
+            "target": "primary_mark",
+            "series_index": 0,
+            "data_index": 3,
+            "before_screenshot": "benchmark/rubrics/_evidence/seed_0007/seed_0007_d02_interaction_before.png",
+            "after_hover_screenshot": "benchmark/rubrics/_evidence/seed_0007/seed_0007_d02_interaction_after.png",
+            "observed_text": "Fulfillment batches completed per station per shift block\n\nHover cells to inspect weekday-station throughput details.\n\nLabeling\nMonday\n71 batches\n---\nFulfillment batches completed per station per shift block\n\nHover cells to inspect weekday-station throughput details.\n\nLabeling\nMonday\n71 batches\n---\nLabeling\nMonday\n71 batches\n---\nLabeling\nMonday\n71 batches\n---\nLabeling\nMonday\n71 batches\n---\nLabeling\n---\nMonday\n---\n71 batches",
+            "verified_effects": [
+              "show_tooltip_or_highlight",
+              "highlight_feedback",
+              "visual_map_value_indicator"
+            ]
+          }
+        ],
+        "data_checks": {
+          "status": "passed",
+          "checks": [
+            {
+              "name": "heatmap_cell_count_matches_matrix",
+              "passed": true,
+              "detail": "chart=50 matrix=50"
+            }
+          ],
+          "warnings": []
+        },
+        "console_errors": []
+      },
+      "rubric_tree": {
+        "executability_gate": {
+          "description": "Whether the submitted HTML can be opened and rendered as an executable chart page.",
+          "children": [
+            {
+              "id": "exec_html_loads",
+              "item": "html_file",
+              "aspect": "loadability",
+              "expected": "The HTML file opens in a browser without fatal runtime errors.",
+              "children": null
+            },
+            {
+              "id": "exec_chart_renders",
+              "item": "chart",
+              "aspect": "rendering",
+              "expected": "The page renders a visible heatmap chart with the expected marks and text.",
+              "children": null
+            },
+            {
+              "id": "exec_offline_runtime",
+              "item": "runtime",
+              "aspect": "offline_execution",
+              "expected": "The chart renders without depending on unavailable remote resources.",
+              "children": null
+            },
+            {
+              "id": "exec_container_fit",
+              "item": "container",
+              "aspect": "viewport_fit",
+              "expected": "The chart fits within the specified viewport and chart container.",
+              "children": null
+            }
+          ]
+        },
+        "data_fidelity": {
+          "description": "Whether the rendered chart faithfully represents the provided data file.",
+          "children": [
+            {
+              "description": "Schema, records, and domain.",
+              "children": [
+                {
+                  "id": "data_schema_columns",
+                  "item": "data_file",
+                  "aspect": "exact_match",
+                  "expected": "The chart is based on the provided data file columns exactly: Weekday, Inbound Dock, Picking, Packing, Labeling, Quality Check, Returns, Sortation, Inventory, Loading, Dispatch.",
+                  "children": null
+                },
+                {
+                  "id": "data_record_count",
+                  "item": "data_file",
+                  "aspect": "record_count",
+                  "expected": "The visualization accounts for all 5 non-empty data rows rather than dropping or fabricating rows.",
+                  "children": null
+                },
+                {
+                  "id": "data_first_last_records",
+                  "item": "data_file",
+                  "aspect": "range_match",
+                  "expected": "The displayed data domain is consistent with the first record ['Monday', 84, 126, 98, 71, 62, 43, 109, 76, 88, 120] and last record ['Friday', 96, 141, 123, 92, 78, 64, 128, 90, 102, 144].",
+                  "children": null
+                },
+                {
+                  "id": "data_heatmap_matrix_mapping",
+                  "item": "heatmap_cell",
+                  "aspect": "mapping_match",
+                  "expected": "Each matrix value from the weekday/region rows and shift/window columns is represented as a heatmap cell with matching color intensity.",
+                  "children": null
+                },
+                {
+                  "id": "data_no_fabrication",
+                  "item": "data_file",
+                  "aspect": "no_fabrication",
+                  "expected": "For this heatmap (single_view_with_visual_map) task based on 5 rows using Weekday, Inbound Dock, Picking, Packing, Labeling, Quality Check, and 5 more, the rendered chart should only present visible data records, categories/groups, series, regions, nodes, links, intervals, dates, and numeric values that come from the official data files or from derivations explicitly requested by the task. It must not add extra visible records, categories, series, regions, nodes, links, intervals, dates, or numeric values as if they were data. Axis ticks, gridline labels, rounded scale endpoints, continuous visual-map tick labels, legend labels, units, titles, subtitles, annotations, and control labels are acceptable presentation aids and should not be counted as fabricated data records unless they are presented as actual data marks or data labels.",
+                  "children": null
+                }
+              ]
+            },
+            {
+              "description": "Visual encodings.",
+              "children": [
+                {
+                  "id": "data_visual_mapping",
+                  "item": "mark",
+                  "aspect": "mapping_match",
+                  "expected": "For this heatmap (single_view_with_visual_map) task based on 5 rows using Weekday, Inbound Dock, Picking, Packing, Labeling, Quality Check, and 5 more, visible marks must encode the official data rather than arbitrary styling. Each visible cell must correspond to an official row/column or category pair, and color intensity must correspond directionally to the official numeric value. Do not fail this item solely for static styling, label clipping, overlap, or layout issues unless those issues prevent verifying the required data marks or values.",
+                  "children": null
+                }
+              ]
+            }
+          ]
+        },
+        "static_visual_correctness": {
+          "description": "Whether the default visual state matches the intended chart design and reference visual characteristics.",
+          "children": [
+            {
+              "description": "Overall composition.",
+              "children": [
+                {
+                  "id": "static_single_heatmap_panel",
+                  "item": "chart_container",
+                  "aspect": "layout",
+                  "expected": "The default view is one heatmap panel with a single matrix grid and one quantitative visual-map scale, not multiple unrelated panels.",
+                  "children": null
+                },
+                {
+                  "id": "static_heatmap_spacing",
+                  "item": "plot_area",
+                  "aspect": "spacing",
+                  "expected": "The title, subtitle, axis labels, heatmap body, and visual-map scale are separated enough to avoid severe overlap.",
+                  "children": null
+                }
+              ]
+            },
+            {
+              "description": "Text, axes, and scale labels.",
+              "children": [
+                {
+                  "id": "static_title_text",
+                  "item": "title",
+                  "aspect": "presence",
+                  "expected": "The default view shows the exact chart title 'Fulfillment batches completed per station per shift block' near the top of the chart.",
+                  "children": null
+                },
+                {
+                  "id": "static_subtitle_text",
+                  "item": "subtitle",
+                  "aspect": "presence",
+                  "expected": "The default view includes the visible subtitle text 'Hover cells to inspect weekday-station throughput details.' below the title without colliding with the heatmap grid.",
+                  "children": null
+                },
+                {
+                  "id": "static_axis_category_labels",
+                  "item": "axis_label",
+                  "aspect": "text_presence",
+                  "expected": "The x-axis category labels include exactly: Inbound Dock, Picking, Packing, Labeling, Quality Check, Returns, Sortation, Inventory, Loading, Dispatch; the y-axis category labels include exactly: Monday, Tuesday, Wednesday, Thursday, Friday.",
+                  "children": null
+                },
+                {
+                  "id": "static_no_categorical_legend",
+                  "item": "legend",
+                  "aspect": "absence",
+                  "expected": "The default view does not add a categorical legend; quantitative color meaning is communicated by the visual-map scale.",
+                  "children": null
+                }
+              ]
+            },
+            {
+              "description": "Color, cells, and visual-map styling.",
+              "children": [
+                {
+                  "id": "static_heatmap_matrix_form",
+                  "item": "heatmap_cell",
+                  "aspect": "form",
+                  "expected": "The primary visualization is a 5 by 10 heatmap matrix with one rectangular cell for each row-column combination.",
+                  "children": null
+                },
+                {
+                  "id": "static_cell_value_labels",
+                  "item": "data_label",
+                  "aspect": "presence",
+                  "expected": "Each heatmap cell shows a centered numeric value label in dark bold text.",
+                  "children": null
+                },
+                {
+                  "id": "static_heatmap_color_scale",
+                  "item": "heatmap_cell",
+                  "aspect": "color_mapping",
+                  "expected": "Cell fill color is mapped through the visual-map range 40-150 using the color ramp #eef7ff, #2f7de1.",
+                  "children": null
+                },
+                {
+                  "id": "static_cell_separator_style",
+                  "item": "heatmap_cell",
+                  "aspect": "stroke",
+                  "expected": "Cells are separated by thin white borders so adjacent matrix values remain visually distinct.",
+                  "children": null
+                },
+                {
+                  "id": "static_visual_map_position",
+                  "item": "visual_map",
+                  "aspect": "position",
+                  "expected": "The visual-map scale is vertical and positioned in the same side/bottom region as the canonical screenshot.",
+                  "children": null
+                },
+                {
+                  "id": "static_visual_map_ticks",
+                  "item": "visual_map",
+                  "aspect": "labeling",
+                  "expected": "The visual-map scale shows the tick labels 40, 50, 75, 100, 125, 150 along the color bar.",
+                  "children": null
+                }
+              ]
+            }
+          ]
+        },
+        "interaction_correctness": {
+          "description": "Whether the task-specified interactions produce the required feedback.",
+          "children": [
+            {
+              "description": "Task interactions.",
+              "children": [
+                {
+                  "id": "interaction_01_tooltip_trigger",
+                  "trigger": "hover",
+                  "target": "heatmap_cell",
+                  "effect": "event_response",
+                  "expected": "The chart responds when the evaluator performs hover on heatmap_cell.",
+                  "children": null
+                },
+                {
+                  "id": "interaction_01_tooltip_expected_effect",
+                  "trigger": "hover",
+                  "target": "heatmap_cell",
+                  "effect": "tooltip",
+                  "expected": "Hovering over a heatmap cell shows the station, shift block, and encoded value.",
+                  "children": null
+                },
+                {
+                  "id": "interaction_01_tooltip_tooltip_content",
+                  "trigger": "hover",
+                  "target": "heatmap_cell",
+                  "effect": "show_tooltip_content",
+                  "expected": "The tooltip includes the relevant category/time/entity context and the corresponding numeric value from the data file.",
+                  "children": null
+                },
+                {
+                  "id": "interaction_02_highlight_trigger",
+                  "trigger": "hover",
+                  "target": "heatmap_cell",
+                  "effect": "event_response",
+                  "expected": "The chart responds when the evaluator performs hover on heatmap_cell.",
+                  "children": null
+                },
+                {
+                  "id": "interaction_02_highlight_expected_effect",
+                  "trigger": "hover",
+                  "target": "heatmap_cell",
+                  "effect": "highlight",
+                  "expected": "Hovering over a heatmap cell applies an emphasis border to that cell while preserving the heatmap and visual-map layout.",
+                  "children": null
+                },
+                {
+                  "id": "interaction_02_highlight_preserve_axes_or_layout",
+                  "trigger": "hover",
+                  "target": "heatmap_cell",
+                  "effect": "preserve_layout",
+                  "expected": "The interaction preserves the chart's axis/grid layout and does not rescale or shift the main plotting region unexpectedly.",
+                  "children": null
+                },
+                {
+                  "id": "interaction_02_highlight_highlight_feedback",
+                  "trigger": "hover",
+                  "target": "heatmap_cell",
+                  "effect": "highlight",
+                  "expected": "The target mark receives visible emphasis while unrelated marks remain visually subordinate.",
+                  "children": null
+                },
+                {
+                  "id": "interaction_03_value_indicator_trigger",
+                  "trigger": "hover",
+                  "target": "heatmap_cell",
+                  "effect": "event_response",
+                  "expected": "The chart responds when the evaluator performs hover on heatmap_cell.",
+                  "children": null
+                },
+                {
+                  "id": "interaction_03_value_indicator_expected_effect",
+                  "trigger": "hover",
+                  "target": "heatmap_cell",
+                  "effect": "value_indicator",
+                  "expected": "Hovering over a heatmap cell shows an indicator on the visual-map scale at the corresponding encoded value, with the value label visible near the scale.",
+                  "children": null
+                },
+                {
+                  "id": "interaction_no_layout_shift",
+                  "trigger": "interaction",
+                  "target": "heatmap",
+                  "effect": "stability",
+                  "expected": "Interactions do not permanently shift the layout, corrupt labels, or leave unrelated marks in an incorrect state.",
+                  "children": null
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "benchmark_task_id": "iC2C-C007-T02",
+      "legacy_task_id": "seed_0007_d02",
+      "difficulty": {
+        "version": "intrinsic_v1",
+        "label": "easy",
+        "score": 35,
+        "interaction_specification": 12,
+        "target_grounding": 12,
+        "visual_specification": 9,
+        "data_transformation": 2,
+        "signals": {
+          "semantic_action_count": 1,
+          "distinct_effect_count": 6,
+          "distinct_target_count": 1,
+          "data_rubric_leaf_count": 6,
+          "static_rubric_leaf_count": 12,
+          "interaction_rubric_leaf_count": 10,
+          "transformation_aspect_count": 0,
+          "data_file_count": 1
+        }
+      }
+    },
+    "seed_0007_d06": {
+      "task_summary": {
+        "chart_form": "heatmap",
+        "layout": "single_view_with_visual_map",
+        "data_family": "matrix",
+        "data_semantics": "5 rows using Region pod, Week 01, Week 02, Week 03, Week 04, Week 05, and 3 more",
+        "visual_intent": "heatmap chart for Alert density per region pod and incident window, matching the reference screenshot's layout, text hierarchy, and mark styling",
+        "interaction_intent": "1. tooltip: hover heatmap_cell. Expected effect: Hovering over a heatmap cell shows the region pod, incident window, and encoded value. 2. highlight: hover heatmap_cell. Expected effect: Hovering over a heatmap cell applies an emphasis border to that cell while preserving the heatmap and visual-map layout. 3. value_indicator: hover heatmap_cell. Expected effect: Hovering over a heatmap cell shows an indicator on the visual-map scale at the corresponding encoded value, with the value label visible near the scale."
+      },
+      "canonical_interaction_verification": {
+        "status": "verified",
+        "evidence_path": "benchmark/rubrics/_evidence/seed_0007/interaction_verification.json",
+        "verified_interactions": [
+          {
+            "trigger": "hover_or_highlight",
+            "target": "primary_mark",
+            "series_index": 0,
+            "data_index": 3,
+            "before_screenshot": "benchmark/rubrics/_evidence/seed_0007/seed_0007_d06_interaction_before.png",
+            "after_hover_screenshot": "benchmark/rubrics/_evidence/seed_0007/seed_0007_d06_interaction_after.png",
+            "observed_text": "Alert density per region pod and incident window\n\nLayout variant with expanded primary grid and compact header strip.\n\nWeek 04\nNorthwest\n17 sales\n---\nAlert density per region pod and incident window\n\nLayout variant with expanded primary grid and compact header strip.\n\nWeek 04\nNorthwest\n17 sales\n---\nWeek 04\nNorthwest\n17 sales\n---\nWeek 04\nNorthwest\n17 sales\n---\nWeek 04\nNorthwest\n17 sales\n---\nWeek 04\n---\nNorthwest\n---\n17 sales",
+            "verified_effects": [
+              "show_tooltip_or_highlight",
+              "highlight_feedback",
+              "visual_map_value_indicator"
+            ]
+          }
+        ],
+        "data_checks": {
+          "status": "passed",
+          "checks": [
+            {
+              "name": "heatmap_cell_count_matches_matrix",
+              "passed": true,
+              "detail": "chart=40 matrix=40"
+            }
+          ],
+          "warnings": []
+        },
+        "console_errors": []
+      },
+      "rubric_tree": {
+        "executability_gate": {
+          "description": "Whether the submitted HTML can be opened and rendered as an executable chart page.",
+          "children": [
+            {
+              "id": "exec_html_loads",
+              "item": "html_file",
+              "aspect": "loadability",
+              "expected": "The HTML file opens in a browser without fatal runtime errors.",
+              "children": null
+            },
+            {
+              "id": "exec_chart_renders",
+              "item": "chart",
+              "aspect": "rendering",
+              "expected": "The page renders a visible heatmap chart with the expected marks and text.",
+              "children": null
+            },
+            {
+              "id": "exec_offline_runtime",
+              "item": "runtime",
+              "aspect": "offline_execution",
+              "expected": "The chart renders without depending on unavailable remote resources.",
+              "children": null
+            },
+            {
+              "id": "exec_container_fit",
+              "item": "container",
+              "aspect": "viewport_fit",
+              "expected": "The chart fits within the specified viewport and chart container.",
+              "children": null
+            }
+          ]
+        },
+        "data_fidelity": {
+          "description": "Whether the rendered chart faithfully represents the provided data file.",
+          "children": [
+            {
+              "description": "Schema, records, and domain.",
+              "children": [
+                {
+                  "id": "data_schema_columns",
+                  "item": "data_file",
+                  "aspect": "exact_match",
+                  "expected": "The chart is based on the provided data file columns exactly: Region pod, Week 01, Week 02, Week 03, Week 04, Week 05, Week 06, Week 07, Week 08.",
+                  "children": null
+                },
+                {
+                  "id": "data_record_count",
+                  "item": "data_file",
+                  "aspect": "record_count",
+                  "expected": "The visualization accounts for all 5 non-empty data rows rather than dropping or fabricating rows.",
+                  "children": null
+                },
+                {
+                  "id": "data_first_last_records",
+                  "item": "data_file",
+                  "aspect": "range_match",
+                  "expected": "The displayed data domain is consistent with the first record ['Northwest', 12, 14, 13, 17, 19, 18, 16, 15] and last record ['Island', 10, 9, 11, 12, 14, 15, 13, 12].",
+                  "children": null
+                },
+                {
+                  "id": "data_heatmap_matrix_mapping",
+                  "item": "heatmap_cell",
+                  "aspect": "mapping_match",
+                  "expected": "Each matrix value from the weekday/region rows and shift/window columns is represented as a heatmap cell with matching color intensity.",
+                  "children": null
+                },
+                {
+                  "id": "data_no_fabrication",
+                  "item": "data_file",
+                  "aspect": "no_fabrication",
+                  "expected": "For this heatmap (single_view_with_visual_map) task based on 5 rows using Region pod, Week 01, Week 02, Week 03, Week 04, Week 05, and 3 more, the rendered chart should only present visible data records, categories/groups, series, regions, nodes, links, intervals, dates, and numeric values that come from the official data files or from derivations explicitly requested by the task. It must not add extra visible records, categories, series, regions, nodes, links, intervals, dates, or numeric values as if they were data. Axis ticks, gridline labels, rounded scale endpoints, continuous visual-map tick labels, legend labels, units, titles, subtitles, annotations, and control labels are acceptable presentation aids and should not be counted as fabricated data records unless they are presented as actual data marks or data labels.",
+                  "children": null
+                }
+              ]
+            },
+            {
+              "description": "Visual encodings.",
+              "children": [
+                {
+                  "id": "data_visual_mapping",
+                  "item": "mark",
+                  "aspect": "mapping_match",
+                  "expected": "For this heatmap (single_view_with_visual_map) task based on 5 rows using Region pod, Week 01, Week 02, Week 03, Week 04, Week 05, and 3 more, visible marks must encode the official data rather than arbitrary styling. Each visible cell must correspond to an official row/column or category pair, and color intensity must correspond directionally to the official numeric value. Do not fail this item solely for static styling, label clipping, overlap, or layout issues unless those issues prevent verifying the required data marks or values.",
+                  "children": null
+                }
+              ]
+            }
+          ]
+        },
+        "static_visual_correctness": {
+          "description": "Whether the default visual state matches the intended chart design and reference visual characteristics.",
+          "children": [
+            {
+              "description": "Overall composition.",
+              "children": [
+                {
+                  "id": "static_single_heatmap_panel",
+                  "item": "chart_container",
+                  "aspect": "layout",
+                  "expected": "The default view is one heatmap panel with a single matrix grid and one quantitative visual-map scale, not multiple unrelated panels.",
+                  "children": null
+                },
+                {
+                  "id": "static_heatmap_spacing",
+                  "item": "plot_area",
+                  "aspect": "spacing",
+                  "expected": "The title, subtitle, axis labels, heatmap body, and visual-map scale are separated enough to avoid severe overlap.",
+                  "children": null
+                }
+              ]
+            },
+            {
+              "description": "Text, axes, and scale labels.",
+              "children": [
+                {
+                  "id": "static_title_text",
+                  "item": "title",
+                  "aspect": "presence",
+                  "expected": "The default view shows the exact chart title 'Alert density per region pod and incident window' near the top of the chart.",
+                  "children": null
+                },
+                {
+                  "id": "static_subtitle_text",
+                  "item": "subtitle",
+                  "aspect": "presence",
+                  "expected": "The default view includes the visible subtitle text 'Layout variant with expanded primary grid and compact header strip.' below the title without colliding with the heatmap grid.",
+                  "children": null
+                },
+                {
+                  "id": "static_axis_category_labels",
+                  "item": "axis_label",
+                  "aspect": "text_presence",
+                  "expected": "The x-axis category labels include exactly: Week 01, Week 02, Week 03, Week 04, Week 05, Week 06, Week 07, Week 08; the y-axis category labels include exactly: Northwest, Central, Coastal, Frontier, Island.",
+                  "children": null
+                },
+                {
+                  "id": "static_no_categorical_legend",
+                  "item": "legend",
+                  "aspect": "absence",
+                  "expected": "The default view does not add a categorical legend; quantitative color meaning is communicated by the visual-map scale.",
+                  "children": null
+                }
+              ]
+            },
+            {
+              "description": "Color, cells, and visual-map styling.",
+              "children": [
+                {
+                  "id": "static_heatmap_matrix_form",
+                  "item": "heatmap_cell",
+                  "aspect": "form",
+                  "expected": "The primary visualization is a 5 by 8 heatmap matrix with one rectangular cell for each row-column combination.",
+                  "children": null
+                },
+                {
+                  "id": "static_cell_value_labels",
+                  "item": "data_label",
+                  "aspect": "presence",
+                  "expected": "Each heatmap cell shows a centered numeric value label in dark bold text.",
+                  "children": null
+                },
+                {
+                  "id": "static_heatmap_color_scale",
+                  "item": "heatmap_cell",
+                  "aspect": "color_mapping",
+                  "expected": "Cell fill color is mapped through the visual-map range 6.0-24.0 using the color ramp #ffffff, #dc2626.",
+                  "children": null
+                },
+                {
+                  "id": "static_cell_separator_style",
+                  "item": "heatmap_cell",
+                  "aspect": "stroke",
+                  "expected": "Cells are separated by thin white borders so adjacent matrix values remain visually distinct.",
+                  "children": null
+                },
+                {
+                  "id": "static_visual_map_position",
+                  "item": "visual_map",
+                  "aspect": "position",
+                  "expected": "The visual-map scale is horizontal and positioned in the same side/bottom region as the canonical screenshot.",
+                  "children": null
+                }
+              ]
+            }
+          ]
+        },
+        "interaction_correctness": {
+          "description": "Whether the task-specified interactions produce the required feedback.",
+          "children": [
+            {
+              "description": "Task interactions.",
+              "children": [
+                {
+                  "id": "interaction_01_tooltip_trigger",
+                  "trigger": "hover",
+                  "target": "heatmap_cell",
+                  "effect": "event_response",
+                  "expected": "The chart responds when the evaluator performs hover on heatmap_cell.",
+                  "children": null
+                },
+                {
+                  "id": "interaction_01_tooltip_expected_effect",
+                  "trigger": "hover",
+                  "target": "heatmap_cell",
+                  "effect": "tooltip",
+                  "expected": "Hovering over a heatmap cell shows the region pod, incident window, and encoded value.",
+                  "children": null
+                },
+                {
+                  "id": "interaction_01_tooltip_tooltip_content",
+                  "trigger": "hover",
+                  "target": "heatmap_cell",
+                  "effect": "show_tooltip_content",
+                  "expected": "The tooltip includes the relevant category/time/entity context and the corresponding numeric value from the data file.",
+                  "children": null
+                },
+                {
+                  "id": "interaction_02_highlight_trigger",
+                  "trigger": "hover",
+                  "target": "heatmap_cell",
+                  "effect": "event_response",
+                  "expected": "The chart responds when the evaluator performs hover on heatmap_cell.",
+                  "children": null
+                },
+                {
+                  "id": "interaction_02_highlight_expected_effect",
+                  "trigger": "hover",
+                  "target": "heatmap_cell",
+                  "effect": "highlight",
+                  "expected": "Hovering over a heatmap cell applies an emphasis border to that cell while preserving the heatmap and visual-map layout.",
+                  "children": null
+                },
+                {
+                  "id": "interaction_02_highlight_preserve_axes_or_layout",
+                  "trigger": "hover",
+                  "target": "heatmap_cell",
+                  "effect": "preserve_layout",
+                  "expected": "The interaction preserves the chart's axis/grid layout and does not rescale or shift the main plotting region unexpectedly.",
+                  "children": null
+                },
+                {
+                  "id": "interaction_02_highlight_highlight_feedback",
+                  "trigger": "hover",
+                  "target": "heatmap_cell",
+                  "effect": "highlight",
+                  "expected": "The target mark receives visible emphasis while unrelated marks remain visually subordinate.",
+                  "children": null
+                },
+                {
+                  "id": "interaction_03_value_indicator_trigger",
+                  "trigger": "hover",
+                  "target": "heatmap_cell",
+                  "effect": "event_response",
+                  "expected": "The chart responds when the evaluator performs hover on heatmap_cell.",
+                  "children": null
+                },
+                {
+                  "id": "interaction_03_value_indicator_expected_effect",
+                  "trigger": "hover",
+                  "target": "heatmap_cell",
+                  "effect": "value_indicator",
+                  "expected": "Hovering over a heatmap cell shows an indicator on the visual-map scale at the corresponding encoded value, with the value label visible near the scale.",
+                  "children": null
+                },
+                {
+                  "id": "interaction_no_layout_shift",
+                  "trigger": "interaction",
+                  "target": "heatmap",
+                  "effect": "stability",
+                  "expected": "Interactions do not permanently shift the layout, corrupt labels, or leave unrelated marks in an incorrect state.",
+                  "children": null
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "benchmark_task_id": "iC2C-C007-T06",
+      "legacy_task_id": "seed_0007_d06",
+      "difficulty": {
+        "version": "intrinsic_v1",
+        "label": "easy",
+        "score": 34,
+        "interaction_specification": 12,
+        "target_grounding": 12,
+        "visual_specification": 8,
+        "data_transformation": 2,
+        "signals": {
+          "semantic_action_count": 1,
+          "distinct_effect_count": 6,
+          "distinct_target_count": 1,
+          "data_rubric_leaf_count": 6,
+          "static_rubric_leaf_count": 11,
+          "interaction_rubric_leaf_count": 10,
+          "transformation_aspect_count": 0,
+          "data_file_count": 1
+        }
+      }
+    }
+  }
+}

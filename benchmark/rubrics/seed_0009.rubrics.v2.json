@@ -1,0 +1,1306 @@
+{
+  "seed_id": "seed_0009",
+  "rubric_version": "v2_item_aspect_effect",
+  "design_guideline": "docs/benchmark/rubric-design-guidelines.md",
+  "score_reporting": {
+    "executability_gate": "hard_gate",
+    "reported_scores": [
+      "data_score",
+      "static_score",
+      "interaction_score"
+    ],
+    "aggregation": "Report the three scored dimensions separately; do not force a final combined score."
+  },
+  "task_count": 4,
+  "tasks": {
+    "seed_0009_d01": {
+      "task_summary": {
+        "chart_form": "sankey",
+        "layout": "flow_diagram",
+        "data_family": "source_target_flow",
+        "data_semantics": "12 rows using Sector funding R&D, Sector performing R&D, Amount (£ million)",
+        "visual_intent": "sankey chart for Rebalanced creator journey from acquisition channel to revenue source, matching the reference screenshot's layout, text hierarchy, and mark styling",
+        "interaction_intent": "1. tooltip: hover node_or_link. Expected effect: Hovering over a Sankey node or link shows the relevant node name or source-target flow and the exact flow value in a tooltip. 2. highlight: hover node_or_link. Expected effect: Hovering over a Sankey node or link applies a visible adjacency highlight to the connected flow paths while unrelated nodes and links remain visually subordinate."
+      },
+      "canonical_interaction_verification": {
+        "status": "verified",
+        "evidence_path": "benchmark/rubrics/_evidence/seed_0009/interaction_verification.json",
+        "verified_interactions": [
+          {
+            "trigger": "hover_or_highlight",
+            "target": "primary_mark",
+            "series_index": 0,
+            "data_index": 3,
+            "before_screenshot": "benchmark/rubrics/_evidence/seed_0009/seed_0009_d01_interaction_before.png",
+            "after_hover_screenshot": "benchmark/rubrics/_evidence/seed_0009/seed_0009_d01_interaction_after.png",
+            "observed_text": "Rebalanced creator journey from acquisition channel to revenue source\nCommunity\n---\nRebalanced creator journey from acquisition channel to revenue source\nCommunity\n---\nCommunity\n---\nCommunity\n---\nCommunity\n---\nCommunity",
+            "verified_effects": [
+              "show_tooltip_or_highlight",
+              "highlight_feedback"
+            ]
+          }
+        ],
+        "data_checks": {
+          "status": "passed",
+          "checks": [
+            {
+              "name": "sankey_link_count_matches_rows",
+              "passed": true,
+              "detail": "chart=12 rows=12"
+            }
+          ],
+          "warnings": []
+        },
+        "console_errors": []
+      },
+      "rubric_tree": {
+        "executability_gate": {
+          "description": "Whether the submitted HTML can be opened and rendered as an executable chart page.",
+          "children": [
+            {
+              "id": "exec_html_loads",
+              "item": "html_file",
+              "aspect": "loadability",
+              "expected": "The HTML file opens in a browser without fatal runtime errors.",
+              "children": null
+            },
+            {
+              "id": "exec_chart_renders",
+              "item": "chart",
+              "aspect": "rendering",
+              "expected": "The page renders a visible sankey chart with the expected marks and text.",
+              "children": null
+            },
+            {
+              "id": "exec_offline_runtime",
+              "item": "runtime",
+              "aspect": "offline_execution",
+              "expected": "The chart renders without depending on unavailable remote resources.",
+              "children": null
+            },
+            {
+              "id": "exec_container_fit",
+              "item": "container",
+              "aspect": "viewport_fit",
+              "expected": "The chart fits within the specified viewport and chart container.",
+              "children": null
+            }
+          ]
+        },
+        "data_fidelity": {
+          "description": "Whether the rendered chart faithfully represents the provided data file.",
+          "children": [
+            {
+              "description": "Schema, records, and domain.",
+              "children": [
+                {
+                  "id": "data_schema_columns",
+                  "item": "data_file",
+                  "aspect": "exact_match",
+                  "expected": "The chart is based on the provided data file columns exactly: Sector funding R&D, Sector performing R&D, Amount (£ million).",
+                  "children": null
+                },
+                {
+                  "id": "data_record_count",
+                  "item": "data_file",
+                  "aspect": "record_count",
+                  "expected": "The visualization accounts for all 12 non-empty data rows rather than dropping or fabricating rows.",
+                  "children": null
+                },
+                {
+                  "id": "data_first_last_records",
+                  "item": "data_file",
+                  "aspect": "range_match",
+                  "expected": "The displayed data domain is consistent with the first record ['Organic', 'Subscriptions', '8200'] and last record ['Community', 'Tips', '1700'].",
+                  "children": null
+                },
+                {
+                  "id": "data_sankey_links",
+                  "item": "flow_link",
+                  "aspect": "source_target_value_match",
+                  "expected": "Each source-target row becomes a Sankey link, and the numeric Count/Amount column controls link thickness.",
+                  "children": null
+                },
+                {
+                  "id": "data_no_fabrication",
+                  "item": "data_file",
+                  "aspect": "no_fabrication",
+                  "expected": "For this sankey (flow_diagram) task based on 12 rows using Sector funding R&D, Sector performing R&D, Amount (£ million), the rendered chart should only present visible data records, categories/groups, series, regions, nodes, links, intervals, dates, and numeric values that come from the official data files or from derivations explicitly requested by the task. It must not add extra visible records, categories, series, regions, nodes, links, intervals, dates, or numeric values as if they were data. Axis ticks, gridline labels, rounded scale endpoints, continuous visual-map tick labels, legend labels, units, titles, subtitles, annotations, and control labels are acceptable presentation aids and should not be counted as fabricated data records unless they are presented as actual data marks or data labels.",
+                  "children": null
+                }
+              ]
+            },
+            {
+              "description": "Visual encodings.",
+              "children": [
+                {
+                  "id": "data_visual_mapping",
+                  "item": "mark",
+                  "aspect": "mapping_match",
+                  "expected": "For this sankey (flow_diagram) task based on 12 rows using Sector funding R&D, Sector performing R&D, Amount (£ million), visible marks must encode the official data rather than arbitrary styling. Each node and link must come from the official source/target rows, and link thickness must correspond directionally to the official flow value. Do not fail this item solely for static styling, label clipping, overlap, or layout issues unless those issues prevent verifying the required data marks or values.",
+                  "children": null
+                }
+              ]
+            }
+          ]
+        },
+        "static_visual_correctness": {
+          "description": "Whether the default visual state matches the intended chart design and reference visual characteristics.",
+          "children": [
+            {
+              "description": "Overall composition.",
+              "children": [
+                {
+                  "id": "static_single_sankey_panel",
+                  "item": "chart_container",
+                  "aspect": "layout",
+                  "expected": "The chart is drawn inside a 900px by 600px rounded card with radius 28px, body background #f5efe5, page background radial-gradient(circle at 18% 12%, rgba(255, 255, 255, 0.7), transparent 34%), linear-gradient(180deg, #fbf6ef 0%, #f3ebde 100%), and frame background linear-gradient(180deg, rgba(255, 250, 243, 0.98) 0%, rgba(248, 240, 230, 0.98) 100%). The default view contains one Sankey flow diagram in this card, not multiple unrelated charts.",
+                  "children": null
+                },
+                {
+                  "id": "static_sankey_spacing",
+                  "item": "plot_area",
+                  "aspect": "spacing",
+                  "expected": "The Sankey plot respects the canonical margins left=86, right=118, top=126, bottom=36; node labels remain inside the rounded card without severe clipping.",
+                  "children": null
+                }
+              ]
+            },
+            {
+              "description": "Title and direct node labels.",
+              "children": [
+                {
+                  "id": "static_title_text",
+                  "item": "title",
+                  "aspect": "presence",
+                  "expected": "The default view shows the exact Sankey title 'Rebalanced creator journey from acquisition channel to revenue source'. It is positioned at top 32px, left 28px, right 28px, with font size 34px.",
+                  "children": null
+                },
+                {
+                  "id": "static_node_labels",
+                  "item": "node_label",
+                  "aspect": "text_presence",
+                  "expected": "Node labels use the canonical label style color #594633 and font size 12px, and are visible for these nodes: Organic, Paid Social, Partner Referrals, Community, Subscriptions, Brand Deals, Tips.",
+                  "children": null
+                },
+                {
+                  "id": "static_no_legend",
+                  "item": "legend",
+                  "aspect": "absence",
+                  "expected": "The default Sankey view does not add a categorical legend; flows are identified directly by node labels and link geometry.",
+                  "children": null
+                }
+              ]
+            },
+            {
+              "description": "Flow geometry, colors, and emphasis.",
+              "children": [
+                {
+                  "id": "static_sankey_two_sided_layout",
+                  "item": "sankey_node",
+                  "aspect": "position",
+                  "expected": "Source nodes Organic, Paid Social, Partner Referrals, Community are arranged as the left column and target nodes Subscriptions, Brand Deals, Tips are arranged as the right column; the Sankey plot uses left=86, right=118, top=126, and bottom=36.",
+                  "children": null
+                },
+                {
+                  "id": "static_sankey_node_geometry",
+                  "item": "sankey_node",
+                  "aspect": "shape",
+                  "expected": "Nodes use the canonical vertical bar geometry with nodeWidth=18, nodeGap=18, and draggable=false so the default layout remains fixed.",
+                  "children": null
+                },
+                {
+                  "id": "static_sankey_link_count",
+                  "item": "flow_link",
+                  "aspect": "presence",
+                  "expected": "The diagram renders exactly 12 curved Sankey links, one for each source-target row in the data file.",
+                  "children": null
+                },
+                {
+                  "id": "static_sankey_link_width_mapping",
+                  "item": "flow_link",
+                  "aspect": "size_mapping",
+                  "expected": "Link thickness reflects the numeric flow value: the largest link Organic -> Subscriptions with value 8200 is visibly wider than the smallest link Paid Social -> Tips with value 800.",
+                  "children": null
+                },
+                {
+                  "id": "static_sankey_node_and_link_colors",
+                  "item": "color_palette",
+                  "aspect": "color",
+                  "expected": "Node colors match the canonical mapping Organic=#cd8d6d, Paid Social=#b88d77, Partner Referrals=#8f77c9, Community=#6da08d, Subscriptions=#7a9ec3, Brand Deals=#de9d58, Tips=#9f7b93; links inherit source-side coloring where configured and must not fall back to a monochrome default palette.",
+                  "children": null
+                },
+                {
+                  "id": "static_sankey_link_curvature",
+                  "item": "flow_link",
+                  "aspect": "shape",
+                  "expected": "Links use smooth curved ribbons with lineStyle color=source, opacity=0.38, and curveness=0.5; they should not be straight disconnected line segments.",
+                  "children": null
+                }
+              ]
+            }
+          ]
+        },
+        "interaction_correctness": {
+          "description": "Whether the task-specified interactions produce the required feedback.",
+          "children": [
+            {
+              "description": "Task interactions.",
+              "children": [
+                {
+                  "id": "interaction_01_tooltip_trigger",
+                  "trigger": "hover",
+                  "target": "node_or_link",
+                  "effect": "event_response",
+                  "expected": "The chart responds when the evaluator performs hover on node_or_link.",
+                  "children": null
+                },
+                {
+                  "id": "interaction_01_tooltip_expected_effect",
+                  "trigger": "hover",
+                  "target": "node_or_link",
+                  "effect": "tooltip",
+                  "expected": "Hovering a Sankey node shows its node label; hovering a Sankey link shows its source, target, and exact flow value.",
+                  "children": null
+                },
+                {
+                  "id": "interaction_01_tooltip_tooltip_content",
+                  "trigger": "hover",
+                  "target": "node_or_link",
+                  "effect": "show_tooltip_content",
+                  "expected": "The tooltip provides the hovered node identity, or the link endpoints and numeric flow value, according to the hovered element type.",
+                  "children": null
+                },
+                {
+                  "id": "interaction_02_highlight_trigger",
+                  "trigger": "hover",
+                  "target": "node_or_link",
+                  "effect": "event_response",
+                  "expected": "The chart responds when the evaluator performs hover on node_or_link.",
+                  "children": null
+                },
+                {
+                  "id": "interaction_02_highlight_expected_effect",
+                  "trigger": "hover",
+                  "target": "node_or_link",
+                  "effect": "highlight",
+                  "expected": "Hovering over a Sankey node or link applies a visible adjacency highlight to the connected flow paths while unrelated nodes and links remain visually subordinate.",
+                  "children": null
+                },
+                {
+                  "id": "interaction_02_highlight_highlight_feedback",
+                  "trigger": "hover",
+                  "target": "node_or_link",
+                  "effect": "highlight",
+                  "expected": "The target mark receives visible emphasis while unrelated marks remain visually subordinate.",
+                  "children": null
+                },
+                {
+                  "id": "interaction_no_layout_shift",
+                  "trigger": "interaction",
+                  "target": "sankey",
+                  "effect": "stability",
+                  "expected": "Interactions do not permanently shift the layout, corrupt labels, or leave unrelated marks in an incorrect state.",
+                  "children": null
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "benchmark_task_id": "iC2C-C009-T01",
+      "legacy_task_id": "seed_0009_d01",
+      "difficulty": {
+        "version": "intrinsic_v1",
+        "label": "easy",
+        "score": 33,
+        "interaction_specification": 8,
+        "target_grounding": 12,
+        "visual_specification": 8,
+        "data_transformation": 5,
+        "signals": {
+          "semantic_action_count": 1,
+          "distinct_effect_count": 4,
+          "distinct_target_count": 1,
+          "data_rubric_leaf_count": 6,
+          "static_rubric_leaf_count": 11,
+          "interaction_rubric_leaf_count": 7,
+          "transformation_aspect_count": 1,
+          "data_file_count": 1
+        }
+      }
+    },
+    "seed_0009_d02": {
+      "task_summary": {
+        "chart_form": "sankey",
+        "layout": "flow_diagram",
+        "data_family": "source_target_flow",
+        "data_semantics": "12 rows using Intake route, First placement outcome, Count",
+        "visual_intent": "sankey chart for Candidate pathway from intake route to first placement outcome, matching the reference screenshot's layout, text hierarchy, and mark styling",
+        "interaction_intent": "1. tooltip: hover node_or_link. Expected effect: Hovering over a Sankey node or link shows the relevant node name or source-target flow and the exact flow value in a tooltip. 2. highlight: hover node_or_link. Expected effect: Hovering over a Sankey node or link applies a visible adjacency highlight to the connected flow paths while unrelated nodes and links remain visually subordinate."
+      },
+      "canonical_interaction_verification": {
+        "status": "verified",
+        "evidence_path": "benchmark/rubrics/_evidence/seed_0009/interaction_verification.json",
+        "verified_interactions": [
+          {
+            "trigger": "hover_or_highlight",
+            "target": "primary_mark",
+            "series_index": 0,
+            "data_index": 3,
+            "before_screenshot": "benchmark/rubrics/_evidence/seed_0009/seed_0009_d02_interaction_before.png",
+            "after_hover_screenshot": "benchmark/rubrics/_evidence/seed_0009/seed_0009_d02_interaction_after.png",
+            "observed_text": "Candidate pathway from intake route to first placement outcome\nINTAKE ROUTES\nPLACEMENT OUTCOMES\nInternal transfer\n---\nCandidate pathway from intake route to first placement outcome\nINTAKE ROUTES\nPLACEMENT OUTCOMES\nInternal transfer\n---\nINTAKE ROUTES\nPLACEMENT OUTCOMES\n---\nInternal transfer\n---\nInternal transfer\n---\nInternal transfer\n---\nInternal transfer",
+            "verified_effects": [
+              "show_tooltip_or_highlight",
+              "highlight_feedback"
+            ]
+          }
+        ],
+        "data_checks": {
+          "status": "passed",
+          "checks": [
+            {
+              "name": "sankey_link_count_matches_rows",
+              "passed": true,
+              "detail": "chart=12 rows=12"
+            }
+          ],
+          "warnings": []
+        },
+        "console_errors": []
+      },
+      "rubric_tree": {
+        "executability_gate": {
+          "description": "Whether the submitted HTML can be opened and rendered as an executable chart page.",
+          "children": [
+            {
+              "id": "exec_html_loads",
+              "item": "html_file",
+              "aspect": "loadability",
+              "expected": "The HTML file opens in a browser without fatal runtime errors.",
+              "children": null
+            },
+            {
+              "id": "exec_chart_renders",
+              "item": "chart",
+              "aspect": "rendering",
+              "expected": "The page renders a visible sankey chart with the expected marks and text.",
+              "children": null
+            },
+            {
+              "id": "exec_offline_runtime",
+              "item": "runtime",
+              "aspect": "offline_execution",
+              "expected": "The chart renders without depending on unavailable remote resources.",
+              "children": null
+            },
+            {
+              "id": "exec_container_fit",
+              "item": "container",
+              "aspect": "viewport_fit",
+              "expected": "The chart fits within the specified viewport and chart container.",
+              "children": null
+            }
+          ]
+        },
+        "data_fidelity": {
+          "description": "Whether the rendered chart faithfully represents the provided data file.",
+          "children": [
+            {
+              "description": "Schema, records, and domain.",
+              "children": [
+                {
+                  "id": "data_schema_columns",
+                  "item": "data_file",
+                  "aspect": "exact_match",
+                  "expected": "The chart is based on the provided data file columns exactly: Intake route, First placement outcome, Count.",
+                  "children": null
+                },
+                {
+                  "id": "data_record_count",
+                  "item": "data_file",
+                  "aspect": "record_count",
+                  "expected": "The visualization accounts for all 12 non-empty data rows rather than dropping or fabricating rows.",
+                  "children": null
+                },
+                {
+                  "id": "data_first_last_records",
+                  "item": "data_file",
+                  "aspect": "range_match",
+                  "expected": "The displayed data domain is consistent with the first record ['Referral', 'Direct placement', '5200'] and last record ['Internal transfer', 'Waitlist', '300'].",
+                  "children": null
+                },
+                {
+                  "id": "data_sankey_links",
+                  "item": "flow_link",
+                  "aspect": "source_target_value_match",
+                  "expected": "Each source-target row becomes a Sankey link, and the numeric Count/Amount column controls link thickness.",
+                  "children": null
+                },
+                {
+                  "id": "data_no_fabrication",
+                  "item": "data_file",
+                  "aspect": "no_fabrication",
+                  "expected": "For this sankey (flow_diagram) task based on 12 rows using Intake route, First placement outcome, Count, the rendered chart should only present visible data records, categories/groups, series, regions, nodes, links, intervals, dates, and numeric values that come from the official data files or from derivations explicitly requested by the task. It must not add extra visible records, categories, series, regions, nodes, links, intervals, dates, or numeric values as if they were data. Axis ticks, gridline labels, rounded scale endpoints, continuous visual-map tick labels, legend labels, units, titles, subtitles, annotations, and control labels are acceptable presentation aids and should not be counted as fabricated data records unless they are presented as actual data marks or data labels.",
+                  "children": null
+                }
+              ]
+            },
+            {
+              "description": "Visual encodings.",
+              "children": [
+                {
+                  "id": "data_visual_mapping",
+                  "item": "mark",
+                  "aspect": "mapping_match",
+                  "expected": "For this sankey (flow_diagram) task based on 12 rows using Intake route, First placement outcome, Count, visible marks must encode the official data rather than arbitrary styling. Each node and link must come from the official source/target rows, and link thickness must correspond directionally to the official flow value. Do not fail this item solely for static styling, label clipping, overlap, or layout issues unless those issues prevent verifying the required data marks or values.",
+                  "children": null
+                }
+              ]
+            }
+          ]
+        },
+        "static_visual_correctness": {
+          "description": "Whether the default visual state matches the intended chart design and reference visual characteristics.",
+          "children": [
+            {
+              "description": "Overall composition.",
+              "children": [
+                {
+                  "id": "static_single_sankey_panel",
+                  "item": "chart_container",
+                  "aspect": "layout",
+                  "expected": "The chart is drawn inside a 900px by 600px rounded card with radius 26px, body background #f3f6fb, page background radial-gradient(circle at 14% 10%, rgba(255, 255, 255, 0.8), transparent 32%), linear-gradient(180deg, #f8fbff 0%, #eef4fb 100%), and frame background rgba(255, 255, 255, 0.96). The default view contains one Sankey flow diagram in this card, not multiple unrelated charts.",
+                  "children": null
+                },
+                {
+                  "id": "static_sankey_spacing",
+                  "item": "plot_area",
+                  "aspect": "spacing",
+                  "expected": "The Sankey plot respects the canonical margins left=90, right=126, top=130, bottom=34; node labels remain inside the rounded card without severe clipping.",
+                  "children": null
+                }
+              ]
+            },
+            {
+              "description": "Title and direct node labels.",
+              "children": [
+                {
+                  "id": "static_title_text",
+                  "item": "title",
+                  "aspect": "presence",
+                  "expected": "The default view shows the exact Sankey title 'Candidate pathway from intake route to first placement outcome'. It is positioned at top 32px, left 28px, right 28px, with font size 34px.",
+                  "children": null
+                },
+                {
+                  "id": "static_node_labels",
+                  "item": "node_label",
+                  "aspect": "text_presence",
+                  "expected": "Node labels use the canonical label style color #506175 and font size 12px, and are visible for these nodes: Referral, Application, Event outreach, Internal transfer, Direct placement, Partner bench, Waitlist.",
+                  "children": null
+                },
+                {
+                  "id": "static_no_legend",
+                  "item": "legend",
+                  "aspect": "absence",
+                  "expected": "The default Sankey view does not add a categorical legend; flows are identified directly by node labels and link geometry.",
+                  "children": null
+                },
+                {
+                  "id": "static_column_headers",
+                  "item": "column_header",
+                  "aspect": "text_presence",
+                  "expected": "The two uppercase column headers 'Intake Routes' and 'Placement Outcomes' appear above the left and right node columns.",
+                  "children": null
+                }
+              ]
+            },
+            {
+              "description": "Flow geometry, colors, and emphasis.",
+              "children": [
+                {
+                  "id": "static_sankey_two_sided_layout",
+                  "item": "sankey_node",
+                  "aspect": "position",
+                  "expected": "Source nodes Referral, Application, Event outreach, Internal transfer are arranged as the left column and target nodes Direct placement, Partner bench, Waitlist are arranged as the right column; the Sankey plot uses left=90, right=126, top=130, and bottom=34.",
+                  "children": null
+                },
+                {
+                  "id": "static_sankey_node_geometry",
+                  "item": "sankey_node",
+                  "aspect": "shape",
+                  "expected": "Nodes use the canonical vertical bar geometry with nodeWidth=18, nodeGap=18, and draggable=false so the default layout remains fixed.",
+                  "children": null
+                },
+                {
+                  "id": "static_sankey_link_count",
+                  "item": "flow_link",
+                  "aspect": "presence",
+                  "expected": "The diagram renders exactly 12 curved Sankey links, one for each source-target row in the data file.",
+                  "children": null
+                },
+                {
+                  "id": "static_sankey_link_width_mapping",
+                  "item": "flow_link",
+                  "aspect": "size_mapping",
+                  "expected": "Link thickness reflects the numeric flow value: the largest link Referral -> Direct placement with value 5200 is visibly wider than the smallest link Internal transfer -> Waitlist with value 300.",
+                  "children": null
+                },
+                {
+                  "id": "static_sankey_node_and_link_colors",
+                  "item": "color_palette",
+                  "aspect": "color",
+                  "expected": "Node colors match the canonical mapping Referral=#5a7da7, Application=#8398b8, Event outreach=#6c90b3, Internal transfer=#91a6bf, Direct placement=#5eae97, Partner bench=#8db7aa, Waitlist=#c7a36d; links inherit source-side coloring where configured and must not fall back to a monochrome default palette.",
+                  "children": null
+                },
+                {
+                  "id": "static_sankey_link_curvature",
+                  "item": "flow_link",
+                  "aspect": "shape",
+                  "expected": "Links use smooth curved ribbons with lineStyle color=source, opacity=0.42, and curveness=0.48; they should not be straight disconnected line segments.",
+                  "children": null
+                }
+              ]
+            }
+          ]
+        },
+        "interaction_correctness": {
+          "description": "Whether the task-specified interactions produce the required feedback.",
+          "children": [
+            {
+              "description": "Task interactions.",
+              "children": [
+                {
+                  "id": "interaction_01_tooltip_trigger",
+                  "trigger": "hover",
+                  "target": "node_or_link",
+                  "effect": "event_response",
+                  "expected": "The chart responds when the evaluator performs hover on node_or_link.",
+                  "children": null
+                },
+                {
+                  "id": "interaction_01_tooltip_expected_effect",
+                  "trigger": "hover",
+                  "target": "node_or_link",
+                  "effect": "tooltip",
+                  "expected": "Hovering a Sankey node shows its node label; hovering a Sankey link shows its source, target, and exact flow value.",
+                  "children": null
+                },
+                {
+                  "id": "interaction_01_tooltip_tooltip_content",
+                  "trigger": "hover",
+                  "target": "node_or_link",
+                  "effect": "show_tooltip_content",
+                  "expected": "The tooltip provides the hovered node identity, or the link endpoints and numeric flow value, according to the hovered element type.",
+                  "children": null
+                },
+                {
+                  "id": "interaction_02_highlight_trigger",
+                  "trigger": "hover",
+                  "target": "node_or_link",
+                  "effect": "event_response",
+                  "expected": "The chart responds when the evaluator performs hover on node_or_link.",
+                  "children": null
+                },
+                {
+                  "id": "interaction_02_highlight_expected_effect",
+                  "trigger": "hover",
+                  "target": "node_or_link",
+                  "effect": "highlight",
+                  "expected": "Hovering over a Sankey node or link applies a visible adjacency highlight to the connected flow paths while unrelated nodes and links remain visually subordinate.",
+                  "children": null
+                },
+                {
+                  "id": "interaction_02_highlight_highlight_feedback",
+                  "trigger": "hover",
+                  "target": "node_or_link",
+                  "effect": "highlight",
+                  "expected": "The target mark receives visible emphasis while unrelated marks remain visually subordinate.",
+                  "children": null
+                },
+                {
+                  "id": "interaction_no_layout_shift",
+                  "trigger": "interaction",
+                  "target": "sankey",
+                  "effect": "stability",
+                  "expected": "Interactions do not permanently shift the layout, corrupt labels, or leave unrelated marks in an incorrect state.",
+                  "children": null
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "benchmark_task_id": "iC2C-C009-T02",
+      "legacy_task_id": "seed_0009_d02",
+      "difficulty": {
+        "version": "intrinsic_v1",
+        "label": "easy",
+        "score": 34,
+        "interaction_specification": 8,
+        "target_grounding": 12,
+        "visual_specification": 9,
+        "data_transformation": 5,
+        "signals": {
+          "semantic_action_count": 1,
+          "distinct_effect_count": 4,
+          "distinct_target_count": 1,
+          "data_rubric_leaf_count": 6,
+          "static_rubric_leaf_count": 12,
+          "interaction_rubric_leaf_count": 7,
+          "transformation_aspect_count": 1,
+          "data_file_count": 1
+        }
+      }
+    },
+    "seed_0009_d03": {
+      "task_summary": {
+        "chart_form": "sankey",
+        "layout": "flow_diagram",
+        "data_family": "source_target_flow",
+        "data_semantics": "12 rows using Issue type, Resolution owner, Count",
+        "visual_intent": "sankey chart for Claims routing from issue type to resolution owner, matching the reference screenshot's layout, text hierarchy, and mark styling",
+        "interaction_intent": "1. tooltip: hover node_or_link. Expected effect: Hovering over a Sankey node or link shows the relevant node name or source-target flow and the exact flow value in a tooltip. 2. highlight: hover node_or_link. Expected effect: Hovering over a Sankey node or link applies a visible adjacency highlight to the connected flow paths while unrelated nodes and links remain visually subordinate."
+      },
+      "canonical_interaction_verification": {
+        "status": "verified",
+        "evidence_path": "benchmark/rubrics/_evidence/seed_0009/interaction_verification.json",
+        "verified_interactions": [
+          {
+            "trigger": "hover_or_highlight",
+            "target": "primary_mark",
+            "series_index": 0,
+            "data_index": 3,
+            "before_screenshot": "benchmark/rubrics/_evidence/seed_0009/seed_0009_d03_interaction_before.png",
+            "after_hover_screenshot": "benchmark/rubrics/_evidence/seed_0009/seed_0009_d03_interaction_after.png",
+            "observed_text": "Claims routing from issue type to resolution owner\nFraud review\n---\nClaims routing from issue type to resolution owner\nFraud review\n---\nFraud review\n---\nFraud review\n---\nFraud review\n---\nFraud review",
+            "verified_effects": [
+              "show_tooltip_or_highlight",
+              "highlight_feedback"
+            ]
+          }
+        ],
+        "data_checks": {
+          "status": "passed",
+          "checks": [
+            {
+              "name": "sankey_link_count_matches_rows",
+              "passed": true,
+              "detail": "chart=12 rows=12"
+            }
+          ],
+          "warnings": []
+        },
+        "console_errors": []
+      },
+      "rubric_tree": {
+        "executability_gate": {
+          "description": "Whether the submitted HTML can be opened and rendered as an executable chart page.",
+          "children": [
+            {
+              "id": "exec_html_loads",
+              "item": "html_file",
+              "aspect": "loadability",
+              "expected": "The HTML file opens in a browser without fatal runtime errors.",
+              "children": null
+            },
+            {
+              "id": "exec_chart_renders",
+              "item": "chart",
+              "aspect": "rendering",
+              "expected": "The page renders a visible sankey chart with the expected marks and text.",
+              "children": null
+            },
+            {
+              "id": "exec_offline_runtime",
+              "item": "runtime",
+              "aspect": "offline_execution",
+              "expected": "The chart renders without depending on unavailable remote resources.",
+              "children": null
+            },
+            {
+              "id": "exec_container_fit",
+              "item": "container",
+              "aspect": "viewport_fit",
+              "expected": "The chart fits within the specified viewport and chart container.",
+              "children": null
+            }
+          ]
+        },
+        "data_fidelity": {
+          "description": "Whether the rendered chart faithfully represents the provided data file.",
+          "children": [
+            {
+              "description": "Schema, records, and domain.",
+              "children": [
+                {
+                  "id": "data_schema_columns",
+                  "item": "data_file",
+                  "aspect": "exact_match",
+                  "expected": "The chart is based on the provided data file columns exactly: Issue type, Resolution owner, Count.",
+                  "children": null
+                },
+                {
+                  "id": "data_record_count",
+                  "item": "data_file",
+                  "aspect": "record_count",
+                  "expected": "The visualization accounts for all 12 non-empty data rows rather than dropping or fabricating rows.",
+                  "children": null
+                },
+                {
+                  "id": "data_first_last_records",
+                  "item": "data_file",
+                  "aspect": "range_match",
+                  "expected": "The displayed data domain is consistent with the first record ['Billing', 'Rapid response', '3400'] and last record ['Fraud review', 'Vendor desk', '400'].",
+                  "children": null
+                },
+                {
+                  "id": "data_sankey_links",
+                  "item": "flow_link",
+                  "aspect": "source_target_value_match",
+                  "expected": "Each source-target row becomes a Sankey link, and the numeric Count/Amount column controls link thickness.",
+                  "children": null
+                },
+                {
+                  "id": "data_no_fabrication",
+                  "item": "data_file",
+                  "aspect": "no_fabrication",
+                  "expected": "For this sankey (flow_diagram) task based on 12 rows using Issue type, Resolution owner, Count, the rendered chart should only present visible data records, categories/groups, series, regions, nodes, links, intervals, dates, and numeric values that come from the official data files or from derivations explicitly requested by the task. It must not add extra visible records, categories, series, regions, nodes, links, intervals, dates, or numeric values as if they were data. Axis ticks, gridline labels, rounded scale endpoints, continuous visual-map tick labels, legend labels, units, titles, subtitles, annotations, and control labels are acceptable presentation aids and should not be counted as fabricated data records unless they are presented as actual data marks or data labels.",
+                  "children": null
+                }
+              ]
+            },
+            {
+              "description": "Visual encodings.",
+              "children": [
+                {
+                  "id": "data_visual_mapping",
+                  "item": "mark",
+                  "aspect": "mapping_match",
+                  "expected": "For this sankey (flow_diagram) task based on 12 rows using Issue type, Resolution owner, Count, visible marks must encode the official data rather than arbitrary styling. Each node and link must come from the official source/target rows, and link thickness must correspond directionally to the official flow value. Do not fail this item solely for static styling, label clipping, overlap, or layout issues unless those issues prevent verifying the required data marks or values.",
+                  "children": null
+                }
+              ]
+            }
+          ]
+        },
+        "static_visual_correctness": {
+          "description": "Whether the default visual state matches the intended chart design and reference visual characteristics.",
+          "children": [
+            {
+              "description": "Overall composition.",
+              "children": [
+                {
+                  "id": "static_single_sankey_panel",
+                  "item": "chart_container",
+                  "aspect": "layout",
+                  "expected": "The chart is drawn inside a 900px by 600px rounded card with radius 28px, body background #0f1724, page background radial-gradient(circle at 18% 14%, rgba(74, 95, 132, 0.34), transparent 30%), linear-gradient(180deg, #111a29 0%, #0c131f 100%), and frame background radial-gradient(circle at 70% 28%, rgba(244, 181, 69, 0.10), transparent 22%), linear-gradient(180deg, rgba(21, 31, 48, 0.98) 0%, rgba(14, 22, 35, 0.98) 100%). The default view contains one Sankey flow diagram in this card, not multiple unrelated charts.",
+                  "children": null
+                },
+                {
+                  "id": "static_sankey_spacing",
+                  "item": "plot_area",
+                  "aspect": "spacing",
+                  "expected": "The Sankey plot respects the canonical margins left=94, right=140, top=124, bottom=34; node labels remain inside the rounded card without severe clipping.",
+                  "children": null
+                }
+              ]
+            },
+            {
+              "description": "Title and direct node labels.",
+              "children": [
+                {
+                  "id": "static_title_text",
+                  "item": "title",
+                  "aspect": "presence",
+                  "expected": "The default view shows the exact Sankey title 'Claims routing from issue type to resolution owner'. It is positioned at top 32px, left 28px, right 28px, with font size 34px and color #f3f6fb.",
+                  "children": null
+                },
+                {
+                  "id": "static_node_labels",
+                  "item": "node_label",
+                  "aspect": "text_presence",
+                  "expected": "Node labels use the canonical label style color #dbe4f0 and font size 12px, and are visible for these nodes: Billing, Access, Delivery, Fraud review, Rapid response, Policy team, Vendor desk, Platform ops, Field ops.",
+                  "children": null
+                },
+                {
+                  "id": "static_no_legend",
+                  "item": "legend",
+                  "aspect": "absence",
+                  "expected": "The default Sankey view does not add a categorical legend; flows are identified directly by node labels and link geometry.",
+                  "children": null
+                }
+              ]
+            },
+            {
+              "description": "Flow geometry, colors, and emphasis.",
+              "children": [
+                {
+                  "id": "static_sankey_two_sided_layout",
+                  "item": "sankey_node",
+                  "aspect": "position",
+                  "expected": "Source nodes Billing, Access, Delivery, Fraud review are arranged as the left column and target nodes Field ops, Platform ops, Policy team, Rapid response, Vendor desk are arranged as the right column; the Sankey plot uses left=94, right=140, top=124, and bottom=34.",
+                  "children": null
+                },
+                {
+                  "id": "static_sankey_node_geometry",
+                  "item": "sankey_node",
+                  "aspect": "shape",
+                  "expected": "Nodes use the canonical vertical bar geometry with nodeWidth=18, nodeGap=18, and draggable=false so the default layout remains fixed.",
+                  "children": null
+                },
+                {
+                  "id": "static_sankey_link_count",
+                  "item": "flow_link",
+                  "aspect": "presence",
+                  "expected": "The diagram renders exactly 12 curved Sankey links, one for each source-target row in the data file.",
+                  "children": null
+                },
+                {
+                  "id": "static_sankey_link_width_mapping",
+                  "item": "flow_link",
+                  "aspect": "size_mapping",
+                  "expected": "Link thickness reflects the numeric flow value: the largest link Billing -> Rapid response with value 3400 is visibly wider than the smallest link Fraud review -> Vendor desk with value 400.",
+                  "children": null
+                },
+                {
+                  "id": "static_sankey_node_and_link_colors",
+                  "item": "color_palette",
+                  "aspect": "color",
+                  "expected": "Node colors match the canonical mapping Billing=#495d78, Access=#324c65, Delivery=#345767, Fraud review=#55415a, Rapid response=#57492f, Policy team=#44384f, Vendor desk=#343d4a, Platform ops=#2d5662, Field ops=#31584b; links inherit source-side coloring where configured and must not fall back to a monochrome default palette.",
+                  "children": null
+                },
+                {
+                  "id": "static_sankey_link_curvature",
+                  "item": "flow_link",
+                  "aspect": "shape",
+                  "expected": "Links use smooth curved ribbons with lineStyle color=rgba(119, opacity=0.34, and curveness=0.5; they should not be straight disconnected line segments.",
+                  "children": null
+                },
+                {
+                  "id": "static_default_focus_path",
+                  "item": "flow_link",
+                  "aspect": "emphasis",
+                  "expected": "The default view visibly emphasizes the configured focus path Billing -> Rapid response value 3400 with a brighter gold link (#f3b54c), opacity 0.96, width 2.2, and stronger gold borders on the focus nodes.",
+                  "children": null
+                }
+              ]
+            }
+          ]
+        },
+        "interaction_correctness": {
+          "description": "Whether the task-specified interactions produce the required feedback.",
+          "children": [
+            {
+              "description": "Task interactions.",
+              "children": [
+                {
+                  "id": "interaction_01_tooltip_trigger",
+                  "trigger": "hover",
+                  "target": "node_or_link",
+                  "effect": "event_response",
+                  "expected": "The chart responds when the evaluator performs hover on node_or_link.",
+                  "children": null
+                },
+                {
+                  "id": "interaction_01_tooltip_expected_effect",
+                  "trigger": "hover",
+                  "target": "node_or_link",
+                  "effect": "tooltip",
+                  "expected": "Hovering a Sankey node shows its node label; hovering a Sankey link shows its source, target, and exact flow value.",
+                  "children": null
+                },
+                {
+                  "id": "interaction_01_tooltip_tooltip_content",
+                  "trigger": "hover",
+                  "target": "node_or_link",
+                  "effect": "show_tooltip_content",
+                  "expected": "The tooltip provides the hovered node identity, or the link endpoints and numeric flow value, according to the hovered element type.",
+                  "children": null
+                },
+                {
+                  "id": "interaction_02_highlight_trigger",
+                  "trigger": "hover",
+                  "target": "node_or_link",
+                  "effect": "event_response",
+                  "expected": "The chart responds when the evaluator performs hover on node_or_link.",
+                  "children": null
+                },
+                {
+                  "id": "interaction_02_highlight_expected_effect",
+                  "trigger": "hover",
+                  "target": "node_or_link",
+                  "effect": "highlight",
+                  "expected": "Hovering over a Sankey node or link applies a visible adjacency highlight to the connected flow paths while unrelated nodes and links remain visually subordinate.",
+                  "children": null
+                },
+                {
+                  "id": "interaction_02_highlight_highlight_feedback",
+                  "trigger": "hover",
+                  "target": "node_or_link",
+                  "effect": "highlight",
+                  "expected": "The target mark receives visible emphasis while unrelated marks remain visually subordinate.",
+                  "children": null
+                },
+                {
+                  "id": "interaction_no_layout_shift",
+                  "trigger": "interaction",
+                  "target": "sankey",
+                  "effect": "stability",
+                  "expected": "Interactions do not permanently shift the layout, corrupt labels, or leave unrelated marks in an incorrect state.",
+                  "children": null
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "benchmark_task_id": "iC2C-C009-T03",
+      "legacy_task_id": "seed_0009_d03",
+      "difficulty": {
+        "version": "intrinsic_v1",
+        "label": "easy",
+        "score": 34,
+        "interaction_specification": 8,
+        "target_grounding": 12,
+        "visual_specification": 9,
+        "data_transformation": 5,
+        "signals": {
+          "semantic_action_count": 1,
+          "distinct_effect_count": 4,
+          "distinct_target_count": 1,
+          "data_rubric_leaf_count": 6,
+          "static_rubric_leaf_count": 12,
+          "interaction_rubric_leaf_count": 7,
+          "transformation_aspect_count": 1,
+          "data_file_count": 1
+        }
+      }
+    },
+    "seed_0009_d05": {
+      "task_summary": {
+        "chart_form": "sankey",
+        "layout": "flow_diagram",
+        "data_family": "source_target_flow",
+        "data_semantics": "20 rows using Sector funding R&D, Sector performing R&D, Amount (£ million)",
+        "visual_intent": "sankey chart for Research funding flow from source sector to performing sector, matching the reference screenshot's layout, text hierarchy, and mark styling",
+        "interaction_intent": "1. tooltip: hover node_or_link. Expected effect: Hovering over a Sankey node or link shows the relevant node name or source-target flow and the exact flow value in a tooltip. 2. highlight: hover node_or_link. Expected effect: Hovering over a Sankey node or link applies a visible adjacency highlight to the connected flow paths while unrelated nodes and links remain visually subordinate."
+      },
+      "canonical_interaction_verification": {
+        "status": "verified",
+        "evidence_path": "benchmark/rubrics/_evidence/seed_0009/interaction_verification.json",
+        "verified_interactions": [
+          {
+            "trigger": "hover_or_highlight",
+            "target": "primary_mark",
+            "series_index": 0,
+            "data_index": 3,
+            "before_screenshot": "benchmark/rubrics/_evidence/seed_0009/seed_0009_d05_interaction_before.png",
+            "after_hover_screenshot": "benchmark/rubrics/_evidence/seed_0009/seed_0009_d05_interaction_after.png",
+            "observed_text": "Private Non-Profit\n---\nPERFORMING SECTORS\nBusiness Enterprise (performing)\nGovernment & UKRI\nHigher Education\nPrivate Non-Profit\n---\nPERFORMING SECTORS\n---\nBusiness Enterprise (performing)\nGovernment & UKRI\nHigher Education\nPrivate Non-Profit\n---\nBusiness Enterprise (performing)\n---\nGovernment & UKRI\n---\nHigher Education\n---\nPrivate Non-Profit",
+            "verified_effects": [
+              "show_tooltip_or_highlight",
+              "highlight_feedback"
+            ]
+          }
+        ],
+        "data_checks": {
+          "status": "passed",
+          "checks": [
+            {
+              "name": "sankey_link_count_matches_rows",
+              "passed": true,
+              "detail": "chart=20 rows=20"
+            }
+          ],
+          "warnings": []
+        },
+        "console_errors": []
+      },
+      "rubric_tree": {
+        "executability_gate": {
+          "description": "Whether the submitted HTML can be opened and rendered as an executable chart page.",
+          "children": [
+            {
+              "id": "exec_html_loads",
+              "item": "html_file",
+              "aspect": "loadability",
+              "expected": "The HTML file opens in a browser without fatal runtime errors.",
+              "children": null
+            },
+            {
+              "id": "exec_chart_renders",
+              "item": "chart",
+              "aspect": "rendering",
+              "expected": "The page renders a visible sankey chart with the expected marks and text.",
+              "children": null
+            },
+            {
+              "id": "exec_offline_runtime",
+              "item": "runtime",
+              "aspect": "offline_execution",
+              "expected": "The chart renders without depending on unavailable remote resources.",
+              "children": null
+            },
+            {
+              "id": "exec_container_fit",
+              "item": "container",
+              "aspect": "viewport_fit",
+              "expected": "The chart fits within the specified viewport and chart container.",
+              "children": null
+            }
+          ]
+        },
+        "data_fidelity": {
+          "description": "Whether the rendered chart faithfully represents the provided data file.",
+          "children": [
+            {
+              "description": "Schema, records, and domain.",
+              "children": [
+                {
+                  "id": "data_schema_columns",
+                  "item": "data_file",
+                  "aspect": "exact_match",
+                  "expected": "The chart is based on the provided data file columns exactly: Sector funding R&D, Sector performing R&D, Amount (£ million).",
+                  "children": null
+                },
+                {
+                  "id": "data_record_count",
+                  "item": "data_file",
+                  "aspect": "record_count",
+                  "expected": "The visualization accounts for all 20 non-empty data rows rather than dropping or fabricating rows.",
+                  "children": null
+                },
+                {
+                  "id": "data_first_last_records",
+                  "item": "data_file",
+                  "aspect": "range_match",
+                  "expected": "The displayed data domain is consistent with the first record ['Business Enterprise', 'Business Enterprise ', '19832'] and last record ['Higher Education', 'Private Non-Profit', '10'].",
+                  "children": null
+                },
+                {
+                  "id": "data_sankey_links",
+                  "item": "flow_link",
+                  "aspect": "source_target_value_match",
+                  "expected": "Each source-target row becomes a Sankey link, and the numeric Count/Amount column controls link thickness.",
+                  "children": null
+                },
+                {
+                  "id": "data_no_fabrication",
+                  "item": "data_file",
+                  "aspect": "no_fabrication",
+                  "expected": "For this sankey (flow_diagram) task based on 20 rows using Sector funding R&D, Sector performing R&D, Amount (£ million), the rendered chart should only present visible data records, categories/groups, series, regions, nodes, links, intervals, dates, and numeric values that come from the official data files or from derivations explicitly requested by the task. It must not add extra visible records, categories, series, regions, nodes, links, intervals, dates, or numeric values as if they were data. Axis ticks, gridline labels, rounded scale endpoints, continuous visual-map tick labels, legend labels, units, titles, subtitles, annotations, and control labels are acceptable presentation aids and should not be counted as fabricated data records unless they are presented as actual data marks or data labels.",
+                  "children": null
+                }
+              ]
+            },
+            {
+              "description": "Visual encodings.",
+              "children": [
+                {
+                  "id": "data_visual_mapping",
+                  "item": "mark",
+                  "aspect": "mapping_match",
+                  "expected": "For this sankey (flow_diagram) task based on 20 rows using Sector funding R&D, Sector performing R&D, Amount (£ million), visible marks must encode the official data rather than arbitrary styling. Each node and link must come from the official source/target rows, and link thickness must correspond directionally to the official flow value. Do not fail this item solely for static styling, label clipping, overlap, or layout issues unless those issues prevent verifying the required data marks or values.",
+                  "children": null
+                }
+              ]
+            }
+          ]
+        },
+        "static_visual_correctness": {
+          "description": "Whether the default visual state matches the intended chart design and reference visual characteristics.",
+          "children": [
+            {
+              "description": "Overall composition.",
+              "children": [
+                {
+                  "id": "static_single_sankey_panel",
+                  "item": "chart_container",
+                  "aspect": "layout",
+                  "expected": "The chart is drawn inside a 1120px by 760px rounded card with radius 30px, body background #eef2f8, page background radial-gradient(circle at 14% 10%, rgba(255, 255, 255, 0.76), transparent 30%), linear-gradient(180deg, #f5f8fc 0%, #edf2f8 100%), and frame background rgba(255, 255, 255, 0.97). The default view contains one Sankey flow diagram in this card, not multiple unrelated charts.",
+                  "children": null
+                },
+                {
+                  "id": "static_sankey_spacing",
+                  "item": "plot_area",
+                  "aspect": "spacing",
+                  "expected": "The Sankey plot respects the canonical margins left=88, right=106, top=12, bottom=10; node labels remain inside the rounded card without severe clipping.",
+                  "children": null
+                }
+              ]
+            },
+            {
+              "description": "Title and direct node labels.",
+              "children": [
+                {
+                  "id": "static_title_text",
+                  "item": "title",
+                  "aspect": "presence",
+                  "expected": "The default view shows the exact Sankey title 'Research funding flow from source sector to performing sector'. It is positioned at top 34px, left 28px, right 296px, with font size 36px.",
+                  "children": null
+                },
+                {
+                  "id": "static_node_labels",
+                  "item": "node_label",
+                  "aspect": "text_presence",
+                  "expected": "Node labels use the canonical label style color #42556d and font size 11.5px, and are visible for these nodes: Business Enterprise, Government & UK Research and Innovation, Higher Education Funding Councils, Overseas, Private Non-Profit, Higher Education, Business Enterprise__performing, Government & UK Research and Innovation__performing, Higher Education__performing, Private Non-Profit__performing.",
+                  "children": null
+                },
+                {
+                  "id": "static_no_legend",
+                  "item": "legend",
+                  "aspect": "absence",
+                  "expected": "The default Sankey view does not add a categorical legend; flows are identified directly by node labels and link geometry.",
+                  "children": null
+                },
+                {
+                  "id": "static_reading_guide",
+                  "item": "side_panel",
+                  "aspect": "presence",
+                  "expected": "The right-side Reading Guide panel is visible with title 'Reading Guide', section labels Funding Sources, Performing Sectors, and colored swatches for Business Enterprise, Government & UK Research and Innovation, Higher Education Funding Councils, Overseas, Private Non-Profit, Business Enterprise (performing), Government & UKRI, Higher Education, Private Non-Profit.",
+                  "children": null
+                }
+              ]
+            },
+            {
+              "description": "Flow geometry, colors, and emphasis.",
+              "children": [
+                {
+                  "id": "static_sankey_two_sided_layout",
+                  "item": "sankey_node",
+                  "aspect": "position",
+                  "expected": "Source nodes Business Enterprise, Government & UK Research and Innovation, Higher Education, Higher Education Funding Councils, Overseas, Private Non-Profit are arranged as the left column and target nodes Business Enterprise__performing, Government & UK Research and Innovation__performing, Higher Education__performing, Private Non-Profit__performing are arranged as the right column; the Sankey plot uses left=88, right=106, top=12, and bottom=10.",
+                  "children": null
+                },
+                {
+                  "id": "static_sankey_node_geometry",
+                  "item": "sankey_node",
+                  "aspect": "shape",
+                  "expected": "Nodes use the canonical vertical bar geometry with nodeWidth=18, nodeGap=18, and draggable=false so the default layout remains fixed.",
+                  "children": null
+                },
+                {
+                  "id": "static_sankey_link_count",
+                  "item": "flow_link",
+                  "aspect": "presence",
+                  "expected": "The diagram renders exactly 20 curved Sankey links, one for each source-target row in the data file.",
+                  "children": null
+                },
+                {
+                  "id": "static_sankey_link_width_mapping",
+                  "item": "flow_link",
+                  "aspect": "size_mapping",
+                  "expected": "Link thickness reflects the numeric flow value: the largest link Business Enterprise -> Business Enterprise__performing with value 19832 is visibly wider than the smallest link Higher Education -> Private Non-Profit__performing with value 10.",
+                  "children": null
+                },
+                {
+                  "id": "static_sankey_node_and_link_colors",
+                  "item": "color_palette",
+                  "aspect": "color",
+                  "expected": "Node colors match the canonical mapping Business Enterprise=#4d74a5, Government & UK Research and Innovation=#8b587c, Higher Education Funding Councils=#caa85c, Overseas=#5aa2a0, Private Non-Profit=#73a56d, Higher Education=#8e7cc6, Business Enterprise__performing=#5b84ba, Government & UK Research and Innovation__performing=#8e6795, Higher Education__performing=#947fc9, Private Non-Profit__performing=#76a872; links inherit source-side coloring where configured and must not fall back to a monochrome default palette.",
+                  "children": null
+                },
+                {
+                  "id": "static_sankey_link_curvature",
+                  "item": "flow_link",
+                  "aspect": "shape",
+                  "expected": "Links use smooth curved ribbons with lineStyle color=source, opacity=0.44, and curveness=0.5; they should not be straight disconnected line segments.",
+                  "children": null
+                }
+              ]
+            }
+          ]
+        },
+        "interaction_correctness": {
+          "description": "Whether the task-specified interactions produce the required feedback.",
+          "children": [
+            {
+              "description": "Task interactions.",
+              "children": [
+                {
+                  "id": "interaction_01_tooltip_trigger",
+                  "trigger": "hover",
+                  "target": "node_or_link",
+                  "effect": "event_response",
+                  "expected": "The chart responds when the evaluator performs hover on node_or_link.",
+                  "children": null
+                },
+                {
+                  "id": "interaction_01_tooltip_expected_effect",
+                  "trigger": "hover",
+                  "target": "node_or_link",
+                  "effect": "tooltip",
+                  "expected": "Hovering a Sankey node shows its node label; hovering a Sankey link shows its source, target, and exact flow value.",
+                  "children": null
+                },
+                {
+                  "id": "interaction_01_tooltip_tooltip_content",
+                  "trigger": "hover",
+                  "target": "node_or_link",
+                  "effect": "show_tooltip_content",
+                  "expected": "The tooltip provides the hovered node identity, or the link endpoints and numeric flow value, according to the hovered element type.",
+                  "children": null
+                },
+                {
+                  "id": "interaction_02_highlight_trigger",
+                  "trigger": "hover",
+                  "target": "node_or_link",
+                  "effect": "event_response",
+                  "expected": "The chart responds when the evaluator performs hover on node_or_link.",
+                  "children": null
+                },
+                {
+                  "id": "interaction_02_highlight_expected_effect",
+                  "trigger": "hover",
+                  "target": "node_or_link",
+                  "effect": "highlight",
+                  "expected": "Hovering over a Sankey node or link applies a visible adjacency highlight to the connected flow paths while unrelated nodes and links remain visually subordinate.",
+                  "children": null
+                },
+                {
+                  "id": "interaction_02_highlight_highlight_feedback",
+                  "trigger": "hover",
+                  "target": "node_or_link",
+                  "effect": "highlight",
+                  "expected": "The target mark receives visible emphasis while unrelated marks remain visually subordinate.",
+                  "children": null
+                },
+                {
+                  "id": "interaction_no_layout_shift",
+                  "trigger": "interaction",
+                  "target": "sankey",
+                  "effect": "stability",
+                  "expected": "Interactions do not permanently shift the layout, corrupt labels, or leave unrelated marks in an incorrect state.",
+                  "children": null
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "benchmark_task_id": "iC2C-C009-T05",
+      "legacy_task_id": "seed_0009_d05",
+      "difficulty": {
+        "version": "intrinsic_v1",
+        "label": "easy",
+        "score": 34,
+        "interaction_specification": 8,
+        "target_grounding": 12,
+        "visual_specification": 9,
+        "data_transformation": 5,
+        "signals": {
+          "semantic_action_count": 1,
+          "distinct_effect_count": 4,
+          "distinct_target_count": 1,
+          "data_rubric_leaf_count": 6,
+          "static_rubric_leaf_count": 12,
+          "interaction_rubric_leaf_count": 7,
+          "transformation_aspect_count": 1,
+          "data_file_count": 1
+        }
+      }
+    }
+  }
+}

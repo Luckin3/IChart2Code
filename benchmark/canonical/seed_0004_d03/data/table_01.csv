@@ -1,0 +1,165 @@
+﻿Entity,Code,Year,Leakage rate
+Legacy Track,LEG_T,1960,0.97
+Legacy Track,LEG_T,1961,0.977
+Legacy Track,LEG_T,1962,0.985
+Legacy Track,LEG_T,1963,0.995
+Legacy Track,LEG_T,1964,1.006
+Legacy Track,LEG_T,1965,1.018
+Legacy Track,LEG_T,1966,1.031
+Legacy Track,LEG_T,1967,1.045
+Legacy Track,LEG_T,1968,1.06
+Legacy Track,LEG_T,1969,1.075
+Legacy Track,LEG_T,1970,1.09
+Legacy Track,LEG_T,1971,1.105
+Legacy Track,LEG_T,1972,1.12
+Legacy Track,LEG_T,1973,1.135
+Legacy Track,LEG_T,1974,1.149
+Legacy Track,LEG_T,1975,1.162
+Legacy Track,LEG_T,1976,1.174
+Legacy Track,LEG_T,1977,1.185
+Legacy Track,LEG_T,1978,1.195
+Legacy Track,LEG_T,1979,1.203
+Legacy Track,LEG_T,1980,1.21
+Legacy Track,LEG_T,1981,1.215
+Legacy Track,LEG_T,1982,1.219
+Legacy Track,LEG_T,1983,1.222
+Legacy Track,LEG_T,1984,1.224
+Legacy Track,LEG_T,1985,1.225
+Legacy Track,LEG_T,1986,1.225
+Legacy Track,LEG_T,1987,1.224
+Legacy Track,LEG_T,1988,1.223
+Legacy Track,LEG_T,1989,1.222
+Legacy Track,LEG_T,1990,1.22
+Legacy Track,LEG_T,1991,1.219
+Legacy Track,LEG_T,1992,1.219
+Legacy Track,LEG_T,1993,1.219
+Legacy Track,LEG_T,1994,1.22
+Legacy Track,LEG_T,1995,1.222
+Legacy Track,LEG_T,1996,1.226
+Legacy Track,LEG_T,1997,1.23
+Legacy Track,LEG_T,1998,1.236
+Legacy Track,LEG_T,1999,1.243
+Legacy Track,LEG_T,2000,1.252
+Stable Track,STB_T,1960,0.361
+Stable Track,STB_T,1961,0.362
+Stable Track,STB_T,1962,0.363
+Stable Track,STB_T,1963,0.366
+Stable Track,STB_T,1964,0.369
+Stable Track,STB_T,1965,0.373
+Stable Track,STB_T,1966,0.377
+Stable Track,STB_T,1967,0.382
+Stable Track,STB_T,1968,0.387
+Stable Track,STB_T,1969,0.392
+Stable Track,STB_T,1970,0.397
+Stable Track,STB_T,1971,0.402
+Stable Track,STB_T,1972,0.406
+Stable Track,STB_T,1973,0.409
+Stable Track,STB_T,1974,0.412
+Stable Track,STB_T,1975,0.413
+Stable Track,STB_T,1976,0.414
+Stable Track,STB_T,1977,0.414
+Stable Track,STB_T,1978,0.413
+Stable Track,STB_T,1979,0.412
+Stable Track,STB_T,1980,0.409
+Stable Track,STB_T,1981,0.406
+Stable Track,STB_T,1982,0.403
+Stable Track,STB_T,1983,0.399
+Stable Track,STB_T,1984,0.395
+Stable Track,STB_T,1985,0.391
+Stable Track,STB_T,1986,0.387
+Stable Track,STB_T,1987,0.383
+Stable Track,STB_T,1988,0.38
+Stable Track,STB_T,1989,0.377
+Stable Track,STB_T,1990,0.375
+Stable Track,STB_T,1991,0.373
+Stable Track,STB_T,1992,0.373
+Stable Track,STB_T,1993,0.373
+Stable Track,STB_T,1994,0.373
+Stable Track,STB_T,1995,0.375
+Stable Track,STB_T,1996,0.377
+Stable Track,STB_T,1997,0.379
+Stable Track,STB_T,1998,0.382
+Stable Track,STB_T,1999,0.385
+Stable Track,STB_T,2000,0.388
+Fast Track,FST_T,1960,0.327
+Fast Track,FST_T,1961,0.326
+Fast Track,FST_T,1962,0.325
+Fast Track,FST_T,1963,0.326
+Fast Track,FST_T,1964,0.328
+Fast Track,FST_T,1965,0.331
+Fast Track,FST_T,1966,0.335
+Fast Track,FST_T,1967,0.339
+Fast Track,FST_T,1968,0.344
+Fast Track,FST_T,1969,0.35
+Fast Track,FST_T,1970,0.356
+Fast Track,FST_T,1971,0.361
+Fast Track,FST_T,1972,0.365
+Fast Track,FST_T,1973,0.369
+Fast Track,FST_T,1974,0.372
+Fast Track,FST_T,1975,0.374
+Fast Track,FST_T,1976,0.375
+Fast Track,FST_T,1977,0.374
+Fast Track,FST_T,1978,0.373
+Fast Track,FST_T,1979,0.37
+Fast Track,FST_T,1980,0.366
+Fast Track,FST_T,1981,0.361
+Fast Track,FST_T,1982,0.356
+Fast Track,FST_T,1983,0.351
+Fast Track,FST_T,1984,0.345
+Fast Track,FST_T,1985,0.34
+Fast Track,FST_T,1986,0.335
+Fast Track,FST_T,1987,0.331
+Fast Track,FST_T,1988,0.328
+Fast Track,FST_T,1989,0.346
+Fast Track,FST_T,1990,0.345
+Fast Track,FST_T,1991,0.345
+Fast Track,FST_T,1992,0.347
+Fast Track,FST_T,1993,0.35
+Fast Track,FST_T,1994,0.353
+Fast Track,FST_T,1995,0.338
+Fast Track,FST_T,1996,0.343
+Fast Track,FST_T,1997,0.348
+Fast Track,FST_T,1998,0.354
+Fast Track,FST_T,1999,0.359
+Fast Track,FST_T,2000,0.364
+Control,CTRL,1960,0.14
+Control,CTRL,1961,0.141
+Control,CTRL,1962,0.142
+Control,CTRL,1963,0.143
+Control,CTRL,1964,0.144
+Control,CTRL,1965,0.145
+Control,CTRL,1966,0.145
+Control,CTRL,1967,0.146
+Control,CTRL,1968,0.146
+Control,CTRL,1969,0.147
+Control,CTRL,1970,0.147
+Control,CTRL,1971,0.147
+Control,CTRL,1972,0.147
+Control,CTRL,1973,0.147
+Control,CTRL,1974,0.147
+Control,CTRL,1975,0.147
+Control,CTRL,1976,0.146
+Control,CTRL,1977,0.146
+Control,CTRL,1978,0.146
+Control,CTRL,1979,0.145
+Control,CTRL,1980,0.145
+Control,CTRL,1981,0.144
+Control,CTRL,1982,0.144
+Control,CTRL,1983,0.144
+Control,CTRL,1984,0.144
+Control,CTRL,1985,0.144
+Control,CTRL,1986,0.144
+Control,CTRL,1987,0.144
+Control,CTRL,1988,0.144
+Control,CTRL,1989,0.145
+Control,CTRL,1990,0.145
+Control,CTRL,1991,0.146
+Control,CTRL,1992,0.147
+Control,CTRL,1993,0.148
+Control,CTRL,1994,0.149
+Control,CTRL,1995,0.15
+Control,CTRL,1996,0.15
+Control,CTRL,1997,0.151
+Control,CTRL,1998,0.152
+Control,CTRL,1999,0.153
+Control,CTRL,2000,0.154

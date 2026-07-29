@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>{title}</title>
+    <style>
+      html, body {{
+        margin: 0;
+        padding: 0;
+        width: 100%;
+        height: 100%;
+        background: #ffffff;
+      }}
+
+      #chart-root {{
+        width: {viewport_width}px;
+        height: {viewport_height}px;
+        margin: 0 auto;
+      }}
+    </style>
+    <script src="https://cdn.jsdelivr.net/npm/echarts@5/dist/echarts.min.js"></script>
+  </head>
+  <body data-viewport-width="{viewport_width}" data-viewport-height="{viewport_height}">
+    <div id="chart-root"></div>
+    <script id="reference-config-data" type="application/json">{embedded_config_json}</script>
+    <script>
+      function loadEmbeddedConfig() {{
+        const element = document.getElementById("reference-config-data");
+        if (!element) {{
+          throw new Error("Embedded reference config is missing.");
+        }}
+        return JSON.parse(element.textContent);
+      }}
+
+      async function loadConfig() {{
+        if (window.location.protocol === "http:" || window.location.protocol === "https:") {{
+          try {{
+            const response = await fetch("./{config_file}", {{ cache: "no-store" }});
+            if (!response.ok) {{
+              throw new Error(`Failed to load reference_config.json: ${{response.status}}`);
+            }}
+            return await response.json();
+          }} catch (error) {{
+            console.warn("Falling back to embedded reference config.", error);
+          }}
+        }}
+        return loadEmbeddedConfig();
+      }}
+
+      async function boot() {{
+        const config = await loadConfig();
+        const chart = echarts.init(document.getElementById("chart-root"));
+        if (config.option) {{
+          chart.setOption(config.option);
+        }}
+        window.__CHARTBENCH_REFERENCE_READY__ = true;
+      }}
+
+      boot();
+    </script>
+  </body>
+</html>

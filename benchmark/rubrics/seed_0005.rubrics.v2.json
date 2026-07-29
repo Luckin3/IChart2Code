@@ -1,0 +1,1648 @@
+{
+  "seed_id": "seed_0005",
+  "rubric_version": "v2_item_aspect_effect",
+  "design_guideline": "docs/benchmark/rubric-design-guidelines.md",
+  "score_reporting": {
+    "executability_gate": "hard_gate",
+    "reported_scores": [
+      "data_score",
+      "static_score",
+      "interaction_score"
+    ],
+    "aggregation": "Report the three scored dimensions separately; do not force a final combined score."
+  },
+  "task_count": 5,
+  "tasks": {
+    "seed_0005_d01": {
+      "task_summary": {
+        "chart_form": "stacked_area",
+        "layout": "single_view",
+        "data_family": "time_series_composition",
+        "data_semantics": "31 rows using Entity, Code, Year, Other renewables, Bioenergy, Solar, and 6 more",
+        "visual_intent": "stacked area chart for Reweighted Electricity production by source, Asia, matching the reference screenshot's layout, text hierarchy, and mark styling",
+        "interaction_intent": "1. tooltip: hover stacked_area_segment. Expected effect: Hovering over a stacked segment highlights it, shows a tooltip, and shows a vertical dashed guide line."
+      },
+      "canonical_interaction_verification": {
+        "status": "verified",
+        "evidence_path": "benchmark/rubrics/_evidence/seed_0005/interaction_verification.json",
+        "verified_interactions": [
+          {
+            "trigger": "hover_or_highlight",
+            "target": "primary_mark",
+            "series_index": 0,
+            "data_index": 3,
+            "before_screenshot": "benchmark/rubrics/_evidence/seed_0005/seed_0005_d01_interaction_before.png",
+            "after_hover_screenshot": "benchmark/rubrics/_evidence/seed_0005/seed_0005_d01_interaction_after.png",
+            "observed_text": "Gas\n423\n---\nNuclear\n256\n---\nHydropower\n412\n---\nBioenergy\n0\n---\nWind\n0\n---\nOther renewables\n0\n---\nSolar\n0\n---\nTotal 2,327",
+            "verified_effects": [
+              "show_tooltip_or_highlight",
+              "vertical_guide_line",
+              "highlight_feedback"
+            ]
+          }
+        ],
+        "data_checks": {
+          "status": "passed",
+          "checks": [
+            {
+              "name": "series_names_match_value_columns",
+              "passed": true,
+              "detail": "chart=['Solar', 'Other renewables', 'Wind', 'Bioenergy', 'Hydropower', 'Nuclear', 'Gas', 'Oil', 'Coal'] file=['Other renewables', 'Bioenergy', 'Solar', 'Wind', 'Hydropower', 'Nuclear', 'Oil', 'Gas', 'Coal']"
+            },
+            {
+              "name": "each_series_has_one_value_per_visible_year",
+              "passed": true,
+              "detail": "series_lengths=[31, 31, 31, 31, 31, 31, 31, 31, 31] rows=31"
+            }
+          ],
+          "warnings": []
+        },
+        "console_errors": []
+      },
+      "rubric_tree": {
+        "executability_gate": {
+          "description": "Whether the submitted HTML can be opened and rendered as an executable chart page.",
+          "children": [
+            {
+              "id": "exec_html_loads",
+              "item": "html_file",
+              "aspect": "loadability",
+              "expected": "The HTML file opens in a browser without fatal runtime errors.",
+              "children": null
+            },
+            {
+              "id": "exec_chart_renders",
+              "item": "chart",
+              "aspect": "rendering",
+              "expected": "The page renders a visible stacked area chart with the expected marks and text.",
+              "children": null
+            },
+            {
+              "id": "exec_offline_runtime",
+              "item": "runtime",
+              "aspect": "offline_execution",
+              "expected": "The chart renders without depending on unavailable remote resources.",
+              "children": null
+            },
+            {
+              "id": "exec_container_fit",
+              "item": "container",
+              "aspect": "viewport_fit",
+              "expected": "The chart fits within the specified viewport and chart container.",
+              "children": null
+            }
+          ]
+        },
+        "data_fidelity": {
+          "description": "Whether the rendered chart faithfully represents the provided data file.",
+          "children": [
+            {
+              "description": "Schema, records, and domain.",
+              "children": [
+                {
+                  "id": "data_schema_columns",
+                  "item": "data_file",
+                  "aspect": "exact_match",
+                  "expected": "The chart is based on the provided data file columns exactly: Entity, Code, Year, Other renewables, Bioenergy, Solar, Wind, Hydropower, Nuclear, Oil, Gas, Coal.",
+                  "children": null
+                },
+                {
+                  "id": "data_record_count",
+                  "item": "data_file",
+                  "aspect": "record_count",
+                  "expected": "The visualization accounts for all 31 non-empty data rows rather than dropping or fabricating rows.",
+                  "children": null
+                },
+                {
+                  "id": "data_first_last_records",
+                  "item": "data_file",
+                  "aspect": "range_match",
+                  "expected": "The displayed data domain is consistent with the first record ['Asia', 'OWID_ASI', '1985', '0', '0', '0', '0', '343.2243', '215.2147', '464.65988', '345.53317', '537.017065'] and last record ['Asia', 'OWID_ASI', '2015', '24.52', '134.37', '91.75', '240.98999', '1665.36', '425.84', '630.45', '2254.99', '5161.3834'].",
+                  "children": null
+                },
+                {
+                  "id": "data_time_range",
+                  "item": "x_axis",
+                  "aspect": "time_range",
+                  "expected": "The x-axis uses the Year column as the temporal domain and preserves chronological ordering.",
+                  "children": null
+                },
+                {
+                  "id": "data_series_names",
+                  "item": "series",
+                  "aspect": "presence",
+                  "expected": "The stack series correspond to the data columns: Other renewables, Bioenergy, Solar, Wind, Hydropower, Nuclear, Oil, Gas, Coal.",
+                  "children": null
+                },
+                {
+                  "id": "data_no_fabrication",
+                  "item": "data_file",
+                  "aspect": "no_fabrication",
+                  "expected": "For this stacked_area (single_view) task based on 31 rows using Entity, Code, Year, Other renewables, Bioenergy, Solar, and 6 more, the rendered chart should only present visible data records, categories/groups, series, regions, nodes, links, intervals, dates, and numeric values that come from the official data files or from derivations explicitly requested by the task. It must not add extra visible records, categories, series, regions, nodes, links, intervals, dates, or numeric values as if they were data. Axis ticks, gridline labels, rounded scale endpoints, continuous visual-map tick labels, legend labels, units, titles, subtitles, annotations, and control labels are acceptable presentation aids and should not be counted as fabricated data records unless they are presented as actual data marks or data labels.",
+                  "children": null
+                }
+              ]
+            },
+            {
+              "description": "Visual encodings.",
+              "children": [
+                {
+                  "id": "data_visual_mapping",
+                  "item": "mark",
+                  "aspect": "mapping_match",
+                  "expected": "For this stacked_area (single_view) task based on 31 rows using Entity, Code, Year, Other renewables, Bioenergy, Solar, and 6 more, visible marks must encode the official data rather than arbitrary styling. The x-domain must follow the official date/year/order column, stack layers must correspond to official series columns, and layer thickness must encode the official values. Do not fail this item solely for static styling, label clipping, overlap, or layout issues unless those issues prevent verifying the required data marks or values.",
+                  "children": null
+                }
+              ]
+            }
+          ]
+        },
+        "static_visual_correctness": {
+          "description": "Whether the default visual state matches the intended chart design and reference visual characteristics.",
+          "children": [
+            {
+              "description": "Overall composition.",
+              "children": [
+                {
+                  "id": "static_single_panel_stacked_area_layout",
+                  "item": "chart_container",
+                  "aspect": "layout",
+                  "expected": "The default view is one stacked-area panel with a clear title/legend region above or around the plot and no unrelated panels or cards.",
+                  "children": null
+                },
+                {
+                  "id": "static_plot_area_balance",
+                  "item": "plot_area",
+                  "aspect": "position",
+                  "expected": "The stacked area occupies the main central plotting region, with labels and legends outside the filled area enough to avoid severe overlap.",
+                  "children": null
+                }
+              ]
+            },
+            {
+              "description": "Text, axes, and controls.",
+              "children": [
+                {
+                  "id": "static_title_text",
+                  "item": "title",
+                  "aspect": "presence",
+                  "expected": "The default view shows the exact chart title 'Reweighted Electricity production by source, Asia' near the top of the chart.",
+                  "children": null
+                },
+                {
+                  "id": "static_stack_category_labels",
+                  "item": "legend",
+                  "aspect": "text_presence",
+                  "expected": "The stack categories are identifiable through a top legend row, and the labels include exactly: Solar, Other renewables, Wind, Bioenergy, Hydropower, Nuclear, Gas, Oil, Coal.",
+                  "children": null
+                },
+                {
+                  "id": "static_axis_domain",
+                  "item": "x_axis",
+                  "aspect": "time_range",
+                  "expected": "The x-axis shows the visible year range 1985-2015 and preserves chronological ordering.",
+                  "children": null
+                },
+                {
+                  "id": "static_no_range_controls",
+                  "item": "date_range_control",
+                  "aspect": "absence",
+                  "expected": "The default chart does not add range sliders, chip controls, or extra filter buttons; interaction is by hovering the stacked areas.",
+                  "children": null
+                },
+                {
+                  "id": "static_badge_text",
+                  "item": "badge",
+                  "aspect": "presence",
+                  "expected": "The default view includes the visible badge text 'Reweighted' without overlapping the stacked area plot or legend.",
+                  "children": null
+                }
+              ]
+            },
+            {
+              "description": "Color and stacked-area styling.",
+              "children": [
+                {
+                  "id": "static_stacked_area_form",
+                  "item": "area_mark",
+                  "aspect": "form",
+                  "expected": "The primary visualization is a single stacked area chart where categories accumulate vertically over time, not independent lines, bars, or separate small multiples.",
+                  "children": null
+                },
+                {
+                  "id": "static_area_color_mapping",
+                  "item": "area_mark",
+                  "aspect": "color_mapping",
+                  "expected": "Stacked area fills and legend swatches follow this category-color mapping: Solar=#F7D774, Other renewables=#B7D9A8, Wind=#8DC7F7, Bioenergy=#F3B98E, Hydropower=#78AEEA, Nuclear=#9DD6D0, Gas=#D4B8F2, Oil=#F3A9B0, Coal=#6E7386.",
+                  "children": null
+                },
+                {
+                  "id": "static_area_opacity",
+                  "item": "area_mark",
+                  "aspect": "opacity",
+                  "expected": "Area fills use a strong but readable opacity around 0.88, so the stack remains saturated rather than washed out.",
+                  "children": null
+                },
+                {
+                  "id": "static_stack_separator_style",
+                  "item": "area_separator",
+                  "aspect": "stroke",
+                  "expected": "Adjacent stacked layers are separated by a light separator stroke rgba(255,255,255,0.98) at about 2.1px, making layer boundaries readable.",
+                  "children": null
+                },
+                {
+                  "id": "static_background_and_grid_style",
+                  "item": "background_and_grid",
+                  "aspect": "color",
+                  "expected": "The page/chart surface uses the configured light background #F7FBFF, while grid and axis colors remain muted (#DCE9F4, #7E94A8).",
+                  "children": null
+                }
+              ]
+            }
+          ]
+        },
+        "interaction_correctness": {
+          "description": "Whether the task-specified interactions produce the required feedback.",
+          "children": [
+            {
+              "description": "Task interactions.",
+              "children": [
+                {
+                  "id": "interaction_01_tooltip_trigger",
+                  "trigger": "hover",
+                  "target": "stacked_area_segment",
+                  "effect": "event_response",
+                  "expected": "The chart responds when the evaluator performs hover on stacked_area_segment.",
+                  "children": null
+                },
+                {
+                  "id": "interaction_01_tooltip_expected_effect",
+                  "trigger": "hover",
+                  "target": "stacked_area_segment",
+                  "effect": "tooltip",
+                  "expected": "Hovering over a stacked segment highlights it, shows a tooltip, and shows a vertical dashed guide line.",
+                  "children": null
+                },
+                {
+                  "id": "interaction_01_tooltip_tooltip_content",
+                  "trigger": "hover",
+                  "target": "stacked_area_segment",
+                  "effect": "show_tooltip_content",
+                  "expected": "The tooltip includes the relevant category/time/entity context and the corresponding numeric value from the data file.",
+                  "children": null
+                },
+                {
+                  "id": "interaction_01_tooltip_vertical_guide_line",
+                  "trigger": "hover",
+                  "target": "stacked_area_segment",
+                  "effect": "vertical_guide_line",
+                  "expected": "The hover state shows a vertical dashed guide line aligned to the hovered year or x-axis position.",
+                  "children": null
+                },
+                {
+                  "id": "interaction_01_tooltip_highlight_feedback",
+                  "trigger": "hover",
+                  "target": "stacked_area_segment",
+                  "effect": "highlight",
+                  "expected": "The hovered mark or stacked area segment receives a visible highlight while unrelated marks remain visually subordinate.",
+                  "children": null
+                },
+                {
+                  "id": "interaction_no_layout_shift",
+                  "trigger": "interaction",
+                  "target": "stacked_area",
+                  "effect": "stability",
+                  "expected": "Interactions do not permanently shift the layout, corrupt labels, or leave unrelated marks in an incorrect state.",
+                  "children": null
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "benchmark_task_id": "iC2C-C005-T01",
+      "legacy_task_id": "seed_0005_d01",
+      "difficulty": {
+        "version": "intrinsic_v1",
+        "label": "easy",
+        "score": 39,
+        "interaction_specification": 10,
+        "target_grounding": 12,
+        "visual_specification": 13,
+        "data_transformation": 4,
+        "signals": {
+          "semantic_action_count": 1,
+          "distinct_effect_count": 5,
+          "distinct_target_count": 1,
+          "data_rubric_leaf_count": 7,
+          "static_rubric_leaf_count": 12,
+          "interaction_rubric_leaf_count": 6,
+          "transformation_aspect_count": 0,
+          "data_file_count": 1
+        }
+      }
+    },
+    "seed_0005_d02": {
+      "task_summary": {
+        "chart_form": "stacked_area",
+        "layout": "single_view",
+        "data_family": "time_series_composition",
+        "data_semantics": "31 rows using Entity, Code, Year, Direct, Search, Email, and 4 more",
+        "visual_intent": "stacked area chart for Platform traffic by acquisition source, matching the reference screenshot's layout, text hierarchy, and mark styling",
+        "interaction_intent": "1. tooltip: hover stacked_area_segment. Expected effect: Hovering over a stacked segment highlights it, shows a tooltip, and shows a vertical dashed guide line."
+      },
+      "canonical_interaction_verification": {
+        "status": "verified",
+        "evidence_path": "benchmark/rubrics/_evidence/seed_0005/interaction_verification.json",
+        "verified_interactions": [
+          {
+            "trigger": "hover_or_highlight",
+            "target": "primary_mark",
+            "series_index": 0,
+            "data_index": 3,
+            "before_screenshot": "benchmark/rubrics/_evidence/seed_0005/seed_0005_d02_interaction_before.png",
+            "after_hover_screenshot": "benchmark/rubrics/_evidence/seed_0005/seed_0005_d02_interaction_after.png",
+            "observed_text": "Affiliates\n0\n---\nEmail\n231\n---\nPartners\n0\n---\nSearch\n241\n---\nReferral\n208\n---\nDirect\n351\n---\nPaid Social\n282\n---\nTotal 1,312",
+            "verified_effects": [
+              "show_tooltip_or_highlight",
+              "vertical_guide_line",
+              "highlight_feedback"
+            ]
+          }
+        ],
+        "data_checks": {
+          "status": "passed",
+          "checks": [
+            {
+              "name": "series_names_match_value_columns",
+              "passed": true,
+              "detail": "chart=['Paid Social', 'Direct', 'Referral', 'Search', 'Partners', 'Email', 'Affiliates'] file=['Direct', 'Search', 'Email', 'Referral', 'Paid Social', 'Affiliates', 'Partners']"
+            },
+            {
+              "name": "each_series_has_one_value_per_visible_year",
+              "passed": true,
+              "detail": "series_lengths=[31, 31, 31, 31, 31, 31, 31] rows=31"
+            }
+          ],
+          "warnings": []
+        },
+        "console_errors": []
+      },
+      "rubric_tree": {
+        "executability_gate": {
+          "description": "Whether the submitted HTML can be opened and rendered as an executable chart page.",
+          "children": [
+            {
+              "id": "exec_html_loads",
+              "item": "html_file",
+              "aspect": "loadability",
+              "expected": "The HTML file opens in a browser without fatal runtime errors.",
+              "children": null
+            },
+            {
+              "id": "exec_chart_renders",
+              "item": "chart",
+              "aspect": "rendering",
+              "expected": "The page renders a visible stacked area chart with the expected marks and text.",
+              "children": null
+            },
+            {
+              "id": "exec_offline_runtime",
+              "item": "runtime",
+              "aspect": "offline_execution",
+              "expected": "The chart renders without depending on unavailable remote resources.",
+              "children": null
+            },
+            {
+              "id": "exec_container_fit",
+              "item": "container",
+              "aspect": "viewport_fit",
+              "expected": "The chart fits within the specified viewport and chart container.",
+              "children": null
+            }
+          ]
+        },
+        "data_fidelity": {
+          "description": "Whether the rendered chart faithfully represents the provided data file.",
+          "children": [
+            {
+              "description": "Schema, records, and domain.",
+              "children": [
+                {
+                  "id": "data_schema_columns",
+                  "item": "data_file",
+                  "aspect": "exact_match",
+                  "expected": "The chart is based on the provided data file columns exactly: Entity, Code, Year, Direct, Search, Email, Referral, Paid Social, Affiliates, Partners.",
+                  "children": null
+                },
+                {
+                  "id": "data_record_count",
+                  "item": "data_file",
+                  "aspect": "record_count",
+                  "expected": "The visualization accounts for all 31 non-empty data rows rather than dropping or fabricating rows.",
+                  "children": null
+                },
+                {
+                  "id": "data_first_last_records",
+                  "item": "data_file",
+                  "aspect": "range_match",
+                  "expected": "The displayed data domain is consistent with the first record ['Synthetic composite', 'DERIVED_SYN', '1985', '275.057521', '190.043244', '209.096946', '176.476054', '233.392524', '0.0', '0.0'] and last record ['Synthetic composite', 'DERIVED_SYN', '2015', '1888.311', '1646.1427', '189.135', '327.8968', '1199.0592', '1119.817968', '211.461'].",
+                  "children": null
+                },
+                {
+                  "id": "data_time_range",
+                  "item": "x_axis",
+                  "aspect": "time_range",
+                  "expected": "The x-axis uses the Year column as the temporal domain and preserves chronological ordering.",
+                  "children": null
+                },
+                {
+                  "id": "data_series_names",
+                  "item": "series",
+                  "aspect": "presence",
+                  "expected": "The stack series correspond to the data columns: Direct, Search, Email, Referral, Paid Social, Affiliates, Partners.",
+                  "children": null
+                },
+                {
+                  "id": "data_no_fabrication",
+                  "item": "data_file",
+                  "aspect": "no_fabrication",
+                  "expected": "For this stacked_area (single_view) task based on 31 rows using Entity, Code, Year, Direct, Search, Email, and 4 more, the rendered chart should only present visible data records, categories/groups, series, regions, nodes, links, intervals, dates, and numeric values that come from the official data files or from derivations explicitly requested by the task. It must not add extra visible records, categories, series, regions, nodes, links, intervals, dates, or numeric values as if they were data. Axis ticks, gridline labels, rounded scale endpoints, continuous visual-map tick labels, legend labels, units, titles, subtitles, annotations, and control labels are acceptable presentation aids and should not be counted as fabricated data records unless they are presented as actual data marks or data labels.",
+                  "children": null
+                }
+              ]
+            },
+            {
+              "description": "Visual encodings.",
+              "children": [
+                {
+                  "id": "data_visual_mapping",
+                  "item": "mark",
+                  "aspect": "mapping_match",
+                  "expected": "For this stacked_area (single_view) task based on 31 rows using Entity, Code, Year, Direct, Search, Email, and 4 more, visible marks must encode the official data rather than arbitrary styling. The x-domain must follow the official date/year/order column, stack layers must correspond to official series columns, and layer thickness must encode the official values. Do not fail this item solely for static styling, label clipping, overlap, or layout issues unless those issues prevent verifying the required data marks or values.",
+                  "children": null
+                }
+              ]
+            }
+          ]
+        },
+        "static_visual_correctness": {
+          "description": "Whether the default visual state matches the intended chart design and reference visual characteristics.",
+          "children": [
+            {
+              "description": "Overall composition.",
+              "children": [
+                {
+                  "id": "static_single_panel_stacked_area_layout",
+                  "item": "chart_container",
+                  "aspect": "layout",
+                  "expected": "The default view is one stacked-area panel with a clear title/legend region above or around the plot and no unrelated panels or cards.",
+                  "children": null
+                },
+                {
+                  "id": "static_plot_area_balance",
+                  "item": "plot_area",
+                  "aspect": "position",
+                  "expected": "The stacked area occupies the main central plotting region, with labels and legends outside the filled area enough to avoid severe overlap.",
+                  "children": null
+                }
+              ]
+            },
+            {
+              "description": "Text, axes, and controls.",
+              "children": [
+                {
+                  "id": "static_title_text",
+                  "item": "title",
+                  "aspect": "presence",
+                  "expected": "The default view shows the exact chart title 'Platform traffic by acquisition source' near the top of the chart.",
+                  "children": null
+                },
+                {
+                  "id": "static_stack_category_labels",
+                  "item": "legend",
+                  "aspect": "text_presence",
+                  "expected": "The stack categories are identifiable through a ribbon-style legend strip, and the labels include exactly: Paid Social, Direct, Referral, Search, Partners, Email, Affiliates.",
+                  "children": null
+                },
+                {
+                  "id": "static_axis_domain",
+                  "item": "x_axis",
+                  "aspect": "time_range",
+                  "expected": "The x-axis shows the visible year range 1985-2015 and preserves chronological ordering.",
+                  "children": null
+                },
+                {
+                  "id": "static_no_range_controls",
+                  "item": "date_range_control",
+                  "aspect": "absence",
+                  "expected": "The default chart does not add range sliders, chip controls, or extra filter buttons; interaction is by hovering the stacked areas.",
+                  "children": null
+                }
+              ]
+            },
+            {
+              "description": "Color and stacked-area styling.",
+              "children": [
+                {
+                  "id": "static_stacked_area_form",
+                  "item": "area_mark",
+                  "aspect": "form",
+                  "expected": "The primary visualization is a single stacked area chart where categories accumulate vertically over time, not independent lines, bars, or separate small multiples.",
+                  "children": null
+                },
+                {
+                  "id": "static_area_color_mapping",
+                  "item": "area_mark",
+                  "aspect": "color_mapping",
+                  "expected": "Stacked area fills and legend swatches follow this category-color mapping: Paid Social=#83BCE8, Direct=#C89B7B, Referral=#74C7B5, Search=#B296E0, Partners=#D9BC6B, Email=#E89E8E, Affiliates=#6D89D7.",
+                  "children": null
+                },
+                {
+                  "id": "static_area_opacity",
+                  "item": "area_mark",
+                  "aspect": "opacity",
+                  "expected": "Area fills use a strong but readable opacity around 0.97, so the stack remains saturated rather than washed out.",
+                  "children": null
+                },
+                {
+                  "id": "static_stack_separator_style",
+                  "item": "area_separator",
+                  "aspect": "stroke",
+                  "expected": "Adjacent stacked layers are separated by a light separator stroke rgba(124,138,160,0.55) at about 0.95px, making layer boundaries readable.",
+                  "children": null
+                },
+                {
+                  "id": "static_background_and_grid_style",
+                  "item": "background_and_grid",
+                  "aspect": "color",
+                  "expected": "The page/chart surface uses the configured light background #FFFFFF, while grid and axis colors remain muted (#E5E7EB, #8996A8).",
+                  "children": null
+                }
+              ]
+            }
+          ]
+        },
+        "interaction_correctness": {
+          "description": "Whether the task-specified interactions produce the required feedback.",
+          "children": [
+            {
+              "description": "Task interactions.",
+              "children": [
+                {
+                  "id": "interaction_01_tooltip_trigger",
+                  "trigger": "hover",
+                  "target": "stacked_area_segment",
+                  "effect": "event_response",
+                  "expected": "The chart responds when the evaluator performs hover on stacked_area_segment.",
+                  "children": null
+                },
+                {
+                  "id": "interaction_01_tooltip_expected_effect",
+                  "trigger": "hover",
+                  "target": "stacked_area_segment",
+                  "effect": "tooltip",
+                  "expected": "Hovering over a stacked segment highlights it, shows a tooltip, and shows a vertical dashed guide line.",
+                  "children": null
+                },
+                {
+                  "id": "interaction_01_tooltip_tooltip_content",
+                  "trigger": "hover",
+                  "target": "stacked_area_segment",
+                  "effect": "show_tooltip_content",
+                  "expected": "The tooltip includes the relevant category/time/entity context and the corresponding numeric value from the data file.",
+                  "children": null
+                },
+                {
+                  "id": "interaction_01_tooltip_vertical_guide_line",
+                  "trigger": "hover",
+                  "target": "stacked_area_segment",
+                  "effect": "vertical_guide_line",
+                  "expected": "The hover state shows a vertical dashed guide line aligned to the hovered year or x-axis position.",
+                  "children": null
+                },
+                {
+                  "id": "interaction_01_tooltip_highlight_feedback",
+                  "trigger": "hover",
+                  "target": "stacked_area_segment",
+                  "effect": "highlight",
+                  "expected": "The hovered mark or stacked area segment receives a visible highlight while unrelated marks remain visually subordinate.",
+                  "children": null
+                },
+                {
+                  "id": "interaction_no_layout_shift",
+                  "trigger": "interaction",
+                  "target": "stacked_area",
+                  "effect": "stability",
+                  "expected": "Interactions do not permanently shift the layout, corrupt labels, or leave unrelated marks in an incorrect state.",
+                  "children": null
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "benchmark_task_id": "iC2C-C005-T02",
+      "legacy_task_id": "seed_0005_d02",
+      "difficulty": {
+        "version": "intrinsic_v1",
+        "label": "easy",
+        "score": 38,
+        "interaction_specification": 10,
+        "target_grounding": 12,
+        "visual_specification": 12,
+        "data_transformation": 4,
+        "signals": {
+          "semantic_action_count": 1,
+          "distinct_effect_count": 5,
+          "distinct_target_count": 1,
+          "data_rubric_leaf_count": 7,
+          "static_rubric_leaf_count": 11,
+          "interaction_rubric_leaf_count": 6,
+          "transformation_aspect_count": 0,
+          "data_file_count": 1
+        }
+      }
+    },
+    "seed_0005_d03": {
+      "task_summary": {
+        "chart_form": "stacked_area",
+        "layout": "single_view",
+        "data_family": "time_series_composition",
+        "data_semantics": "31 rows using Entity, Code, Year, Email, Chat, Phone, and 3 more",
+        "visual_intent": "stacked area chart for Support cases by intake route, matching the reference screenshot's layout, text hierarchy, and mark styling",
+        "interaction_intent": "1. tooltip: hover stacked_area_segment. Expected effect: Hovering over a stacked segment highlights it, shows a tooltip, and shows a vertical dashed guide line."
+      },
+      "canonical_interaction_verification": {
+        "status": "verified",
+        "evidence_path": "benchmark/rubrics/_evidence/seed_0005/interaction_verification.json",
+        "verified_interactions": [
+          {
+            "trigger": "hover_or_highlight",
+            "target": "primary_mark",
+            "series_index": 0,
+            "data_index": 3,
+            "before_screenshot": "benchmark/rubrics/_evidence/seed_0005/seed_0005_d03_interaction_before.png",
+            "after_hover_screenshot": "benchmark/rubrics/_evidence/seed_0005/seed_0005_d03_interaction_after.png",
+            "observed_text": "1998\n---\nPhone\n549\n---\nAPI\n0\n---\nChat\n729\n---\nPartner Queue\n3\n---\nEmail\n966\n---\nWeb Form\n332\n---\nTotal 2,579",
+            "verified_effects": [
+              "show_tooltip_or_highlight",
+              "vertical_guide_line",
+              "highlight_feedback"
+            ]
+          }
+        ],
+        "data_checks": {
+          "status": "passed",
+          "checks": [
+            {
+              "name": "series_names_match_value_columns",
+              "passed": true,
+              "detail": "chart=['Web Form', 'Email', 'Partner Queue', 'Chat', 'API', 'Phone'] file=['Email', 'Chat', 'Phone', 'Web Form', 'Partner Queue', 'API']"
+            },
+            {
+              "name": "each_series_has_one_value_per_visible_year",
+              "passed": true,
+              "detail": "series_lengths=[21, 21, 21, 21, 21, 21] rows=31"
+            }
+          ],
+          "warnings": []
+        },
+        "console_errors": []
+      },
+      "rubric_tree": {
+        "executability_gate": {
+          "description": "Whether the submitted HTML can be opened and rendered as an executable chart page.",
+          "children": [
+            {
+              "id": "exec_html_loads",
+              "item": "html_file",
+              "aspect": "loadability",
+              "expected": "The HTML file opens in a browser without fatal runtime errors.",
+              "children": null
+            },
+            {
+              "id": "exec_chart_renders",
+              "item": "chart",
+              "aspect": "rendering",
+              "expected": "The page renders a visible stacked area chart with the expected marks and text.",
+              "children": null
+            },
+            {
+              "id": "exec_offline_runtime",
+              "item": "runtime",
+              "aspect": "offline_execution",
+              "expected": "The chart renders without depending on unavailable remote resources.",
+              "children": null
+            },
+            {
+              "id": "exec_container_fit",
+              "item": "container",
+              "aspect": "viewport_fit",
+              "expected": "The chart fits within the specified viewport and chart container.",
+              "children": null
+            }
+          ]
+        },
+        "data_fidelity": {
+          "description": "Whether the rendered chart faithfully represents the provided data file.",
+          "children": [
+            {
+              "description": "Schema, records, and domain.",
+              "children": [
+                {
+                  "id": "data_schema_columns",
+                  "item": "data_file",
+                  "aspect": "exact_match",
+                  "expected": "The chart is based on the provided data file columns exactly: Entity, Code, Year, Email, Chat, Phone, Web Form, Partner Queue, API.",
+                  "children": null
+                },
+                {
+                  "id": "data_record_count",
+                  "item": "data_file",
+                  "aspect": "record_count",
+                  "expected": "The visualization accounts for all 31 non-empty data rows rather than dropping or fabricating rows.",
+                  "children": null
+                },
+                {
+                  "id": "data_first_last_records",
+                  "item": "data_file",
+                  "aspect": "range_match",
+                  "expected": "The displayed data domain is consistent with the first record ['Synthetic composite', 'DERIVED_SYN', '1985', '406.037293', '248.783882', '330.498424', '199.070094', '0.0', '0.0'] and last record ['Synthetic composite', 'DERIVED_SYN', '2015', '2769.5228', '2412.8393', '451.6083', '999.216', '955.770971', '129.564'].",
+                  "children": null
+                },
+                {
+                  "id": "data_time_range",
+                  "item": "x_axis",
+                  "aspect": "time_range",
+                  "expected": "The x-axis uses the Year column as the temporal domain and preserves chronological ordering.",
+                  "children": null
+                },
+                {
+                  "id": "data_series_names",
+                  "item": "series",
+                  "aspect": "presence",
+                  "expected": "The stack series correspond to the data columns: Email, Chat, Phone, Web Form, Partner Queue, API.",
+                  "children": null
+                },
+                {
+                  "id": "data_no_fabrication",
+                  "item": "data_file",
+                  "aspect": "no_fabrication",
+                  "expected": "For this stacked_area (single_view) task based on 31 rows using Entity, Code, Year, Email, Chat, Phone, and 3 more, the rendered chart should only present visible data records, categories/groups, series, regions, nodes, links, intervals, dates, and numeric values that come from the official data files or from derivations explicitly requested by the task. It must not add extra visible records, categories, series, regions, nodes, links, intervals, dates, or numeric values as if they were data. Axis ticks, gridline labels, rounded scale endpoints, continuous visual-map tick labels, legend labels, units, titles, subtitles, annotations, and control labels are acceptable presentation aids and should not be counted as fabricated data records unless they are presented as actual data marks or data labels.",
+                  "children": null
+                }
+              ]
+            },
+            {
+              "description": "Visual encodings.",
+              "children": [
+                {
+                  "id": "data_visual_mapping",
+                  "item": "mark",
+                  "aspect": "mapping_match",
+                  "expected": "For this stacked_area (single_view) task based on 31 rows using Entity, Code, Year, Email, Chat, Phone, and 3 more, visible marks must encode the official data rather than arbitrary styling. The x-domain must follow the official date/year/order column, stack layers must correspond to official series columns, and layer thickness must encode the official values. Do not fail this item solely for static styling, label clipping, overlap, or layout issues unless those issues prevent verifying the required data marks or values.",
+                  "children": null
+                }
+              ]
+            }
+          ]
+        },
+        "static_visual_correctness": {
+          "description": "Whether the default visual state matches the intended chart design and reference visual characteristics.",
+          "children": [
+            {
+              "description": "Overall composition.",
+              "children": [
+                {
+                  "id": "static_single_panel_stacked_area_layout",
+                  "item": "chart_container",
+                  "aspect": "layout",
+                  "expected": "The default view is one stacked-area panel with a clear title/legend region above or around the plot and no unrelated panels or cards.",
+                  "children": null
+                },
+                {
+                  "id": "static_plot_area_balance",
+                  "item": "plot_area",
+                  "aspect": "position",
+                  "expected": "The stacked area occupies the main central plotting region, with labels and legends outside the filled area enough to avoid severe overlap.",
+                  "children": null
+                }
+              ]
+            },
+            {
+              "description": "Text, axes, and controls.",
+              "children": [
+                {
+                  "id": "static_title_text",
+                  "item": "title",
+                  "aspect": "presence",
+                  "expected": "The default view shows the exact chart title 'Support cases by intake route' near the top of the chart.",
+                  "children": null
+                },
+                {
+                  "id": "static_stack_category_labels",
+                  "item": "legend",
+                  "aspect": "text_presence",
+                  "expected": "The stack categories are identifiable through a ribbon-style legend strip, and the labels include exactly: Web Form, Email, Partner Queue, Chat, API, Phone.",
+                  "children": null
+                },
+                {
+                  "id": "static_axis_domain",
+                  "item": "x_axis",
+                  "aspect": "time_range",
+                  "expected": "The x-axis shows the visible year range 1995-2015 and preserves chronological ordering.",
+                  "children": null
+                },
+                {
+                  "id": "static_no_range_controls",
+                  "item": "date_range_control",
+                  "aspect": "absence",
+                  "expected": "The default chart does not add range sliders, chip controls, or extra filter buttons; interaction is by hovering the stacked areas.",
+                  "children": null
+                },
+                {
+                  "id": "static_badge_text",
+                  "item": "badge",
+                  "aspect": "presence",
+                  "expected": "The default view includes the visible badge text '1995-2015 view' without overlapping the stacked area plot or legend.",
+                  "children": null
+                }
+              ]
+            },
+            {
+              "description": "Color and stacked-area styling.",
+              "children": [
+                {
+                  "id": "static_stacked_area_form",
+                  "item": "area_mark",
+                  "aspect": "form",
+                  "expected": "The primary visualization is a single stacked area chart where categories accumulate vertically over time, not independent lines, bars, or separate small multiples.",
+                  "children": null
+                },
+                {
+                  "id": "static_area_color_mapping",
+                  "item": "area_mark",
+                  "aspect": "color_mapping",
+                  "expected": "Stacked area fills and legend swatches follow this category-color mapping: Web Form=#9EC5F7, Email=#A98A79, Partner Queue=#6E8FDE, Chat=#8F77CC, API=#D9B06C, Phone=#E7A8A1.",
+                  "children": null
+                },
+                {
+                  "id": "static_area_opacity",
+                  "item": "area_mark",
+                  "aspect": "opacity",
+                  "expected": "Area fills use a strong but readable opacity around 0.96, so the stack remains saturated rather than washed out.",
+                  "children": null
+                },
+                {
+                  "id": "static_stack_separator_style",
+                  "item": "area_separator",
+                  "aspect": "stroke",
+                  "expected": "Adjacent stacked layers are separated by a light separator stroke rgba(132,136,170,0.5) at about 1px, making layer boundaries readable.",
+                  "children": null
+                },
+                {
+                  "id": "static_background_and_grid_style",
+                  "item": "background_and_grid",
+                  "aspect": "color",
+                  "expected": "The page/chart surface uses the configured light background #FBF9FF, while grid and axis colors remain muted (#E8E1F0, #8F85A8).",
+                  "children": null
+                }
+              ]
+            }
+          ]
+        },
+        "interaction_correctness": {
+          "description": "Whether the task-specified interactions produce the required feedback.",
+          "children": [
+            {
+              "description": "Task interactions.",
+              "children": [
+                {
+                  "id": "interaction_01_tooltip_trigger",
+                  "trigger": "hover",
+                  "target": "stacked_area_segment",
+                  "effect": "event_response",
+                  "expected": "The chart responds when the evaluator performs hover on stacked_area_segment.",
+                  "children": null
+                },
+                {
+                  "id": "interaction_01_tooltip_expected_effect",
+                  "trigger": "hover",
+                  "target": "stacked_area_segment",
+                  "effect": "tooltip",
+                  "expected": "Hovering over a stacked segment highlights it, shows a tooltip, and shows a vertical dashed guide line.",
+                  "children": null
+                },
+                {
+                  "id": "interaction_01_tooltip_tooltip_content",
+                  "trigger": "hover",
+                  "target": "stacked_area_segment",
+                  "effect": "show_tooltip_content",
+                  "expected": "The tooltip includes the relevant category/time/entity context and the corresponding numeric value from the data file.",
+                  "children": null
+                },
+                {
+                  "id": "interaction_01_tooltip_vertical_guide_line",
+                  "trigger": "hover",
+                  "target": "stacked_area_segment",
+                  "effect": "vertical_guide_line",
+                  "expected": "The hover state shows a vertical dashed guide line aligned to the hovered year or x-axis position.",
+                  "children": null
+                },
+                {
+                  "id": "interaction_01_tooltip_highlight_feedback",
+                  "trigger": "hover",
+                  "target": "stacked_area_segment",
+                  "effect": "highlight",
+                  "expected": "The hovered mark or stacked area segment receives a visible highlight while unrelated marks remain visually subordinate.",
+                  "children": null
+                },
+                {
+                  "id": "interaction_no_layout_shift",
+                  "trigger": "interaction",
+                  "target": "stacked_area",
+                  "effect": "stability",
+                  "expected": "Interactions do not permanently shift the layout, corrupt labels, or leave unrelated marks in an incorrect state.",
+                  "children": null
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "benchmark_task_id": "iC2C-C005-T03",
+      "legacy_task_id": "seed_0005_d03",
+      "difficulty": {
+        "version": "intrinsic_v1",
+        "label": "easy",
+        "score": 39,
+        "interaction_specification": 10,
+        "target_grounding": 12,
+        "visual_specification": 13,
+        "data_transformation": 4,
+        "signals": {
+          "semantic_action_count": 1,
+          "distinct_effect_count": 5,
+          "distinct_target_count": 1,
+          "data_rubric_leaf_count": 7,
+          "static_rubric_leaf_count": 12,
+          "interaction_rubric_leaf_count": 6,
+          "transformation_aspect_count": 0,
+          "data_file_count": 1
+        }
+      }
+    },
+    "seed_0005_d05": {
+      "task_summary": {
+        "chart_form": "stacked_area",
+        "layout": "single_view",
+        "data_family": "time_series_composition",
+        "data_semantics": "31 rows using Entity, Code, Year, Desktop, Mobile Web, Android App, and 6 more",
+        "visual_intent": "stacked area chart for User activity by device family (Relative Profile), matching the reference screenshot's layout, text hierarchy, and mark styling",
+        "interaction_intent": "1. tooltip: hover stacked_area_segment. Expected effect: Hovering over a stacked segment highlights it, shows a tooltip, and shows a vertical dashed guide line."
+      },
+      "canonical_interaction_verification": {
+        "status": "verified",
+        "evidence_path": "benchmark/rubrics/_evidence/seed_0005/interaction_verification.json",
+        "verified_interactions": [
+          {
+            "trigger": "hover_or_highlight",
+            "target": "primary_mark",
+            "series_index": 0,
+            "data_index": 3,
+            "before_screenshot": "benchmark/rubrics/_evidence/seed_0005/seed_0005_d05_interaction_before.png",
+            "after_hover_screenshot": "benchmark/rubrics/_evidence/seed_0005/seed_0005_d05_interaction_after.png",
+            "observed_text": "Other\n0\n---\niOS App\n480\n---\nTV\n0\n---\nAndroid App\n627\n---\nTablet\n565\n---\nDesktop\n1,461\n---\nMobile Web\n837\n---\nTotal 3,971",
+            "verified_effects": [
+              "show_tooltip_or_highlight",
+              "vertical_guide_line",
+              "highlight_feedback"
+            ]
+          }
+        ],
+        "data_checks": {
+          "status": "passed",
+          "checks": [
+            {
+              "name": "series_names_match_value_columns",
+              "passed": true,
+              "detail": "chart=['Mobile Web', 'Desktop', 'Tablet', 'Android App', 'TV', 'iOS App', 'Other', 'Console', 'Wearables'] file=['Desktop', 'Mobile Web', 'Android App', 'iOS App', 'Tablet', 'Console', 'TV', 'Wearables', 'Other']"
+            },
+            {
+              "name": "each_series_has_one_value_per_visible_year",
+              "passed": true,
+              "detail": "series_lengths=[21, 21, 21, 21, 21, 21, 21, 21, 21] rows=31"
+            }
+          ],
+          "warnings": []
+        },
+        "console_errors": []
+      },
+      "rubric_tree": {
+        "executability_gate": {
+          "description": "Whether the submitted HTML can be opened and rendered as an executable chart page.",
+          "children": [
+            {
+              "id": "exec_html_loads",
+              "item": "html_file",
+              "aspect": "loadability",
+              "expected": "The HTML file opens in a browser without fatal runtime errors.",
+              "children": null
+            },
+            {
+              "id": "exec_chart_renders",
+              "item": "chart",
+              "aspect": "rendering",
+              "expected": "The page renders a visible stacked area chart with the expected marks and text.",
+              "children": null
+            },
+            {
+              "id": "exec_offline_runtime",
+              "item": "runtime",
+              "aspect": "offline_execution",
+              "expected": "The chart renders without depending on unavailable remote resources.",
+              "children": null
+            },
+            {
+              "id": "exec_container_fit",
+              "item": "container",
+              "aspect": "viewport_fit",
+              "expected": "The chart fits within the specified viewport and chart container.",
+              "children": null
+            }
+          ]
+        },
+        "data_fidelity": {
+          "description": "Whether the rendered chart faithfully represents the provided data file.",
+          "children": [
+            {
+              "description": "Schema, records, and domain.",
+              "children": [
+                {
+                  "id": "data_schema_columns",
+                  "item": "data_file",
+                  "aspect": "exact_match",
+                  "expected": "The chart is based on the provided data file columns exactly: Entity, Code, Year, Desktop, Mobile Web, Android App, iOS App, Tablet, Console, TV, Wearables, Other.",
+                  "children": null
+                },
+                {
+                  "id": "data_record_count",
+                  "item": "data_file",
+                  "aspect": "record_count",
+                  "expected": "The visualization accounts for all 31 non-empty data rows rather than dropping or fabricating rows.",
+                  "children": null
+                },
+                {
+                  "id": "data_first_last_records",
+                  "item": "data_file",
+                  "aspect": "range_match",
+                  "expected": "The displayed data domain is consistent with the first record ['Synthetic composite', 'DERIVED_SYN', '1985', '537.017065', '345.53317', '464.65988', '215.2147', '343.2243', '0.0', '0.0', '0.0', '0.0'] and last record ['Synthetic composite', 'DERIVED_SYN', '2015', '5161.3834', '2254.99', '630.45', '425.84', '1665.36', '240.98999', '91.75', '134.37', '24.52'].",
+                  "children": null
+                },
+                {
+                  "id": "data_time_range",
+                  "item": "x_axis",
+                  "aspect": "time_range",
+                  "expected": "The x-axis uses the Year column as the temporal domain and preserves chronological ordering.",
+                  "children": null
+                },
+                {
+                  "id": "data_series_names",
+                  "item": "series",
+                  "aspect": "presence",
+                  "expected": "The stack series correspond to the data columns: Desktop, Mobile Web, Android App, iOS App, Tablet, Console, TV, Wearables, Other.",
+                  "children": null
+                },
+                {
+                  "id": "data_no_fabrication",
+                  "item": "data_file",
+                  "aspect": "no_fabrication",
+                  "expected": "For this stacked_area (single_view) task based on 31 rows using Entity, Code, Year, Desktop, Mobile Web, Android App, and 6 more, the rendered chart should only present visible data records, categories/groups, series, regions, nodes, links, intervals, dates, and numeric values that come from the official data files or from derivations explicitly requested by the task. It must not add extra visible records, categories, series, regions, nodes, links, intervals, dates, or numeric values as if they were data. Axis ticks, gridline labels, rounded scale endpoints, continuous visual-map tick labels, legend labels, units, titles, subtitles, annotations, and control labels are acceptable presentation aids and should not be counted as fabricated data records unless they are presented as actual data marks or data labels.",
+                  "children": null
+                }
+              ]
+            },
+            {
+              "description": "Visual encodings.",
+              "children": [
+                {
+                  "id": "data_visual_mapping",
+                  "item": "mark",
+                  "aspect": "mapping_match",
+                  "expected": "For this stacked_area (single_view) task based on 31 rows using Entity, Code, Year, Desktop, Mobile Web, Android App, and 6 more, visible marks must encode the official data rather than arbitrary styling. The x-domain must follow the official date/year/order column, stack layers must correspond to official series columns, and layer thickness must encode the official values. Do not fail this item solely for static styling, label clipping, overlap, or layout issues unless those issues prevent verifying the required data marks or values.",
+                  "children": null
+                }
+              ]
+            }
+          ]
+        },
+        "static_visual_correctness": {
+          "description": "Whether the default visual state matches the intended chart design and reference visual characteristics.",
+          "children": [
+            {
+              "description": "Overall composition.",
+              "children": [
+                {
+                  "id": "static_single_panel_stacked_area_layout",
+                  "item": "chart_container",
+                  "aspect": "layout",
+                  "expected": "The default view is one stacked-area panel with a clear title/legend region above or around the plot and no unrelated panels or cards.",
+                  "children": null
+                },
+                {
+                  "id": "static_plot_area_balance",
+                  "item": "plot_area",
+                  "aspect": "position",
+                  "expected": "The stacked area occupies the main central plotting region, with labels and legends outside the filled area enough to avoid severe overlap.",
+                  "children": null
+                }
+              ]
+            },
+            {
+              "description": "Text, axes, and controls.",
+              "children": [
+                {
+                  "id": "static_title_text",
+                  "item": "title",
+                  "aspect": "presence",
+                  "expected": "The default view shows the exact chart title 'User activity by device family (Relative Profile)' near the top of the chart.",
+                  "children": null
+                },
+                {
+                  "id": "static_stack_category_labels",
+                  "item": "legend",
+                  "aspect": "text_presence",
+                  "expected": "The stack categories are identifiable through a ribbon-style legend strip, and the labels include exactly: Mobile Web, Desktop, Tablet, Android App, TV, iOS App, Other, Console, Wearables.",
+                  "children": null
+                },
+                {
+                  "id": "static_axis_domain",
+                  "item": "x_axis",
+                  "aspect": "time_range",
+                  "expected": "The x-axis shows the visible year range 1995-2015 and preserves chronological ordering.",
+                  "children": null
+                },
+                {
+                  "id": "static_no_range_controls",
+                  "item": "date_range_control",
+                  "aspect": "absence",
+                  "expected": "The default chart does not add range sliders, chip controls, or extra filter buttons; interaction is by hovering the stacked areas.",
+                  "children": null
+                },
+                {
+                  "id": "static_badge_text",
+                  "item": "badge",
+                  "aspect": "presence",
+                  "expected": "The default view includes the visible badge text 'Relative profile' without overlapping the stacked area plot or legend.",
+                  "children": null
+                }
+              ]
+            },
+            {
+              "description": "Color and stacked-area styling.",
+              "children": [
+                {
+                  "id": "static_stacked_area_form",
+                  "item": "area_mark",
+                  "aspect": "form",
+                  "expected": "The primary visualization is a single stacked area chart where categories accumulate vertically over time, not independent lines, bars, or separate small multiples.",
+                  "children": null
+                },
+                {
+                  "id": "static_area_color_mapping",
+                  "item": "area_mark",
+                  "aspect": "color_mapping",
+                  "expected": "Stacked area fills and legend swatches follow this category-color mapping: Mobile Web=#BFAAE7, Desktop=#D6B39E, Tablet=#A9C9F0, Android App=#F1BEA7, TV=#F4CF8C, iOS App=#9FD4C4, Other=#C4D8A2, Console=#7E9BDA, Wearables=#D8B06F.",
+                  "children": null
+                },
+                {
+                  "id": "static_area_opacity",
+                  "item": "area_mark",
+                  "aspect": "opacity",
+                  "expected": "Area fills use a strong but readable opacity around 0.97, so the stack remains saturated rather than washed out.",
+                  "children": null
+                },
+                {
+                  "id": "static_stack_separator_style",
+                  "item": "area_separator",
+                  "aspect": "stroke",
+                  "expected": "Adjacent stacked layers are separated by a light separator stroke rgba(150,128,108,0.35) at about 0.95px, making layer boundaries readable.",
+                  "children": null
+                },
+                {
+                  "id": "static_background_and_grid_style",
+                  "item": "background_and_grid",
+                  "aspect": "color",
+                  "expected": "The page/chart surface uses the configured light background #FFFBF5, while grid and axis colors remain muted (#ECE1D6, #988678).",
+                  "children": null
+                }
+              ]
+            }
+          ]
+        },
+        "interaction_correctness": {
+          "description": "Whether the task-specified interactions produce the required feedback.",
+          "children": [
+            {
+              "description": "Task interactions.",
+              "children": [
+                {
+                  "id": "interaction_01_tooltip_trigger",
+                  "trigger": "hover",
+                  "target": "stacked_area_segment",
+                  "effect": "event_response",
+                  "expected": "The chart responds when the evaluator performs hover on stacked_area_segment.",
+                  "children": null
+                },
+                {
+                  "id": "interaction_01_tooltip_expected_effect",
+                  "trigger": "hover",
+                  "target": "stacked_area_segment",
+                  "effect": "tooltip",
+                  "expected": "Hovering over a stacked segment highlights it, shows a tooltip, and shows a vertical dashed guide line.",
+                  "children": null
+                },
+                {
+                  "id": "interaction_01_tooltip_tooltip_content",
+                  "trigger": "hover",
+                  "target": "stacked_area_segment",
+                  "effect": "show_tooltip_content",
+                  "expected": "The tooltip includes the relevant category/time/entity context and the corresponding numeric value from the data file.",
+                  "children": null
+                },
+                {
+                  "id": "interaction_01_tooltip_vertical_guide_line",
+                  "trigger": "hover",
+                  "target": "stacked_area_segment",
+                  "effect": "vertical_guide_line",
+                  "expected": "The hover state shows a vertical dashed guide line aligned to the hovered year or x-axis position.",
+                  "children": null
+                },
+                {
+                  "id": "interaction_01_tooltip_highlight_feedback",
+                  "trigger": "hover",
+                  "target": "stacked_area_segment",
+                  "effect": "highlight",
+                  "expected": "The hovered mark or stacked area segment receives a visible highlight while unrelated marks remain visually subordinate.",
+                  "children": null
+                },
+                {
+                  "id": "interaction_no_layout_shift",
+                  "trigger": "interaction",
+                  "target": "stacked_area",
+                  "effect": "stability",
+                  "expected": "Interactions do not permanently shift the layout, corrupt labels, or leave unrelated marks in an incorrect state.",
+                  "children": null
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "benchmark_task_id": "iC2C-C005-T05",
+      "legacy_task_id": "seed_0005_d05",
+      "difficulty": {
+        "version": "intrinsic_v1",
+        "label": "easy",
+        "score": 39,
+        "interaction_specification": 10,
+        "target_grounding": 12,
+        "visual_specification": 13,
+        "data_transformation": 4,
+        "signals": {
+          "semantic_action_count": 1,
+          "distinct_effect_count": 5,
+          "distinct_target_count": 1,
+          "data_rubric_leaf_count": 7,
+          "static_rubric_leaf_count": 12,
+          "interaction_rubric_leaf_count": 6,
+          "transformation_aspect_count": 0,
+          "data_file_count": 1
+        }
+      }
+    },
+    "seed_0005_d06": {
+      "task_summary": {
+        "chart_form": "stacked_area",
+        "layout": "single_view",
+        "data_family": "time_series_composition",
+        "data_semantics": "31 rows using Entity, Code, Year, Alt renewables, Biogenic fuel, PV fields, and 6 more",
+        "visual_intent": "stacked area chart for Electricity production by source, Asia, matching the reference screenshot's layout, text hierarchy, and mark styling",
+        "interaction_intent": "1. tooltip: hover stacked_area_segment. Expected effect: Hovering over a stacked segment highlights it, shows a tooltip, and shows a vertical dashed guide line."
+      },
+      "canonical_interaction_verification": {
+        "status": "verified",
+        "evidence_path": "benchmark/rubrics/_evidence/seed_0005/interaction_verification.json",
+        "verified_interactions": [
+          {
+            "trigger": "hover_or_highlight",
+            "target": "primary_mark",
+            "series_index": 0,
+            "data_index": 3,
+            "before_screenshot": "benchmark/rubrics/_evidence/seed_0005/seed_0005_d06_interaction_before.png",
+            "after_hover_screenshot": "benchmark/rubrics/_evidence/seed_0005/seed_0005_d06_interaction_after.png",
+            "observed_text": "PV fields\n0\n---\nWind farms\n0\n---\nRiver dams\n412\n---\nReactor fleet\n256\n---\nLiquid reserve\n530\n---\nFlexible turbines\n423\n---\nThermal base\n861\n---\nTotal 2,482",
+            "verified_effects": [
+              "show_tooltip_or_highlight",
+              "vertical_guide_line",
+              "highlight_feedback"
+            ]
+          }
+        ],
+        "data_checks": {
+          "status": "passed",
+          "checks": [
+            {
+              "name": "series_names_match_value_columns",
+              "passed": true,
+              "detail": "chart=['Thermal base', 'Flexible turbines', 'Liquid reserve', 'Reactor fleet', 'River dams', 'Wind farms', 'PV fields', 'Biogenic fuel', 'Alt renewables'] file=['Alt renewables', 'Biogenic fuel', 'PV fields', 'Wind farms', 'River dams', 'Reactor fleet', 'Liquid reserve', 'Flexible turbines', 'Thermal base']"
+            },
+            {
+              "name": "each_series_has_one_value_per_visible_year",
+              "passed": true,
+              "detail": "series_lengths=[31, 31, 31, 31, 31, 31, 31, 31, 31] rows=31"
+            }
+          ],
+          "warnings": []
+        },
+        "console_errors": []
+      },
+      "rubric_tree": {
+        "executability_gate": {
+          "description": "Whether the submitted HTML can be opened and rendered as an executable chart page.",
+          "children": [
+            {
+              "id": "exec_html_loads",
+              "item": "html_file",
+              "aspect": "loadability",
+              "expected": "The HTML file opens in a browser without fatal runtime errors.",
+              "children": null
+            },
+            {
+              "id": "exec_chart_renders",
+              "item": "chart",
+              "aspect": "rendering",
+              "expected": "The page renders a visible stacked area chart with the expected marks and text.",
+              "children": null
+            },
+            {
+              "id": "exec_offline_runtime",
+              "item": "runtime",
+              "aspect": "offline_execution",
+              "expected": "The chart renders without depending on unavailable remote resources.",
+              "children": null
+            },
+            {
+              "id": "exec_container_fit",
+              "item": "container",
+              "aspect": "viewport_fit",
+              "expected": "The chart fits within the specified viewport and chart container.",
+              "children": null
+            }
+          ]
+        },
+        "data_fidelity": {
+          "description": "Whether the rendered chart faithfully represents the provided data file.",
+          "children": [
+            {
+              "description": "Schema, records, and domain.",
+              "children": [
+                {
+                  "id": "data_schema_columns",
+                  "item": "data_file",
+                  "aspect": "exact_match",
+                  "expected": "The chart is based on the provided data file columns exactly: Entity, Code, Year, Alt renewables, Biogenic fuel, PV fields, Wind farms, River dams, Reactor fleet, Liquid reserve, Flexible turbines, Thermal base.",
+                  "children": null
+                },
+                {
+                  "id": "data_record_count",
+                  "item": "data_file",
+                  "aspect": "record_count",
+                  "expected": "The visualization accounts for all 31 non-empty data rows rather than dropping or fabricating rows.",
+                  "children": null
+                },
+                {
+                  "id": "data_first_last_records",
+                  "item": "data_file",
+                  "aspect": "range_match",
+                  "expected": "The displayed data domain is consistent with the first record ['Asia', 'OWID_ASI', '1985', '0', '0', '0', '0', '343.2243', '215.2147', '464.65988', '345.53317', '654.89886'] and last record ['Asia', 'OWID_ASI', '2015', '24.52', '134.37', '91.75', '240.98999', '1665.36', '425.84', '630.45', '2254.99', '6294.37'].",
+                  "children": null
+                },
+                {
+                  "id": "data_time_range",
+                  "item": "x_axis",
+                  "aspect": "time_range",
+                  "expected": "The x-axis uses the Year column as the temporal domain and preserves chronological ordering.",
+                  "children": null
+                },
+                {
+                  "id": "data_series_names",
+                  "item": "series",
+                  "aspect": "presence",
+                  "expected": "The stack series correspond to the data columns: Alt renewables, Biogenic fuel, PV fields, Wind farms, River dams, Reactor fleet, Liquid reserve, Flexible turbines, Thermal base.",
+                  "children": null
+                },
+                {
+                  "id": "data_no_fabrication",
+                  "item": "data_file",
+                  "aspect": "no_fabrication",
+                  "expected": "For this stacked_area (single_view) task based on 31 rows using Entity, Code, Year, Alt renewables, Biogenic fuel, PV fields, and 6 more, the rendered chart should only present visible data records, categories/groups, series, regions, nodes, links, intervals, dates, and numeric values that come from the official data files or from derivations explicitly requested by the task. It must not add extra visible records, categories, series, regions, nodes, links, intervals, dates, or numeric values as if they were data. Axis ticks, gridline labels, rounded scale endpoints, continuous visual-map tick labels, legend labels, units, titles, subtitles, annotations, and control labels are acceptable presentation aids and should not be counted as fabricated data records unless they are presented as actual data marks or data labels.",
+                  "children": null
+                }
+              ]
+            },
+            {
+              "description": "Visual encodings.",
+              "children": [
+                {
+                  "id": "data_visual_mapping",
+                  "item": "mark",
+                  "aspect": "mapping_match",
+                  "expected": "For this stacked_area (single_view) task based on 31 rows using Entity, Code, Year, Alt renewables, Biogenic fuel, PV fields, and 6 more, visible marks must encode the official data rather than arbitrary styling. The x-domain must follow the official date/year/order column, stack layers must correspond to official series columns, and layer thickness must encode the official values. Do not fail this item solely for static styling, label clipping, overlap, or layout issues unless those issues prevent verifying the required data marks or values.",
+                  "children": null
+                }
+              ]
+            }
+          ]
+        },
+        "static_visual_correctness": {
+          "description": "Whether the default visual state matches the intended chart design and reference visual characteristics.",
+          "children": [
+            {
+              "description": "Overall composition.",
+              "children": [
+                {
+                  "id": "static_single_panel_stacked_area_layout",
+                  "item": "chart_container",
+                  "aspect": "layout",
+                  "expected": "The default view is one stacked-area panel with a clear title/legend region above or around the plot and no unrelated panels or cards.",
+                  "children": null
+                },
+                {
+                  "id": "static_plot_area_balance",
+                  "item": "plot_area",
+                  "aspect": "position",
+                  "expected": "The stacked area occupies the main central plotting region, with labels and legends outside the filled area enough to avoid severe overlap.",
+                  "children": null
+                }
+              ]
+            },
+            {
+              "description": "Text, axes, and controls.",
+              "children": [
+                {
+                  "id": "static_title_text",
+                  "item": "title",
+                  "aspect": "presence",
+                  "expected": "The default view shows the exact chart title 'Electricity production by source, Asia' near the top of the chart.",
+                  "children": null
+                },
+                {
+                  "id": "static_stack_category_labels",
+                  "item": "legend",
+                  "aspect": "text_presence",
+                  "expected": "The stack categories are identifiable through a ribbon-style legend strip, and the labels include exactly: Thermal base, Flexible turbines, Liquid reserve, Reactor fleet, River dams, Wind farms, PV fields, Biogenic fuel, Alt renewables.",
+                  "children": null
+                },
+                {
+                  "id": "static_axis_domain",
+                  "item": "x_axis",
+                  "aspect": "time_range",
+                  "expected": "The x-axis shows the visible year range 1985-2015 and preserves chronological ordering.",
+                  "children": null
+                },
+                {
+                  "id": "static_no_range_controls",
+                  "item": "date_range_control",
+                  "aspect": "absence",
+                  "expected": "The default chart does not add range sliders, chip controls, or extra filter buttons; interaction is by hovering the stacked areas.",
+                  "children": null
+                }
+              ]
+            },
+            {
+              "description": "Color and stacked-area styling.",
+              "children": [
+                {
+                  "id": "static_stacked_area_form",
+                  "item": "area_mark",
+                  "aspect": "form",
+                  "expected": "The primary visualization is a single stacked area chart where categories accumulate vertically over time, not independent lines, bars, or separate small multiples.",
+                  "children": null
+                },
+                {
+                  "id": "static_area_color_mapping",
+                  "item": "area_mark",
+                  "aspect": "color_mapping",
+                  "expected": "Stacked area fills and legend swatches follow this category-color mapping: Thermal base=#A36566, Flexible turbines=#8C69C5, Liquid reserve=#DB8795, Reactor fleet=#38A79C, River dams=#5A94D8, Wind farms=#3559B5, PV fields=#F2A84F, Biogenic fuel=#C98E5A, Alt renewables=#78AA5F.",
+                  "children": null
+                },
+                {
+                  "id": "static_area_opacity",
+                  "item": "area_mark",
+                  "aspect": "opacity",
+                  "expected": "Area fills use a strong but readable opacity around 0.91, so the stack remains saturated rather than washed out.",
+                  "children": null
+                },
+                {
+                  "id": "static_stack_separator_style",
+                  "item": "area_separator",
+                  "aspect": "stroke",
+                  "expected": "Adjacent stacked layers are separated by a light separator stroke rgba(255,255,255,0.78) at about 1.12px, making layer boundaries readable.",
+                  "children": null
+                },
+                {
+                  "id": "static_background_and_grid_style",
+                  "item": "background_and_grid",
+                  "aspect": "color",
+                  "expected": "The page/chart surface uses a light background, while grid and axis colors remain muted (#E8E0D4, #928779).",
+                  "children": null
+                }
+              ]
+            }
+          ]
+        },
+        "interaction_correctness": {
+          "description": "Whether the task-specified interactions produce the required feedback.",
+          "children": [
+            {
+              "description": "Task interactions.",
+              "children": [
+                {
+                  "id": "interaction_01_tooltip_trigger",
+                  "trigger": "hover",
+                  "target": "stacked_area_segment",
+                  "effect": "event_response",
+                  "expected": "The chart responds when the evaluator performs hover on stacked_area_segment.",
+                  "children": null
+                },
+                {
+                  "id": "interaction_01_tooltip_expected_effect",
+                  "trigger": "hover",
+                  "target": "stacked_area_segment",
+                  "effect": "tooltip",
+                  "expected": "Hovering over a stacked segment highlights it, shows a tooltip, and shows a vertical dashed guide line.",
+                  "children": null
+                },
+                {
+                  "id": "interaction_01_tooltip_tooltip_content",
+                  "trigger": "hover",
+                  "target": "stacked_area_segment",
+                  "effect": "show_tooltip_content",
+                  "expected": "The tooltip includes the relevant category/time/entity context and the corresponding numeric value from the data file.",
+                  "children": null
+                },
+                {
+                  "id": "interaction_01_tooltip_vertical_guide_line",
+                  "trigger": "hover",
+                  "target": "stacked_area_segment",
+                  "effect": "vertical_guide_line",
+                  "expected": "The hover state shows a vertical dashed guide line aligned to the hovered year or x-axis position.",
+                  "children": null
+                },
+                {
+                  "id": "interaction_01_tooltip_highlight_feedback",
+                  "trigger": "hover",
+                  "target": "stacked_area_segment",
+                  "effect": "highlight",
+                  "expected": "The hovered mark or stacked area segment receives a visible highlight while unrelated marks remain visually subordinate.",
+                  "children": null
+                },
+                {
+                  "id": "interaction_no_layout_shift",
+                  "trigger": "interaction",
+                  "target": "stacked_area",
+                  "effect": "stability",
+                  "expected": "Interactions do not permanently shift the layout, corrupt labels, or leave unrelated marks in an incorrect state.",
+                  "children": null
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "benchmark_task_id": "iC2C-C005-T06",
+      "legacy_task_id": "seed_0005_d06",
+      "difficulty": {
+        "version": "intrinsic_v1",
+        "label": "easy",
+        "score": 38,
+        "interaction_specification": 10,
+        "target_grounding": 12,
+        "visual_specification": 12,
+        "data_transformation": 4,
+        "signals": {
+          "semantic_action_count": 1,
+          "distinct_effect_count": 5,
+          "distinct_target_count": 1,
+          "data_rubric_leaf_count": 7,
+          "static_rubric_leaf_count": 11,
+          "interaction_rubric_leaf_count": 6,
+          "transformation_aspect_count": 0,
+          "data_file_count": 1
+        }
+      }
+    }
+  }
+}
