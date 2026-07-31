@@ -239,6 +239,28 @@ def verify_benchmark() -> None:
                 raise AssertionError(f"Non-root benchmark path in {record['task_id']}: {resource}")
             if not (ROOT / resource).is_file():
                 raise AssertionError(f"Missing task resource in {record['task_id']}: {resource}")
+            if "reference_implementations" in str(resource).replace("\\", "/"):
+                raise AssertionError(
+                    f"Evaluation-only reference implementation exposed as task input: {record['task_id']}"
+                )
+
+    reference_root = ROOT / "benchmark/reference_implementations"
+    if not (reference_root / "index.html").is_file():
+        raise AssertionError("Missing reference implementation browser index")
+    reference_task_dirs = {path.name for path in reference_root.iterdir() if path.is_dir()}
+    if reference_task_dirs != task_ids:
+        raise AssertionError(
+            "Reference implementation task IDs do not match the released public subset"
+        )
+    missing_reference_html = [
+        task_id
+        for task_id in sorted(task_ids)
+        if not (reference_root / task_id / "reference.html").is_file()
+    ]
+    if missing_reference_html:
+        raise AssertionError(
+            f"Missing canonical reference HTML: {missing_reference_html[:3]}"
+        )
     rubric_count = len(list((ROOT / "benchmark/rubrics").glob("seed_*.rubrics.v2.json")))
     if rubric_count != 25:
         raise AssertionError(f"Expected 25 rubric bundles, found {rubric_count}")

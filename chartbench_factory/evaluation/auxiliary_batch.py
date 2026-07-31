@@ -35,6 +35,7 @@ class AuxiliaryBatchConfig:
     out_dir: Path
     model: str
     baseline: str
+    reference_implementations_root: Path | None = None
     task_ids: tuple[str, ...] | None = None
     seeds: tuple[str, ...] = ()
     limit: int | None = None
@@ -153,7 +154,10 @@ def _evaluate_exec_and_ocr(
 ) -> dict[str, Any]:
     task_id = str(task["task_id"])
     candidate_html = resolve_candidate_html(config.candidate_root, task_id, filename=config.candidate_filename)
-    reference_html = _canonical_html_path(config.canonical_root, task_id)
+    reference_html = _canonical_html_path(
+        config.reference_implementations_root or config.canonical_root,
+        task_id,
+    )
     reference_screenshot = config.canonical_root / task_id / "reference.png"
     exec_screenshot = evidence_dir / f"{task_id}_default.png"
 

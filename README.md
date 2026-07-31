@@ -7,6 +7,9 @@ Multimodal Large Language Models for Interactive Chart Code Generation*.
 
 - `benchmark/`: an 85-task public subset drawn from seeds 1--25, including
   task manifests, task-local data, reference screenshots, and rubrics.
+- `benchmark/reference_implementations/`: 85 executable canonical HTML files
+  supplied only for reviewer inspection and evaluation reproducibility. Open
+  `benchmark/reference_implementations/index.html` to browse them.
 - `chartbench_factory/`: generation, browser execution, interaction
   resolution, evaluation, and TRAIL implementation code.
 - `configs/`: non-secret prompt and browser-page templates.
@@ -51,7 +54,8 @@ require separately configured model endpoints.
 
 The released benchmark directory is a compact seed 1--25 subset; the paper
 results were computed on the full 377-task benchmark. Public task inputs are
-limited to the reference screenshot, instruction, and task-local data. The
-canonical `reference.html` is a hidden reference implementation rather than a
-task input or required evaluation input, so it is intentionally excluded to
-prevent solution leakage. Descriptions and all API credentials are also omitted.
+limited to the reference screenshot, instruction, and task-local data listed in
+the `*.public.jsonl` manifests. Canonical HTML files are released separately
+under `benchmark/reference_implementations/` for reviewer inspection and
+evaluation reproducibility; they are not task inputs and must never be exposed
+to evaluated models. Descriptions and all API credentials are omitted.

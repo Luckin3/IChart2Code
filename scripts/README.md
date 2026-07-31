@@ -11,7 +11,7 @@ replace candidate, output, request, and configuration paths as needed.
 | `run_data_fidelity_judge.py` | Applies the configured MLLM judge to one prepared Data Fidelity request. | Required |
 | `run_static_visual_judge.py` | Applies the configured MLLM judge to one prepared Static Visual Correctness request. | Required |
 | `run_interaction_judge.py` | Applies the configured MLLM judge to one prepared Interaction Correctness request grounded in browser observations. | Required |
-| `run_auxiliary_metrics.py` | Computes executability-gated OCR F1, OCR edit similarity, and container SSIM. OCR uses the released reference screenshots; container SSIM additionally requires canonical reference HTML. | Not required |
+| `run_auxiliary_metrics.py` | Computes executability-gated OCR F1, OCR edit similarity, and container SSIM. OCR uses the released reference screenshots; container SSIM uses the separately released evaluation-only reference implementations. | Not required |
 | `verify_release.py` | Performs offline checks for artifact integrity, anonymity/credentials, benchmark counts, candidate archives, naming, and the compact RQ1--RQ3 result tables. | Not required |
 
 ## Typical workflow

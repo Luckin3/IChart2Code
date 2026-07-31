@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>seed_0010_d05 reference candidate</title>
+    <script src="../../../vendor/echarts/echarts-5.5.1.min.js"></script>
+    <style>
+      * { box-sizing: border-box; }
+      html, body {
+        margin: 0;
+        width: 100%;
+        height: 100%;
+        overflow: hidden;
+        background: #f5f1e8;
+        font-family: "Segoe UI", Arial, sans-serif;
+        color: #223241;
+      }
+      body {
+        display: grid;
+        place-items: center;
+      }
+      .page {
+        width: 1200px;
+        height: 900px;
+        display: grid;
+        place-items: center;
+        background:
+          radial-gradient(circle at 16% 12%, rgba(255, 255, 255, 0.74), transparent 28%),
+          linear-gradient(180deg, #fbf6ee 0%, #f2ebde 100%);
+      }
+      .frame {
+        position: relative;
+        width: 1020px;
+        height: 740px;
+        border-radius: 30px;
+        overflow: hidden;
+        background:
+          radial-gradient(circle at 86% 10%, rgba(210, 116, 96, 0.12), transparent 20%),
+          linear-gradient(180deg, rgba(255, 251, 244, 0.98) 0%, rgba(249, 241, 229, 0.98) 100%);
+        border: 1px solid rgba(143, 120, 92, 0.16);
+        box-shadow: 0 22px 52px rgba(101, 82, 56, 0.14);
+      }
+      .title {
+        position: absolute;
+        top: 34px;
+        left: 32px;
+        right: 32px;
+        margin: 0;
+        font-size: 34px;
+        line-height: 1.08;
+        letter-spacing: -0.02em;
+        font-weight: 650;
+      }
+      .chart-wrap {
+        position: absolute;
+        inset: 0;
+      }
+      #chart {
+        width: 100%;
+        height: 100%;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="page">
+      <div class="frame">
+        <h1 class="title">Customer contact mix across phone, chat, email and automation, 2024</h1>
+        <div class="chart-wrap"><div id="chart"></div></div>
+      </div>
+    </div>
+
+    <script id="chartbench-payload" type="application/json">
+      {
+        "title": "Customer contact mix across phone, chat, email and automation, 2024",
+        "entities": ["Night Queue", "Partner Lane", "Enterprise Desk", "SMB Desk", "Metro Desk", "North Hub"],
+        "seriesLabels": ["Phone", "Chat", "Email", "Automation"],
+        "seriesValues": {
+          "Phone": [18, 15, 31, 24, 19, 28],
+          "Chat": [17, 29, 21, 22, 38, 34],
+          "Email": [23, 27, 19, 30, 24, 22],
+          "Automation": [42, 29, 29, 24, 19, 16]
+        }
+      }
+    </script>
+    <script>
+      window.__CHARTBENCH_REFERENCE_READY__ = false;
+
+      const payload = JSON.parse(document.getElementById("chartbench-payload").textContent);
+      const styleBySeries = {
+        "Phone": { color: "#1d5168", labelColor: "#ffffff" },
+        "Chat": { color: "#d86e53", labelColor: "#ffffff" },
+        "Email": { color: "#cab165", labelColor: "#3f3420" },
+        "Automation": { color: "#67a58f", labelColor: "#ffffff" }
+      };
+
+      const chart = echarts.init(document.getElementById("chart"), null, { renderer: "canvas" });
+      const series = payload.seriesLabels.map((name, idx) => {
+        const style = styleBySeries[name];
+        const isFirst = idx === 0;
+        const isLast = idx === payload.seriesLabels.length - 1;
+        return {
+          name,
+          type: "bar",
+          stack: "total",
+          barWidth: 36,
+          barCategoryGap: "30%",
+          emphasis: { focus: "series" },
+          itemStyle: {
+            color: style.color,
+            borderColor: "rgba(255,255,255,0.92)",
+            borderWidth: 1.2,
+            borderRadius: isFirst ? [9, 0, 0, 9] : isLast ? [0, 9, 9, 0] : 0
+          },
+          label: {
+            show: true,
+            position: "inside",
+            fontSize: 12,
+            fontWeight: 700,
+            color: style.labelColor,
+            formatter: (params) => `${Number(params.value).toFixed(0)}%`
+          },
+          data: payload.seriesValues[name]
+        };
+      });
+
+      chart.setOption({
+        animation: false,
+        color: payload.seriesLabels.map((name) => styleBySeries[name].color),
+        grid: { left: 208, right: 58, top: 122, bottom: 62 },
+        legend: {
+          top: 700,
+          left: 32,
+          right: 32,
+          itemWidth: 18,
+          itemHeight: 10,
+          icon: "roundRect",
+          textStyle: { color: "#4f4335", fontSize: 12, fontWeight: 600 }
+        },
+        tooltip: {
+          trigger: "axis",
+          axisPointer: { type: "shadow" },
+          confine: true,
+          backgroundColor: "rgba(255, 251, 244, 0.98)",
+          borderColor: "rgba(136, 113, 84, 0.18)",
+          borderWidth: 1,
+          textStyle: { color: "#2b2218" },
+          formatter: (items) => {
+            if (!items || !items.length) return "";
+            const rows = items
+              .slice()
+              .sort((a, b) => Number(b.value || 0) - Number(a.value || 0))
+              .map((item) => `<div style="display:flex;justify-content:space-between;gap:20px;margin-top:4px"><span>${item.marker}${item.seriesName}</span><span style="font-weight:700">${Number(item.value).toFixed(1)}%</span></div>`)
+              .join("");
+            const total = items.reduce((sum, item) => sum + Number(item.value || 0), 0);
+            return `<div style="font-weight:700">${items[0].axisValue}</div>${rows}<div style="margin-top:8px;font-size:12px;color:#7b6853">Total ${total.toFixed(1)}%</div>`;
+          }
+        },
+        xAxis: {
+          type: "value",
+          max: 100,
+          axisLabel: {
+            color: "#75624c",
+            formatter: (value) => `${Math.round(value)}%`
+          },
+          axisLine: { show: false },
+          axisTick: { show: false },
+          splitLine: {
+            lineStyle: {
+              color: "rgba(139, 117, 90, 0.18)",
+              type: "dashed"
+            }
+          }
+        },
+        yAxis: {
+          type: "category",
+          data: payload.entities,
+          axisLabel: {
+            color: "#243746",
+            fontSize: 14,
+            fontWeight: 600,
+            width: 156,
+            overflow: "break"
+          },
+          axisLine: { show: false },
+          axisTick: { show: false }
+        },
+        series
+      });
+
+      requestAnimationFrame(() => {
+        chart.resize();
+        window.__CHARTBENCH_REFERENCE_READY__ = true;
+      });
+      window.addEventListener("resize", () => chart.resize());
+    </script>
+  </body>
+</html>

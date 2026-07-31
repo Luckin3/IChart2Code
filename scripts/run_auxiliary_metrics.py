@@ -25,6 +25,11 @@ def build_parser() -> argparse.ArgumentParser:
     parser.add_argument("--out", required=True)
     parser.add_argument("--tasks", default="benchmark/tasks")
     parser.add_argument("--canonical", default="benchmark/canonical")
+    parser.add_argument(
+        "--reference-implementations",
+        default="benchmark/reference_implementations",
+        help="Evaluation-only canonical HTML root used for container SSIM.",
+    )
     parser.add_argument("--candidate-filename", default="candidate.html")
     parser.add_argument("--seed", action="append", dest="seeds")
     parser.add_argument("--task-id", action="append", dest="task_ids")
@@ -40,6 +45,7 @@ def main(argv: list[str] | None = None) -> int:
             repo_root=repo_root,
             tasks_dir=_resolve(repo_root, args.tasks),
             canonical_root=_resolve(repo_root, args.canonical),
+            reference_implementations_root=_resolve(repo_root, args.reference_implementations),
             candidate_root=_resolve(repo_root, args.candidates),
             out_dir=_resolve(repo_root, args.out),
             model=args.model,

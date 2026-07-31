@@ -4,10 +4,11 @@
                       "seed_count":  25,
                       "task_count":  85,
                       "rubric_bundle_count":  25,
-                      "public_asset_count":  177
+                      "public_asset_count":  177,
+                      "evaluation_only_reference_implementation_count":  85
                   },
-    "file_count":  366,
-    "total_bytes":  19649999,
+    "file_count":  452,
+    "total_bytes":  101033741,
     "files":  [
                   {
                       "path":  ".gitignore",
@@ -900,6 +901,436 @@
                       "sha256":  "f497d0a0fd210e1a824b6b69a2b68a92223056d3e018fe9d02780d4670e59c59"
                   },
                   {
+                      "path":  "benchmark/reference_implementations/index.html",
+                      "bytes":  9648,
+                      "sha256":  "d6cc93594c6e0cbb488b819d06d2e08b2ffd1e7aa39616c15dd1e76b508f1fe0"
+                  },
+                  {
+                      "path":  "benchmark/reference_implementations/seed_0001_d01/reference.html",
+                      "bytes":  1037141,
+                      "sha256":  "4dc2b1f2e12816b2d23d437e094eb1d7283549eba3a7958074fa049f6c45f6cd"
+                  },
+                  {
+                      "path":  "benchmark/reference_implementations/seed_0001_d02/reference.html",
+                      "bytes":  1125474,
+                      "sha256":  "4ffa3c4e589aead4d85dfbe0f5630e38ab2bc3f5349f57a362321d1a0996b290"
+                  },
+                  {
+                      "path":  "benchmark/reference_implementations/seed_0002_d02/reference.html",
+                      "bytes":  1035389,
+                      "sha256":  "c27a70f76572081354f6c4b87bc83ead8f37a4b06e71632c62542a543c59a9a7"
+                  },
+                  {
+                      "path":  "benchmark/reference_implementations/seed_0002_d05/reference.html",
+                      "bytes":  1035711,
+                      "sha256":  "0f8acf5ecd7a6bcafe0a57e3d4d9e36a4082e55f7f083a5b2d8166285c7b1ea0"
+                  },
+                  {
+                      "path":  "benchmark/reference_implementations/seed_0003_d01/reference.html",
+                      "bytes":  1155939,
+                      "sha256":  "22f41cf7f782eafbb7427a26746cf62ed4465806a9c661e170b7e1443d69da47"
+                  },
+                  {
+                      "path":  "benchmark/reference_implementations/seed_0003_d02/reference.html",
+                      "bytes":  1156256,
+                      "sha256":  "1dd3683f79af0412984766dd219086c645fe66f29e1765e9eed50b2bcef0a099"
+                  },
+                  {
+                      "path":  "benchmark/reference_implementations/seed_0003_d03/reference.html",
+                      "bytes":  1154627,
+                      "sha256":  "e3957ba1e0ad71d92c4bbce2c8a51d709dfc46394d4a3708ff1d407c1e6e48c7"
+                  },
+                  {
+                      "path":  "benchmark/reference_implementations/seed_0003_d05/reference.html",
+                      "bytes":  1164292,
+                      "sha256":  "b45aefd75c655d40812741da1cbaba8f7ee648fabe3ca8bc167eadcc701249ea"
+                  },
+                  {
+                      "path":  "benchmark/reference_implementations/seed_0003_d06/reference.html",
+                      "bytes":  1149692,
+                      "sha256":  "e337ab894b9f220cbf1fd44929c021d5a90355383ede772fd80f6483ec081d87"
+                  },
+                  {
+                      "path":  "benchmark/reference_implementations/seed_0004_d01/reference.html",
+                      "bytes":  1043049,
+                      "sha256":  "c1fb1b396bbfc16641760ab74f740ae967aa28e59d41ba0c263f9e4ea69cbe18"
+                  },
+                  {
+                      "path":  "benchmark/reference_implementations/seed_0004_d02/reference.html",
+                      "bytes":  1042566,
+                      "sha256":  "1e2854983897d42769d8791d34438181f716a0b07e085ff84f7d9301bfba4991"
+                  },
+                  {
+                      "path":  "benchmark/reference_implementations/seed_0004_d03/reference.html",
+                      "bytes":  1042810,
+                      "sha256":  "6154ebe01a8ec9ce1e2ec0c69346529ca7932e414dffbb89a5cf185b3551d93e"
+                  },
+                  {
+                      "path":  "benchmark/reference_implementations/seed_0004_d05/reference.html",
+                      "bytes":  1043048,
+                      "sha256":  "9f8a1391681fb17ce6c1123c38bd1ebbde33e7da69371e374b7bf106952453db"
+                  },
+                  {
+                      "path":  "benchmark/reference_implementations/seed_0004_d06/reference.html",
+                      "bytes":  1043107,
+                      "sha256":  "0d6f3b41cf7998ba9718932e3c479a252fa7fda1cffdbdbd3f84cf0921884294"
+                  },
+                  {
+                      "path":  "benchmark/reference_implementations/seed_0005_d01/reference.html",
+                      "bytes":  1044900,
+                      "sha256":  "52a76421d42bed17a6a95c435d0ef2140f52b0f7eaa5bb072c8fa6779d50075d"
+                  },
+                  {
+                      "path":  "benchmark/reference_implementations/seed_0005_d02/reference.html",
+                      "bytes":  1044821,
+                      "sha256":  "237e0ba80f6d6341dd0ba17e131f321f5db2b2d4a792822b74e223ec9d018f80"
+                  },
+                  {
+                      "path":  "benchmark/reference_implementations/seed_0005_d03/reference.html",
+                      "bytes":  1043822,
+                      "sha256":  "64a685cf49fcacbd78673e9dff33018f68106d5834f61b16968dbb61ff6eefc9"
+                  },
+                  {
+                      "path":  "benchmark/reference_implementations/seed_0005_d05/reference.html",
+                      "bytes":  1045529,
+                      "sha256":  "eefd851090b3e2e769542d778a850acfd635215640f9471d7af185075c59e0d1"
+                  },
+                  {
+                      "path":  "benchmark/reference_implementations/seed_0005_d06/reference.html",
+                      "bytes":  1046501,
+                      "sha256":  "5d012e7649bd5c7704b970f468e2737cbbfc7f796b8b37a5c7b8681f97920c8d"
+                  },
+                  {
+                      "path":  "benchmark/reference_implementations/seed_0006_d01/reference.html",
+                      "bytes":  1049052,
+                      "sha256":  "744fb209af3a94e36f7cc40e8ab66dd40bb1834fa70ef870de3ccaf33fa093db"
+                  },
+                  {
+                      "path":  "benchmark/reference_implementations/seed_0006_d02/reference.html",
+                      "bytes":  1050317,
+                      "sha256":  "009a29585509e923079b1b9ec77d788ae8eb6dbbb284ea66f73a2be364088baf"
+                  },
+                  {
+                      "path":  "benchmark/reference_implementations/seed_0006_d03/reference.html",
+                      "bytes":  1047415,
+                      "sha256":  "ef9b57258d98bd09aa2e6774b0c35ebdc13973728188db1f9bd4d58650c36146"
+                  },
+                  {
+                      "path":  "benchmark/reference_implementations/seed_0006_d05/reference.html",
+                      "bytes":  1052113,
+                      "sha256":  "9293f9a855e5530922e3993b4e29e0d318129626b3b267d745e499e8ceeec02e"
+                  },
+                  {
+                      "path":  "benchmark/reference_implementations/seed_0006_d06/reference.html",
+                      "bytes":  1050696,
+                      "sha256":  "8c222c9d5a7eaaf6f43c801f28087298131e0611eb7ef10981d1cf842c30d4a6"
+                  },
+                  {
+                      "path":  "benchmark/reference_implementations/seed_0007_d02/reference.html",
+                      "bytes":  1038915,
+                      "sha256":  "3d4c02eab8e1a2d11052496b48e0aa40fd1be7532dc7695c6f32829639cd26b9"
+                  },
+                  {
+                      "path":  "benchmark/reference_implementations/seed_0007_d06/reference.html",
+                      "bytes":  1038691,
+                      "sha256":  "9a2bed08d32051269e9026c33c229c5ea7bcde50a720014cba631125cc425e0b"
+                  },
+                  {
+                      "path":  "benchmark/reference_implementations/seed_0008_d01/reference.html",
+                      "bytes":  1053711,
+                      "sha256":  "12d973a4faefd5393c31b36119a4af78e49f2c37a6f35827c945ab2d95145ec6"
+                  },
+                  {
+                      "path":  "benchmark/reference_implementations/seed_0008_d02/reference.html",
+                      "bytes":  1054027,
+                      "sha256":  "6ba3754aa9e2f337f8beca64209b33c98861b49348a8b20ea8b78b0c15edeb47"
+                  },
+                  {
+                      "path":  "benchmark/reference_implementations/seed_0008_d03/reference.html",
+                      "bytes":  1053501,
+                      "sha256":  "548abdd6cd6b9c9cd5799fddd9b9fcc33a734e1f02461d24bea56b9a0f0b66c2"
+                  },
+                  {
+                      "path":  "benchmark/reference_implementations/seed_0008_d05/reference.html",
+                      "bytes":  1054065,
+                      "sha256":  "da744b5455d970a147e51648d81fd714c1a663e1e2221681525b3f492fd06cd6"
+                  },
+                  {
+                      "path":  "benchmark/reference_implementations/seed_0008_d06/reference.html",
+                      "bytes":  1053990,
+                      "sha256":  "1c4e963d399ee848591ed31e93b6618e34e25cd3f0e360715edfa8cb8c63f83a"
+                  },
+                  {
+                      "path":  "benchmark/reference_implementations/seed_0009_d01/reference.html",
+                      "bytes":  5965,
+                      "sha256":  "e767bad515f4b0d43d01d6b160ac34c900a963e0d77fa98c95b929b9dce3818b"
+                  },
+                  {
+                      "path":  "benchmark/reference_implementations/seed_0009_d02/reference.html",
+                      "bytes":  6351,
+                      "sha256":  "cd14dc412c8e96585c79fe873218fe9edcbd3f413941699032355ce2a58cbdaf"
+                  },
+                  {
+                      "path":  "benchmark/reference_implementations/seed_0009_d03/reference.html",
+                      "bytes":  6465,
+                      "sha256":  "3b74eb678be1e42b973987ec689cb3cf3791897c5e8b849ec741cd9110ce1fd0"
+                  },
+                  {
+                      "path":  "benchmark/reference_implementations/seed_0009_d05/reference.html",
+                      "bytes":  10991,
+                      "sha256":  "3b8803b88a5e787d10633d48ba147d7ddccf2c93ef1efdc645a3f14ec8abcb78"
+                  },
+                  {
+                      "path":  "benchmark/reference_implementations/seed_0010_d02/reference.html",
+                      "bytes":  5343,
+                      "sha256":  "3adc561b0d5633b71011f5c88748a481db42b9ab153ee2010a9ff393042716d7"
+                  },
+                  {
+                      "path":  "benchmark/reference_implementations/seed_0010_d05/reference.html",
+                      "bytes":  6563,
+                      "sha256":  "359d5a08b1f4f7a90e3c35d5959b9c138afae22e5fadf61e8dd670c39befc803"
+                  },
+                  {
+                      "path":  "benchmark/reference_implementations/seed_0011_d01/reference.html",
+                      "bytes":  1043340,
+                      "sha256":  "568fb05705f79f1d9f1e3ae99649c9014b1341b9ecb4e7204765a0e441c76b14"
+                  },
+                  {
+                      "path":  "benchmark/reference_implementations/seed_0011_d02/reference.html",
+                      "bytes":  1036643,
+                      "sha256":  "f0f9bfdd1f65588d1bcdcc62362b42b7da3e84fc9a3c81c425fa4dcd352e91da"
+                  },
+                  {
+                      "path":  "benchmark/reference_implementations/seed_0011_d03/reference.html",
+                      "bytes":  1037404,
+                      "sha256":  "e0abd8e455fd756cbbe8883d0ab00d7e1664154e6fe59b7a5951637a8c777a82"
+                  },
+                  {
+                      "path":  "benchmark/reference_implementations/seed_0011_d05/reference.html",
+                      "bytes":  1037210,
+                      "sha256":  "97f34e4ef373fc55067cf926400af059bf7472a54528d0857cd0c8a4ddf71d67"
+                  },
+                  {
+                      "path":  "benchmark/reference_implementations/seed_0011_d06/reference.html",
+                      "bytes":  1042922,
+                      "sha256":  "14126cca735f28cecff94ba9deb06c2fc450ca5568313953b67280689b2fdca1"
+                  },
+                  {
+                      "path":  "benchmark/reference_implementations/seed_0012_d01/reference.html",
+                      "bytes":  1130155,
+                      "sha256":  "3c3dfc7a07adff8a7394ea36e726ac17ae0ff3919dc419a2fdbae2f52d4387bf"
+                  },
+                  {
+                      "path":  "benchmark/reference_implementations/seed_0012_d02/reference.html",
+                      "bytes":  1386349,
+                      "sha256":  "c639498a6278d847f733761f1ceb0830178a1d558175a9caa0c1afde876a0d36"
+                  },
+                  {
+                      "path":  "benchmark/reference_implementations/seed_0012_d03/reference.html",
+                      "bytes":  1386390,
+                      "sha256":  "cdf5dfd31fda5e1b60eae574da3c412818c8bfb482e8a0cd296af5d48d36b7dc"
+                  },
+                  {
+                      "path":  "benchmark/reference_implementations/seed_0012_d05/reference.html",
+                      "bytes":  1130050,
+                      "sha256":  "2a9479edea997a2750ed0bbe6628f74f479c3b6cadbf05c0287f169eaa0817c1"
+                  },
+                  {
+                      "path":  "benchmark/reference_implementations/seed_0012_d06/reference.html",
+                      "bytes":  1130189,
+                      "sha256":  "dff6ddbeea231fa28efbf63671915abde3d601e61157d5cc83a9b2fd0b4985e0"
+                  },
+                  {
+                      "path":  "benchmark/reference_implementations/seed_0013_d02/reference.html",
+                      "bytes":  1122190,
+                      "sha256":  "fd1771d2a8c00cbd2d11f55f36a7157f1e78592df3de9f2c0f9cd6f3030f9f90"
+                  },
+                  {
+                      "path":  "benchmark/reference_implementations/seed_0013_d05/reference.html",
+                      "bytes":  1036205,
+                      "sha256":  "159b487b4c7f75003f5bc37399f4fd437111503113b4b778ed0389a0ea2b4f36"
+                  },
+                  {
+                      "path":  "benchmark/reference_implementations/seed_0014_d02/reference.html",
+                      "bytes":  1034996,
+                      "sha256":  "f15849bf852724aab20da1826ef6a241555b18ffc29f2e8245fd5bdcbd214d49"
+                  },
+                  {
+                      "path":  "benchmark/reference_implementations/seed_0014_d06/reference.html",
+                      "bytes":  1034326,
+                      "sha256":  "8eaefa6df9b82022729281f4f854379b401118e50c79115c7171678fbbdc15a4"
+                  },
+                  {
+                      "path":  "benchmark/reference_implementations/seed_0015_d02/reference.html",
+                      "bytes":  1034581,
+                      "sha256":  "f1f15c59b7c98e12aaf2d0fb305de371c41e1d1a2d84828d918f39e8d8b838ba"
+                  },
+                  {
+                      "path":  "benchmark/reference_implementations/seed_0015_d06/reference.html",
+                      "bytes":  1124136,
+                      "sha256":  "25eaaca2c2cea3c3c1acb6eba42bd552dc44696f05181f64a099ec39dabb4fcd"
+                  },
+                  {
+                      "path":  "benchmark/reference_implementations/seed_0016_d02/reference.html",
+                      "bytes":  1035681,
+                      "sha256":  "ed08b0ce0af75e4e051aade45aee5d0a6728a7f9fef31764a64f07c1390c1574"
+                  },
+                  {
+                      "path":  "benchmark/reference_implementations/seed_0016_d05/reference.html",
+                      "bytes":  1123651,
+                      "sha256":  "dfe812ac3d83b153833b9e10e00029e2462f7b78bd7e764f59ebd2b9e0ae1d0a"
+                  },
+                  {
+                      "path":  "benchmark/reference_implementations/seed_0017_d01/reference.html",
+                      "bytes":  29133,
+                      "sha256":  "b98d741004125d9c3f145d583f1be9f30888324292c55d9c166f5664b1590a14"
+                  },
+                  {
+                      "path":  "benchmark/reference_implementations/seed_0017_d02/reference.html",
+                      "bytes":  26124,
+                      "sha256":  "497b3d7801757de6c76b611a90ce29b604f0356b7aa3c2b6445b631f7eb017f5"
+                  },
+                  {
+                      "path":  "benchmark/reference_implementations/seed_0017_d03/reference.html",
+                      "bytes":  29761,
+                      "sha256":  "983b35c41c9f983543589471737fa1d09f7e8ad0d999dbcf8112532e5ef504be"
+                  },
+                  {
+                      "path":  "benchmark/reference_implementations/seed_0017_d05/reference.html",
+                      "bytes":  27405,
+                      "sha256":  "b346bd50b2d4dca9cdcd2335cff4ac0527b15586b5aa73730a363d6d9c97c982"
+                  },
+                  {
+                      "path":  "benchmark/reference_implementations/seed_0017_d06/reference.html",
+                      "bytes":  27059,
+                      "sha256":  "0128cb5225d89f37f87e1b83b274f2ecf380b3b27369217eba23cedc4900c9fe"
+                  },
+                  {
+                      "path":  "benchmark/reference_implementations/seed_0018_d01/reference.html",
+                      "bytes":  1187698,
+                      "sha256":  "d958ebb40b5811804265699f022fa2b1f6917ae7df89ba2a6e213f1fd7107899"
+                  },
+                  {
+                      "path":  "benchmark/reference_implementations/seed_0018_d02/reference.html",
+                      "bytes":  1177665,
+                      "sha256":  "22ee552a7759e133d030fcc338753b2c462fcd35ac8f5a149d26380eb8f46677"
+                  },
+                  {
+                      "path":  "benchmark/reference_implementations/seed_0018_d03/reference.html",
+                      "bytes":  1152921,
+                      "sha256":  "8c8086f45f53586ec88a49faea79351a952fb72c882c63917ce1961d253d4661"
+                  },
+                  {
+                      "path":  "benchmark/reference_implementations/seed_0018_d05/reference.html",
+                      "bytes":  1298654,
+                      "sha256":  "9e06cb60b79e008685409304efe5138acff39e2041aa2eeeeed34ea8804b583a"
+                  },
+                  {
+                      "path":  "benchmark/reference_implementations/seed_0018_d06/reference.html",
+                      "bytes":  1191101,
+                      "sha256":  "3515146b862a572a0dcbc217c888f3425face6354dc7e57a314af4f54476449c"
+                  },
+                  {
+                      "path":  "benchmark/reference_implementations/seed_0019_d02/reference.html",
+                      "bytes":  1133304,
+                      "sha256":  "3c9aa35d8479adf01796e5c916b77f8ef52e6038e61018ae10d414d9313d5177"
+                  },
+                  {
+                      "path":  "benchmark/reference_implementations/seed_0019_d05/reference.html",
+                      "bytes":  1132975,
+                      "sha256":  "8a275945e9a68f67532500c9921b456f3c60917eccb1b7080a6602183978d156"
+                  },
+                  {
+                      "path":  "benchmark/reference_implementations/seed_0020_d02/reference.html",
+                      "bytes":  1125094,
+                      "sha256":  "40ddb7e028bc83d3e0e22a7a3b2b77c30be5f5b41c5fd422adb63b9592a6dec0"
+                  },
+                  {
+                      "path":  "benchmark/reference_implementations/seed_0020_d05/reference.html",
+                      "bytes":  1126088,
+                      "sha256":  "b29c5c802abebebb0591aa461e92321593bdb29421479808139601521b66c0b0"
+                  },
+                  {
+                      "path":  "benchmark/reference_implementations/seed_0021_d02/reference.html",
+                      "bytes":  1043726,
+                      "sha256":  "ffb8323166fad4982aacde89cd5afaa7f80ad339e6f2f3c07e533ccc76d5af26"
+                  },
+                  {
+                      "path":  "benchmark/reference_implementations/seed_0021_d05/reference.html",
+                      "bytes":  1132516,
+                      "sha256":  "6decd4bff3bfab1d6c6a1ff09c9117e99dd4f070f70f9be016a7063341b01d8a"
+                  },
+                  {
+                      "path":  "benchmark/reference_implementations/seed_0022_d02/reference.html",
+                      "bytes":  1044007,
+                      "sha256":  "e60a6d516b3babc2fa6dbec93cb5f1c33da1457f95e09649814a8c4263b8b213"
+                  },
+                  {
+                      "path":  "benchmark/reference_implementations/seed_0022_d05/reference.html",
+                      "bytes":  1132617,
+                      "sha256":  "5733056b3a37a0ede893564e3896f9013471930fa790a1f1d28c654f931e526d"
+                  },
+                  {
+                      "path":  "benchmark/reference_implementations/seed_0023_d02/reference.html",
+                      "bytes":  1138020,
+                      "sha256":  "603a1cfa286b84b80393407e5153b22c201cf80f8821510639304ac57ee5feee"
+                  },
+                  {
+                      "path":  "benchmark/reference_implementations/seed_0023_d05/reference.html",
+                      "bytes":  1048202,
+                      "sha256":  "0e7647bc27ed758d0e32058490ac3fbc066a8cf048daa33bed0082b199fbe088"
+                  },
+                  {
+                      "path":  "benchmark/reference_implementations/seed_0024_d01/reference.html",
+                      "bytes":  1224910,
+                      "sha256":  "18ee6a81d363d76d4f05e72e3b778a17820f5dc680f031946c6aae055af28df8"
+                  },
+                  {
+                      "path":  "benchmark/reference_implementations/seed_0024_d02/reference.html",
+                      "bytes":  1146966,
+                      "sha256":  "5afa1907dbbba922d5cb077ac2bbc62c51c3766373a29447b1a3a8f490d9de31"
+                  },
+                  {
+                      "path":  "benchmark/reference_implementations/seed_0024_d03/reference.html",
+                      "bytes":  1146975,
+                      "sha256":  "937478265e39cce6991584e87298e83d6885172f9bfd92711f3243f36c7895b2"
+                  },
+                  {
+                      "path":  "benchmark/reference_implementations/seed_0024_d05/reference.html",
+                      "bytes":  1146826,
+                      "sha256":  "62ce3613e07f0759172c389d7ccb5804d658725f48c017dd783ff2e040bd0bdd"
+                  },
+                  {
+                      "path":  "benchmark/reference_implementations/seed_0024_d06/reference.html",
+                      "bytes":  1144154,
+                      "sha256":  "49f930f730ecac83ec029fa04747e086dfbf573b04da8cc71f7b6c5268a55872"
+                  },
+                  {
+                      "path":  "benchmark/reference_implementations/seed_0025_d01/reference.html",
+                      "bytes":  1072259,
+                      "sha256":  "fa37ab2ce664d1e24337b6041cbba9a157022116a4c7662d7836e791863d7c3b"
+                  },
+                  {
+                      "path":  "benchmark/reference_implementations/seed_0025_d02/reference.html",
+                      "bytes":  1078833,
+                      "sha256":  "575bbe7f45faafb178bd05131b7129fb257a57db31c5c3517a07f7e63d97a5b7"
+                  },
+                  {
+                      "path":  "benchmark/reference_implementations/seed_0025_d03/reference.html",
+                      "bytes":  1066381,
+                      "sha256":  "99f4b58a4cc2503952a94c91c2b52fb36402a72e89802171206e0d739f82848c"
+                  },
+                  {
+                      "path":  "benchmark/reference_implementations/seed_0025_d05/reference.html",
+                      "bytes":  1072436,
+                      "sha256":  "4ac2b8cd58bae4c5e1a4c3d16d7201d11edb4ac240bef8d2c0ea97e7628678e3"
+                  },
+                  {
+                      "path":  "benchmark/reference_implementations/seed_0025_d06/reference.html",
+                      "bytes":  1069286,
+                      "sha256":  "393e6db343f1266651a1b2c66dc8b17e3cb123cafa30920bfcbdde33331454b1"
+                  },
+                  {
                       "path":  "benchmark/rubrics/seed_0001.rubrics.v2.json",
                       "bytes":  27482,
                       "sha256":  "b3374f64bf9a08fe51dd07a58830fdcf45d7e652273c9e51bcd56e37af4e1ad8"
@@ -1166,8 +1597,8 @@
                   },
                   {
                       "path":  "chartbench_factory/evaluation/auxiliary_batch.py",
-                      "bytes":  16865,
-                      "sha256":  "3330605c370fb080a0367b3c757761ad246da91423d12fde659c23d44f884796"
+                      "bytes":  16984,
+                      "sha256":  "95bf0271b1b4f17bfaeabef6320d288680a1f5f13623a6ed3292438c7239aa85"
                   },
                   {
                       "path":  "chartbench_factory/evaluation/auxiliary_metrics.py",
@@ -1661,8 +2092,8 @@
                   },
                   {
                       "path":  "README.md",
-                      "bytes":  2415,
-                      "sha256":  "4f28ff694d67f0f9b224f499014a1ae218902c3de6d4e47391711898661d9b37"
+                      "bytes":  2698,
+                      "sha256":  "bd0aaa99c081402f7fe3b55630f9239786c5f3f4fd789fb1ed88a1dae03d55a9"
                   },
                   {
                       "path":  "requirements.txt",
@@ -1726,13 +2157,13 @@
                   },
                   {
                       "path":  "scripts/README.md",
-                      "bytes":  2705,
-                      "sha256":  "b894a6c5d001fd8233da3796956f049eb21d5b0da189441ba1dda2d36d260206"
+                      "bytes":  2729,
+                      "sha256":  "446254a1c6e28f1747bffe0dac5dabc6a07c8f6226893c75206b8c00f7bb2dcd"
                   },
                   {
                       "path":  "scripts/run_auxiliary_metrics.py",
-                      "bytes":  2390,
-                      "sha256":  "133e3e8921da6d4b75000296396fb8e8ef212ef053ab4ed8ff3017554f58f44e"
+                      "bytes":  2683,
+                      "sha256":  "2363fffddbaac9a9cc2deae65fa4b82a361822ef6b0c627260b211633c9aaa7f"
                   },
                   {
                       "path":  "scripts/run_data_fidelity_judge.py",
@@ -1761,8 +2192,8 @@
                   },
                   {
                       "path":  "scripts/verify_release.py",
-                      "bytes":  13334,
-                      "sha256":  "404a5fb98f0e113fea9fd55c602245e4679e95c95a2f39857900be42c1e9178c"
+                      "bytes":  14350,
+                      "sha256":  "f1214e437f4feae77986677f5a40bae27022fda95db850a4b766cbf996f3b635"
                   },
                   {
                       "path":  "tests/conftest.py",

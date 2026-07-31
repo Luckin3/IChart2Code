@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>seed_0009_d02 reference candidate</title>
+    <script src="../../../vendor/echarts/echarts-5.5.1.min.js"></script>
+    <style>
+      * { box-sizing: border-box; }
+      html, body {
+        margin: 0;
+        width: 100%;
+        height: 100%;
+        overflow: hidden;
+        background: #f3f6fb;
+        font-family: "Segoe UI", Arial, sans-serif;
+        color: #243041;
+      }
+      body {
+        display: grid;
+        place-items: center;
+      }
+      .page {
+        width: 1200px;
+        height: 900px;
+        display: grid;
+        place-items: center;
+        background:
+          radial-gradient(circle at 14% 10%, rgba(255, 255, 255, 0.8), transparent 32%),
+          linear-gradient(180deg, #f8fbff 0%, #eef4fb 100%);
+      }
+      .frame {
+        position: relative;
+        width: 900px;
+        height: 600px;
+        border-radius: 26px;
+        overflow: hidden;
+        background: rgba(255, 255, 255, 0.96);
+        border: 1px solid rgba(125, 143, 169, 0.18);
+        box-shadow: 0 18px 40px rgba(98, 121, 154, 0.12);
+      }
+      .title {
+        position: absolute;
+        top: 32px;
+        left: 28px;
+        right: 28px;
+        margin: 0;
+        font-size: 34px;
+        line-height: 1.08;
+        letter-spacing: -0.02em;
+        font-weight: 650;
+      }
+      .columns {
+        position: absolute;
+        top: 108px;
+        left: 92px;
+        right: 126px;
+        display: flex;
+        justify-content: space-between;
+        font-size: 11px;
+        font-weight: 700;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+        color: #8b99ab;
+      }
+      .chart-wrap {
+        position: absolute;
+        inset: 0;
+      }
+      #chart {
+        width: 100%;
+        height: 100%;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="page">
+      <div class="frame">
+        <h1 class="title">Candidate pathway from intake route to first placement outcome</h1>
+        <div class="columns"><span>Intake Routes</span><span>Placement Outcomes</span></div>
+        <div class="chart-wrap"><div id="chart"></div></div>
+      </div>
+    </div>
+
+    <script id="chartbench-payload" type="application/json">
+      {
+        "title": "Candidate pathway from intake route to first placement outcome",
+        "nodes": ["Referral", "Application", "Event outreach", "Internal transfer", "Direct placement", "Partner bench", "Waitlist"],
+        "sources": ["Referral", "Application", "Event outreach", "Internal transfer"],
+        "targets": ["Direct placement", "Partner bench", "Waitlist"],
+        "links": [
+          { "source": "Referral", "target": "Direct placement", "value": 5200 },
+          { "source": "Referral", "target": "Partner bench", "value": 1600 },
+          { "source": "Referral", "target": "Waitlist", "value": 700 },
+          { "source": "Application", "target": "Direct placement", "value": 4100 },
+          { "source": "Application", "target": "Partner bench", "value": 2200 },
+          { "source": "Application", "target": "Waitlist", "value": 1200 },
+          { "source": "Event outreach", "target": "Direct placement", "value": 2800 },
+          { "source": "Event outreach", "target": "Partner bench", "value": 1700 },
+          { "source": "Event outreach", "target": "Waitlist", "value": 900 },
+          { "source": "Internal transfer", "target": "Direct placement", "value": 1900 },
+          { "source": "Internal transfer", "target": "Partner bench", "value": 800 },
+          { "source": "Internal transfer", "target": "Waitlist", "value": 300 }
+        ]
+      }
+    </script>
+    <script>
+      window.__CHARTBENCH_REFERENCE_READY__ = false;
+
+      const payload = JSON.parse(document.getElementById("chartbench-payload").textContent);
+      const sourceSet = new Set(payload.sources);
+      const sourcePalette = {
+        "Referral": "#5a7da7",
+        "Application": "#8398b8",
+        "Event outreach": "#6c90b3",
+        "Internal transfer": "#91a6bf"
+      };
+      const targetPalette = {
+        "Direct placement": "#5eae97",
+        "Partner bench": "#8db7aa",
+        "Waitlist": "#c7a36d"
+      };
+
+      const chart = echarts.init(document.getElementById("chart"), null, { renderer: "canvas" });
+      const data = payload.nodes.map((name) => ({
+        name,
+        depth: sourceSet.has(name) ? 0 : 1,
+        itemStyle: {
+          color: sourceSet.has(name) ? sourcePalette[name] : targetPalette[name],
+          borderColor: "rgba(74, 89, 111, 0.20)",
+          borderWidth: 1
+        }
+      }));
+      const links = payload.links.map((link) => ({
+        ...link,
+        lineStyle: {
+          color: sourcePalette[link.source],
+          opacity: 0.42,
+          curveness: 0.48
+        }
+      }));
+
+      chart.setOption({
+        animation: false,
+        tooltip: {
+          trigger: "item",
+          confine: true,
+          backgroundColor: "rgba(255, 255, 255, 0.98)",
+          borderColor: "rgba(112, 131, 158, 0.18)",
+          borderWidth: 1,
+          textStyle: { color: "#1e2938" },
+          formatter: (params) => {
+            if (params.dataType === "edge") {
+              return `<div style="font-weight:700">${params.data.source} -> ${params.data.target}</div><div style="margin-top:4px">${Number(params.data.value).toLocaleString()}</div>`;
+            }
+            return `<div style="font-weight:700">${params.name}</div>`;
+          }
+        },
+        series: [
+          {
+            type: "sankey",
+            left: 90,
+            right: 126,
+            top: 130,
+            bottom: 34,
+            nodeWidth: 18,
+            nodeGap: 18,
+            draggable: false,
+            emphasis: { focus: "adjacency" },
+            lineStyle: {
+              color: "source",
+              opacity: 0.42,
+              curveness: 0.48
+            },
+            label: {
+              color: "#506175",
+              fontSize: 12
+            },
+            data,
+            links
+          }
+        ]
+      });
+
+      requestAnimationFrame(() => {
+        chart.resize();
+        window.__CHARTBENCH_REFERENCE_READY__ = true;
+      });
+      window.addEventListener("resize", () => chart.resize());
+    </script>
+  </body>
+</html>
