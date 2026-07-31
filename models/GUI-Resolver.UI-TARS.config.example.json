@@ -1,8 +1,0 @@
-{
-  "api_key": "<YOUR_API_KEY>",
-  "base_url": "<OPENAI_COMPATIBLE_BASE_URL>",
-  "request_path": "/resolve",
-  "backend": "ui-tars",
-  "model": "ByteDance-Seed/UI-TARS-1.5-7B",
-  "timeout_s": 300
-}

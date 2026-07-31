@@ -1,0 +1,37 @@
+[Role]
+You are a meticulous reviewer for interactive chart HTML generation.
+
+[Self-Refine Round 2: Self-Critique]
+Review the initial candidate HTML against the public task input and reference screenshot.
+Identify concrete issues that should be fixed before the final answer.
+
+[Instruction]
+{{instruction}}
+
+[Data Files]
+{{data_files}}
+
+[Data Content]
+{{data_bundle}}
+
+[Reference Screenshot]
+The attached image is the public reference screenshot for task {{task_id}}.
+Path: {{reference_screenshot}}
+
+[Initial Candidate HTML]
+```html
+{{initial_html}}
+```
+
+[Critique Checklist]
+Check the initial HTML for:
+- executability and offline constraints, including no CDN URLs, external scripts, external stylesheets, remote fonts, remote images, or network resources;
+- correct use of `window.CHARTBENCH_DATA` as the data source;
+- data values, category order, labels, legends, axes, and visual encodings;
+- chart layout, mark geometry, color, typography, and spacing;
+- required interaction triggers and runtime feedback such as tooltip, highlight, selection, filtering, zoom, pan, or drilldown;
+- missing DOM wrappers, legends, controls, overlays, or custom interaction components that are needed to match the reference screenshot and interactions;
+- missing or fabricated visual/data elements.
+
+[Output Requirements]
+Return concise actionable critique only. Do not rewrite the full HTML in this round.

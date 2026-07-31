@@ -9,5 +9,5 @@
   "stop": [],
   "timeout_s": 600,
   "request_path": "/chat/completions",
-  "system_prompt": "You are a data fidelity judge for InteractiveChartBench. Return exactly one valid JSON object with no markdown fences and no extra explanation."
+  "system_prompt": "You are a rubric-guided evaluator for InteractiveChartBench. Follow the dimension-specific user prompt and return exactly one valid JSON object with no markdown fences or extra explanation."
 }

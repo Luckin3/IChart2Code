@@ -1,0 +1,70 @@
+[Role]
+You are a web chart generation model.
+
+[Task]
+Create one self-contained executable HTML file with embedded JavaScript for the following public benchmark task.
+
+[Chain-of-Thought Generation Policy]
+Before writing the HTML, think step by step about:
+- the chart type and layout implied by the reference screenshot;
+- how each data column maps to visual encodings, labels, legends, axes, colors, and marks;
+- the default visual state;
+- every required interaction trigger and runtime feedback;
+- how to implement the result as offline HTML/JavaScript.
+
+Keep this reasoning internal. Do not output chain-of-thought, explanations, plans, or comments outside the HTML code block.
+
+[Instruction]
+{{instruction}}
+
+[Data Files]
+{{data_files}}
+
+[Data Content]
+{{data_bundle}}
+
+[Runtime Data Contract]
+The complete official data table is available in the final offline HTML as `window.CHARTBENCH_DATA`.
+Use `window.CHARTBENCH_DATA` as the source of truth for all chart values, categories, labels, and interactions.
+The preview rows shown in [Data Content] are only for understanding schema and value examples. Do not treat preview rows as the full dataset.
+For a single-table task, the easiest raw-row access pattern is `const rows = window.CHARTBENCH_DATA.data;`.
+You may also access raw rows by sheet/table name such as `window.CHARTBENCH_DATA.Sheet1`, or by file stem such as `window.CHARTBENCH_DATA.table_01`.
+The canonical nested structure remains available at `window.CHARTBENCH_DATA.files[0].tables[0].rows`.
+If a GeoJSON boundary file is provided, it is injected as raw GeoJSON at `window.CHARTBENCH_DATA.geojson[0]`, by file stem at `window.CHARTBENCH_DATA.geojsonByName.regions`, and as a convenience alias such as `window.CHARTBENCH_DATA.regions_geojson`.
+For ECharts map tasks, register the provided boundary before setting map options, for example `echarts.registerMap('regions', window.CHARTBENCH_DATA.regions_geojson || window.CHARTBENCH_DATA.geojson[0]);`.
+
+[Reference Screenshot]
+The attached image is the public reference screenshot for task {{task_id}}.
+Path: {{reference_screenshot}}
+
+[Viewport And Container]
+viewport: {{viewport}}
+container: {{container}}
+
+[Allowed Local Library]
+Apache ECharts is allowed but not required. Choose the implementation approach that best matches the reference screenshot and interaction requirements.
+If you use ECharts, write normal ECharts code such as `echarts.init(...)`; the benchmark harness provides the pinned local ECharts runtime `vendor/echarts/echarts-6.0.0.min.js` automatically when your candidate uses ECharts.
+Do not use CDN URLs, external script URLs, external stylesheets, remote fonts, remote images, or any network resources.
+
+[Output Requirements]
+Return exactly one HTML code block and nothing else:
+
+The HTML skeleton below is only a minimal example, not a structural restriction. You may add inline CSS, SVG/canvas elements, DOM wrappers, legends, controls, overlays, and custom interaction components as needed, as long as the result remains one complete offline HTML document.
+
+```html
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <title>ChartBench Candidate</title>
+</head>
+<body>
+  <div id="chart"></div>
+  <script>
+    // complete chart code here
+  </script>
+</body>
+</html>
+```
+
+The code block must contain one complete offline HTML document.

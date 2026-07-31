@@ -1,0 +1,59 @@
+[Role]
+You are a web chart generation model.
+
+[Self-Refine Round 1: Generate]
+Create an initial self-contained executable HTML file with embedded JavaScript for the public benchmark task.
+
+[Instruction]
+{{instruction}}
+
+[Data Files]
+{{data_files}}
+
+[Data Content]
+{{data_bundle}}
+
+[Runtime Data Contract]
+The complete official data table is available in the final offline HTML as `window.CHARTBENCH_DATA`.
+Use `window.CHARTBENCH_DATA` as the source of truth for all chart values, categories, labels, and interactions.
+The preview rows shown in [Data Content] are only for understanding schema and value examples. Do not treat preview rows as the full dataset.
+For a single-table task, use `const rows = window.CHARTBENCH_DATA.data;` when helpful.
+If a GeoJSON boundary file is provided, it is injected as raw GeoJSON at `window.CHARTBENCH_DATA.geojson[0]`, by file stem at `window.CHARTBENCH_DATA.geojsonByName.regions`, and as a convenience alias such as `window.CHARTBENCH_DATA.regions_geojson`.
+For ECharts map tasks, register the provided boundary before setting map options.
+
+[Reference Screenshot]
+The attached image is the public reference screenshot for task {{task_id}}.
+Path: {{reference_screenshot}}
+
+[Viewport And Container]
+viewport: {{viewport}}
+container: {{container}}
+
+[Allowed Local Library]
+Apache ECharts is allowed but not required. Choose the implementation approach that best matches the reference screenshot and interaction requirements.
+If you use ECharts, write normal ECharts code such as `echarts.init(...)`; the benchmark harness provides the pinned local ECharts runtime automatically when your candidate uses ECharts.
+Do not use CDN URLs, external script URLs, external stylesheets, remote fonts, remote images, or any network resources.
+
+[Output Requirements]
+Return exactly one HTML code block and nothing else:
+
+The HTML skeleton below is only a minimal example, not a structural restriction. You may add inline CSS, SVG/canvas elements, DOM wrappers, legends, controls, overlays, and custom interaction components as needed, as long as the result remains one complete offline HTML document.
+
+```html
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <title>ChartBench Candidate</title>
+</head>
+<body>
+  <div id="chart"></div>
+  <script>
+    // complete chart code here
+  </script>
+</body>
+</html>
+```
+
+The code block must contain one complete offline HTML document.
+Do not return JSON, a chart specification, or explanatory text.

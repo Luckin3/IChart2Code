@@ -34,5 +34,11 @@ placeholders with your endpoint settings, and pass that file through the
 script's `--config` argument. Prompt and browser-page templates under
 `configs/` are non-secret experiment assets.
 
+The three rubric-judge scripts share
+`models/Rubric-Judge.config.example.json`; their dimension-specific prompts
+are loaded by the corresponding runners. Interaction resolution uses the
+single `models/GUI-Resolver.config.example.json` only as the UI-TARS fallback
+after deterministic DOM-aware and ECharts/ZRender-aware resolution.
+
 Use `python -B scripts/<script>.py --help` for the complete command-line
 arguments of an entry point.

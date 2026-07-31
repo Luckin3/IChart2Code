@@ -12,11 +12,12 @@ Multimodal Large Language Models for Interactive Chart Code Generation*.
   `benchmark/reference_implementations/index.html` to browse them.
 - `chartbench_factory/`: generation, browser execution, interaction
   resolution, evaluation, and TRAIL implementation code.
-- `configs/`: non-secret prompt templates and the standardized reference-page
-  template used by benchmark construction and TRAIL generation. API endpoint
-  configurations are kept separately under `models/`.
-- `models/`: example API endpoint configurations for generation, judging,
-  TRAIL, and interaction resolution; all credentials are placeholders.
+- `configs/`: non-secret prompt templates for Direct, CoT, SCoT,
+  Self-Refine, and TRAIL, together with the standardized reference-page
+  template. API endpoint configurations are kept separately under `models/`.
+- `models/`: example API endpoint configurations for the four generation
+  models, TRAIL, the rubric judge, and the UI-TARS fallback resolver; all
+  credentials are placeholders.
 - `scripts/`: minimal TRAIL, evaluation, judging, and verification entry points;
   see `scripts/README.md` for their roles and execution order.
 - `tests/`: focused tests for public inputs, evaluation, and TRAIL.
@@ -45,13 +46,18 @@ provided under `results/paper_results/`.
 
 ## Configuration assets
 
-- `configs/prompt_templates/`: benchmark-construction prompts and the public
-  generation template used by TRAIL.
+- `configs/prompt_templates/compared_methods/`: the exact Direct, CoT, SCoT,
+  and three-stage Self-Refine templates used in the experiments.
+- `configs/prompt_templates/trail_generation/`: the initial-generation
+  template used by TRAIL; it matches the Direct generation contract.
 - `configs/reference/reference_page_template.html`: the standardized page
   wrapper used when constructing and rendering reference charts.
-- `models/`: example API endpoint configurations for generation models,
-  evaluators, TRAIL, and GUI-based target resolvers. All credentials remain
-  placeholders.
+- `models/Rubric-Judge.config.example.json`: the shared Qwen3.6-Flash endpoint
+  configuration used by the Data, Static, and Interaction judge runners;
+  each runner supplies its own dimension-specific prompt.
+- `models/GUI-Resolver.config.example.json`: the single UI-TARS fallback
+  resolver configuration used after deterministic DOM-aware and
+  ECharts/ZRender-aware resolution. All credentials remain placeholders.
 
 ## Core scripts
 

@@ -7,8 +7,8 @@
                       "public_asset_count":  177,
                       "evaluation_only_reference_implementation_count":  85
                   },
-    "file_count":  452,
-    "total_bytes":  101035371,
+    "file_count":  453,
+    "total_bytes":  101052152,
     "files":  [
                   {
                       "path":  ".gitignore",
@@ -2006,6 +2006,36 @@
                       "sha256":  "0a1c2ba7f5e7243e51d10173211a016d03d6fa7159fa2b17542a02392f911d1e"
                   },
                   {
+                      "path":  "configs/prompt_templates/compared_methods/cot.txt",
+                      "bytes":  3335,
+                      "sha256":  "c6bfe95809105ca37e0267d899153368e7043261bc0053e1e3c1769d648e5ecc"
+                  },
+                  {
+                      "path":  "configs/prompt_templates/compared_methods/direct.txt",
+                      "bytes":  2884,
+                      "sha256":  "5e296986a8c1509b16a9f86f13a195b6657736df6026caf5a8de2d863395f2de"
+                  },
+                  {
+                      "path":  "configs/prompt_templates/compared_methods/scot.txt",
+                      "bytes":  3773,
+                      "sha256":  "e3be0ff0e95f05dcb616956c10c44110d52528255005d7d62859c9e7e8d89118"
+                  },
+                  {
+                      "path":  "configs/prompt_templates/compared_methods/self_refine_critique.txt",
+                      "bytes":  1395,
+                      "sha256":  "89ebf82e774f386397acf82cd03ff318facddbb48a275cea58cc0e6586800846"
+                  },
+                  {
+                      "path":  "configs/prompt_templates/compared_methods/self_refine_generate.txt",
+                      "bytes":  2472,
+                      "sha256":  "d69c5f9735f0b53250abe9b3273a3eb68fa843c33bd719410882e9b015088717"
+                  },
+                  {
+                      "path":  "configs/prompt_templates/compared_methods/self_refine_refine.txt",
+                      "bytes":  2617,
+                      "sha256":  "0f7fe2e9efbdf6190054bdb0d6eaf37668ef7143eab2d27390b81a77889db67e"
+                  },
+                  {
                       "path":  "configs/prompt_templates/latent_spec_recoverable.md",
                       "bytes":  547,
                       "sha256":  "5720419068300828e1564fc51ce47ee89a43642ba3d4faa259cf60e72a1d74d5"
@@ -2031,11 +2061,6 @@
                       "sha256":  "28f57273d1353ce6b02a56de238bc6632d09740511169f7ce2f02b254db9ac5d"
                   },
                   {
-                      "path":  "models/Data-Fidelity-Judge.config.example.json",
-                      "bytes":  430,
-                      "sha256":  "b7c5cd042c1cc49999d286f445e56abeaed74d1e08bc867817e456816fb7c86c"
-                  },
-                  {
                       "path":  "models/Gemini-3.1-Flash.config.example.json",
                       "bytes":  483,
                       "sha256":  "9e61f28a43b31dece7dd41bbb4850c92b92fb4b10e4bccdbd761654232d0b050"
@@ -2046,29 +2071,9 @@
                       "sha256":  "338cf1963cbd44acd8d6f09dc3cf7bbc975f79339ccb96ddca0503851ef0f5cc"
                   },
                   {
-                      "path":  "models/GUI-Resolver.Computer-Use.config.example.json",
-                      "bytes":  318,
-                      "sha256":  "0148822a784c24ffd0719c8aa766b026191e414d1ce9a0414f18a7ec89b99777"
-                  },
-                  {
                       "path":  "models/GUI-Resolver.config.example.json",
-                      "bytes":  379,
-                      "sha256":  "9e93d31a386a9813eadaffcc3b98c97520ed1287cab0f7d01bf4d98ed2c0ac22"
-                  },
-                  {
-                      "path":  "models/GUI-Resolver.ShowUI.config.example.json",
-                      "bytes":  185,
-                      "sha256":  "9dc1c6fb7cf64e1897935f1b94ef367eb61babaedade64f28c368112f937f982"
-                  },
-                  {
-                      "path":  "models/GUI-Resolver.UI-TARS.config.example.json",
                       "bytes":  198,
                       "sha256":  "7cc63af35abeca5c087b7b50090f3a459b9cd616de99b5dc36c15ba6771f0144"
-                  },
-                  {
-                      "path":  "models/Interaction-Judge.config.example.json",
-                      "bytes":  455,
-                      "sha256":  "89abc77fd81894354ef59fad333519e31f53b32561dd280885b3728e2427e4bb"
                   },
                   {
                       "path":  "models/Qwen3-VL-8B-Instruct.config.example.json",
@@ -2081,9 +2086,9 @@
                       "sha256":  "27a7ce46aa3ac7fc67d68fb4d36403efef5fc7354d0e54f7fc5be744b9fe1772"
                   },
                   {
-                      "path":  "models/Static-Visual-Judge.config.example.json",
-                      "bytes":  445,
-                      "sha256":  "6a23a6f37dc224ecc29005aec3160d7384661b0af46603bee4ce292e95c7e504"
+                      "path":  "models/Rubric-Judge.config.example.json",
+                      "bytes":  463,
+                      "sha256":  "e11a58ac63a0f8ddb48f47508a5dd3df63365c67598385e1ecc670c69cf844f5"
                   },
                   {
                       "path":  "models/TRAIL.config.example.json",
@@ -2092,8 +2097,8 @@
                   },
                   {
                       "path":  "README.md",
-                      "bytes":  4328,
-                      "sha256":  "4d45a8b0ccb9b8dbc595941fe5bc537900eee8d40529a8bdbaba8a7aa0c19318"
+                      "bytes":  4791,
+                      "sha256":  "f522b518c45a994cad9aa02dbb93902ca89c6ea4ff7cc579aa4cb272fd01fde4"
                   },
                   {
                       "path":  "requirements.txt",
@@ -2157,8 +2162,8 @@
                   },
                   {
                       "path":  "scripts/README.md",
-                      "bytes":  2729,
-                      "sha256":  "446254a1c6e28f1747bffe0dac5dabc6a07c8f6226893c75206b8c00f7bb2dcd"
+                      "bytes":  3062,
+                      "sha256":  "c2ef474943ea7bca86b45194f322b827f57416ec340670c2dd086b8886cbae38"
                   },
                   {
                       "path":  "scripts/run_auxiliary_metrics.py",
@@ -2192,8 +2197,8 @@
                   },
                   {
                       "path":  "scripts/verify_release.py",
-                      "bytes":  14350,
-                      "sha256":  "f1214e437f4feae77986677f5a40bae27022fda95db850a4b766cbf996f3b635"
+                      "bytes":  15608,
+                      "sha256":  "f207ac18e991286f70cee9e3622a796976c4cd133ab51019cab1964197cb0b67"
                   },
                   {
                       "path":  "tests/conftest.py",
