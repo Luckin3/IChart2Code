@@ -1,7 +1,7 @@
 {
   "api_key": "<YOUR_API_KEY>",
   "base_url": "<OPENAI_COMPATIBLE_BASE_URL>",
-  "model": "vision-capable-interaction-judge-model",
+  "model": "<VISION_CAPABLE_INTERACTION_JUDGE_MODEL>",
   "max_tokens": 4096,
   "temperature": 0.0,
   "top_p": 1.0,

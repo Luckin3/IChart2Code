@@ -1,7 +1,7 @@
 {
   "api_key": "<YOUR_API_KEY>",
   "base_url": "<OPENAI_COMPATIBLE_BASE_URL>",
-  "model": "vision-capable-gui-agent-model",
+  "model": "<VISION_CAPABLE_GUI_AGENT_MODEL>",
   "max_tokens": 2048,
   "temperature": 0.0,
   "top_p": 1.0,

@@ -9,7 +9,11 @@ Multimodal Large Language Models for Interactive Chart Code Generation*.
   task manifests, task-local data, reference screenshots, and rubrics.
 - `chartbench_factory/`: generation, browser execution, interaction
   resolution, evaluation, and TRAIL implementation code.
-- `scripts/`: minimal TRAIL, evaluation, judging, and verification entry points.
+- `configs/`: non-secret prompt and browser-page templates.
+- `models/`: example API endpoint configurations for generation, judging,
+  TRAIL, and interaction resolution; all credentials are placeholders.
+- `scripts/`: minimal TRAIL, evaluation, judging, and verification entry points;
+  see `scripts/README.md` for their roles and execution order.
 - `tests/`: focused tests for public inputs, evaluation, and TRAIL.
 - `results/paper_results/`: non-redundant aggregate tables for RQ1--RQ3.
 - `results/candidate_outputs_seed_0001_0025.zip`: 1,700 candidate HTML
@@ -18,16 +22,8 @@ Multimodal Large Language Models for Interactive Chart Code Generation*.
 
 ## Core scripts
 
-- `run_trail.py`: runs the Developer--Inspector generation and refinement loop.
-- `evaluate_benchmark.py`: executes candidates, collects observations, and
-  prepares rubric-judging requests.
-- `run_executability_metrics.py`: performs batch browser executability checks.
-- `run_data_fidelity_judge.py`: judges Data Fidelity rubric items.
-- `run_static_visual_judge.py`: judges Static Visual Correctness rubric items.
-- `run_interaction_judge.py`: judges Interaction Correctness from browser
-  interaction observations.
-- `run_auxiliary_metrics.py`: computes executability-gated OCR and SSIM metrics.
-- `verify_release.py`: verifies layout, hashes, counts, archives, and RQ results.
+The eight public entry points and their expected inputs, outputs, and execution
+order are documented in `scripts/README.md`.
 
 ## Tests
 

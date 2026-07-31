@@ -1,7 +1,7 @@
 {
   "api_key": "<YOUR_API_KEY>",
   "base_url": "<OPENAI_COMPATIBLE_BASE_URL>",
-  "model": "gpt-5.2",
+  "model": "Qwen/Qwen3-VL-8B-Instruct",
   "max_tokens": 8192,
   "temperature": 0.2,
   "top_p": 0.95,

@@ -135,10 +135,13 @@ def verify_minimal_layout() -> None:
     readmes = {
         path.relative_to(ROOT).as_posix()
         for path in ROOT.rglob("*")
-        if path.is_file() and path.name.lower().startswith("readme") and ".git" not in path.parts
+        if path.is_file()
+        and path.name.lower().startswith("readme")
+        and not {".git", ".pytest_cache", "__pycache__"}.intersection(path.parts)
     }
-    if readmes != {"README.md"}:
-        raise AssertionError(f"Only the root README.md should remain: {sorted(readmes)}")
+    expected_readmes = {"README.md", "scripts/README.md"}
+    if readmes != expected_readmes:
+        raise AssertionError(f"Unexpected README files: {sorted(readmes ^ expected_readmes)}")
 
     expected_scripts = {
         "evaluate_benchmark.py",
