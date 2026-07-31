@@ -12,7 +12,9 @@ Multimodal Large Language Models for Interactive Chart Code Generation*.
   `benchmark/reference_implementations/index.html` to browse them.
 - `chartbench_factory/`: generation, browser execution, interaction
   resolution, evaluation, and TRAIL implementation code.
-- `configs/`: non-secret prompt and browser-page templates.
+- `configs/`: non-secret prompt templates and the standardized reference-page
+  template used by benchmark construction and TRAIL generation. API endpoint
+  configurations are kept separately under `models/`.
 - `models/`: example API endpoint configurations for generation, judging,
   TRAIL, and interaction resolution; all credentials are placeholders.
 - `scripts/`: minimal TRAIL, evaluation, judging, and verification entry points;
@@ -22,6 +24,34 @@ Multimodal Large Language Models for Interactive Chart Code Generation*.
 - `results/candidate_outputs_seed_0001_0025.zip`: 1,700 candidate HTML
   outputs for the released 85-task subset. The ZIP contains a solid-compressed
   `candidate_outputs.tar.xz`; extract both layers to recover the HTML files.
+
+## Released subset and full benchmark
+
+The paper evaluates the complete benchmark of 377 tasks. This anonymous
+supplementary artifact releases a fixed, contiguous subset of 85 tasks from
+seeds 1--25; it does not contain the complete benchmark dataset. Packaging all
+task-local data, reference screenshots, executable reference implementations,
+and candidate outputs for 377 tasks would make the anonymous review artifact
+impractically large. The full release also requires a final redistribution and
+licensing audit of all source-derived assets, which is handled separately from
+the anonymous submission package.
+
+The released subset is sufficient to inspect complete task records, execute
+the evaluation and interaction-resolution pipeline, browse canonical charts,
+and validate the artifact interfaces. It is not presented as a replacement for
+the full 377-task benchmark or as the source from which the paper's aggregate
+scores were computed. Compact aggregate results for the full benchmark are
+provided under `results/paper_results/`.
+
+## Configuration assets
+
+- `configs/prompt_templates/`: benchmark-construction prompts and the public
+  generation template used by TRAIL.
+- `configs/reference/reference_page_template.html`: the standardized page
+  wrapper used when constructing and rendering reference charts.
+- `models/`: example API endpoint configurations for generation models,
+  evaluators, TRAIL, and GUI-based target resolvers. All credentials remain
+  placeholders.
 
 ## Core scripts
 
