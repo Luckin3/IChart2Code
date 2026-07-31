@@ -422,26 +422,7 @@
         }
       },
       "benchmark_task_id": "iC2C-C025-T01",
-      "legacy_task_id": "seed_0025_d01",
-      "difficulty": {
-        "version": "intrinsic_v1",
-        "label": "hard",
-        "score": 70,
-        "interaction_specification": 38,
-        "target_grounding": 16,
-        "visual_specification": 16,
-        "data_transformation": 0,
-        "signals": {
-          "semantic_action_count": 5,
-          "distinct_effect_count": 7,
-          "distinct_target_count": 5,
-          "data_rubric_leaf_count": 5,
-          "static_rubric_leaf_count": 15,
-          "interaction_rubric_leaf_count": 11,
-          "transformation_aspect_count": 0,
-          "data_file_count": 1
-        }
-      }
+      "legacy_task_id": "seed_0025_d01"
     },
     "seed_0025_d02": {
       "task_summary": {
@@ -860,26 +841,7 @@
         }
       },
       "benchmark_task_id": "iC2C-C025-T02",
-      "legacy_task_id": "seed_0025_d02",
-      "difficulty": {
-        "version": "intrinsic_v1",
-        "label": "hard",
-        "score": 70,
-        "interaction_specification": 38,
-        "target_grounding": 16,
-        "visual_specification": 16,
-        "data_transformation": 0,
-        "signals": {
-          "semantic_action_count": 5,
-          "distinct_effect_count": 7,
-          "distinct_target_count": 5,
-          "data_rubric_leaf_count": 5,
-          "static_rubric_leaf_count": 16,
-          "interaction_rubric_leaf_count": 11,
-          "transformation_aspect_count": 0,
-          "data_file_count": 1
-        }
-      }
+      "legacy_task_id": "seed_0025_d02"
     },
     "seed_0025_d03": {
       "task_summary": {
@@ -1289,26 +1251,7 @@
         }
       },
       "benchmark_task_id": "iC2C-C025-T03",
-      "legacy_task_id": "seed_0025_d03",
-      "difficulty": {
-        "version": "intrinsic_v1",
-        "label": "hard",
-        "score": 70,
-        "interaction_specification": 38,
-        "target_grounding": 16,
-        "visual_specification": 16,
-        "data_transformation": 0,
-        "signals": {
-          "semantic_action_count": 5,
-          "distinct_effect_count": 7,
-          "distinct_target_count": 5,
-          "data_rubric_leaf_count": 5,
-          "static_rubric_leaf_count": 15,
-          "interaction_rubric_leaf_count": 11,
-          "transformation_aspect_count": 0,
-          "data_file_count": 1
-        }
-      }
+      "legacy_task_id": "seed_0025_d03"
     },
     "seed_0025_d05": {
       "task_summary": {
@@ -1726,26 +1669,7 @@
         }
       },
       "benchmark_task_id": "iC2C-C025-T05",
-      "legacy_task_id": "seed_0025_d05",
-      "difficulty": {
-        "version": "intrinsic_v1",
-        "label": "hard",
-        "score": 70,
-        "interaction_specification": 38,
-        "target_grounding": 16,
-        "visual_specification": 16,
-        "data_transformation": 0,
-        "signals": {
-          "semantic_action_count": 5,
-          "distinct_effect_count": 7,
-          "distinct_target_count": 5,
-          "data_rubric_leaf_count": 5,
-          "static_rubric_leaf_count": 16,
-          "interaction_rubric_leaf_count": 11,
-          "transformation_aspect_count": 0,
-          "data_file_count": 1
-        }
-      }
+      "legacy_task_id": "seed_0025_d05"
     },
     "seed_0025_d06": {
       "task_summary": {
@@ -2156,26 +2080,7 @@
         }
       },
       "benchmark_task_id": "iC2C-C025-T06",
-      "legacy_task_id": "seed_0025_d06",
-      "difficulty": {
-        "version": "intrinsic_v1",
-        "label": "hard",
-        "score": 70,
-        "interaction_specification": 38,
-        "target_grounding": 16,
-        "visual_specification": 16,
-        "data_transformation": 0,
-        "signals": {
-          "semantic_action_count": 5,
-          "distinct_effect_count": 7,
-          "distinct_target_count": 5,
-          "data_rubric_leaf_count": 5,
-          "static_rubric_leaf_count": 15,
-          "interaction_rubric_leaf_count": 11,
-          "transformation_aspect_count": 0,
-          "data_file_count": 1
-        }
-      }
+      "legacy_task_id": "seed_0025_d06"
     }
   }
 }

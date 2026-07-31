@@ -12,6 +12,8 @@ import tarfile
 import zipfile
 from pathlib import Path
 
+from openpyxl import load_workbook
+
 
 ROOT = Path(__file__).resolve().parents[1]
 TEXT_SUFFIXES = {".cfg", ".css", ".html", ".ini", ".js", ".json", ".jsonl", ".md", ".py", ".tex", ".txt", ".yaml", ".yml"}
@@ -268,6 +270,8 @@ def verify_benchmark() -> None:
     if len(records) != 85 or len(task_ids) != 85:
         raise AssertionError("The artifact must contain 85 unique public tasks from seeds 1--25")
     for record in records:
+        if "difficulty" in record:
+            raise AssertionError(f"Difficulty must not be part of public task input: {record['task_id']}")
         resources = [record["reference_screenshot"], *record.get("data_files", [])]
         for resource in resources:
             if not str(resource).replace("\\", "/").startswith("benchmark/"):
@@ -299,6 +303,53 @@ def verify_benchmark() -> None:
     rubric_count = len(list((ROOT / "benchmark/rubrics").glob("seed_*.rubrics.v2.json")))
     if rubric_count != 25:
         raise AssertionError(f"Expected 25 rubric bundles, found {rubric_count}")
+    for path in (ROOT / "benchmark/rubrics").glob("seed_*.rubrics.v2.json"):
+        rubric = json.loads(path.read_text(encoding="utf-8"))
+        for task_id, rubric_task in rubric.get("tasks", {}).items():
+            if "difficulty" in rubric_task:
+                raise AssertionError(f"Difficulty must not be part of judge rubric: {task_id}")
+
+    difficulty_path = ROOT / "benchmark/task_difficulty.xlsx"
+    if not difficulty_path.is_file():
+        raise AssertionError("Missing benchmark/task_difficulty.xlsx")
+    workbook = load_workbook(difficulty_path, read_only=True, data_only=True)
+    if workbook.sheetnames != ["Task Difficulty", "Definition"]:
+        raise AssertionError(f"Unexpected difficulty workbook sheets: {workbook.sheetnames}")
+    rows = list(workbook["Task Difficulty"].iter_rows(values_only=True))
+    if len(rows) != 86:
+        raise AssertionError(f"Expected 85 task-difficulty rows, found {len(rows) - 1}")
+    header = {str(value): index for index, value in enumerate(rows[0])}
+    required_columns = {
+        "Benchmark Task ID",
+        "Released Task ID",
+        "Difficulty",
+        "Score",
+        "Interaction Specification",
+        "Target Grounding",
+        "Visual Specification",
+        "Data Transformation",
+    }
+    if not required_columns.issubset(header):
+        raise AssertionError("Difficulty workbook is missing required columns")
+    released_ids = [str(row[header["Released Task ID"]]) for row in rows[1:]]
+    if len(set(released_ids)) != 85 or set(released_ids) != task_ids:
+        raise AssertionError("Difficulty workbook task IDs do not match the released task subset")
+    for row in rows[1:]:
+        score = int(row[header["Score"]])
+        component_sum = sum(
+            int(row[header[name]])
+            for name in (
+                "Interaction Specification",
+                "Target Grounding",
+                "Visual Specification",
+                "Data Transformation",
+            )
+        )
+        if score != component_sum:
+            raise AssertionError(f"Difficulty components do not sum to the score for {row[1]}")
+        expected_label = "easy" if score <= 39 else "medium" if score <= 64 else "hard"
+        if str(row[header["Difficulty"]]).lower() != expected_label:
+            raise AssertionError(f"Difficulty label does not match score for {row[1]}")
 
 
 def verify_rq1() -> None:

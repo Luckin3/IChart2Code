@@ -19,6 +19,7 @@ def test_released_public_subset_is_complete() -> None:
     assert len(tasks) == 85
     assert len({task["task_id"] for task in tasks}) == 85
     for task in tasks:
+        assert "difficulty" not in task
         resources = [task["reference_screenshot"], *task.get("data_files", [])]
         assert all(str(resource).replace("\\", "/").startswith("benchmark/") for resource in resources)
         assert all((root / resource).is_file() for resource in resources)

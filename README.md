@@ -7,6 +7,8 @@ Multimodal Large Language Models for Interactive Chart Code Generation*.
 
 - `benchmark/`: an 85-task public subset drawn from seeds 1--25, including
   task manifests, task-local data, reference screenshots, and rubrics.
+- `benchmark/task_difficulty.xlsx`: task-level difficulty metadata kept
+  separate from model-facing task inputs and judge rubrics.
 - `benchmark/reference_implementations/`: 85 executable canonical HTML files
   supplied only for reviewer inspection and evaluation reproducibility. Open
   `benchmark/reference_implementations/index.html` to browse them.

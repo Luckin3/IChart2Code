@@ -307,26 +307,7 @@
         }
       },
       "benchmark_task_id": "iC2C-C015-T02",
-      "legacy_task_id": "seed_0015_d02",
-      "difficulty": {
-        "version": "intrinsic_v1",
-        "label": "easy",
-        "score": 39,
-        "interaction_specification": 17,
-        "target_grounding": 11,
-        "visual_specification": 6,
-        "data_transformation": 5,
-        "signals": {
-          "semantic_action_count": 2,
-          "distinct_effect_count": 4,
-          "distinct_target_count": 2,
-          "data_rubric_leaf_count": 6,
-          "static_rubric_leaf_count": 10,
-          "interaction_rubric_leaf_count": 6,
-          "transformation_aspect_count": 1,
-          "data_file_count": 1
-        }
-      }
+      "legacy_task_id": "seed_0015_d02"
     },
     "seed_0015_d06": {
       "task_summary": {
@@ -628,26 +609,7 @@
         }
       },
       "benchmark_task_id": "iC2C-C015-T06",
-      "legacy_task_id": "seed_0015_d06",
-      "difficulty": {
-        "version": "intrinsic_v1",
-        "label": "easy",
-        "score": 39,
-        "interaction_specification": 17,
-        "target_grounding": 11,
-        "visual_specification": 6,
-        "data_transformation": 5,
-        "signals": {
-          "semantic_action_count": 2,
-          "distinct_effect_count": 4,
-          "distinct_target_count": 2,
-          "data_rubric_leaf_count": 6,
-          "static_rubric_leaf_count": 10,
-          "interaction_rubric_leaf_count": 6,
-          "transformation_aspect_count": 1,
-          "data_file_count": 1
-        }
-      }
+      "legacy_task_id": "seed_0015_d06"
     }
   }
 }
