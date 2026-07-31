@@ -15,10 +15,10 @@ class PlannerClient(Protocol):
 
 class ChecklistPlanner:
     def __init__(self, *, client: PlannerClient, model_id: str) -> None:
-        if model_id != "gpt-5.4-mini":
-            raise ValueError("planner_requires_gpt_5_4_mini")
         self.client = client
-        self.model_id = model_id
+        self.model_id = str(model_id or "").strip()
+        if not self.model_id:
+            raise ValueError("model_id_must_not_be_empty")
         self.last_request: dict[str, Any] | None = None
         self.last_response: dict[str, Any] | None = None
         self.used_fallback = False

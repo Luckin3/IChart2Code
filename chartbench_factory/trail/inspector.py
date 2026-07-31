@@ -8,21 +8,21 @@ from .contracts import ContractError, FEEDBACK_VERSION, validate_feedback
 from .prompt_templates import render_prompt
 
 
-class CriticClient(Protocol):
+class InspectorClient(Protocol):
     def complete_json_with_images(self, prompt: str, image_paths: list[Path]) -> dict[str, Any]: ...
 
 
-class EvidenceCritic:
-    def __init__(self, *, client: CriticClient, model_id: str) -> None:
-        if model_id != "gpt-5.4-mini":
-            raise ValueError("critic_requires_gpt_5_4_mini")
+class TrajectoryInspector:
+    def __init__(self, *, client: InspectorClient, model_id: str) -> None:
         self.client = client
-        self.model_id = model_id
+        self.model_id = str(model_id or "").strip()
+        if not self.model_id:
+            raise ValueError("model_id_must_not_be_empty")
         self.last_request: dict[str, Any] | None = None
         self.last_response: dict[str, Any] | None = None
         self.validation_succeeded = False
 
-    def critique(
+    def inspect(
         self,
         *,
         checklist: dict[str, Any],
@@ -60,7 +60,7 @@ class EvidenceCritic:
                        for index, (evidence_id, _path) in enumerate(image_records, start=1)
                    ],
                    "implementation_evidence": implementation_evidence}
-        prompt = render_prompt("evidence_critic.txt", {"payload_json": json.dumps(payload, ensure_ascii=False)})
+        prompt = render_prompt("trajectory_localization.txt", {"payload_json": json.dumps(payload, ensure_ascii=False)})
         self.last_request = {"model_id": self.model_id, "prompt": prompt, "image_paths": [str(path) for path in images]}
         response = self.client.complete_json_with_images(prompt, images)
         self.last_response = dict(response)

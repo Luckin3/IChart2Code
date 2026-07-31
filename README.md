@@ -16,9 +16,10 @@ Multimodal Large Language Models for Interactive Chart Code Generation*.
   Self-Refine, and TRAIL, together with the standardized reference-page
   template. API endpoint configurations are kept separately under `models/`.
 - `models/`: example API endpoint configurations for the four generation
-  models, TRAIL, the rubric judge, and the UI-TARS fallback resolver; all
-  credentials are placeholders.
-- `scripts/`: minimal TRAIL, evaluation, judging, and verification entry points;
+  models, the shared rubric judge, and the UI-TARS fallback resolver; all
+  credentials are placeholders. TRAIL accepts any released generation-model
+  configuration rather than requiring a method-specific model file.
+- `scripts/`: generation, evaluation, judging, and verification entry points;
   see `scripts/README.md` for their roles and execution order.
 - `tests/`: focused tests for public inputs, evaluation, and TRAIL.
 - `results/paper_results/`: non-redundant aggregate tables for RQ1--RQ3.
@@ -61,8 +62,10 @@ provided under `results/paper_results/`.
 
 ## Core scripts
 
-The eight public entry points and their expected inputs, outputs, and execution
-order are documented in `scripts/README.md`.
+The public entry points include runnable generation for TRAIL and all four
+compared methods, evaluation and judge runners, and offline artifact
+verification. Their expected inputs, outputs, and execution order are
+documented in `scripts/README.md`.
 
 ## Tests
 

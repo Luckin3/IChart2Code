@@ -5,8 +5,8 @@ from pathlib import Path
 
 import pytest
 
-from chartbench_factory.trail.agents import CodeAgent, CriticAgent
-from chartbench_factory.trail.runner import TwoAgentTRAILRunner, _process_diagnostics
+from chartbench_factory.trail.agents import DeveloperAgent, InspectorAgent
+from chartbench_factory.trail.runner import DualAgentTRAILRunner, _process_diagnostics
 
 
 class FakeClient:
@@ -92,7 +92,7 @@ def _materialize(*, task, raw_html, output_path, repo_root):
     return {"library_injections": [], "data_injection": {"file_count": 0}}
 
 
-def test_two_agent_runner_executes_at_most_one_repair_and_four_calls(tmp_path: Path):
+def test_dual_agent_runner_executes_at_most_one_repair_and_four_calls(tmp_path: Path):
     reference = tmp_path / "reference.png"; reference.write_bytes(b"png")
     client = FakeClient([
         {"html": "<!doctype html><html><body>initial</body></html>"},
@@ -100,10 +100,10 @@ def test_two_agent_runner_executes_at_most_one_repair_and_four_calls(tmp_path: P
         _feedback(True),
         {"html": "<!doctype html><html><body>repaired</body></html>"},
     ])
-    runner = TwoAgentTRAILRunner(
+    runner = DualAgentTRAILRunner(
         repo_root=tmp_path,
-        code_agent=CodeAgent(client=client, model_id="gpt-5.4-mini"),
-        critic_agent=CriticAgent(client=client, model_id="gpt-5.4-mini"),
+        developer=DeveloperAgent(client=client, model_id="gpt-5.4-mini"),
+        inspector=InspectorAgent(client=client, model_id="gpt-5.4-mini"),
         materializer=_materialize,
         executability=FakeExecutability(),
         runtime_evidence=FakeRuntime(),
@@ -115,8 +115,8 @@ def test_two_agent_runner_executes_at_most_one_repair_and_four_calls(tmp_path: P
     assert len(client.calls) == 4
     assert all(path.suffix.lower() in {".png", ".jpg", ".jpeg", ".webp"} for path in client.calls[3][1])
     assert "generate chart" in client.calls[3][0]
-    assert summary["architecture"] == "two_agent"
-    assert summary["agents"] == ["code_agent", "critic_agent"]
+    assert summary["architecture"] == "dual_agent"
+    assert summary["agents"] == ["developer", "inspector"]
     assert summary["repair_iterations"] == 1
     assert '"public_data_summary": {"rows": 0}' in client.calls[2][0]
     assert '"check_observations"' in client.calls[2][0]
@@ -125,8 +125,8 @@ def test_two_agent_runner_executes_at_most_one_repair_and_four_calls(tmp_path: P
     assert "repaired" in (task_dir / "candidate.html").read_text(encoding="utf-8")
     for name in ("task.public.json", "direct_prompt.txt", "model_config.sanitized.json",
                  "model_response.initial.json", "checklist.request.json", "checklist.response.json",
-                 "checklist.validated.json", "initial_evidence.json", "critic.request.json", "critic.response.json",
-                 "critic_feedback.validated.json", "model_response.repaired.json", "candidate.repaired.html",
+                 "checklist.validated.json", "initial_evidence.json", "inspector.request.json", "inspector.response.json",
+                 "inspector_feedback.validated.json", "model_response.repaired.json", "candidate.repaired.html",
                  "final_evidence.json", "run_summary.json"):
         assert (task_dir / name).is_file(), name
     assert json.loads((task_dir / "run_summary.json").read_text(encoding="utf-8"))["model_call_count"] == 4
@@ -138,25 +138,25 @@ def test_two_agent_runner_executes_at_most_one_repair_and_four_calls(tmp_path: P
     assert summary["elapsed_seconds"] >= 0
     assert summary["token_usage"] == {"prompt_tokens": 40, "completion_tokens": 20, "total_tokens": 60}
     assert summary["checklist_source"] == "model"
-    assert summary["critic_feedback_validated"] is True
+    assert summary["inspector_feedback_validated"] is True
     assert summary["process_diagnostics"]["checklist_validation_succeeded"] is True
     assert summary["process_diagnostics"]["compiled_checks"] == 1
-    assert summary["process_diagnostics"]["critic_issue_count"] == 1
-    assert summary["process_diagnostics"]["validated_critic_issue_count"] == 1
+    assert summary["process_diagnostics"]["inspector_issue_count"] == 1
+    assert summary["process_diagnostics"]["validated_inspector_issue_count"] == 1
     assert summary["process_diagnostics"]["required_evidence_records"] > 0
     assert summary["process_diagnostics"]["available_evidence_records"] > 0
 
 
-def test_two_agent_runner_skips_repair_when_diagnosis_is_ok(tmp_path: Path):
+def test_dual_agent_runner_skips_repair_when_diagnosis_is_ok(tmp_path: Path):
     reference = tmp_path / "reference.png"; reference.write_bytes(b"png")
     client = FakeClient([
         {"html": "<!doctype html><html><body>initial</body></html>"},
         _checklist(),
         _feedback(False),
     ])
-    runner = TwoAgentTRAILRunner(repo_root=tmp_path,
-        code_agent=CodeAgent(client=client, model_id="gpt-5.4-mini"),
-        critic_agent=CriticAgent(client=client, model_id="gpt-5.4-mini"),
+    runner = DualAgentTRAILRunner(repo_root=tmp_path,
+        developer=DeveloperAgent(client=client, model_id="gpt-5.4-mini"),
+        inspector=InspectorAgent(client=client, model_id="gpt-5.4-mini"),
         materializer=_materialize, executability=FakeExecutability(), runtime_evidence=FakeRuntime())
     summary = runner.run_task(task=_task(reference), output_dir=tmp_path / "out",
                               generation_prompt="generate", data_summary={})
@@ -167,15 +167,42 @@ def test_two_agent_runner_skips_repair_when_diagnosis_is_ok(tmp_path: Path):
     assert not (tmp_path / "out" / "seed_0001_d01" / "candidate.repaired.html").exists()
 
 
-def test_two_agent_runner_keeps_initial_when_repair_output_is_invalid(tmp_path: Path):
+def test_dual_agent_runner_records_non_gpt_model_id(tmp_path: Path):
+    reference = tmp_path / "reference.png"; reference.write_bytes(b"png")
+    model_id = "Qwen/Qwen3-VL-8B-Instruct"
+    client = FakeClient([
+        {"html": "<!doctype html><html><body>initial</body></html>"},
+        _checklist(),
+        _feedback(False),
+    ])
+    runner = DualAgentTRAILRunner(
+        repo_root=tmp_path,
+        developer=DeveloperAgent(client=client, model_id=model_id),
+        inspector=InspectorAgent(client=client, model_id=model_id),
+        materializer=_materialize,
+        executability=FakeExecutability(),
+        runtime_evidence=FakeRuntime(),
+        model_config_sanitized={"model": model_id},
+    )
+    summary = runner.run_task(
+        task=_task(reference),
+        output_dir=tmp_path / "out",
+        generation_prompt="generate",
+        data_summary={},
+    )
+    assert summary["model_id"] == model_id
+    assert summary["model_config_sanitized"]["model_id"] == model_id
+
+
+def test_dual_agent_runner_keeps_initial_when_repair_output_is_invalid(tmp_path: Path):
     reference = tmp_path / "reference.png"; reference.write_bytes(b"png")
     client = FakeClient([
         {"html": "<!doctype html><html><body>initial</body></html>"}, _checklist(), _feedback(True),
         {"html": "<div>fragment</div>"},
     ])
-    runner = TwoAgentTRAILRunner(repo_root=tmp_path,
-        code_agent=CodeAgent(client=client, model_id="gpt-5.4-mini"),
-        critic_agent=CriticAgent(client=client, model_id="gpt-5.4-mini"),
+    runner = DualAgentTRAILRunner(repo_root=tmp_path,
+        developer=DeveloperAgent(client=client, model_id="gpt-5.4-mini"),
+        inspector=InspectorAgent(client=client, model_id="gpt-5.4-mini"),
         materializer=_materialize, executability=FakeExecutability(), runtime_evidence=FakeRuntime())
     summary = runner.run_task(task=_task(reference), output_dir=tmp_path / "out",
                               generation_prompt="generate", data_summary={})
@@ -192,9 +219,9 @@ def test_runner_completes_exec_code_and_static_evidence_records(tmp_path: Path):
     client = FakeClient([
         {"html": "<!doctype html><html><body>initial</body></html>"}, checklist, _feedback(False),
     ])
-    runner = TwoAgentTRAILRunner(repo_root=tmp_path,
-        code_agent=CodeAgent(client=client, model_id="gpt-5.4-mini"),
-        critic_agent=CriticAgent(client=client, model_id="gpt-5.4-mini"),
+    runner = DualAgentTRAILRunner(repo_root=tmp_path,
+        developer=DeveloperAgent(client=client, model_id="gpt-5.4-mini"),
+        inspector=InspectorAgent(client=client, model_id="gpt-5.4-mini"),
         materializer=_materialize, executability=FakeExecutability(), runtime_evidence=FakeRuntime())
     runner.run_task(task=_task(reference), output_dir=tmp_path / "out", generation_prompt="generate", data_summary={})
     task_dir = tmp_path / "out" / "seed_0001_d01"
@@ -213,9 +240,9 @@ def test_runner_keeps_initial_when_repair_api_call_fails(tmp_path: Path):
         {"html": "<!doctype html><html><body>initial</body></html>"}, _checklist(), _feedback(True),
         RuntimeError("provider unavailable"),
     ])
-    runner = TwoAgentTRAILRunner(repo_root=tmp_path,
-        code_agent=CodeAgent(client=client, model_id="gpt-5.4-mini"),
-        critic_agent=CriticAgent(client=client, model_id="gpt-5.4-mini"),
+    runner = DualAgentTRAILRunner(repo_root=tmp_path,
+        developer=DeveloperAgent(client=client, model_id="gpt-5.4-mini"),
+        inspector=InspectorAgent(client=client, model_id="gpt-5.4-mini"),
         materializer=_materialize, executability=FakeExecutability(), runtime_evidence=FakeRuntime())
     summary = runner.run_task(task=_task(reference), output_dir=tmp_path / "out",
                               generation_prompt="generate", data_summary={})
@@ -230,9 +257,9 @@ def test_runner_resolves_relative_public_reference_for_both_agents(tmp_path: Pat
     client = FakeClient([
         {"html": "<!doctype html><html><body>initial</body></html>"}, _checklist(), _feedback(False),
     ])
-    runner = TwoAgentTRAILRunner(repo_root=tmp_path,
-        code_agent=CodeAgent(client=client, model_id="gpt-5.4-mini"),
-        critic_agent=CriticAgent(client=client, model_id="gpt-5.4-mini"),
+    runner = DualAgentTRAILRunner(repo_root=tmp_path,
+        developer=DeveloperAgent(client=client, model_id="gpt-5.4-mini"),
+        inspector=InspectorAgent(client=client, model_id="gpt-5.4-mini"),
         materializer=_materialize, executability=FakeExecutability(), runtime_evidence=FakeRuntime())
     runner.run_task(task=task, output_dir=tmp_path / "out", generation_prompt="generate", data_summary={})
     assert client.calls[0][1] == [reference]
@@ -244,9 +271,9 @@ def test_runner_rejects_private_task_fields_before_any_model_call(tmp_path: Path
     reference = tmp_path / "reference.png"; reference.write_bytes(b"png")
     task = _task(reference); task["rubric"] = {"private": True}
     client = FakeClient([])
-    runner = TwoAgentTRAILRunner(repo_root=tmp_path,
-        code_agent=CodeAgent(client=client, model_id="gpt-5.4-mini"),
-        critic_agent=CriticAgent(client=client, model_id="gpt-5.4-mini"),
+    runner = DualAgentTRAILRunner(repo_root=tmp_path,
+        developer=DeveloperAgent(client=client, model_id="gpt-5.4-mini"),
+        inspector=InspectorAgent(client=client, model_id="gpt-5.4-mini"),
         materializer=_materialize, executability=FakeExecutability(), runtime_evidence=FakeRuntime())
     with pytest.raises(Exception, match="forbidden_key"):
         runner.run_task(task=task, output_dir=tmp_path / "out", generation_prompt="generate", data_summary={})
@@ -271,12 +298,12 @@ def test_runner_uses_local_fallbacks_without_extra_model_calls(tmp_path: Path):
     client = FakeClient([
         {"html": "<!doctype html><html><body>initial</body></html>"}, {"bad": True}, {"bad": True},
     ])
-    runner = TwoAgentTRAILRunner(repo_root=tmp_path,
-        code_agent=CodeAgent(client=client, model_id="gpt-5.4-mini"),
-        critic_agent=CriticAgent(client=client, model_id="gpt-5.4-mini"),
+    runner = DualAgentTRAILRunner(repo_root=tmp_path,
+        developer=DeveloperAgent(client=client, model_id="gpt-5.4-mini"),
+        inspector=InspectorAgent(client=client, model_id="gpt-5.4-mini"),
         materializer=_materialize, executability=FakeExecutability(), runtime_evidence=FakeRuntime())
     summary = runner.run_task(task=task, output_dir=tmp_path / "out", generation_prompt="generate", data_summary={})
     assert len(client.calls) == 3
     assert summary["checklist_source"] == "deterministic_fallback"
-    assert summary["critic_feedback_validated"] is False
+    assert summary["inspector_feedback_validated"] is False
     assert summary["repair_iterations"] == 0

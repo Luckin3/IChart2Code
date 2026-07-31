@@ -15,27 +15,27 @@ from .generation_support import (
 from chartbench_factory.evaluation.executability import ExecutabilityEvaluator
 from chartbench_factory.seeds.llm_client import OpenAICompatibleLLMConfig, load_llm_config
 
-from .agents import CodeAgent, CriticAgent
+from .agents import DeveloperAgent, InspectorAgent
 from .materialization import materialize_trail_candidate
-from .runner import TwoAgentTRAILRunner
+from .runner import DualAgentTRAILRunner
 from .runtime_evidence import PlaywrightRuntimeEvidenceBackend
 
 
-MODEL_ID = "gpt-5.4-mini"
-CODE_AGENT_SYSTEM_PROMPT = (
-    "You are the TRAIL Code Agent. Follow the role-specific user prompt and return exactly one complete "
+DEVELOPER_SYSTEM_PROMPT = (
+    "You are the TRAIL Developer. Follow the role-specific user prompt and return exactly one complete "
     "self-contained offline HTML document, with no unrelated explanation."
 )
-CRITIC_AGENT_SYSTEM_PROMPT = (
-    "You are the TRAIL Critic Agent. Use only public task inputs and candidate runtime evidence. "
+INSPECTOR_SYSTEM_PROMPT = (
+    "You are the TRAIL Inspector. Use only public task inputs, browser-executed trajectories, and the "
+    "bounded implementation context. "
     "Return exactly one valid JSON object and never use private rubrics or official judge results."
 )
 
 
 def load_validated_model_config(path: str | Path) -> tuple[OpenAICompatibleLLMConfig, dict[str, Any]]:
     config = load_llm_config(path)
-    if config.model.strip().lower() != MODEL_ID:
-        raise ValueError(f"trail_requires_gpt_5_4_mini: configured={config.model!r}")
+    if not config.model.strip():
+        raise ValueError("model_id_must_not_be_empty")
     parsed = urlsplit(config.base_url)
     sanitized_origin = urlunsplit((parsed.scheme, parsed.netloc, parsed.path, "", ""))
     sanitized = {
@@ -54,9 +54,9 @@ def load_validated_model_config(path: str | Path) -> tuple[OpenAICompatibleLLMCo
 
 
 def build_parser() -> argparse.ArgumentParser:
-    parser = argparse.ArgumentParser(description="Run the TRAIL two-agent interaction-evidence framework.")
-    parser.add_argument("--config", required=True, help="OpenAI-compatible GPT-5.4-mini configuration JSON.")
-    parser.add_argument("--output-dir", default="results/TRAIL/pilot/GPT-5.4-mini/outputs")
+    parser = argparse.ArgumentParser(description="Run the TRAIL trajectory-guided dual-agent framework.")
+    parser.add_argument("--config", required=True, help="OpenAI-compatible generation-model configuration JSON.")
+    parser.add_argument("--output-dir", default="results/TRAIL/outputs")
     parser.add_argument("--generation-prompt-dir", default="configs/prompt_templates/trail_generation")
     parser.add_argument("--start-seed", type=int, default=1)
     parser.add_argument("--end-seed", type=int, default=100)
@@ -76,7 +76,8 @@ def main(argv: Sequence[str] | None = None, *, repo_root: str | Path | None = No
     root = Path(repo_root) if repo_root else Path.cwd()
     if args.task_manifest and args.task_id:
         raise ValueError("task_manifest_conflicts_with_task_id")
-    _config, sanitized = load_validated_model_config(_resolve(root, args.config))
+    config, sanitized = load_validated_model_config(_resolve(root, args.config))
+    model_id = config.model.strip()
     manifest_path = _resolve(root, args.task_manifest) if args.task_manifest else None
     manifest_task_ids = _load_manifest_task_ids(manifest_path) if manifest_path else []
     selected_task_ids = manifest_task_ids or args.task_id
@@ -104,14 +105,14 @@ def main(argv: Sequence[str] | None = None, *, repo_root: str | Path | None = No
         if args.resume and summary_path.is_file():
             summaries.append(json.loads(summary_path.read_text(encoding="utf-8")))
             continue
-        code_client = OpenAICompatibleVisionGenerationClient(_resolve(root, args.config))
-        critic_client = OpenAICompatibleVisionGenerationClient(_resolve(root, args.config))
-        code_client.client.config.system_prompt = CODE_AGENT_SYSTEM_PROMPT
-        critic_client.client.config.system_prompt = CRITIC_AGENT_SYSTEM_PROMPT
-        runner = TwoAgentTRAILRunner(
+        developer_client = OpenAICompatibleVisionGenerationClient(_resolve(root, args.config))
+        inspector_client = OpenAICompatibleVisionGenerationClient(_resolve(root, args.config))
+        developer_client.client.config.system_prompt = DEVELOPER_SYSTEM_PROMPT
+        inspector_client.client.config.system_prompt = INSPECTOR_SYSTEM_PROMPT
+        runner = DualAgentTRAILRunner(
             repo_root=root,
-            code_agent=CodeAgent(client=code_client, model_id=MODEL_ID),
-            critic_agent=CriticAgent(client=critic_client, model_id=MODEL_ID),
+            developer=DeveloperAgent(client=developer_client, model_id=model_id),
+            inspector=InspectorAgent(client=inspector_client, model_id=model_id),
             materializer=materialize_trail_candidate,
             executability=ExecutabilityEvaluator(),
             runtime_evidence=PlaywrightRuntimeEvidenceBackend(repo_root=root),
@@ -128,7 +129,7 @@ def main(argv: Sequence[str] | None = None, *, repo_root: str | Path | None = No
     batch_summary = {
         "schema_version": "trail_batch_summary_v1",
         "method": "TRAIL",
-        "model_id": MODEL_ID,
+        "model_id": model_id,
         "task_ids": [str(task["task_id"]) for task in tasks],
         "frozen_manifest_path": str(manifest_path) if manifest_path else None,
         "frozen_manifest_sha256": _sha256_file(manifest_path) if manifest_path else None,
@@ -145,7 +146,7 @@ def load_public_tasks(repo_root: Path, start_seed: int, end_seed: int,
     wanted = set(task_ids or [])
     tasks: list[dict[str, Any]] = []
     for seed in range(start_seed, end_seed + 1):
-        path = repo_root / "artifacts" / "benchmark" / "tasks" / f"seed_{seed:04d}.public.jsonl"
+        path = repo_root / "benchmark" / "tasks" / f"seed_{seed:04d}.public.jsonl"
         if not path.is_file():
             continue
         for line in path.read_text(encoding="utf-8").splitlines():

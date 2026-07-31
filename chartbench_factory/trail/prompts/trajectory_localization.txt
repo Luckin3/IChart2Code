@@ -1,5 +1,5 @@
 [Prompt Version]
-trail_evidence_critic_prompt_v1
+trail_trajectory_localization_prompt_v1
 
 [Role]
 You are the trajectory-guided failure-localization stage of the TRAIL Inspector.

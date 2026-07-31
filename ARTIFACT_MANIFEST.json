@@ -7,8 +7,8 @@
                       "public_asset_count":  177,
                       "evaluation_only_reference_implementation_count":  85
                   },
-    "file_count":  453,
-    "total_bytes":  101052152,
+    "file_count":  454,
+    "total_bytes":  101063771,
     "files":  [
                   {
                       "path":  ".gitignore",
@@ -1902,8 +1902,8 @@
                   },
                   {
                       "path":  "chartbench_factory/trail/__init__.py",
-                      "bytes":  143,
-                      "sha256":  "188123b54767f2b7c0b0a6487a26a98794f9e52abddba8257f08c7d574372d1a"
+                      "bytes":  152,
+                      "sha256":  "56af1530ea236aa3a44abf783947344dbc6c7bcd7bbf5223cbb2f39eaf73e232"
                   },
                   {
                       "path":  "chartbench_factory/trail/action_compiler.py",
@@ -1912,23 +1912,18 @@
                   },
                   {
                       "path":  "chartbench_factory/trail/agents.py",
-                      "bytes":  4431,
-                      "sha256":  "d929a2460f0ed1f666467f794a0321a2122134f54ce8a68bcc29b9fd526eb3d4"
+                      "bytes":  4504,
+                      "sha256":  "910868686526edf680c0780c8878d3abdc5f04b8364cf28d23f1be4786795b2d"
                   },
                   {
                       "path":  "chartbench_factory/trail/cli.py",
-                      "bytes":  9180,
-                      "sha256":  "4e105592c99143ecd155afc924f1668ceb137cb3724d5441d0fb35de7c44334b"
+                      "bytes":  9153,
+                      "sha256":  "be3e6a268a06408cd31e4255a433ec69d13dec75c55ff56fc9a70f1d533ead15"
                   },
                   {
                       "path":  "chartbench_factory/trail/contracts.py",
                       "bytes":  10887,
                       "sha256":  "f2e441cadf6b5871f8adf5e273910c29929a75befe45508b96c0a0a2085f546f"
-                  },
-                  {
-                      "path":  "chartbench_factory/trail/critic.py",
-                      "bytes":  11551,
-                      "sha256":  "a85cf703459b844e65e3193240bfc691312df5e95c6eae10324b98acc038ddd9"
                   },
                   {
                       "path":  "chartbench_factory/trail/evidence.py",
@@ -1956,14 +1951,19 @@
                       "sha256":  "177be266b83c58d087a0c4626afab430d15d5cfcf83e45b5b661320561283cd9"
                   },
                   {
+                      "path":  "chartbench_factory/trail/inspector.py",
+                      "bytes":  11577,
+                      "sha256":  "c610b632f57ace9ae433da78cd8c8d80495b35e6be77a4ff1b23ad4ba5d2c528"
+                  },
+                  {
                       "path":  "chartbench_factory/trail/materialization.py",
                       "bytes":  1343,
                       "sha256":  "ff4c16e3122e0987c1e4380a90f0783b8688bb6f27abdf0d9d33b84d8faad8c8"
                   },
                   {
                       "path":  "chartbench_factory/trail/planner.py",
-                      "bytes":  2353,
-                      "sha256":  "80c79e45ac1666e29679100cf8f9811b9ab5d224c4d6f99651dbd0d22cc321fa"
+                      "bytes":  2360,
+                      "sha256":  "9afd27315b17858a174f28edb7980a5a48192750d03c52c468a9106efe0bdb11"
                   },
                   {
                       "path":  "chartbench_factory/trail/prompt_templates.py",
@@ -1972,8 +1972,8 @@
                   },
                   {
                       "path":  "chartbench_factory/trail/prompts/bounded_repair.txt",
-                      "bytes":  521,
-                      "sha256":  "8df345f24fdb0f07d6cbb29ab2b6cbea155884fe8f4c9db1e8cc3e3fc655a13c"
+                      "bytes":  514,
+                      "sha256":  "4e29c990262f75f49bbe996dde4144f3cfc7d92637af33bd3073d9e13c96b189"
                   },
                   {
                       "path":  "chartbench_factory/trail/prompts/checklist_planner.txt",
@@ -1981,19 +1981,19 @@
                       "sha256":  "249f3ec6a750919ea77f4e401c6719588bb0a11844036b69f5c44db984d86f7c"
                   },
                   {
-                      "path":  "chartbench_factory/trail/prompts/evidence_critic.txt",
-                      "bytes":  2010,
-                      "sha256":  "999a42b3664ea2ec0c2e1f6fe9f2629b1f85f692a83855ab19dafdfca3ba49b9"
+                      "path":  "chartbench_factory/trail/prompts/trajectory_localization.txt",
+                      "bytes":  2017,
+                      "sha256":  "7596b3d022431a1efda08e6ef3fb605f7740adb44d958e3b623cadd1b6ee4191"
                   },
                   {
                       "path":  "chartbench_factory/trail/repair.py",
-                      "bytes":  1887,
-                      "sha256":  "f310cc9682a56444eea85c98e3ea5cea11b49c5aad32bdb5220bf0509aa7bda4"
+                      "bytes":  1895,
+                      "sha256":  "0daff4305872dd399cc306f4140b86fa1067cb7a9b5f757c214e12551d14c152"
                   },
                   {
                       "path":  "chartbench_factory/trail/runner.py",
-                      "bytes":  22157,
-                      "sha256":  "d5c2acc99e5a73eb7ff13533f65dc381f9120f54e026837aaffee941479302e3"
+                      "bytes":  22290,
+                      "sha256":  "5aac575da3693324cd81cc40550f299021a6179cbea025d55495312439a5dae4"
                   },
                   {
                       "path":  "chartbench_factory/trail/runtime_evidence.py",
@@ -2006,32 +2006,32 @@
                       "sha256":  "0a1c2ba7f5e7243e51d10173211a016d03d6fa7159fa2b17542a02392f911d1e"
                   },
                   {
-                      "path":  "configs/prompt_templates/compared_methods/cot.txt",
+                      "path":  "configs/prompt_templates/compared_methods/cot/prompt.txt",
                       "bytes":  3335,
                       "sha256":  "c6bfe95809105ca37e0267d899153368e7043261bc0053e1e3c1769d648e5ecc"
                   },
                   {
-                      "path":  "configs/prompt_templates/compared_methods/direct.txt",
+                      "path":  "configs/prompt_templates/compared_methods/direct/prompt.txt",
                       "bytes":  2884,
                       "sha256":  "5e296986a8c1509b16a9f86f13a195b6657736df6026caf5a8de2d863395f2de"
                   },
                   {
-                      "path":  "configs/prompt_templates/compared_methods/scot.txt",
+                      "path":  "configs/prompt_templates/compared_methods/scot/prompt.txt",
                       "bytes":  3773,
                       "sha256":  "e3be0ff0e95f05dcb616956c10c44110d52528255005d7d62859c9e7e8d89118"
                   },
                   {
-                      "path":  "configs/prompt_templates/compared_methods/self_refine_critique.txt",
+                      "path":  "configs/prompt_templates/compared_methods/self_refine/critique_prompt.txt",
                       "bytes":  1395,
                       "sha256":  "89ebf82e774f386397acf82cd03ff318facddbb48a275cea58cc0e6586800846"
                   },
                   {
-                      "path":  "configs/prompt_templates/compared_methods/self_refine_generate.txt",
+                      "path":  "configs/prompt_templates/compared_methods/self_refine/generate_prompt.txt",
                       "bytes":  2472,
                       "sha256":  "d69c5f9735f0b53250abe9b3273a3eb68fa843c33bd719410882e9b015088717"
                   },
                   {
-                      "path":  "configs/prompt_templates/compared_methods/self_refine_refine.txt",
+                      "path":  "configs/prompt_templates/compared_methods/self_refine/refine_prompt.txt",
                       "bytes":  2617,
                       "sha256":  "0f7fe2e9efbdf6190054bdb0d6eaf37668ef7143eab2d27390b81a77889db67e"
                   },
@@ -2091,14 +2091,9 @@
                       "sha256":  "e11a58ac63a0f8ddb48f47508a5dd3df63365c67598385e1ecc670c69cf844f5"
                   },
                   {
-                      "path":  "models/TRAIL.config.example.json",
-                      "bytes":  365,
-                      "sha256":  "412cad511e521b3a0851463372254a4b53893b6ece1f486f41d866e2486b7c11"
-                  },
-                  {
                       "path":  "README.md",
-                      "bytes":  4791,
-                      "sha256":  "f522b518c45a994cad9aa02dbb93902ca89c6ea4ff7cc579aa4cb272fd01fde4"
+                      "bytes":  5024,
+                      "sha256":  "4130837e97fbf3bbb3c724b391c3ac316009a81d6e630a105ee323a19f904ac8"
                   },
                   {
                       "path":  "requirements.txt",
@@ -2162,13 +2157,18 @@
                   },
                   {
                       "path":  "scripts/README.md",
-                      "bytes":  3062,
-                      "sha256":  "c2ef474943ea7bca86b45194f322b827f57416ec340670c2dd086b8886cbae38"
+                      "bytes":  4165,
+                      "sha256":  "9eaad479a6171f50a3a2138debc83b0ae3efed7d9b4bb24d368254e33708b636"
                   },
                   {
                       "path":  "scripts/run_auxiliary_metrics.py",
                       "bytes":  2683,
                       "sha256":  "2363fffddbaac9a9cc2deae65fa4b82a361822ef6b0c627260b211633c9aaa7f"
+                  },
+                  {
+                      "path":  "scripts/run_compared_method.py",
+                      "bytes":  6987,
+                      "sha256":  "3ea9a5813bf1f3f219f1d3dca3f3f7ae8b70c889f8a4fe32d00c6c10917f421c"
                   },
                   {
                       "path":  "scripts/run_data_fidelity_judge.py",
@@ -2197,8 +2197,8 @@
                   },
                   {
                       "path":  "scripts/verify_release.py",
-                      "bytes":  15608,
-                      "sha256":  "f207ac18e991286f70cee9e3622a796976c4cd133ab51019cab1964197cb0b67"
+                      "bytes":  15722,
+                      "sha256":  "759aa3c75e47bc28245f0a86df4c9cfcfa084d2d784e64d40ca4e25bb4e7c55c"
                   },
                   {
                       "path":  "tests/conftest.py",
@@ -2241,6 +2241,11 @@
                       "sha256":  "20d3856e0d3cc7e744292a7869ab9cdda6abeb4fd3512f4a578e337d15d52e41"
                   },
                   {
+                      "path":  "tests/trail/test_cli.py",
+                      "bytes":  2293,
+                      "sha256":  "8c341bc5552d71021f8ba7f469bd4c67aa4a89280267cca52989fa20e1d33c5d"
+                  },
+                  {
                       "path":  "tests/trail/test_planner.py",
                       "bytes":  2184,
                       "sha256":  "26033e008c2567c33c0ea6c4b726307355f9a53abebe1b75c9b5f208b6c4d3d0"
@@ -2252,8 +2257,8 @@
                   },
                   {
                       "path":  "tests/trail/test_runner.py",
-                      "bytes":  15174,
-                      "sha256":  "ce5cb58cd2bd5f37493e66100c28544c73383ffd9879c12b0620393555d2c11f"
+                      "bytes":  16199,
+                      "sha256":  "f235b25268234e5182497d5eeafb052cdced2de40d4c12016dc6af92b0c0a15b"
                   },
                   {
                       "path":  "vendor/echarts/echarts-5.5.1.min.js",

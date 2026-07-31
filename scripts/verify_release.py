@@ -133,15 +133,17 @@ def verify_minimal_layout() -> None:
         raise AssertionError("Missing root-level chartbench_factory/ package")
 
     expected_prompt_templates = {
-        "cot.txt",
-        "direct.txt",
-        "scot.txt",
-        "self_refine_critique.txt",
-        "self_refine_generate.txt",
-        "self_refine_refine.txt",
+        "cot/prompt.txt",
+        "direct/prompt.txt",
+        "scot/prompt.txt",
+        "self_refine/critique_prompt.txt",
+        "self_refine/generate_prompt.txt",
+        "self_refine/refine_prompt.txt",
     }
     prompt_root = ROOT / "configs/prompt_templates/compared_methods"
-    actual_prompt_templates = {path.name for path in prompt_root.glob("*.txt")}
+    actual_prompt_templates = {
+        path.relative_to(prompt_root).as_posix() for path in prompt_root.rglob("*.txt")
+    }
     if actual_prompt_templates != expected_prompt_templates:
         raise AssertionError(
             "Missing or unexpected compared-method prompts: "
@@ -155,7 +157,6 @@ def verify_minimal_layout() -> None:
         "Qwen3-VL-8B-Instruct.config.example.json",
         "Qwen3-VL-Plus.config.example.json",
         "Rubric-Judge.config.example.json",
-        "TRAIL.config.example.json",
     }
     actual_model_configs = {path.name for path in (ROOT / "models").glob("*.json")}
     if actual_model_configs != expected_model_configs:
@@ -178,6 +179,7 @@ def verify_minimal_layout() -> None:
     expected_scripts = {
         "evaluate_benchmark.py",
         "run_auxiliary_metrics.py",
+        "run_compared_method.py",
         "run_data_fidelity_judge.py",
         "run_executability_metrics.py",
         "run_interaction_judge.py",
@@ -198,6 +200,7 @@ def verify_minimal_layout() -> None:
         "evaluation/test_judge_prompt_templates.py",
         "test_public_subset.py",
         "trail/test_action_compiler.py",
+        "trail/test_cli.py",
         "trail/test_planner.py",
         "trail/test_repair.py",
         "trail/test_runner.py",

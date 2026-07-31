@@ -3,7 +3,7 @@ from __future__ import annotations
 from pathlib import Path
 from typing import Any, Protocol
 
-from .critic import EvidenceCritic
+from .inspector import TrajectoryInspector
 from .html_output import extract_html
 from .planner import ChecklistPlanner
 from .repair import BoundedRepair
@@ -13,13 +13,18 @@ class AgentClient(Protocol):
     def complete_json_with_images(self, prompt: str, image_paths: list[Path]) -> dict[str, Any]: ...
 
 
-class CodeAgent:
+def _validate_model_id(model_id: str) -> str:
+    normalized = str(model_id or "").strip()
+    if not normalized:
+        raise ValueError("model_id_must_not_be_empty")
+    return normalized
+
+
+class DeveloperAgent:
     def __init__(self, *, client: AgentClient, model_id: str) -> None:
-        if model_id != "gpt-5.4-mini":
-            raise ValueError("code_agent_requires_gpt_5_4_mini")
         self.client = client
-        self.model_id = model_id
-        self.repairer = BoundedRepair(client=client, model_id=model_id)
+        self.model_id = _validate_model_id(model_id)
+        self.repairer = BoundedRepair(client=client, model_id=self.model_id)
         self.call_counts = {"generation": 0, "repair": 0}
         self.records: dict[str, dict[str, Any]] = {}
 
@@ -56,14 +61,12 @@ class CodeAgent:
             }
 
 
-class CriticAgent:
+class InspectorAgent:
     def __init__(self, *, client: AgentClient, model_id: str) -> None:
-        if model_id != "gpt-5.4-mini":
-            raise ValueError("critic_agent_requires_gpt_5_4_mini")
-        self.model_id = model_id
+        self.model_id = _validate_model_id(model_id)
         self.client = client
-        self.planner = ChecklistPlanner(client=client, model_id=model_id)
-        self.critic = EvidenceCritic(client=client, model_id=model_id)
+        self.planner = ChecklistPlanner(client=client, model_id=self.model_id)
+        self.localizer = TrajectoryInspector(client=client, model_id=self.model_id)
         self.call_counts = {"checklist": 0, "diagnosis": 0}
         self.records: dict[str, dict[str, Any]] = {}
 
@@ -84,11 +87,11 @@ class CriticAgent:
         if self.call_counts["diagnosis"]:
             raise RuntimeError("diagnosis_budget_exhausted")
         self.call_counts["diagnosis"] += 1
-        result = self.critic.critique(**kwargs)
+        result = self.localizer.inspect(**kwargs)
         self.records["diagnosis"] = {
-            "request": dict(self.critic.last_request or {}),
-            "response": dict(self.critic.last_response or {}),
-            "validation_succeeded": self.critic.validation_succeeded,
+            "request": dict(self.localizer.last_request or {}),
+            "response": dict(self.localizer.last_response or {}),
+            "validation_succeeded": self.localizer.validation_succeeded,
             "usage": _client_usage(self.client),
         }
         return result

@@ -1,5 +1,5 @@
-"""TRAIL two-agent interaction-evidence framework."""
+"""TRAIL trajectory-guided dual-agent framework."""
 
-from .agents import CodeAgent, CriticAgent
+from .agents import DeveloperAgent, InspectorAgent
 
-__all__ = ["CodeAgent", "CriticAgent"]
+__all__ = ["DeveloperAgent", "InspectorAgent"]

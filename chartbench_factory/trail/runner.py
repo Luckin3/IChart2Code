@@ -7,7 +7,7 @@ from pathlib import Path
 from typing import Any, Callable, Protocol
 
 from .action_compiler import compile_interaction_check
-from .agents import CodeAgent, CriticAgent
+from .agents import DeveloperAgent, InspectorAgent
 from .contracts import validate_public_only
 from .evidence import EvidenceRecord, static_evidence_id
 from .implementation_evidence import build_implementation_evidence
@@ -29,21 +29,24 @@ class RuntimeEvidenceBackend(Protocol):
 Materializer = Callable[..., dict[str, Any]]
 
 
-class TwoAgentTRAILRunner:
+class DualAgentTRAILRunner:
     def __init__(
         self,
         *,
         repo_root: str | Path,
-        code_agent: CodeAgent,
-        critic_agent: CriticAgent,
+        developer: DeveloperAgent,
+        inspector: InspectorAgent,
         materializer: Materializer,
         executability: ExecutabilityBackend,
         runtime_evidence: RuntimeEvidenceBackend,
         model_config_sanitized: dict[str, Any] | None = None,
     ) -> None:
         self.repo_root = Path(repo_root)
-        self.code_agent = code_agent
-        self.critic_agent = critic_agent
+        if developer.model_id != inspector.model_id:
+            raise ValueError("developer_and_inspector_model_ids_must_match")
+        self.developer = developer
+        self.inspector = inspector
+        self.model_id = developer.model_id
         self.materializer = materializer
         self.executability = executability
         self.runtime_evidence = runtime_evidence
@@ -68,8 +71,8 @@ class TwoAgentTRAILRunner:
         (task_dir / "direct_prompt.txt").write_text(generation_prompt, encoding="utf-8")
         model_snapshot = _sanitize_model_snapshot({
             **self.model_config_sanitized,
-            "model_id": "gpt-5.4-mini",
-            "logical_agents": ["code_agent", "critic_agent"],
+            "model_id": self.model_id,
+            "logical_agents": ["developer", "inspector"],
             "maximum_core_model_calls": 4,
             "maximum_repair_iterations": 1,
         })
@@ -77,12 +80,12 @@ class TwoAgentTRAILRunner:
 
         agent_task = _task_with_resolved_reference(task, self.repo_root)
         reference_images = _existing_images([agent_task.get("reference_screenshot")])
-        initial_raw = self.code_agent.generate(
+        initial_raw = self.developer.generate(
             prompt=generation_prompt,
             images=reference_images,
             output_path=task_dir / "candidate.initial.raw.html",
         )
-        _write_agent_record(task_dir, "generation", self.code_agent.records["generation"],
+        _write_agent_record(task_dir, "generation", self.developer.records["generation"],
                             response_name="model_response.initial.json")
         initial_candidate = task_dir / "candidate.initial.html"
         initial_materialization = self.materializer(
@@ -97,12 +100,12 @@ class TwoAgentTRAILRunner:
         initial_exec = self._evaluate(initial_candidate, task, initial_screenshot)
         implementation_evidence = build_implementation_evidence(initial_candidate)
 
-        checklist = self.critic_agent.build_checklist(
+        checklist = self.inspector.build_checklist(
             task=agent_task,
             data_summary=data_summary,
         )
-        _write_json(task_dir / "checklist.request.json", self.critic_agent.records["checklist"]["request"])
-        _write_json(task_dir / "checklist.response.json", self.critic_agent.records["checklist"]["response"])
+        _write_json(task_dir / "checklist.request.json", self.inspector.records["checklist"]["request"])
+        _write_json(task_dir / "checklist.response.json", self.inspector.records["checklist"]["response"])
         _write_json(task_dir / "checklist.validated.json", checklist)
         compiled = [compile_interaction_check(check) for check in checklist["interaction_checks"]]
         initial_evidence = self.runtime_evidence.collect(
@@ -129,7 +132,7 @@ class TwoAgentTRAILRunner:
         _write_json(task_dir / "initial_evidence.json", initial_evidence)
 
         registry = initial_evidence.get("evidence_registry") or {}
-        feedback = self.critic_agent.diagnose(
+        feedback = self.inspector.diagnose(
             checklist=checklist,
             evidence_registry=registry,
             candidate_sha256=initial_hash,
@@ -138,9 +141,9 @@ class TwoAgentTRAILRunner:
             runtime_observations=initial_evidence,
             data_summary=data_summary,
         )
-        _write_json(task_dir / "critic.request.json", self.critic_agent.records["diagnosis"]["request"])
-        _write_json(task_dir / "critic.response.json", self.critic_agent.records["diagnosis"]["response"])
-        _write_json(task_dir / "critic_feedback.validated.json", feedback)
+        _write_json(task_dir / "inspector.request.json", self.inspector.records["diagnosis"]["request"])
+        _write_json(task_dir / "inspector.response.json", self.inspector.records["diagnosis"]["response"])
+        _write_json(task_dir / "inspector_feedback.validated.json", feedback)
 
         repaired_candidate: Path | None = None
         repaired_exec: dict[str, Any] | None = None
@@ -152,7 +155,7 @@ class TwoAgentTRAILRunner:
             repair_images = _existing_images([agent_task.get("reference_screenshot"), *_registry_paths(registry)])
             repair_iterations = 1
             try:
-                repaired_raw = self.code_agent.repair(
+                repaired_raw = self.developer.repair(
                     initial_html=initial_raw.read_text(encoding="utf-8"),
                     feedback=feedback,
                     images=repair_images,
@@ -179,7 +182,7 @@ class TwoAgentTRAILRunner:
                 repair_status = "failed"
                 repair_error = f"{type(exc).__name__}: {exc}"
             finally:
-                repair_record = self.code_agent.records.get("repair")
+                repair_record = self.developer.records.get("repair")
                 if repair_record:
                     _write_agent_record(task_dir, "repair", repair_record,
                                         response_name="model_response.repaired.json")
@@ -220,31 +223,31 @@ class TwoAgentTRAILRunner:
         _write_json(task_dir / "final_evidence.json", final_evidence)
 
         call_counts = {
-            "code_agent": dict(self.code_agent.call_counts),
-            "critic_agent": dict(self.critic_agent.call_counts),
+            "developer": dict(self.developer.call_counts),
+            "inspector": dict(self.inspector.call_counts),
         }
         model_call_count = sum(sum(role.values()) for role in call_counts.values())
         if model_call_count > 4:
-            raise RuntimeError("two_agent_call_budget_exceeded")
-        prompt_hashes = _prompt_hashes(self.code_agent.records, self.critic_agent.records)
+            raise RuntimeError("dual_agent_call_budget_exceeded")
+        prompt_hashes = _prompt_hashes(self.developer.records, self.inspector.records)
         summary = {
             "schema_version": "trail_run_summary_v1",
             "task_id": task_id,
             "method": "TRAIL",
-            "architecture": "two_agent",
-            "agents": ["code_agent", "critic_agent"],
-            "model_id": "gpt-5.4-mini",
+            "architecture": "dual_agent",
+            "agents": ["developer", "inspector"],
+            "model_id": self.model_id,
             "model_config_sanitized": model_snapshot,
             "call_counts": call_counts,
             "model_call_count": model_call_count,
-            "token_usage": _aggregate_usage(self.code_agent.records, self.critic_agent.records),
+            "token_usage": _aggregate_usage(self.developer.records, self.inspector.records),
             "checklist_source": (
                 "deterministic_fallback"
-                if self.critic_agent.records["checklist"].get("used_fallback")
+                if self.inspector.records["checklist"].get("used_fallback")
                 else "model"
             ),
-            "critic_feedback_validated": bool(
-                self.critic_agent.records["diagnosis"].get("validation_succeeded")
+            "inspector_feedback_validated": bool(
+                self.inspector.records["diagnosis"].get("validation_succeeded")
             ),
             "repair_iterations": repair_iterations,
             "repair_status": repair_status,
@@ -264,11 +267,11 @@ class TwoAgentTRAILRunner:
                 initial_evidence,
                 checklist=checklist,
                 checklist_validation_succeeded=not bool(
-                    self.critic_agent.records["checklist"].get("used_fallback")
+                    self.inspector.records["checklist"].get("used_fallback")
                 ),
                 feedback=feedback,
-                critic_feedback_validated=bool(
-                    self.critic_agent.records["diagnosis"].get("validation_succeeded")
+                inspector_feedback_validated=bool(
+                    self.inspector.records["diagnosis"].get("validation_succeeded")
                 ),
             ),
             "initial_executability": initial_exec,
@@ -330,15 +333,15 @@ def _sha256_bytes(value: bytes) -> str:
 
 
 def _prompt_hashes(
-    code_records: dict[str, dict[str, Any]],
-    critic_records: dict[str, dict[str, Any]],
+    developer_records: dict[str, dict[str, Any]],
+    inspector_records: dict[str, dict[str, Any]],
 ) -> dict[str, str]:
     """Return per-call prompt hashes without persisting model-bound prompt text."""
     records = {
-        "generation": code_records.get("generation"),
-        "checklist": critic_records.get("checklist"),
-        "diagnosis": critic_records.get("diagnosis"),
-        "repair": code_records.get("repair"),
+        "generation": developer_records.get("generation"),
+        "checklist": inspector_records.get("checklist"),
+        "diagnosis": inspector_records.get("diagnosis"),
+        "repair": developer_records.get("repair"),
     }
     hashes: dict[str, str] = {}
     for role, record in records.items():
@@ -373,7 +376,7 @@ def _process_diagnostics(
     checklist: dict[str, Any] | None = None,
     checklist_validation_succeeded: bool | None = None,
     feedback: dict[str, Any] | None = None,
-    critic_feedback_validated: bool | None = None,
+    inspector_feedback_validated: bool | None = None,
 ) -> dict[str, Any]:
     checks = evidence.get("checks") or []
     steps = []
@@ -412,10 +415,10 @@ def _process_diagnostics(
         diagnostics["compiled_checks"] = len(checklist.get("interaction_checks") or [])
     if feedback is not None:
         issue_count = len(feedback.get("issues") or [])
-        diagnostics["critic_issue_count"] = issue_count
-        diagnostics["validated_critic_issue_count"] = issue_count if critic_feedback_validated else 0
-        diagnostics["critic_issue_validation_rate"] = (
-            diagnostics["validated_critic_issue_count"] / issue_count if issue_count else None
+        diagnostics["inspector_issue_count"] = issue_count
+        diagnostics["validated_inspector_issue_count"] = issue_count if inspector_feedback_validated else 0
+        diagnostics["inspector_issue_validation_rate"] = (
+            diagnostics["validated_inspector_issue_count"] / issue_count if issue_count else None
         )
     return diagnostics
 

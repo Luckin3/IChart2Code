@@ -8,12 +8,12 @@ You are the bounded-revision stage of the TRAIL Developer.
 Perform exactly one repair attempt.
 Return one complete self-contained offline HTML document.
 Preserve correct behavior and the public runtime/data contract.
-Modify only issues supported by the validated evidence-grounded feedback.
+Modify only issues supported by the validated Inspector feedback.
 
 [Original Public Generation Prompt]
 {{public_prompt}}
 
-[Validated Critic Feedback]
+[Validated Inspector Feedback]
 {{feedback_json}}
 
 [Initial Candidate HTML]
