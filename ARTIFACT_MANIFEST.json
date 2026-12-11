@@ -6,8 +6,8 @@
     "rubric_bundle_count": 25,
     "public_asset_count": 177
   },
-  "file_count": 455,
-  "total_bytes": 100996077,
+  "file_count": 456,
+  "total_bytes": 101768433,
   "files": [
     {
       "path": ".gitignore",
@@ -2065,6 +2065,11 @@
       "sha256": "28f57273d1353ce6b02a56de238bc6632d09740511169f7ce2f02b254db9ac5d"
     },
     {
+      "path": "docs/overview.png",
+      "bytes": 759519,
+      "sha256": "3cbbf85d627649a43608b3d069344c782f8bab6ab635c14891e9f13b1310f820"
+    },
+    {
       "path": "models/Gemini-3.1-Flash.config.example.json",
       "bytes": 483,
       "sha256": "9e61f28a43b31dece7dd41bbb4850c92b92fb4b10e4bccdbd761654232d0b050"
@@ -2096,8 +2101,8 @@
     },
     {
       "path": "README.md",
-      "bytes": 5216,
-      "sha256": "3f3f9c7a6d89a846321433dc506e33be1fa361f34b397c0e3e36a782653dc7d8"
+      "bytes": 18053,
+      "sha256": "114f64cb03e8a29993b672711d594df53c54308d5d83b2a8452ea5f89b54ee39"
     },
     {
       "path": "requirements.txt",
