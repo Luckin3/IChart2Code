@@ -7,7 +7,7 @@
     "public_asset_count": 177
   },
   "file_count": 455,
-  "total_bytes": 100996079,
+  "total_bytes": 100996077,
   "files": [
     {
       "path": ".gitignore",
@@ -2096,8 +2096,8 @@
     },
     {
       "path": "README.md",
-      "bytes": 5218,
-      "sha256": "2e85b22fd99369ab8073cef7a5c3c80347ddf1c77903bd96d95b9780ae1f5fae"
+      "bytes": 5216,
+      "sha256": "3f3f9c7a6d89a846321433dc506e33be1fa361f34b397c0e3e36a782653dc7d8"
     },
     {
       "path": "requirements.txt",

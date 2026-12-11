@@ -1,7 +1,6 @@
 # IChart2Code
 
-Anonymous supplementary artifact for *Beyond Static Charts: Benchmarking
-Multimodal Large Language Models for Interactive Chart Code Generation*.
+This repository accompanies *IChart2Code: Benchmarking Multimodal Large Language Models for Interactive Chart Code Generation* (AAAI 2027).
 
 ## Contents
 
